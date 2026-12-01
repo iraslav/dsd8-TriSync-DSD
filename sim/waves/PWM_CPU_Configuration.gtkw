@@ -1,38 +1,17 @@
 [dumpfile] "sim/waves/tb_dsd8_interrupt_top.vcd"
-[savefile] "sim/waves/PWM_CPU_Configuration.gtkw"
+[size] 1230 650
 [timestart] 0
-[size] 1600 900
-[pos] -1 -1
-[sst_width] 260
-[signals_length] 300
-[sst_height] 520
-[sst_spacing] 80
-[cycle_master] 1
-[treeopen] tb_dsd8_interrupt_top.
-[treeopen] tb_dsd8_interrupt_top.dut.
-[treeopen] tb_dsd8_interrupt_top.dut.u_pwm_controller.
-[signals]
-tb_dsd8_interrupt_top.clk c 1
-tb_dsd8_interrupt_top.rst_n c 1
-tb_dsd8_interrupt_top.dut.u_cpu.pc_reg c 1
-tb_dsd8_interrupt_top.dut.u_cpu.instr_reg c 1
-tb_dsd8_interrupt_top.dut.u_cpu.io_port c 1
-tb_dsd8_interrupt_top.dut.u_cpu.io_rd c 1
-tb_dsd8_interrupt_top.dut.u_cpu.io_wr c 1
-tb_dsd8_interrupt_top.dut.u_cpu.io_wdata c 1
-tb_dsd8_interrupt_top.dut.u_cpu.io_rdata c 1
-tb_dsd8_interrupt_top.dut.pwm_port_selected c 1
-tb_dsd8_interrupt_top.dut.pwm_io_wr c 1
-tb_dsd8_interrupt_top.dut.pwm_io_rdata c 1
-tb_dsd8_interrupt_top.dut.u_pwm_controller.enable_a c 1
-tb_dsd8_interrupt_top.dut.u_pwm_controller.period_a c 1
-tb_dsd8_interrupt_top.dut.u_pwm_controller.duty_a c 1
-tb_dsd8_interrupt_top.dut.u_pwm_controller.deadtime_a c 1
-tb_dsd8_interrupt_top.dut.u_pwm_controller.enable_b c 1
-tb_dsd8_interrupt_top.dut.u_pwm_controller.period_b c 1
-tb_dsd8_interrupt_top.dut.u_pwm_controller.duty_b c 1
-tb_dsd8_interrupt_top.dut.u_pwm_controller.deadtime_b c 1
-tb_dsd8_interrupt_top.pwm_a_high c 1
-tb_dsd8_interrupt_top.pwm_a_low c 1
-tb_dsd8_interrupt_top.pwm_b_high c 1
-tb_dsd8_interrupt_top.pwm_b_low c 1
+@22
+tb_dsd8_interrupt_top.clk
+tb_dsd8_interrupt_top.rst_n
+tb_dsd8_interrupt_top.dut.u_cpu.instr_reg[15:0]
+tb_dsd8_interrupt_top.dut.io_wr
+tb_dsd8_interrupt_top.dut.io_rd
+tb_dsd8_interrupt_top.dut.io_ready
+tb_dsd8_interrupt_top.dut.io_port[7:0]
+tb_dsd8_interrupt_top.dut.io_wdata[7:0]
+tb_dsd8_interrupt_top.dut.io_rdata[7:0]
+tb_dsd8_interrupt_top.dut.u_pwm_controller.enable_a
+tb_dsd8_interrupt_top.pwm_a_high
+tb_dsd8_interrupt_top.pwm_b_high
+tb_dsd8_interrupt_top.dut.u_cpu.retire

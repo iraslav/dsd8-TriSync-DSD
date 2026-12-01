@@ -6,7 +6,7 @@ PYTHON ?= python
 
 help:
 	@echo "Available targets:"
-	@echo "  make all          - Run 54 unique regression cases, 2 sample pipeline checks, and lint"
+	@echo "  make all          - Run discovered benches, baseline traces, sample pipelines and syntax lint"
 	@echo "  make test         - Run all unit and integration testbenches"
 	@echo "  make conformance  - Run 40 baseline and 2 additional programs"
 	@echo "  make wave TB=tb_alu [TEST=T01 | ASM=multiply] - Generate/open a waveform"

@@ -1,0 +1,29 @@
+=================================================================
+           ALU RANDOM VERIFICATION & COVERAGE REPORT
+=================================================================
+Total vectors simulated: 12200
+Mismatches found       : 0
+-----------------------------------------------------------------
+Opcode Coverage:
+  ADD (0x4): 1535 hits
+  SUB (0x5): 1457 hits
+  AND (0x6): 1477 hits
+  OR  (0x7): 1548 hits
+  XOR (0x8): 1535 hits
+  SHL (0x9): 1513 hits
+  SHR (0xA): 1462 hits
+  CMP (0xB): 1473 hits
+-----------------------------------------------------------------
+Corner-case Coverage Evidence (R25):
+  Operand A [0x00]: 507 hits
+  Operand A [0x01]: 512 hits
+  Operand A [0x7F]: 538 hits
+  Operand A [0x80]: 522 hits
+  Operand A [0xFF]: 467 hits
+  Operand B [0x00]: 517 hits
+  Operand B [0x01]: 518 hits
+  Operand B [0x7F]: 517 hits
+  Operand B [0x80]: 518 hits
+  Operand B [0xFF]: 560 hits
+=================================================================
+STATUS: PASS (All 12,200 vectors verified, 100% corner coverage achieved)

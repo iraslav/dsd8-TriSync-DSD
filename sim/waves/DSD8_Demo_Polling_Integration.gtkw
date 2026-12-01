@@ -1,31 +1,15 @@
-[dumpfile] "sim/waves/GTKwave.vcd"
-[savefile] "sim/waves/DSD8_Demo_Polling_Integration.gtkw"
+[dumpfile] "sim/waves/tb_dsd8_interrupt_top.vcd"
+[size] 1230 650
 [timestart] 0
-[size] 1600 900
-[pos] -1 -1
-[sst_width] 260
-[signals_length] 300
-[sst_height] 520
-[sst_spacing] 80
-[cycle_master] 1
-[treeopen] tb_dsd8_interrupt_top.
-[signals] tb_dsd8_interrupt_top.clk c 1
-tb_dsd8_interrupt_top.rst_n c 1
-tb_dsd8_interrupt_top.dut.u_cpu.pc_reg c 1
-tb_dsd8_interrupt_top.dut.u_cpu.instr_reg c 1
-tb_dsd8_interrupt_top.dut.u_cpu.u_ctrl.state c 1
-tb_dsd8_interrupt_top.dut.u_cpu.retire c 1
-tb_dsd8_interrupt_top.dut.u_cpu.io_port c 1
-tb_dsd8_interrupt_top.dut.u_cpu.io_rd c 1
-tb_dsd8_interrupt_top.dut.u_cpu.io_wr c 1
-tb_dsd8_interrupt_top.dut.u_cpu.io_rdata c 1
-tb_dsd8_interrupt_top.dut.u_cpu.io_wdata c 1
-tb_dsd8_interrupt_top.dut.u_interrupt_controller.timer_a_count c 1
-tb_dsd8_interrupt_top.dut.u_interrupt_controller.timer_a_threshold c 1
-tb_dsd8_interrupt_top.dut.u_interrupt_controller.timer_a_enable c 1
-tb_dsd8_interrupt_top.dut.u_interrupt_controller.timer_a_irq c 1
-tb_dsd8_interrupt_top.dut.u_interrupt_controller.irq_any_pending c 1
-tb_dsd8_interrupt_top.dut.u_interrupt_controller.irq_source c 1
-tb_dsd8_interrupt_top.dut.u_interrupt_controller.io_rdata c 1
-tb_dsd8_interrupt_top.dut.leds c 1
-tb_dsd8_interrupt_top.dut.halted c 1
+@22
+tb_dsd8_interrupt_top.clk
+tb_dsd8_interrupt_top.rst_n
+tb_dsd8_interrupt_top.dut.u_interrupt_controller.timer_a_enable
+tb_dsd8_interrupt_top.dut.u_interrupt_controller.timer_a_count[15:0]
+tb_dsd8_interrupt_top.dut.u_interrupt_controller.timer_a_irq
+tb_dsd8_interrupt_top.dut.io_rd
+tb_dsd8_interrupt_top.dut.io_port[7:0]
+tb_dsd8_interrupt_top.dut.io_rdata[7:0]
+tb_dsd8_interrupt_top.dut.u_cpu.io_sample[7:0]
+tb_dsd8_interrupt_top.dut.u_cpu.instr_reg[15:0]
+tb_dsd8_interrupt_top.dut.u_cpu.pc_load_w

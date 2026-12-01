@@ -1,0 +1,85 @@
+=== Unit and integration testbenches ===
+
+TESTBENCH                      RESULT
+--------------------------------------------------
+tb_alu.v                       PASS
+tb_alu_example.v               PASS
+tb_alu_random.v                PASS
+tb_control_unit.v              PASS
+tb_cpu_handshake.v             PASS
+tb_data_memory.v               PASS
+tb_dsd8_interrupt_top.v        PASS
+tb_dsd8_top.v                  PASS
+tb_flags_reg.v                 PASS
+tb_instr_decoder.v             PASS
+tb_instr_memory.v              PASS
+tb_interrupt_controller.v      PASS
+tb_io_bus.v                    PASS
+tb_prog_counter.v              PASS
+tb_pwm_controller.v            PASS
+tb_pwm_demo.v                  PASS
+tb_register_file.v             PASS
+--------------------------------------------------
+Passed: 17  Failed: 0  Blocked: 0
+SUMMARY: PASS=17 FAIL=0 BLOCKED=0 TOTAL=17
+
+=== Baseline and additional conformance tests ===
+
+TEST CASE                        RESULT
+------------------------------------------------
+T01                              PASS
+T02                              PASS
+T03                              PASS
+T04                              PASS
+T05                              PASS
+T06                              PASS
+T07                              PASS
+T08                              PASS
+T09                              PASS
+T10                              PASS
+T11                              PASS
+T12                              PASS
+T13                              PASS
+T14                              PASS
+T15                              PASS
+T16                              PASS
+T17                              PASS
+T18                              PASS
+T19                              PASS
+T20                              PASS
+T21                              PASS
+T22                              PASS
+T23                              PASS
+T24                              PASS
+T25                              PASS
+T26                              PASS
+T27                              PASS
+T28                              PASS
+T29                              PASS
+T30                              PASS
+T31                              PASS
+T32                              PASS
+T33                              PASS
+T34                              PASS
+T35                              PASS
+T36                              PASS
+T37                              PASS
+T38                              PASS
+T39                              PASS
+T40                              PASS
+
+ADDITIONAL SAMPLE PIPELINE CHECKS (not extra unique test cases)
+sample01_multiply                PASS (same image/trace as T36)
+sample02_popcount                PASS (same image/trace as T37)
+------------------------------------------------
+Passed: 40  Failed: 0  Blocked: 0  Total: 40
+SUMMARY: PASS=40 FAIL=0 BLOCKED=0 TOTAL=40
+PIPELINE SUMMARY: PASS=2 FAIL=0 BLOCKED=0 TOTAL=2 DUPLICATES=2
+=== RTL lint ===
+LINT: PASS
+
+TEST CASES: 57  PASS: 57  FAIL: 0  BLOCKED: 0
+ADDITIONAL PIPELINE CHECKS: PASS: 2  FAIL: 0  BLOCKED: 0 (sample programs overlapping baseline cases are not double-counted)
+LINT: PASS
+OVERALL: PASS
+SUMMARY: PASS=57 FAIL=0 BLOCKED=0 TOTAL=57

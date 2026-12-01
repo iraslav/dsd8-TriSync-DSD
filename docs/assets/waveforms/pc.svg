@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 294" role="img">
+<title>PC · enable, branch load and wrap</title>
+<style>text{font:14px monospace;fill:#eff7fb}.bus{font-size:12px;fill:#abf3d9}.note{font-size:12px;fill:#a3c0cd}</style>
+<rect width="100%" height="100%" rx="8" fill="#102732"/>
+<text x="18" y="25">PC · enable, branch load and wrap</text>
+<text class="note" x="18" y="48">VCD-derived · tb_prog_counter.vcd · buses in hex · x = unknown · time in ns</text>
+<path d="M235.00 75V282" stroke="#33515f"/>
+<text class="note" x="235.00" y="70" text-anchor="middle">20</text>
+<path d="M424.00 75V282" stroke="#33515f"/>
+<text class="note" x="424.00" y="70" text-anchor="middle">35.2</text>
+<path d="M613.00 75V282" stroke="#33515f"/>
+<text class="note" x="613.00" y="70" text-anchor="middle">50.4</text>
+<path d="M802.00 75V282" stroke="#33515f"/>
+<text class="note" x="802.00" y="70" text-anchor="middle">65.6</text>
+<path d="M991.00 75V282" stroke="#33515f"/>
+<text class="note" x="991.00" y="70" text-anchor="middle">80.8</text>
+<path d="M1180.00 75V282" stroke="#33515f"/>
+<text class="note" x="1180.00" y="70" text-anchor="middle">96</text>
+<g><title>tb_prog_counter.clk</title><text x="18" y="98">clk</text>
+<path d="M235.00 101H297.17" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M297.17 87H359.34M297.17 87v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M359.34 101H421.51M359.34 87v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M421.51 87H483.68M421.51 87v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M483.68 101H545.86M483.68 87v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M545.86 87H608.03M545.86 87v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M608.03 101H670.20M608.03 87v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M670.20 87H732.37M670.20 87v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M732.37 101H794.54M732.37 87v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M794.54 87H856.71M794.54 87v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M856.71 101H918.88M856.71 87v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M918.88 87H981.05M918.88 87v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M981.05 101H1043.22M981.05 87v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M1043.22 87H1105.39M1043.22 87v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M1105.39 101H1167.57M1105.39 87v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M1167.57 87H1180.00M1167.57 87v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+</g>
+<g><title>tb_prog_counter.rst_n</title><text x="18" y="129">rst_n</text>
+<path d="M235.00 132H297.17" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M297.17 118H1180.00M297.17 118v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+</g>
+<g><title>tb_prog_counter.pc_en</title><text x="18" y="160">pc_en</text>
+<path d="M235.00 163H421.51" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M421.51 149H1180.00M421.51 149v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+</g>
+<g><title>tb_prog_counter.pc_load</title><text x="18" y="191">pc_load</text>
+<path d="M235.00 194H682.63" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M682.63 180H806.97M682.63 180v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M806.97 194H931.32M806.97 180v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M931.32 180H1055.66M931.32 180v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M1055.66 194H1180.00M1055.66 180v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+</g>
+<g><title>tb_prog_counter.branch_addr</title><text x="18" y="222">branch_addr[8:0]</text>
+<polygon points="235.00,218 239.00,209 678.63,209 682.63,218 678.63,227 239.00,227" stroke="#73e0bf" fill="#193c49"><title>20 ns: 000</title></polygon>
+<text class="bus" x="458.82" y="222" text-anchor="middle">000</text>
+<polygon points="682.63,218 686.63,209 927.32,209 931.32,218 927.32,227 686.63,227" stroke="#73e0bf" fill="#193c49"><title>56 ns: 1A5</title></polygon>
+<text class="bus" x="806.97" y="222" text-anchor="middle">1A5</text>
+<polygon points="931.32,218 935.32,209 1176.00,209 1180.00,218 1176.00,227 935.32,227" stroke="#73e0bf" fill="#193c49"><title>76 ns: 1FF</title></polygon>
+<text class="bus" x="1055.66" y="222" text-anchor="middle">1FF</text>
+</g>
+<g><title>tb_prog_counter.pc</title><text x="18" y="253">pc[8:0]</text>
+<polygon points="235.00,249 239.00,240 541.86,240 545.86,249 541.86,258 239.00,258" stroke="#73e0bf" fill="#193c49"><title>20 ns: 000</title></polygon>
+<text class="bus" x="390.43" y="253" text-anchor="middle">000</text>
+<polygon points="545.86,249 549.86,240 666.20,240 670.20,249 666.20,258 549.86,258" stroke="#73e0bf" fill="#193c49"><title>45 ns: 001</title></polygon>
+<text class="bus" x="608.03" y="253" text-anchor="middle">001</text>
+<polygon points="670.20,249 674.20,240 790.54,240 794.54,249 790.54,258 674.20,258" stroke="#73e0bf" fill="#193c49"><title>55 ns: 002</title></polygon>
+<text class="bus" x="732.37" y="253" text-anchor="middle">002</text>
+<polygon points="794.54,249 798.54,240 914.88,240 918.88,249 914.88,258 798.54,258" stroke="#73e0bf" fill="#193c49"><title>65 ns: 1A5</title></polygon>
+<text class="bus" x="856.71" y="253" text-anchor="middle">1A5</text>
+<polygon points="918.88,249 922.88,240 1039.22,240 1043.22,249 1039.22,258 922.88,258" stroke="#73e0bf" fill="#193c49"><title>75 ns: 1A6</title></polygon>
+<text class="bus" x="981.05" y="253" text-anchor="middle">1A6</text>
+<polygon points="1043.22,249 1047.22,240 1163.57,240 1167.57,249 1163.57,258 1047.22,258" stroke="#73e0bf" fill="#193c49"><title>85 ns: 1FF</title></polygon>
+<text class="bus" x="1105.39" y="253" text-anchor="middle">1FF</text>
+<polygon points="1167.57,249 1171.57,240 1176.00,240 1180.00,249 1176.00,258 1171.57,258" stroke="#73e0bf" fill="#193c49"><title>95 ns: 000</title></polygon>
+</g>
+</svg>

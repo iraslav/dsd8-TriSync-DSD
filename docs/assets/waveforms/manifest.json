@@ -1,0 +1,518 @@
+{
+  "sources": {
+    "tb_alu": {
+      "bytes": 4490,
+      "sha256": "ccdc7ec534344c319b38d17cd4d071810d72b4b98c2ca86d75ddd12db61108fa",
+      "tick_ps": 1,
+      "end_ns": 14.0,
+      "command": "python scripts/run_wave.py tb_alu --no-view"
+    },
+    "tb_control_unit": {
+      "bytes": 26694,
+      "sha256": "f23f7f066224bcffdaaccca675059d1bbc1dc67d8bfd039934fa956529ec3281",
+      "tick_ps": 1,
+      "end_ns": 4035.0,
+      "command": "python scripts/run_wave.py tb_control_unit --no-view"
+    },
+    "tb_cpu_handshake": {
+      "bytes": 10086,
+      "sha256": "0d4152fe4ef1c8765a30e058c22543265099b91e25a03180a174933f5b56fdce",
+      "tick_ps": 1,
+      "end_ns": 220.0,
+      "command": "python scripts/run_wave.py tb_cpu_handshake --no-view"
+    },
+    "tb_data_memory": {
+      "bytes": 59196,
+      "sha256": "6476fa447cef44b4fe74ad87612bd634bcd95870f3e575f59125a1dfca04908e",
+      "tick_ps": 1,
+      "end_ns": 3106.0,
+      "command": "python scripts/run_wave.py tb_data_memory --no-view"
+    },
+    "tb_dsd8_T36": {
+      "bytes": 51959,
+      "sha256": "f40c05c91fbfa68d24669d8e1b9aae942cc0201d4d44fedc495e3aa61c016eca",
+      "tick_ps": 1,
+      "end_ns": 1595.0,
+      "command": "python scripts/run_wave.py tb_dsd8 --test T36 --no-view"
+    },
+    "tb_dsd8_interrupt_top": {
+      "bytes": 90261,
+      "sha256": "467f7ddbb0fde89e6e7787b1b5b7b8be28368a73527c8eb89668ca8addcbe587",
+      "tick_ps": 1,
+      "end_ns": 2276.0,
+      "command": "python scripts/run_wave.py tb_dsd8_interrupt_top --no-view"
+    },
+    "tb_dsd8_top": {
+      "bytes": 22138,
+      "sha256": "347fb67744714c8250aec35c087bdbc97a832d41e4c32b90c6cb4ea965bd8627",
+      "tick_ps": 1,
+      "end_ns": 540.0,
+      "command": "python scripts/run_wave.py tb_dsd8_top --no-view"
+    },
+    "tb_dsd8_top_T34": {
+      "bytes": 13333,
+      "sha256": "f3a3ba13ecad9e078d5d168d6ed26f0e8bddb50b57e343ea8bac4bad52b77ea5",
+      "tick_ps": 1,
+      "end_ns": 210.0,
+      "command": "python scripts/run_wave.py tb_dsd8_top --test T34 --no-view"
+    },
+    "tb_dsd8_top_bubblesort": {
+      "bytes": 454946,
+      "sha256": "d5df39c27735de5b8f9428fb49b444be491d9056d781e9b2c275777d07fcd521",
+      "tick_ps": 1,
+      "end_ns": 14410.0,
+      "command": "python scripts/run_wave.py tb_dsd8_top --asm bubblesort --no-view"
+    },
+    "tb_dsd8_top_multiply": {
+      "bytes": 54653,
+      "sha256": "07e08df18413f306016722e8ffa1ac3e4d24eff06e189a7d2661d7ff8739f582",
+      "tick_ps": 1,
+      "end_ns": 1600.0,
+      "command": "python scripts/run_wave.py tb_dsd8_top --asm multiply --no-view"
+    },
+    "tb_dsd8_top_popcount": {
+      "bytes": 49736,
+      "sha256": "12134c0e5e26090799e33b1cf78d892d6cbd40d724e48ec9e350df3ff1f227f6",
+      "tick_ps": 1,
+      "end_ns": 1390.0,
+      "command": "python scripts/run_wave.py tb_dsd8_top --asm popcount --no-view"
+    },
+    "tb_flags_reg": {
+      "bytes": 1202,
+      "sha256": "fdba2d3b5f6ff560d9a96e34104d2ea33b60458ba2facb12bbf66de703980d74",
+      "tick_ps": 1,
+      "end_ns": 56.0,
+      "command": "python scripts/run_wave.py tb_flags_reg --no-view"
+    },
+    "tb_instr_decoder": {
+      "bytes": 2466,
+      "sha256": "ee2977b7b28ff7b017350f97aa4ebb91b8f17483c84e7babbe0b3e1a91e178bd",
+      "tick_ps": 1,
+      "end_ns": 7.0,
+      "command": "python scripts/run_wave.py tb_instr_decoder --no-view"
+    },
+    "tb_instr_memory": {
+      "bytes": 1491,
+      "sha256": "7375ce1bf37fbc8472328fc4af3b16da42f119513d0ea9b2b4cbdd159d304961",
+      "tick_ps": 1,
+      "end_ns": 20.0,
+      "command": "python scripts/run_wave.py tb_instr_memory --no-view"
+    },
+    "tb_interrupt_controller": {
+      "bytes": 14391,
+      "sha256": "c185b358f71f381b66429fabc2abc96338f72ad924c75a7e52fa906f5cf8581c",
+      "tick_ps": 1,
+      "end_ns": 487.0,
+      "command": "python scripts/run_wave.py tb_interrupt_controller --no-view"
+    },
+    "tb_io_bus": {
+      "bytes": 2025,
+      "sha256": "1d55aeb8409e8ce89ed52f4784e1a53a322a8414d7828b0f37306f8bb149f032",
+      "tick_ps": 1,
+      "end_ns": 42.0,
+      "command": "python scripts/run_wave.py tb_io_bus --no-view"
+    },
+    "tb_prog_counter": {
+      "bytes": 1512,
+      "sha256": "24d8b248d44cd793152ec45cbac107ec770764c517fc8ff06dda079ad12500a8",
+      "tick_ps": 1,
+      "end_ns": 96.0,
+      "command": "python scripts/run_wave.py tb_prog_counter --no-view"
+    },
+    "tb_pwm_controller": {
+      "bytes": 5522981,
+      "sha256": "06bf381080b249730a07d58aff322d6554c9876da639643aa749269c110149ac",
+      "tick_ps": 1,
+      "end_ns": 660283.0,
+      "command": "python scripts/run_wave.py tb_pwm_controller --no-view"
+    },
+    "tb_pwm_demo": {
+      "bytes": 8627,
+      "sha256": "83d3bccb0e0865264705f7315e862b7cc4933595493d7baab19feab9dbeeeba8",
+      "tick_ps": 1,
+      "end_ns": 636.0,
+      "command": "python scripts/run_wave.py tb_pwm_demo --no-view"
+    },
+    "tb_register_file": {
+      "bytes": 3251,
+      "sha256": "89d6962d2f7e151c1fb3fcd1800e5409016d6f554baecb0291b47a6f29de4edb",
+      "tick_ps": 1,
+      "end_ns": 146.0,
+      "command": "python scripts/run_wave.py tb_register_file --no-view"
+    }
+  },
+  "views": {
+    "fetch": {
+      "capture": "tb_dsd8_T36",
+      "title": "Multiply · reset, fetch and first register writes",
+      "start_ns": 0,
+      "end_ns": 115,
+      "signals": [
+        "clk",
+        "rst_n",
+        "imem_addr",
+        "imem_data",
+        "u_cpu.instr_reg",
+        "u_cpu.dec_opcode",
+        "u_cpu.u_ctrl.state",
+        "retire",
+        "retire_rf_we",
+        "retire_rf_addr",
+        "retire_rf_data"
+      ]
+    },
+    "memory": {
+      "capture": "tb_dsd8_top",
+      "title": "Walkthrough · subtract, store, load, compare",
+      "start_ns": 145,
+      "end_ns": 275,
+      "signals": [
+        "clk",
+        "rst_n",
+        "dut.imem_addr",
+        "dut.u_cpu.instr_reg",
+        "dut.u_cpu.u_ctrl.state",
+        "dut.u_cpu.wb_sel",
+        "dut.u_cpu.rf_rd1",
+        "dut.u_cpu.rf_rd2",
+        "dut.u_cpu.dmem_rdata",
+        "dut.cpu_retire_mem_we",
+        "dut.cpu_retire_rf_we",
+        "dut.cpu_retire_rf_data",
+        "dut.cpu_retire_flags",
+        "dut.cpu_retire"
+      ]
+    },
+    "transfer": {
+      "capture": "tb_dsd8_top",
+      "title": "Walkthrough · delayed echo read and writeback",
+      "start_ns": 295,
+      "end_ns": 405,
+      "signals": [
+        "clk",
+        "rst_n",
+        "dut.imem_addr",
+        "dut.u_cpu.instr_reg",
+        "dut.u_cpu.u_ctrl.state",
+        "dut.io_port",
+        "dut.io_wdata",
+        "dut.io_wr",
+        "dut.io_rd",
+        "dut.io_ready",
+        "dut.u_cpu.io_sample",
+        "dut.cpu_retire_rf_data",
+        "dut.cpu_retire"
+      ]
+    },
+    "halt": {
+      "capture": "tb_dsd8_top",
+      "title": "Baseline top · result on LEDs and final retirement",
+      "start_ns": 405,
+      "end_ns": 540,
+      "signals": [
+        "clk",
+        "rst_n",
+        "dut.imem_addr",
+        "dut.imem_data",
+        "dut.u_cpu.instr_reg",
+        "dut.u_cpu.u_ctrl.state",
+        "dut.io_wr",
+        "dut.io_ready",
+        "leds",
+        "dut.cpu_retire",
+        "halted"
+      ]
+    },
+    "pwm": {
+      "capture": "tb_pwm_demo",
+      "title": "Two channels · same clock, independent phase and blanking",
+      "start_ns": 125,
+      "end_ns": 385,
+      "signals": [
+        "clk",
+        "rst_n",
+        "dut.enable_a",
+        "dut.u_pwm_a.phase_count",
+        "pwm_a_high",
+        "pwm_a_low",
+        "dut.u_pwm_b.phase_count",
+        "dut.u_pwm_b.deadtime_count",
+        "pwm_b_high",
+        "pwm_b_low"
+      ]
+    },
+    "disable": {
+      "capture": "tb_pwm_demo",
+      "title": "Disable · register write precedes channel shutdown",
+      "start_ns": 565,
+      "end_ns": 636,
+      "signals": [
+        "clk",
+        "rst_n",
+        "io_wr",
+        "io_port",
+        "io_wdata",
+        "dut.enable_a",
+        "dut.enable_b",
+        "pwm_a_high",
+        "pwm_a_low",
+        "pwm_b_high",
+        "pwm_b_low"
+      ]
+    },
+    "live": {
+      "capture": "tb_pwm_controller",
+      "title": "Live writes · phase recovery and new duty sample",
+      "start_ns": 955,
+      "end_ns": 1125,
+      "signals": [
+        "clk",
+        "rst_n",
+        "io_wr",
+        "io_port",
+        "io_wdata",
+        "dut.enable_a",
+        "dut.period_a",
+        "dut.duty_a",
+        "dut.u_pwm_a.phase_count",
+        "pwm_a_high",
+        "pwm_a_low"
+      ]
+    },
+    "configure": {
+      "capture": "tb_dsd8_interrupt_top",
+      "title": "Software enables PWM, then samples the period register",
+      "start_ns": 550,
+      "end_ns": 740,
+      "signals": [
+        "clk",
+        "rst_n",
+        "dut.u_cpu.instr_reg",
+        "dut.io_wr",
+        "dut.io_rd",
+        "dut.io_ready",
+        "dut.io_port",
+        "dut.io_wdata",
+        "dut.io_rdata",
+        "dut.u_pwm_controller.enable_a",
+        "pwm_a_high",
+        "pwm_b_high",
+        "dut.u_cpu.retire"
+      ]
+    },
+    "poll": {
+      "capture": "tb_dsd8_interrupt_top",
+      "title": "Timer A · match, status sample and polling loop",
+      "start_ns": 1800,
+      "end_ns": 2015,
+      "signals": [
+        "clk",
+        "rst_n",
+        "dut.u_interrupt_controller.timer_a_enable",
+        "dut.u_interrupt_controller.timer_a_count",
+        "dut.u_interrupt_controller.timer_a_irq",
+        "dut.io_rd",
+        "dut.io_port",
+        "dut.io_rdata",
+        "dut.u_cpu.io_sample",
+        "dut.u_cpu.instr_reg",
+        "dut.u_cpu.pc_load_w"
+      ]
+    },
+    "timers": {
+      "capture": "tb_interrupt_controller",
+      "title": "Timer unit · up-match, W1C and B countdown",
+      "start_ns": 55,
+      "end_ns": 210,
+      "signals": [
+        "clk",
+        "rst_n",
+        "io_wr",
+        "io_port",
+        "dut.timer_a_threshold",
+        "dut.timer_a_count",
+        "dut.timer_b_threshold",
+        "dut.timer_b_count",
+        "dut.timer_a_irq",
+        "dut.timer_b_irq",
+        "dut.irq_any_pending",
+        "dut.irq_source"
+      ]
+    },
+    "priority": {
+      "capture": "tb_interrupt_controller",
+      "title": "Four sticky sources · fixed priority as software clears",
+      "start_ns": 400,
+      "end_ns": 487,
+      "signals": [
+        "clk",
+        "rst_n",
+        "io_wr",
+        "io_port",
+        "io_wdata",
+        "dut.timer_a_irq",
+        "dut.timer_b_irq",
+        "dut.event_irq",
+        "dut.manual_irq",
+        "dut.irq_any_pending",
+        "dut.irq_source"
+      ]
+    },
+    "pc": {
+      "capture": "tb_prog_counter",
+      "title": "PC · enable, branch load and wrap",
+      "start_ns": 20,
+      "end_ns": 96,
+      "signals": [
+        "clk",
+        "rst_n",
+        "pc_en",
+        "pc_load",
+        "branch_addr",
+        "pc"
+      ]
+    },
+    "rom": {
+      "capture": "tb_instr_memory",
+      "title": "ROM · addresses change without a clock edge",
+      "start_ns": 0,
+      "end_ns": 20,
+      "signals": [
+        "clk",
+        "addr",
+        "data"
+      ]
+    },
+    "decode": {
+      "capture": "tb_instr_decoder",
+      "title": "Decoder · overlapping register, branch and port fields",
+      "start_ns": 0,
+      "end_ns": 7,
+      "signals": [
+        "instr",
+        "opcode",
+        "rd",
+        "rs1",
+        "rs2",
+        "addr9",
+        "imm8",
+        "cond",
+        "port",
+        "io_dir"
+      ]
+    },
+    "control": {
+      "capture": "tb_control_unit",
+      "title": "Controller · quiet fetch, execute, committing WB",
+      "start_ns": 0,
+      "end_ns": 175,
+      "signals": [
+        "clk",
+        "rst_n",
+        "opcode",
+        "dut.opcode_r",
+        "dut.state",
+        "pc_en",
+        "pc_load",
+        "rf_we",
+        "flags_we",
+        "retire"
+      ]
+    },
+    "rf": {
+      "capture": "tb_register_file",
+      "title": "Register file · two reads and a same-address write",
+      "start_ns": 110,
+      "end_ns": 146,
+      "signals": [
+        "clk",
+        "rst_n",
+        "we",
+        "wa",
+        "wd",
+        "ra1",
+        "rd1",
+        "ra2",
+        "rd2"
+      ]
+    },
+    "alu": {
+      "capture": "tb_alu",
+      "title": "Combinational ALU · carry, overflow and borrow",
+      "start_ns": 0,
+      "end_ns": 14,
+      "signals": [
+        "op",
+        "a",
+        "b",
+        "dut.adder_sum",
+        "result",
+        "flag_z",
+        "flag_n",
+        "flag_c",
+        "flag_v"
+      ]
+    },
+    "flags": {
+      "capture": "tb_flags_reg",
+      "title": "Flags · hold and capture ZNCV",
+      "start_ns": 0,
+      "end_ns": 56,
+      "signals": [
+        "clk",
+        "rst_n",
+        "flags_we",
+        "flags_in",
+        "flags_out"
+      ]
+    },
+    "ram": {
+      "capture": "tb_data_memory",
+      "title": "RAM · addressed synchronous byte writes",
+      "start_ns": 275,
+      "end_ns": 365,
+      "signals": [
+        "clk",
+        "rst_n",
+        "we",
+        "addr",
+        "wdata",
+        "rdata"
+      ]
+    },
+    "io": {
+      "capture": "tb_io_bus",
+      "title": "I/O bus · switch/button reads and latched LED write",
+      "start_ns": 0,
+      "end_ns": 42,
+      "signals": [
+        "clk",
+        "rst_n",
+        "io_port",
+        "io_rd",
+        "io_wr",
+        "io_ready",
+        "io_rdata",
+        "io_wdata",
+        "leds"
+      ]
+    },
+    "response": {
+      "capture": "tb_cpu_handshake",
+      "title": "CPU · data valid only at acknowledge",
+      "start_ns": 20,
+      "end_ns": 110,
+      "signals": [
+        "clk",
+        "rst_n",
+        "pc",
+        "rd",
+        "ready",
+        "response",
+        "dut.io_sample",
+        "wb_data",
+        "retire"
+      ]
+    }
+  }
+}
