@@ -20,6 +20,10 @@ class DSD8DashboardHandler(SimpleHTTPRequestHandler):
         super().__init__(*args, directory=WEB_DIR, **kwargs)
 
     def do_GET(self):
+        if self.path.startswith('/docs/'):
+            self.directory = os.path.join(os.path.dirname(WEB_DIR), 'docs')
+            self.path = self.path[len('/docs'):]
+            return super().do_GET()
         if self.path == "/api/run_tests":
             self.send_response(200)
             self.send_header("Content-Type", "application/json")
