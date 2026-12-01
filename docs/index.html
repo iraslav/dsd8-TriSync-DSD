@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TrySync DSD-8 — Engineering Project Report</title>
+<meta name="description" content="Evidence-led visual report for the TrySync DSD-8 educational processor with Timer and PWM peripherals.">
+<style>
+:root{--ink:#16273c;--muted:#53687a;--navy:#0e2236;--teal:#087f87;--gold:#eeb45d;--line:#d8e1e7;--paper:#f4f7fa;--white:#fff}*{box-sizing:border-box}
+html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+a{color:#097784}a:hover{text-decoration:underline}header{background:linear-gradient(120deg,#0e2236,#173c51 76%);color:#fff;padding:46px max(22px,calc((100vw - 1100px)/2)) 50px}
+.pill{border:1px solid #628d98;border-radius:99px;font-size:12px;font-weight:700;letter-spacing:.11em;padding:7px 12px;display:inline-block;text-transform:uppercase;color:#d2e5eb}
+h1{font-size:clamp(37px,5vw,65px);line-height:1.08;letter-spacing:-.04em;margin:18px 0 11px}header p{color:#d3e2ea;max-width:720px;font-size:19px;margin:0 0 20px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}.cta{display:inline-block;padding:10px 18px;border-radius:6px;background:#dbf2ef;color:#102b38;font-weight:700;text-decoration:none}.cta.outline{border:1px solid #96b5c2;background:none;color:#fff}
+nav{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10;overflow-x:auto;white-space:nowrap}
+nav .links{max-width:1100px;margin:auto;display:flex;gap:20px;padding:10px 18px;font-size:13px;font-weight:700}
+nav a{color:#334c59;text-decoration:none}.wrap{max-width:1100px;margin:0 auto;padding:0 20px 55px}section{scroll-margin-top:65px;margin-top:48px}h2{font-size:29px;letter-spacing:-.02em;margin:0 0 9px}h3{font-size:19px;margin:8px 0;color:#23394c}p{margin:8px 0 15px}.sub{color:var(--muted);margin-top:0}
+.stats,.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.stats{margin-top:25px}.stat,.card,.panel{background:white;border:1px solid var(--line);border-radius:10px;padding:19px}
+.stat strong{display:block;font-size:28px;line-height:1.2;color:#0a7583}.stat span,.eyebrow{display:block;color:#677988;font-size:13px}
+.cards{grid-template-columns:repeat(3,minmax(0,1fr))}.card p{color:var(--muted);font-size:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}.panel{margin-top:15px}ul{padding-left:22px}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:14px}th{text-align:left;color:#17384b;background:#e7f2f3}th,td{border-bottom:1px solid #dbe5e9;padding:9px 12px;vertical-align:top}
+table a{font-weight:600}.tablewrap{border-radius:10px;overflow-x:auto;border:1px solid var(--line)}
+code,pre{font-family:ui-monospace,Consolas,Monaco,monospace}code{background:#ecf0f4;padding:1px 4px;border-radius:3px;font-size:.9em}pre{background:#0e2337;color:#e6f5fa;padding:15px;border-radius:8px;overflow-x:auto;font-size:13px;line-height:1.6}
+.notice{border-left:4px solid #d38b20;background:#fff7e9;padding:13px 16px;color:#5d430f;border-radius:4px}
+.success{border-left:4px solid #087f87;background:#eaf7f5;padding:13px 16px;border-radius:4px}
+svg text{font-family:system-ui,sans-serif}.diagram{width:100%;height:auto;display:block;max-height:570px}
+.gantt{display:grid;grid-template-columns:200px repeat(4,minmax(40px,1fr));font-size:13px;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:white}
+.gantt>div{padding:9px;border-right:1px solid #e6eaef;border-bottom:1px solid #e6eaef}.gantt .head{font-weight:800;background:#e4f1f2}.bar{background:linear-gradient(90deg,#61b9b9,#087f87);border-radius:4px;height:14px;margin-top:4px}
+.caption{font-size:12px;color:#5e7180}.meta{font-size:13px;color:#517385}.codepair{display:grid;grid-template-columns:1.1fr 1fr;gap:10px}
+footer{background:#0f2337;color:#d7e8ef;padding:24px 20px;text-align:center;font-size:13px}
+@media(max-width:800px){.stats,.cards,.two,.codepair{grid-template-columns:1fr 1fr}nav .links{justify-content:flex-start}.gantt{grid-template-columns:125px repeat(4,minmax(34px,1fr))}.gantt>div{padding:5px;font-size:10px}}
+@media(max-width:560px){.stats,.cards,.two,.codepair{grid-template-columns:1fr}.stat strong{font-size:23px}}
+</style>
+</head>
+<body>
+<header><span class="pill">Digital System Design · Engineering portfolio</span><h1>TrySync<br>DSD-8 Processor</h1>
+<p>From Verilog modules to working instruction traces — an 8-bit processor with software-polled Timer/Counter and our new two-channel PWM add-on.</p>
+<div class="ctas"><a class="cta" href="#architecture">Explore architecture</a><a class="cta outline" href="#proof">View verification evidence</a><a class="cta outline" href="https://github.com/Abdul-Wasia/dsd8-TriSync-DSD">GitHub repository</a></div>
+</header>
+<nav><div class="links"><a href="#overview">Overview</a><a href="#team">Team / Gantt</a><a href="#architecture">Hardware</a><a href="#execution">Assembly / HEX</a><a href="#addons">PWM + Timer</a><a href="#waveforms">Timing</a><a href="#proof">Testing</a><a href="#reflection">Lessons / Video</a></div></nav>
+<main class="wrap">
+<section id="overview"><h2>01 / Project at a glance</h2><p class="sub">What is built, what can be demonstrated, and what remains unproven.</p>
+<div class="stats"><div class="stat"><strong>8-bit</strong><span>Datapath</span></div><div class="stat"><strong>16-bit</strong><span>Instruction word</span></div><div class="stat"><strong>512 × 16</strong><span>Instruction memory</span></div><div class="stat"><strong>256 B</strong><span>Data memory</span></div></div>
+<div class="panel"><strong>Project goal.</strong> Design a small processor implementing a defined instruction set; connect register, ALU, control, instruction/data memories and I/O; demonstrate programs and rigorous, reproducible simulation verification. Extend standard I/O with independent PWM outputs and a software-polled timer/event peripheral.</div>
+<div class="notice"><strong>Evidence boundary:</strong> Repo code and dated test report exist, but this page is not proof of a physical FPGA/PCB build. Screenshots in the timing section are schematic/testbench-derived illustrations until genuine GTKWave captures are uploaded. No neural network is implemented on this CPU.</div>
+</section>
+<section id="team"><h2>02 / Team, work ownership and timeline</h2><p class="sub">Group members: Muhammad Zuhaib · Farooq Ahmed · Abdul Wasia.</p>
+<div class="tablewrap"><table><thead><tr><th>Member</th><th>Actual modules & contributions</th><th>Evidence</th></tr></thead><tbody>
+<tr><td>Muhammad Zuhaib</td><td>Confirm own scope before submission</td><td>Link own commits/bench/screenshot</td></tr>
+<tr><td>Farooq Ahmed</td><td>Confirm own scope before submission</td><td>Link own commits/bench/screenshot</td></tr>
+<tr><td>Abdul Wasia</td><td>Confirm own scope before submission</td><td>Link own commits/bench/screenshot</td></tr>
+</tbody></table></div>
+<p class="caption">Names are provided by the group. Responsibilities are intentionally blank because the source does not reliably establish who built each module. Suggested final presentation split: CPU/ISA, verification/bugs, PWM/Timer/website; use actual team agreement.</p>
+<h3>Actual Git milestones</h3><p>20 Oct initial upload → 27 Oct processor + timer upload → 3 Nov runner fixes → 19 Nov conformance accounting → 1 Dec PWM add-on and deliverables. See <a href="https://github.com/Abdul-Wasia/dsd8-TriSync-DSD/commits/main/">dated commits</a>.</p>
+<h3>Proposed completion Gantt (four weeks — not claimed as past work)</h3>
+<div class="gantt">
+<div class="head">Workstream</div><div class="head">W1</div><div class="head">W2</div><div class="head">W3</div><div class="head">W4</div>
+<div>Team and tools</div><div><div class="bar"></div></div><div></div><div></div><div></div>
+<div>Architecture/HEX</div><div><div class="bar"></div></div><div><div class="bar"></div></div><div></div><div></div>
+<div>GTKWave captures</div><div></div><div><div class="bar"></div></div><div><div class="bar"></div></div><div></div>
+<div>CPI + cross-team TB</div><div></div><div></div><div><div class="bar"></div></div><div><div class="bar"></div></div>
+<div>Video + final report</div><div></div><div></div><div><div class="bar"></div></div><div><div class="bar"></div></div>
+</div>
+</section>
+<section id="tools"><h2>03 / Tools and why</h2><div class="cards">
+<div class="card"><h3>Verilog + Icarus</h3><p>RTL description, compile and execute reusable benches. The documented verifier used Icarus 12 (development build). Command-line, scriptable and repeatable.</p></div>
+<div class="card"><h3>GTKWave / VCD</h3><p>Inspect bus, FSM, ALU, register and complementary PWM transitions with real time axes. Curated <code>.gtkw</code> views exist; captured screenshots are pending.</p></div>
+<div class="card"><h3>Python + Make</h3><p>Assembler, reference simulator, HEX generation, conformance comparisons, and reproducible regression.</p></div>
+</div><p class="caption">VS Code is configured in the repository. ModelSim and EDA Playground are possible alternatives, <strong>not evidenced as actually used</strong>. Each member should explain personal tool choices honestly.</p></section>
+<section id="architecture"><h2>04 / Architecture and system requirements</h2><p class="sub">Real structural relations from the RTL, not a screenshot of a generic CPU.</p>
+<div class="panel"><svg class="diagram" viewBox="0 0 980 490" role="img" aria-label="DSD-8 instruction memory, CPU, data memory, optional add-on address decoder to timer and PWM output channels">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="none" stroke="#197c88" stroke-width="1.5"/></marker></defs>
+<g stroke="#197c88" stroke-width="2" fill="none" marker-end="url(#a)"><path d="M278 75H363"/><path d="M616 75H696"/><path d="M490 130V187"/><path d="M490 255V288"/><path d="M490 344V374"/><path d="M490 344H245V374"/><path d="M490 344H735V374"/></g>
+<g fill="#e9f5f4" stroke="#197c88" stroke-width="2"><rect x="55" y="28" width="222" height="92" rx="10"/><rect x="363" y="24" width="253" height="106" rx="10"/><rect x="697" y="28" width="224" height="92" rx="10"/><rect x="335" y="188" width="310" height="67" rx="10"/><rect x="351" y="288" width="278" height="56" rx="10"/><rect x="76" y="374" width="336" height="81" rx="10"/><rect x="438" y="374" width="213" height="81" rx="10"/><rect x="684" y="374" width="219" height="81" rx="10"/></g>
+<g fill="#153448" text-anchor="middle" font-size="18" font-weight="700"><text x="166" y="66">Instruction memory</text><text x="166" y="91" font-size="14" font-weight="400">512 × 16 bits</text><text x="490" y="56">DSD-8 CPU</text><text x="490" y="80" font-size="14" font-weight="400">PC · decoder · FSM · ALU</text><text x="490" y="103" font-size="14" font-weight="400">R0–R7 · Z/N/C/V</text><text x="809" y="66">Data memory</text><text x="809" y="91" font-size="14" font-weight="400">256 × 8 bits</text><text x="490" y="216">IN / OUT port interface</text><text x="490" y="237" font-size="13" font-weight="400">io_port · data · ready · read/write</text><text x="490" y="322">Extended top: address decode</text><text x="244" y="405">Standard I/O</text><text x="244" y="431" font-size="13" font-weight="400">Switches · LEDs · seven-segment</text><text x="544" y="404">Timer/event</text><text x="544" y="429" font-size="13" font-weight="400">0x50–0x5F · polling</text><text x="793" y="402">PWM A / B</text><text x="793" y="428" font-size="13" font-weight="400">0x60–0x6A · 4 outputs</text></g>
+</svg><p class="caption">Logical schematic derived from <a href="https://github.com/Abdul-Wasia/dsd8-TriSync-DSD/blob/main/rtl/dsd8_interrupt_top.v">dsd8_interrupt_top.v</a>, <a href="https://github.com/Abdul-Wasia/dsd8-TriSync-DSD/blob/main/rtl/dsd8_cpu.v">dsd8_cpu.v</a>. No fabricated PCB layout.</p></div>
+<h3>Module-by-module sequence</h3><div class="tablewrap"><table><tr><th>Module</th><th>Responsibility</th><th>What the test/waveform should show</th></tr>
+<tr><td><a href="https://github.com/Abdul-Wasia/dsd8-TriSync-DSD/blob/main/rtl/prog_counter.v">PC / IMEM</a></td><td>Fetch program word at 9-bit PC</td><td>PC increments/branches, instruction word</td></tr>
+<tr><td><a href="https://github.com/Abdul-Wasia/dsd8-TriSync-DSD/blob/main/rtl/instr_decoder.v">Decoder</a></td><td>Extract opcode/rd/rs/imm fields</td><td>16-bit HEX fields decode correctly</td></tr>
+<tr><td><a href="https://github.com/Abdul-Wasia/dsd8-TriSync-DSD/blob/main/rtl/control_unit.v">Control FSM</a></td><td>FETCH→EXECUTE→WRITEBACK; IO_WAIT</td><td>State / retire / enables per instruction</td></tr>
+<tr><td><a href="https://github.com/Abdul-Wasia/dsd8-TriSync-DSD/blob/main/rtl/alu.v">ALU + flags</a></td><td>Math/logic, Z/N/C/V outputs</td><td>Operand/result/flags transition</td></tr>
+<tr><td><a href="https://github.com/Abdul-Wasia/dsd8-TriSync-DSD/blob/main/rtl/data_memory.v">Memory + register file</a></td><td>Store/load/writeback</td><td>Address, write enable, data</td></tr>
+<tr><td><a href="https://github.com/Abdul-Wasia/dsd8-TriSync-DSD/blob/main/rtl/pwm_controller.v">PWM controller</a></td><td>Period/duty/dead-time per channel</td><td>Nonoverlapping A/B complementary outputs</td></tr>
+</table></div></section>
+<section id="execution"><h2>05 / Executing a real command: assembly → HEX → I/O</h2><p>Example is taken from the checked-in <a href="https://github.com/Abdul-Wasia/dsd8-TriSync-DSD/blob/main/sim/interrupt_smoke.asm">sim/interrupt_smoke.asm</a> and its assembled <a href="https://github.com/Abdul-Wasia/dsd8-TriSync-DSD/blob/main/sim/interrupt_smoke.hex">HEX file</a>.</p>
+<div class="codepair"><pre>LDI R0, 0x10   ; HEX 1010
+OUT 0x61, R0   ; HEX E161
+
+LDI R6, 3      ; HEX 1C03
+OUT 0x60, R6   ; HEX ED60</pre><div class="panel" style="margin-top:0"><h3>What really happens?</h3><p><strong>1010</strong> stores 16 in R0. <strong>E161</strong> writes R0 through <code>io_port=0x61</code>, updating PWM A period. <strong>1C03</strong> loads enable bits 0 and 1 into R6. <strong>ED60</strong> writes R6 to <code>0x60</code>, enabling both channels. No special PWM instruction is needed.</p></div></div>
+<p>The control unit normally walks <strong>FETCH → EXECUTE → WRITEBACK</strong> (three states per ready instruction). For slow I/O, it can remain in <code>IO_WAIT</code>. A correct actual trace should show PC, IR, FSM, <code>io_port</code>, <code>io_wr</code>, <code>io_wdata</code>, and the internal PWM register changing at the expected clock.</p></section>
+<section id="addons"><h2>06 / Additional part: timer + new PWM</h2>
+<div class="two"><div class="panel"><h3>Timer/event peripheral (older add-on)</h3><p>Memory-mapped I/O ports <code>0x50–0x5F</code>; two 16-bit counters, thresholds, sticky flags, enable bits and software trigger. The CPU <strong>polls</strong> status and clears events. No automatic CPU interrupt vector/ISR preemption.</p><p><a href="https://github.com/Abdul-Wasia/dsd8-TriSync-DSD/blob/main/rtl/interrupt_controller.v">Read timer RTL</a></p></div>
+<div class="panel"><h3>New PWM peripheral</h3><p>Two independent 16-bit period/duty channels with 8-bit dead-time; high/low complementary logic outputs: A_H, A_L, B_H, B_L. Configured by normal CPU I/O writes to <code>0x60–0x6A</code>.</p><p><a href="https://github.com/Abdul-Wasia/dsd8-TriSync-DSD/blob/main/rtl/pwm_controller.v">Read PWM RTL</a></p></div></div>
+<h3>PWM programmable register map</h3><div class="tablewrap"><table><tr><th>Port</th><th>Purpose</th><th>Port</th><th>Purpose</th></tr>
+<tr><td><code>0x60</code></td><td>Enable A bit0 / B bit1</td><td><code>0x65</code></td><td>Dead-time A</td></tr>
+<tr><td><code>0x61–0x62</code></td><td>Period A low/high byte</td><td><code>0x66–0x67</code></td><td>Period B low/high byte</td></tr>
+<tr><td><code>0x63–0x64</code></td><td>Duty A low/high byte</td><td><code>0x68–0x69</code></td><td>Duty B low/high byte</td></tr>
+<tr><td><code>0x6A</code></td><td>Dead-time B</td><td></td><td></td></tr></table></div>
+<p><strong>Timing:</strong> at clock frequency <code>fclk</code>, nonzero period P gives <code>fpwm=fclk/P</code>. With zero dead-time, requested duty fraction is <code>D/P</code>. When T&gt;0, both sides are intentionally low during transitions; under steady-state assumptions, high-side active clocks = <code>D−T</code> and low-side active clocks = <code>P−D−T</code>. Two 8-bit halves are not atomic: configure while disabled if transient settings are unacceptable.</p></section>
+<section id="waveforms"><h2>07 / Timing diagrams: make behavior visible</h2><p class="sub">These SVG waveforms illustrate the exact expected output patterns asserted in <code>tb_pwm_demo.v</code>. They are <strong>not</strong> oscilloscope or GTKWave captures.</p>
+<div class="panel"><svg id="pwmWave" class="diagram" viewBox="0 0 980 260" role="img" aria-label="Illustrative testbench PWM A high low period eight duty three, and PWM B high low period twelve duty five deadtime two"><text x="25" y="30" fill="#345" font-size="16">Illustrative waveform will render below</text></svg>
+<p class="caption">A: P=8, D=3, T=0. B: P=12, D=5, T=2. B high at phase 3–5, low at phases 8–11 and 0, both off at 1–2 and 6–7. Derived from RTL test expectations, not an exported VCD image.</p></div>
+<div class="notice"><strong>Still needed before final submission:</strong> use GTKWave to open real generated <code>sim/waves/tb_pwm_demo.vcd</code> and <code>sim/waves/tb_dsd8_interrupt_top.vcd</code> with the curated <code>*.gtkw</code> views, then commit labelled screenshots under <code>docs/assets/</code>. VCDs are ignored by Git and not publicly visible. Include CPU FETCH/EXECUTE/WRITEBACK and Timer status traces too.</div>
+<div class="two"><pre>python scripts/run_wave.py tb_pwm_demo --no-view
+python scripts/run_wave.py tb_dsd8_interrupt_top --no-view</pre>
+<pre>python scripts/run_all.py
+python scripts/run_all.py --lint-only</pre></div></section>
+<section id="proof"><h2>08 / Testbench strategy and performance</h2>
+<div class="stats"><div class="stat"><strong>14 / 14</strong><span>Unit and integration</span></div><div class="stat"><strong>40 / 40</strong><span>Baseline conformance</span></div><div class="stat"><strong>54</strong><span>Unique passing cases</span></div><div class="stat"><strong>2</strong><span>Extra duplicate pipelines</span></div></div>
+<p class="meta">Reported in <a href="https://github.com/Abdul-Wasia/dsd8-TriSync-DSD/blob/main/TESTING_REPORT.md">TESTING_REPORT.md</a> dated 19 Nov 2026; not independently rerun while drafting this webpage. Duplicated multiply/popcount pipelines are not counted as unique test cases.</p>
+<div class="two"><div class="panel"><h3>Testing strategy</h3><p>Directed ALU tests + 12,200 random ALU vectors; module benches for PC, register file, memory, decoder, flags and I/O; integration bench for processor-to-PWM/Timer; 40 RTL-vs-golden execution traces. PWM benches assert exact duty, dead-time and no simultaneous complementary high outputs.</p></div>
+<div class="panel"><h3>CPI and bottlenecks</h3><p><strong>Nominal ready path:</strong> 3 FSM states/instruction. Stall adds IO_WAIT cycles. Record actual <code>Cycles</code> and <code>Instructions</code> from <code>tb_dsd8</code> output, specify counting window, and calculate <code>CPI = cycles/retired instructions</code>. Do not invent measured program CPI.</p></div></div>
+<h3>Real engineering bug examples</h3><div class="tablewrap"><table><tr><th>Issue</th><th>Fix or mitigation</th><th>Evidence</th></tr>
+<tr><td>Compiler rejected a function-result bit select in example bench</td><td>Store function output in a local 8-bit variable, then select bit</td><td><a href="https://github.com/Abdul-Wasia/dsd8-TriSync-DSD/commit/66f87898d570a6dea0448be3eaa4d40f26f4f8c1">Runner/ALU fix commit</a></td></tr>
+<tr><td>Windows executable paths with spaces broke bundled Icarus invocation</td><td>Temporary drive mapping in runner</td><td><a href="https://github.com/Abdul-Wasia/dsd8-TriSync-DSD/blob/main/TESTING_REPORT.md">Verification report</a></td></tr>
+<tr><td>Extra sample pipelines double-counted conformance coverage</td><td>Recognize T36/T37 duplicates; report 54 unique cases</td><td><a href="https://github.com/Abdul-Wasia/dsd8-TriSync-DSD/commit/c14e0898fe05516167fe13d4b6c72b03f5d46cf1">Accounting commit</a></td></tr>
+</table></div><p><strong>Cross-team benchmark:</strong> compatible testbench from another group has not been provided or executed. Record it once actually performed.</p></section>
+<section id="reflection"><h2>09 / Development process, learning and missing physical evidence</h2>
+<div class="two"><div class="panel"><h3>Integration stages</h3><ol><li>Design ISA and module interfaces.</li><li>Unit-test decoder, PC, ALU, registers, memory and flags.</li><li>Connect CPU FSM, I/O and verify golden traces.</li><li>Add software-polled Timer/Counter in extended wrapper.</li><li>Add PWM in separate register block and verify dead-time.</li><li>Run full regressions and document real results.</li></ol><p class="caption">This is a logical engineering workflow, not a proven individual/team task diary. Replace it with actual member log entries.</p></div>
+<div class="panel"><h3>Lessons and limitations</h3><p>Test each module before integration; inspect waveforms, not only PASS messages; reconcile documentation and hardware; distinguish 8-bit CPU resources from host Python. Additional evidence needed: member reflections, external group TB comparison, measured CPI, GTKWave screenshots, video and any real FPGA/pin map.</p><p><strong>Physical scope:</strong> no verified PCB, oscilloscope or FPGA board evidence; PWM outputs are digital logic levels only, not power switching hardware.</p></div></div>
+<h3>5–10 minute demonstration video</h3><p>Video link: <strong>not recorded / not provided yet</strong>. Suggested screen-capture story: 0:00 group and objective; 0:45 architecture; 1:45 command/HEX; 2:45 modules/FSM; 4:00 PWM/Timer; 5:15 GTKWave; 6:45 tests/bugs/CPI; 8:00 conclusions. Show the real terminal and readable VCD signal views.</p></section>
+<section id="references"><h2>10 / Source code and references</h2><ul><li><a href="https://github.com/Abdul-Wasia/dsd8-TriSync-DSD">Original GitHub repository</a> and <a href="https://github.com/Abdul-Wasia/dsd8-TriSync-DSD/blob/main/DSD8-Processor-Project-Specification.pdf">instructor's DSD-8 specification</a></li>
+<li><a href="https://github.com/Abdul-Wasia/dsd8-TriSync-DSD/blob/main/PWM_TECHNICAL_DEFENCE_GUIDE.md">PWM design/verification guide</a></li>
+<li><a href="https://steveicarus.github.io/iverilog/">Icarus Verilog</a> · <a href="https://gtkwave.sourceforge.net/">GTKWave</a> · <a href="https://standards.ieee.org/standard/1364-2005.html">IEEE Verilog 1364-2005</a></li>
+<li><a href="https://github.com/Abdul-Wasia/dsd8-TriSync-DSD/blob/main/doc/ASSESSMENT_EVIDENCE_PLAN.md">Faculty assessment/evidence checklist</a></li></ul>
+<p class="caption">Use the references you genuinely consulted, not a generic bibliography. Distinguish code, a visual explanation, simulation evidence and any actual board measurement.</p></section>
+</main><footer>TrySync DSD-8 · Group: Muhammad Zuhaib / Farooq Ahmed / Abdul Wasia · Public engineering report draft, 1 Dec 2026</footer>
+<script>
+(function(){
+ const svg=document.getElementById('pwmWave'),ns='http://www.w3.org/2000/svg';
+ svg.replaceChildren();
+ function el(t,a){const e=document.createElementNS(ns,t);Object.entries(a).forEach(([k,v])=>e.setAttribute(k,v));svg.append(e);return e}
+ const x0=150,step=32,n=24,rows=[{y:62,label:'PWM A high',on:i=>i%8<3},{y:105,label:'PWM A low',on:i=>i%8>=3},{y:159,label:'PWM B high',on:i=>[3,4,5].includes(i%12)},{y:202,label:'PWM B low',on:i=>[0,8,9,10,11].includes(i%12)}];
+ for(let i=0;i<=n;i++){const x=x0+i*step;el('line',{x1:x,y1:41,x2:x,y2:235,stroke:i%4===0?'#bed3da':'#e3ebef','stroke-width':i%4===0?1.25:.65});if(i%2===0){let t=el('text',{x:x+2,y:26,fill:'#5e7180','font-size':11});t.textContent=String(i)}}
+ rows.forEach(({y,label,on})=>{let t=el('text',{x:10,y:y+8,fill:'#1c3c4b','font-size':14,'font-weight':'600'});t.textContent=label;let d='';for(let i=0;i<n;i++){let h=on(i)?y:y+22;let next=on(i+1)?y:y+22;let x=x0+i*step;d+=(i===0?'M':'L')+x+' '+h+' L'+(x+step)+' '+h+' '; if(i<n-1)d+='L'+(x+step)+' '+next+' '}el('path',{d,stroke:y<130?'#06848e':'#d78b38','stroke-width':3,fill:'none','stroke-linejoin':'round'})});
+ let t=el('text',{x:x0,y:252,fill:'#6b7f8b','font-size':12});t.textContent='Clock index →  (illustrative testbench pattern, NOT a measured VCD capture)';
+})();
+</script></body></html>
