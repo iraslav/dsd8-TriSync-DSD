@@ -14,6 +14,12 @@ TIMER = 'tb_interrupt_controller'
 VIEWS = {
     'fetch': view('tb_dsd8_T36','Multiply · reset, fetch and first register writes',0,115,
         'clk rst_n imem_addr imem_data u_cpu.instr_reg u_cpu.dec_opcode u_cpu.u_ctrl.state retire retire_rf_we retire_rf_addr retire_rf_data'),
+    'ldi': view(TOP,'Walkthrough · LDI R1,5 fetch and writeback',55,95,
+        'clk rst_n dut.imem_addr dut.u_cpu.instr_reg dut.u_cpu.u_ctrl.state dut.u_cpu.rf_we_w dut.cpu_retire_rf_we dut.cpu_retire_rf_addr dut.cpu_retire_rf_data dut.cpu_retire'),
+    'add': view(TOP,'Walkthrough · ADD R3,R1,R2 writeback',115,155,
+        'clk rst_n dut.imem_addr dut.u_cpu.instr_reg dut.u_cpu.u_ctrl.state dut.u_cpu.rf_rd1 dut.u_cpu.rf_rd2 dut.u_cpu.alu_result dut.cpu_retire_rf_we dut.cpu_retire_rf_addr dut.cpu_retire_rf_data dut.cpu_retire_flags dut.cpu_retire'),
+    'branch_loop': view('tb_dsd8_compare_loop','CMP/BNE loop · count down and accumulate',15,545,
+        'clk rst_n imem_addr u_cpu.instr_reg u_cpu.u_ctrl.state retire retire_pc retire_ir retire_rf_we retire_rf_addr retire_rf_data retire_flags u_cpu.pc_reg'),
     'memory': view(TOP,'Walkthrough · subtract, store, load, compare',145,275,
         'clk rst_n dut.imem_addr dut.u_cpu.instr_reg dut.u_cpu.u_ctrl.state dut.u_cpu.wb_sel dut.u_cpu.rf_rd1 dut.u_cpu.rf_rd2 dut.u_cpu.dmem_rdata dut.cpu_retire_mem_we dut.cpu_retire_rf_we dut.cpu_retire_rf_data dut.cpu_retire_flags dut.cpu_retire'),
     'transfer': view(TOP,'Walkthrough · delayed echo read and writeback',295,405,
@@ -44,11 +50,21 @@ VIEWS = {
     'ram': view('tb_data_memory','RAM · addressed synchronous byte writes',275,365,'clk rst_n we addr wdata rdata'),
     'io': view('tb_io_bus','I/O bus · switch/button reads and latched LED write',0,42,'clk rst_n io_port io_rd io_wr io_ready io_rdata io_wdata leds'),
     'response': view('tb_cpu_handshake','CPU · data valid only at acknowledge',20,110,'clk rst_n pc rd ready response dut.io_sample wb_data retire'),
+    'pwm-duty-0': view('tb_pwm_duty_sweep','PWM duty sweep · period 255, duty 0',116,2656,
+        'clk dut.enable_a dut.period_a dut.duty_a pwm_a_high pwm_a_low'),
+    'pwm-duty-64': view('tb_pwm_duty_sweep','PWM duty sweep · period 255, duty 64',2746,5286,
+        'clk dut.enable_a dut.period_a dut.duty_a pwm_a_high pwm_a_low'),
+    'pwm-duty-128': view('tb_pwm_duty_sweep','PWM duty sweep · period 255, duty 128',5376,7916,
+        'clk dut.enable_a dut.period_a dut.duty_a pwm_a_high pwm_a_low'),
+    'pwm-duty-191': view('tb_pwm_duty_sweep','PWM duty sweep · period 255, duty 191',8006,10546,
+        'clk dut.enable_a dut.period_a dut.duty_a pwm_a_high pwm_a_low'),
+    'pwm-duty-255': view('tb_pwm_duty_sweep','PWM duty sweep · period 255, duty 255',10636,13176,
+        'clk dut.enable_a dut.period_a dut.duty_a pwm_a_high pwm_a_low'),
 }
 
 
 def scope(capture):
-    return 'tb_dsd8' if capture == 'tb_dsd8_T36' else capture
+    return 'tb_dsd8' if capture.startswith('tb_dsd8_T') or capture == 'tb_dsd8_compare_loop' else capture
 
 
 CURATED = {'DSD8_Demo_ALU':'alu', 'DSD8_Demo_CPU_T36':'fetch',

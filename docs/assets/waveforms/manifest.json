@@ -35,6 +35,13 @@
       "end_ns": 1595.0,
       "command": "python scripts/run_wave.py tb_dsd8 --test T36 --no-view"
     },
+    "tb_dsd8_compare_loop": {
+      "bytes": 22247,
+      "sha256": "b142effb871751224db8af1a36b3c7c1dc327913517beaf83548103669ca462a",
+      "tick_ps": 1,
+      "end_ns": 545.0,
+      "command": "python scripts/run_wave.py tb_dsd8 --asm compare_loop --no-view"
+    },
     "tb_dsd8_interrupt_top": {
       "bytes": 90261,
       "sha256": "467f7ddbb0fde89e6e7787b1b5b7b8be28368a73527c8eb89668ca8addcbe587",
@@ -133,6 +140,13 @@
       "end_ns": 636.0,
       "command": "python scripts/run_wave.py tb_pwm_demo --no-view"
     },
+    "tb_pwm_duty_sweep": {
+      "bytes": 115155,
+      "sha256": "c00a821ceb38461dccbe1b789ebd3d84cde9468ca73e27e05d9d2fa310f63fa3",
+      "tick_ps": 1,
+      "end_ns": 13186.0,
+      "command": "python scripts/run_wave.py tb_pwm_duty_sweep --no-view"
+    },
     "tb_register_file": {
       "bytes": 3251,
       "sha256": "89d6962d2f7e151c1fb3fcd1800e5409016d6f554baecb0291b47a6f29de4edb",
@@ -159,6 +173,66 @@
         "retire_rf_we",
         "retire_rf_addr",
         "retire_rf_data"
+      ]
+    },
+    "ldi": {
+      "capture": "tb_dsd8_top",
+      "title": "Walkthrough · LDI R1,5 fetch and writeback",
+      "start_ns": 55,
+      "end_ns": 95,
+      "signals": [
+        "clk",
+        "rst_n",
+        "dut.imem_addr",
+        "dut.u_cpu.instr_reg",
+        "dut.u_cpu.u_ctrl.state",
+        "dut.u_cpu.rf_we_w",
+        "dut.cpu_retire_rf_we",
+        "dut.cpu_retire_rf_addr",
+        "dut.cpu_retire_rf_data",
+        "dut.cpu_retire"
+      ]
+    },
+    "add": {
+      "capture": "tb_dsd8_top",
+      "title": "Walkthrough · ADD R3,R1,R2 writeback",
+      "start_ns": 115,
+      "end_ns": 155,
+      "signals": [
+        "clk",
+        "rst_n",
+        "dut.imem_addr",
+        "dut.u_cpu.instr_reg",
+        "dut.u_cpu.u_ctrl.state",
+        "dut.u_cpu.rf_rd1",
+        "dut.u_cpu.rf_rd2",
+        "dut.u_cpu.alu_result",
+        "dut.cpu_retire_rf_we",
+        "dut.cpu_retire_rf_addr",
+        "dut.cpu_retire_rf_data",
+        "dut.cpu_retire_flags",
+        "dut.cpu_retire"
+      ]
+    },
+    "branch_loop": {
+      "capture": "tb_dsd8_compare_loop",
+      "title": "CMP/BNE loop · count down and accumulate",
+      "start_ns": 15,
+      "end_ns": 545,
+      "signals": [
+        "clk",
+        "rst_n",
+        "imem_addr",
+        "u_cpu.instr_reg",
+        "u_cpu.u_ctrl.state",
+        "retire",
+        "retire_pc",
+        "retire_ir",
+        "retire_rf_we",
+        "retire_rf_addr",
+        "retire_rf_data",
+        "retire_flags",
+        "u_cpu.pc_reg"
       ]
     },
     "memory": {
@@ -512,6 +586,76 @@
         "dut.io_sample",
         "wb_data",
         "retire"
+      ]
+    },
+    "pwm-duty-0": {
+      "capture": "tb_pwm_duty_sweep",
+      "title": "PWM duty sweep · period 255, duty 0",
+      "start_ns": 116,
+      "end_ns": 2656,
+      "signals": [
+        "clk",
+        "dut.enable_a",
+        "dut.period_a",
+        "dut.duty_a",
+        "pwm_a_high",
+        "pwm_a_low"
+      ]
+    },
+    "pwm-duty-64": {
+      "capture": "tb_pwm_duty_sweep",
+      "title": "PWM duty sweep · period 255, duty 64",
+      "start_ns": 2746,
+      "end_ns": 5286,
+      "signals": [
+        "clk",
+        "dut.enable_a",
+        "dut.period_a",
+        "dut.duty_a",
+        "pwm_a_high",
+        "pwm_a_low"
+      ]
+    },
+    "pwm-duty-128": {
+      "capture": "tb_pwm_duty_sweep",
+      "title": "PWM duty sweep · period 255, duty 128",
+      "start_ns": 5376,
+      "end_ns": 7916,
+      "signals": [
+        "clk",
+        "dut.enable_a",
+        "dut.period_a",
+        "dut.duty_a",
+        "pwm_a_high",
+        "pwm_a_low"
+      ]
+    },
+    "pwm-duty-191": {
+      "capture": "tb_pwm_duty_sweep",
+      "title": "PWM duty sweep · period 255, duty 191",
+      "start_ns": 8006,
+      "end_ns": 10546,
+      "signals": [
+        "clk",
+        "dut.enable_a",
+        "dut.period_a",
+        "dut.duty_a",
+        "pwm_a_high",
+        "pwm_a_low"
+      ]
+    },
+    "pwm-duty-255": {
+      "capture": "tb_pwm_duty_sweep",
+      "title": "PWM duty sweep · period 255, duty 255",
+      "start_ns": 10636,
+      "end_ns": 13176,
+      "signals": [
+        "clk",
+        "dut.enable_a",
+        "dut.period_a",
+        "dut.duty_a",
+        "pwm_a_high",
+        "pwm_a_low"
       ]
     }
   }

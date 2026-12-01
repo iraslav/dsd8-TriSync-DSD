@@ -122,6 +122,30 @@ def pwm_counts(v, top, ctrl):
     return measurements
 
 
+def pwm_duty_sweep_counts(v):
+    top = 'tb_pwm_duty_sweep'
+    edges = v.rises(top+'.clk')
+    cases = []
+    for duty in (0, 64, 128, 191, 255):
+        spec = VIEWS[f'pwm-duty-{duty}']
+        start = round(spec['start_ns']*1000/v.tick_ps)
+        end = round(spec['end_ns']*1000/v.tick_ps)
+        samples = [t+round(1000/v.tick_ps) for t in edges
+                   if start <= t+round(1000/v.tick_ps) <= end]
+        require(len(samples) == 255, f'duty {duty}: expected 255 VCD samples, got {len(samples)}')
+        high = sum(v.number(top+'.pwm_a_high', t) for t in samples)
+        low = sum(v.number(top+'.pwm_a_low', t) for t in samples)
+        blank = sum(not v.number(top+'.pwm_a_high', t) and
+                    not v.number(top+'.pwm_a_low', t) for t in samples)
+        require((high, low, blank) == (duty, 0 if duty == 0 else 255-duty,
+                                       255 if duty == 0 else 0),
+                f'duty {duty}: VCD output count mismatch')
+        cases.append(dict(duty=duty, high=high, low=low, both_off=blank,
+                          duty_percent=round(100*duty/255, 1),
+                          start_ns=spec['start_ns'], end_ns=spec['end_ns']))
+    return dict(period=255, deadtime=0, clock_ns=v.ns(edges[1]-edges[0]), cases=cases)
+
+
 def regression():
     log = checked([sys.executable,'scripts/run_all.py']); put(DATA/'regression.log', log.rstrip()+'\n')
     lint = checked([sys.executable,'scripts/run_all.py','--lint-only']); require('LINT: PASS' in lint,'lint')
@@ -149,10 +173,12 @@ def main():
     results = regression()
     names = sorted({s['capture'] for s in VIEWS.values()} | set(PROFILES.values()))
     sources, metrics, pwm = {},[],{}
+    pwm_sweep = None
     with repository_path(ROOT) as root:
         version=checked([tool(root,'iverilog'),'-V'],root).splitlines()[0]
         for name in names:
-            if name == 'tb_dsd8_T36': tb,image='tb_dsd8',Path('sim/tests/T36.hex')
+            if name == 'tb_dsd8_compare_loop': tb,image='tb_dsd8',Path('sim/compare_loop.hex')
+            elif name.startswith('tb_dsd8_T'): tb,image='tb_dsd8',Path('sim/tests')/(name.rsplit('_',1)[1]+'.hex')
             elif name.startswith('tb_dsd8_top_'):
                 tb='tb_dsd8_top'; key=next(k for k,v in PROFILES.items() if v==name); image=Path('sim')/(key+'.hex')
             else: tb,image=name,None
@@ -169,6 +195,15 @@ def main():
             v=VCD(root/path); sources[name]=dict(bytes=len(raw),sha256=hashlib.sha256(raw).hexdigest(),
                 tick_ps=v.tick_ps,end_ns=v.ns(v.end),command='python scripts/run_wave.py '+tb+
                 (' --test '+image.stem if image and image.parent.name=='tests' else ' --asm '+image.stem if image else '')+' --no-view')
+            if name == 'tb_dsd8_compare_loop':
+                listing, loop_image = program('compare_loop')
+                actual = (root/path.with_suffix('.trace')).read_text().upper().splitlines()
+                expected, state = golden.run(loop_image)
+                expected = [golden.format_trace_line(row).upper() for row in expected]
+                require(actual == expected and state['halted'], 'CMP/BNE loop trace mismatch')
+                put(DATA/'compare_loop.trace', '\n'.join(actual)+'\n')
+                put(DATA/'compare_loop.reference.trace', '\n'.join(expected)+'\n')
+                dump(DATA/'compare_loop.state.json', state)
             for cut,spec in VIEWS.items():
                 if spec['capture']==name: put(WAVES/(cut+'.svg'),render(v,spec))
             for save,cut in CURATED.items():
@@ -192,9 +227,13 @@ def main():
                     put(DATA/'walkthrough.lst',''.join(f'{pc:03X}: {word:04X}   {asm}\n' for pc,word,asm in listing))
             if tb in ('tb_pwm_demo','tb_dsd8_interrupt_top'):
                 pwm[tb]=pwm_counts(v,tb,'dut' if tb=='tb_pwm_demo' else 'dut.u_pwm_controller')
+            if name == 'tb_pwm_duty_sweep':
+                pwm_sweep = pwm_duty_sweep_counts(v)
     results.update(date=date.today().isoformat(),rtl_revision=checked(['git','log','-1','--format=%H','--','rtl']).strip(),
                    python=platform.python_version(),system=platform.system(),compiler=version)
     dump(DATA/'results.json', results); dump(DATA/'performance.json',metrics); dump(DATA/'pwm.json',pwm)
+    require(pwm_sweep is not None, 'PWM duty sweep capture missing')
+    dump(DATA/'pwm-duty-sweep.json',pwm_sweep)
     dump(WAVES/'manifest.json',dict(sources=sources,views=VIEWS))
     print(f"Verified {results['unique']} cases; {len(names)} source dumps, {len(VIEWS)} waveform views, {len(metrics)} profiles.")
 

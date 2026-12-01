@@ -14,11 +14,13 @@ An 8-bit Harvard CPU executes a frozen 16-opcode ISA and configures two compleme
 
 | Evidence | Result |
 |---|---|
-| Regression and syntax | **57/57**: 17 self-checking benches + 40 repository golden traces; two extra sample pipelines duplicate T36/T37; Icarus syntax PASS. [Machine results](docs/evidence/results.json) · [console](docs/evidence/regression.log) |
+| Regression and syntax | **58/58**: 18 self-checking benches + 40 repository golden traces; two extra sample pipelines duplicate T36/T37; Icarus syntax PASS. [Machine results](docs/evidence/results.json) · [console](docs/evidence/regression.log) |
 | CPU execution | [ASM → HEX → fetch → writeback](docs/execution.html); 14 retirements, 47 execution clocks, 5 stall clocks in the walkthrough. The stored `05` is read back from RAM and the echo port and displayed on LEDs. |
 | Profile comparison | Multiply: 153 clocks / 51 instructions = 3.00 CPI. Delayed echo T34: 14 / 4 = 3.50. [Six-program dataset](docs/evidence/performance.json), including image words and distinct RAM addresses touched. |
 | Timer/event integration | A/B 16-bit timers, gated sticky events and fixed-priority source selection at `50–5F`. The smoke program polls `58`: `00` at 1845 ns, `11` at 1965 ns; LEDs become `A5`. No CPU IRQ or automatic vector entry. |
 | CPU-programmed PWM | Ports `60–6A`, two independent 16-bit periods/duties and 8-bit dead-times. [Actual writes and readbacks](docs/evidence/smoke-io.tsv); [programmed vs actual width](docs/evidence/pwm.json). Logic signals only. |
+| Period-255 PWM sweep | Duties 0/64/128/191/255 are measured over full RTL periods with zero dead-time. The zero-duty case holds both pins low. [Counts and VCD-derived views](docs/evidence/pwm-duty-sweep.json). |
+| CMP/BNE loop example | Supplementary eight-word program retires 16 instructions and matches the course reference trace. Final state: R1=00, R2=03. It is not counted as an extra baseline case. [Source](sim/compare_loop.asm) · [RTL trace](docs/evidence/compare_loop.trace). |
 
 ### Architecture and limits
 
@@ -36,6 +38,7 @@ Python **3.10+**, Icarus Verilog (`iverilog` and `vvp`); optional GTKWave for li
 python scripts/run_all.py
 python scripts/run_all.py --lint-only
 python scripts/run_wave.py tb_pwm_demo --no-view
+python scripts/run_wave.py tb_pwm_duty_sweep --no-view
 python scripts/run_wave.py tb_dsd8_interrupt_top --no-view
 python scripts/run_wave.py tb_dsd8 --test T36 --no-view
 ```
@@ -50,10 +53,17 @@ python scripts/validate_report.py     # validate links, renders, measurements an
 
 For optional **Windows GUI** recapture (interactive desktop + Pillow ≥11.2.1), run `python scripts/capture_gtkw.py fetch transfer configure timers pwm` after the build and before validation if source dumps have changed. The [manifest](docs/assets/waveforms/manifest.json) gives a single reproduction command per dump. [Partner bench import](docs/CROSS_TEAM.md) is separate from the regression; no other group’s bench has been submitted.
 
+## Final viva materials
+
+- [Editable 16:9 presentation](docs/assets/presentation/TriSync_DSD8_Final_Viva.pptx) — 28 main slides plus 3 technical backup slides, with speaker notes embedded on every slide.
+- [Slide-by-slide speaking notes](docs/FINAL_PRESENTATION_NOTES.md) and [final assessment checklist](docs/FINAL_SUBMISSION_CHECKLIST.md).
+- Rebuild the deck with `python scripts/build_viva_presentation.py`; deck generation requires `python-pptx` and Pillow. These optional packages are not needed for the RTL regression.
+- The video is **prepared but not recorded**. The report's tested GitHub Pages URL currently returns HTTP 404; the local static site is not claimed to be live.
+
 ## Repository map
 
 * `rtl/`, `tb/` — hardware and benches. `tb_dsd8` is the existing golden-trace harness; `tb_dsd8_top` tests the real baseline ROM/wrapper and counts only active execution edges.
-* `sim/` — multiply, popcount, bubblesort, walkthrough, interrupt_smoke; `sim/tests/` holds the forty stored ASM/HEX/trace sets. `tests/conformance/` holds the two public samples.
+* `sim/` — multiply, popcount, bubblesort, walkthrough, compare_loop and interrupt_smoke; `sim/tests/` holds the forty stored ASM/HEX/trace sets. `tests/conformance/` holds the two public samples.
 * `tools/dsd8asm.py`, `tools/dsd8sim.py` — starter assembler and instruction-level reference. Root scripts are project variants; `python dsd8asm.py sim/walkthrough.asm -o build/walkthrough.hex -v` emits a padded image and listing after the build directory exists.
 * `docs/` — current engineering report, data, diagrams and captures. `doc/interrupt_addon.md` — register reference. [Bug history](docs/BUG_HISTORY.md) ties failures to fixes and tests.
 * [Standalone browser simulator](DSD8_Interactive_Processor_Simulator.html) and `web/` — interactive teaching models. Use Icarus for measured waveforms and CPI.

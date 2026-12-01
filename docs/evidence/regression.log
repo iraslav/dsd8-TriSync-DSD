@@ -18,10 +18,11 @@ tb_io_bus.v                    PASS
 tb_prog_counter.v              PASS
 tb_pwm_controller.v            PASS
 tb_pwm_demo.v                  PASS
+tb_pwm_duty_sweep.v            PASS
 tb_register_file.v             PASS
 --------------------------------------------------
-Passed: 17  Failed: 0  Blocked: 0
-SUMMARY: PASS=17 FAIL=0 BLOCKED=0 TOTAL=17
+Passed: 18  Failed: 0  Blocked: 0
+SUMMARY: PASS=18 FAIL=0 BLOCKED=0 TOTAL=18
 
 === Baseline and additional conformance tests ===
 
@@ -78,8 +79,8 @@ PIPELINE SUMMARY: PASS=2 FAIL=0 BLOCKED=0 TOTAL=2 DUPLICATES=2
 === RTL lint ===
 LINT: PASS
 
-TEST CASES: 57  PASS: 57  FAIL: 0  BLOCKED: 0
+TEST CASES: 58  PASS: 58  FAIL: 0  BLOCKED: 0
 ADDITIONAL PIPELINE CHECKS: PASS: 2  FAIL: 0  BLOCKED: 0 (sample programs overlapping baseline cases are not double-counted)
 LINT: PASS
 OVERALL: PASS
-SUMMARY: PASS=57 FAIL=0 BLOCKED=0 TOTAL=57
+SUMMARY: PASS=58 FAIL=0 BLOCKED=0 TOTAL=58

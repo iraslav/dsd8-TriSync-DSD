@@ -36,6 +36,9 @@ result, and returns a nonzero exit code for a failed or blocked bench.
 - PWM waveform demonstration: `tb_pwm_demo.v` verifies 48 exact A-channel
   cycles and repeated B-channel transitions with two blank clocks, and is the
   source for the curated PWM GTKWave views.
+- PWM duty sweep: `tb_pwm_duty_sweep.v` verifies all 255 phase clocks for
+  duties 0, 64, 128, 191 and 255 at period 255 with zero dead-time, including
+  exact high/low/both-off output counts.
 - Complete CPU: `tb_dsd8.v` loads a program with `+IMAGE=<path>`, writes its
   retire trace to `+TRACE=<path>`, and is used by golden-trace comparisons.
 

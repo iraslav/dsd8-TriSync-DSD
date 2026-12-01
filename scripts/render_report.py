@@ -71,6 +71,20 @@ def execution():
 <h2>Read one row across</h2><p>The fetch edge samples <code>imem_data</code> at the displayed PC into IR and captures the opcode/condition. Decode continuously splits IR; EXECUTE drives an I/O request if needed. WRITEBACK asserts retire and the enables shown below. The retiring edge updates registers, flags, RAM and PC. Bus writes happen on an earlier accepting edge. Times are local to <code>tb_dsd8_top</code>; the table uses pre-edge control/data and the settled next PC.</p>
 <div class="panel"><b>4650 = 0100 | 011 | 001 | 010 | 000</b><p>ADD selects R1=05 and R2=03 on the two read ports, and R3 on the write port. At 125 ns ROM[003] is captured; at 135 ns the FSM enters WB (ALU mux input 0). The 145 ns edge commits 08 and ZNCV=0000. Flags are forwarded to the retiring trace before the flag register updates.</p></div>'''
     body+=table(['IMEM[PC] / IR / assembly','Decoder fields [15:0]','Fetch → retire (ns)','Controller and action · hex data','ZNCV / next PC'],results)
+    body+='<h2>Three clock-edge demonstrations</h2><p>Each timing view below is rendered directly from the archived Icarus VCD. An instruction uses fetch, execute and commit edges; the time gap between fetch and retirement is not its edge count.</p>'
+    body+=fig('ldi','At PC 001, HEX 1205 loads the immediate 05. The register file write occurs on the 85 ns retiring edge.')
+    body+=fig('add','At PC 003, HEX 4650 adds R1=05 and R2=03. R3 becomes 08 at the 145 ns commit edge.')
+    body+=fig('branch_loop','The eight-word demo adds three ones, decrements R1, compares it with reset-zero R0, and takes BNE twice. The course model and RTL traces both retire 16 instructions and finish with R1=00, R2=03.')
+    sweep=json.loads((DATA/'pwm-duty-sweep.json').read_text(encoding='utf-8'))
+    body+='<h2 id="pwm-duty">Period 255 duty sweep · dead-time 0</h2><p>These are output-pin counts from five full 255-clock RTL periods. The zero-duty case intentionally holds both complementary outputs low. No analog voltage was measured.</p>'
+    body+=table(['Duty count','Approx. duty','High clocks','Low clocks','Both off'],[
+        [r['duty'],f"{r['duty_percent']:.1f}%",r['high'],r['low'],r['both_off']]
+        for r in sweep['cases']])
+    body+='<div class="pair">'
+    for i,r in enumerate(sweep['cases']):
+        body+=fig(f"pwm-duty-{r['duty']}",f"D={r['duty']}: {r['high']} high, {r['low']} low, {r['both_off']} both-off clocks.")
+        if i%2==1 and i<len(sweep['cases'])-1: body+='</div><div class="pair">'
+    body+='</div>'
     body+='<p>Two HLT sentinels at 009 and 00D are assembled but never fetched. BEQ consumes the preceding CMP flags; neither branch writes a register. The final PC holds 00F. All 14 retire records match the instructor’s functional model.</p>'
     body+=fig('memory','At 205 ns ST commits 05 to RAM[2A]. LD then selects WB input 1; CMP sets flags without a register write.')
     body+=fig('transfer','Port 40 accepts 05 at 315 ns. IN holds its request until the 385 ns rising edge and retires 05 at 395 ns. The echo busy counter also delays the later LED write.')

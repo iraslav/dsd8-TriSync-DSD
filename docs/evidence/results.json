@@ -81,6 +81,11 @@
       "detail": null
     },
     {
+      "name": "tb_pwm_duty_sweep.v",
+      "status": "PASS",
+      "detail": null
+    },
+    {
       "name": "tb_register_file.v",
       "status": "PASS",
       "detail": null
@@ -422,7 +427,7 @@
       "duplicate_of": "T37"
     }
   ],
-  "unique": 57,
+  "unique": 58,
   "lint": "PASS",
   "lint_command": "iverilog -g2012 -t null rtl/*.v",
   "date": "2026-12-01",

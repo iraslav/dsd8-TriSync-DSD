@@ -13,7 +13,7 @@ from urllib.request import Request, urlopen
 from xml.etree import ElementTree as ET
 import zipfile
 
-from build_evidence import ROOT, DATA, WAVES, PROFILES, profile, pwm_counts, program, require, golden
+from build_evidence import ROOT, DATA, WAVES, PROFILES, profile, pwm_counts, pwm_duty_sweep_counts, program, require, golden
 from render_report import DOC, pages
 from vcd import VCD
 from wave_views import CURATED, VIEWS, layout, render, scope
@@ -118,6 +118,8 @@ def check_waves():
         if cap in ('tb_dsd8_interrupt_top','tb_pwm_demo'):
             require(pwm_counts(v,cap,'dut' if cap=='tb_pwm_demo' else 'dut.u_pwm_controller')==load(DATA/'pwm.json')[cap],cap+' duty/period')
     require(set(manifest['sources'])=={s['capture'] for s in VIEWS.values()}|set(PROFILES.values()),'missing source dump')
+    sweep = pwm_duty_sweep_counts(VCD(WAVES/'tb_pwm_duty_sweep.vcd.gz'))
+    require(sweep==load(DATA/'pwm-duty-sweep.json'),'PWM duty sweep measurements')
     print(f'Waveforms: {len(manifest["sources"])} raw hashes, {len(VIEWS)} exact SVG re-renders, {len(screens)} GTKWave PNGs; {len(performance)} profiles recomputed.')
 
 

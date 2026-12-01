@@ -1,6 +1,6 @@
 # Verification report · 2026-12-01
 
-**57 unique PASS, 0 FAIL, 0 BLOCKED; 2 additional pipeline PASS; RTL syntax PASS.** [Case-by-case HTML](docs/results.html) · [JSON](docs/evidence/results.json) · [actual console output](docs/evidence/regression.log) · [specification traceability](docs/IMPLEMENTATION_AUDIT.md). The pre-audit run had 54 unique cases; the three added benches exercise the real instruction ROM, baseline wrapper and a direct CPU/volatile responder.
+**58 unique PASS, 0 FAIL, 0 BLOCKED; 2 additional pipeline PASS; RTL syntax PASS.** [Case-by-case HTML](docs/results.html) · [JSON](docs/evidence/results.json) · [actual console output](docs/evidence/regression.log) · [specification traceability](docs/IMPLEMENTATION_AUDIT.md). The pre-audit run had 54 unique cases; the latest additions include a real instruction ROM, baseline wrapper, direct CPU/volatile responder and a full-period PWM duty sweep.
 
 ## Method and evidence
 
@@ -10,6 +10,7 @@
 * **Golden comparison**: each local T01–T40 image executes in `tb_dsd8`. Compare ten fields per retirement (uppercase normalization), including zero unused write fields and final HLT. The evidence build additionally reassembles every input with the course assembler and checks the stored gold against course simulator and [actual DUT traces](docs/evidence/baseline-traces.zip). Two extra sample pipelines run all steps separately but duplicate T36/T37; do not add them to the coverage total.
 * **Timer**: A up match, B loaded countdown, continuation/stop, simultaneous 16-bit wrap, sticky sources, pending mask, 5A readback, W1C and fixed-priority order. In the CPU run only A is enabled, polled twice at 58, reported and cleared. The priority ID demonstration is in the **unit** bench. No automatic interrupt entry was tested or implemented.
 * **PWM**: separate A/B phase engines, exact output sequences and startup, non-overlap/unknown checks, exact blank counts on both transitions, direct read/write of bytes and integrated readback to RAM F0–FA. Directed tests include zero/one/two/FFFF periods, D=0, D=P, D>P, max duty/dead-time, pulse suppression, one complete 65,535-clock wrap, synchronous reset while active, disable/re-enable and live period/duty changes. See [actual pulse counts](docs/evidence/pwm.json) and [CPU port transactions](docs/evidence/smoke-io.tsv). Multi-byte writes are not atomic.
+* **Duty sweep**: the separate period-255 test checks all 255 phase clocks for each duty 0, 64, 128, 191 and 255 with zero dead-time. Measured A-high/A-low/both-off counts are 0/0/255, 64/191/0, 128/127/0, 191/64/0 and 255/0/0, respectively. The zero-duty both-off behavior reflects current RTL; there is no analog voltage measurement. [VCD-derived summary](docs/evidence/pwm-duty-sweep.json).
 
 ## Clock accounting
 
