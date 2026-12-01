@@ -1,5 +1,15 @@
 # Timer/Counter Interrupt System - Implementation Roadmap
 
+> **Archived planning draft, not an implementation record.** This roadmap
+> contains proposed steps and unchecked or outdated claims (including
+> integration into `dsd8_top.v` and automatic dispatcher work). The current
+> implementation is the polling-based peripheral in
+> `rtl/interrupt_controller.v`, integrated through
+> `rtl/dsd8_interrupt_top.v`. The CPU does not receive an interrupt signal or
+> automatically vector; `0x5A` stores/readbacks enables and the vector-base
+> nibble. Use [doc/interrupt_addon.md](doc/interrupt_addon.md) for the actual
+> register map and behavior.
+
 ## Overview
 
 You have chosen to implement a **polling-based interrupt controller** that extends the DSD-8 I/O subsystem with timer-driven and software-triggered interrupt capabilities. This is a real interrupt system, just without hardware interrupt pins.

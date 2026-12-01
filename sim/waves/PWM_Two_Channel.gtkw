@@ -1,0 +1,26 @@
+[dumpfile] "sim/waves/tb_pwm_demo.vcd"
+[savefile] "sim/waves/PWM_Two_Channel.gtkw"
+[timestart] 0
+[size] 1600 900
+[pos] -1 -1
+[sst_width] 260
+[signals_length] 300
+[sst_height] 520
+[sst_spacing] 80
+[cycle_master] 1
+[treeopen] tb_pwm_demo.
+[treeopen] tb_pwm_demo.dut.
+[treeopen] tb_pwm_demo.dut.u_pwm_a.
+[treeopen] tb_pwm_demo.dut.u_pwm_b.
+[signals]
+tb_pwm_demo.clk c 1
+tb_pwm_demo.dut.period_a c 1
+tb_pwm_demo.dut.duty_a c 1
+tb_pwm_demo.dut.u_pwm_a.phase_count c 1
+tb_pwm_demo.pwm_a_high c 1
+tb_pwm_demo.pwm_a_low c 1
+tb_pwm_demo.dut.period_b c 1
+tb_pwm_demo.dut.duty_b c 1
+tb_pwm_demo.dut.u_pwm_b.phase_count c 1
+tb_pwm_demo.pwm_b_high c 1
+tb_pwm_demo.pwm_b_low c 1

@@ -1,0 +1,1423 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eef4f9">
+  <title>DSD-8 | Interactive Processor Lab</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #eef4f9;
+      --panel: #ffffff;
+      --panel-2: #f5f8fc;
+      --panel-3: #e9f1f7;
+      --line: #cfdae6;
+      --text: #1c3045;
+      --muted: #61768b;
+      --cyan: #087f98;
+      --blue: #3267b2;
+      --green: #168252;
+      --amber: #9a6500;
+      --red: #bf354b;
+      --mono: "Cascadia Code", "Consolas", monospace;
+      --sans: "Segoe UI", system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse at 12% 0%, #113046 0, transparent 34rem),
+        radial-gradient(ellipse at 90% 15%, #1a2141 0, transparent 32rem),
+        var(--bg);
+      color: var(--text);
+      font: 14px/1.5 var(--sans);
+    }
+    button, select, textarea, input { font: inherit; }
+    button { color: inherit; }
+    .shell { max-width: 1540px; margin: 0 auto; padding: 22px clamp(14px, 2.2vw, 34px) 40px; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; gap: 18px; margin-bottom: 20px; }
+    .brand { display: flex; align-items: center; gap: 13px; }
+    .chip {
+      width: 46px; height: 46px; display: grid; place-items: center; border-radius: 14px;
+      color: #06121c; font-weight: 900; letter-spacing: -1px;
+      background: linear-gradient(140deg, var(--cyan), #69a8ff);
+      box-shadow: 0 0 30px #45d6e844;
+    }
+    .brand h1 { font-size: 19px; line-height: 1.15; margin: 0; letter-spacing: .02em; }
+    .brand p { color: var(--muted); font-size: 12px; margin: 4px 0 0; }
+    .scope-pill, .pill {
+      border: 1px solid var(--line); background: #0e1b2b; color: var(--muted);
+      border-radius: 999px; padding: 7px 12px; font-size: 11px; white-space: nowrap;
+    }
+    .scope-pill strong { color: var(--green); font-weight: 700; }
+    .hero {
+      display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(280px, .75fr);
+      gap: 22px; align-items: center; padding: 24px 26px; border: 1px solid #26425a;
+      border-radius: 20px; background: linear-gradient(120deg, #10243aee, #101b2cee);
+      box-shadow: 0 18px 60px #0003; margin-bottom: 18px;
+    }
+    .eyebrow { color: var(--cyan); text-transform: uppercase; letter-spacing: .16em; font-size: 10px; font-weight: 800; }
+    .hero h2 { margin: 6px 0 8px; font-size: clamp(24px, 3vw, 36px); letter-spacing: -.035em; line-height: 1.1; }
+    .hero p { color: #b6c7d9; max-width: 760px; margin: 0; }
+    .hero-note { padding: 13px 15px; border-left: 3px solid var(--amber); background: #ffca6910; border-radius: 5px 12px 12px 5px; color: #f0dfbd; font-size: 12px; }
+    .hero-note b { color: var(--amber); }
+    .toolbar {
+      display: flex; align-items: center; flex-wrap: wrap; gap: 9px;
+      padding: 12px; background: #0e1a2a; border: 1px solid var(--line); border-radius: 15px;
+      margin-bottom: 16px;
+    }
+    .toolbar label { color: var(--muted); font-size: 12px; }
+    select, .btn, .speed {
+      border: 1px solid var(--line); border-radius: 9px; background: #14243a;
+      min-height: 36px; padding: 7px 11px; color: var(--text);
+    }
+    select { min-width: 200px; }
+    .btn { cursor: pointer; font-weight: 700; transition: .15s ease; }
+    .btn:hover { transform: translateY(-1px); border-color: #5b7a99; background: #1b304a; }
+    .btn.primary { color: #06141c; border-color: transparent; background: var(--cyan); }
+    .btn.primary:hover { background: #7ce9f3; }
+    .btn.run { color: #052116; border-color: transparent; background: var(--green); }
+    .btn.warning { color: #231900; border-color: transparent; background: var(--amber); }
+    .spacer { flex: 1; }
+    .speed-wrap { display: flex; align-items: center; gap: 9px; color: var(--muted); font-size: 12px; }
+    input[type="range"] { accent-color: var(--cyan); width: 112px; }
+    .stat-strip { display: flex; gap: 8px; margin-left: auto; }
+    .stat { min-width: 80px; padding: 6px 10px; border: 1px solid var(--line); background: #0a1625; border-radius: 9px; }
+    .stat small { display: block; color: var(--muted); font-size: 9px; text-transform: uppercase; letter-spacing: .12em; }
+    .stat b { font: 700 14px var(--mono); color: var(--cyan); }
+    .layout { display: grid; grid-template-columns: minmax(260px, .84fr) minmax(360px, 1.2fr) minmax(320px, .96fr); gap: 15px; align-items: start; }
+    .column { display: grid; gap: 15px; min-width: 0; }
+    .card { min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 15px; background: #0e1a2aee; box-shadow: 0 10px 32px #0002; }
+    .card-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; border-bottom: 1px solid #20344b; padding: 12px 14px; }
+    .card-head h3 { margin: 0; font-size: 12px; text-transform: uppercase; letter-spacing: .1em; }
+    .card-head span { color: var(--muted); font-size: 10px; }
+    .card-body { padding: 13px 14px; }
+    .assembly {
+      width: 100%; min-height: 300px; resize: vertical; border: 1px solid #213750;
+      border-radius: 10px; background: #07111e; color: #d8e6f4; padding: 12px;
+      font: 11px/1.65 var(--mono); tab-size: 2; outline: none;
+    }
+    .assembly:focus { border-color: #45d6e899; box-shadow: 0 0 0 3px #45d6e812; }
+    .editor-actions { display: flex; gap: 8px; margin-top: 9px; }
+    .editor-actions .btn { flex: 1; font-size: 11px; }
+    .message { min-height: 20px; margin-top: 8px; color: var(--muted); font-size: 11px; }
+    .message.error { color: var(--red); }
+    .arch-tabs { display: flex; flex-wrap: wrap; gap: 8px; padding: 14px 16px 0; }
+    .arch-tab { border: 1px solid var(--line); background: #0a1625; color: var(--muted); border-radius: 9px; padding: 8px 13px; font-size: 11px; font-weight: 700; cursor: pointer; }
+    .arch-tab.active { border-color: #40c6d4; color: #06141c; background: var(--cyan); }
+    .arch-caption { margin: 10px 16px 0; padding: 9px 12px; border-left: 3px solid var(--cyan); border-radius: 5px 9px 9px 5px; background: #45d6e80d; color: #b7c9dc; font-size: 11px; }
+    .diagram-viewport { overflow-x: auto; padding: 12px 14px 16px; }
+    .arch-svg { display: block; width: 100%; min-width: 860px; height: auto; border: 1px solid #20354b; border-radius: 12px; background: #091523; }
+    .arch-svg .node { fill: #11253a; stroke: #39536d; stroke-width: 2; }
+    .arch-svg .node-cpu { fill: #10303b; stroke: #38b8c5; }
+    .arch-svg .node-wrapper { fill: #172743; stroke: #7288ee; }
+    .arch-svg .node-peripheral { fill: #102a32; stroke: #3c9f8c; }
+    .arch-svg .node-timer { fill: #2a2419; stroke: #c29242; }
+    .arch-svg .node-pwm { fill: #241d39; stroke: #a180dd; }
+    .arch-svg .node-title { fill: #eff7ff; font: 700 17px var(--sans); text-anchor: middle; }
+    .arch-svg .node-sub { fill: #a9bdd1; font: 12px var(--sans); text-anchor: middle; }
+    .arch-svg .path-label { fill: #88dce8; font: 11px var(--sans); text-anchor: middle; }
+    .arch-svg .path-label.return { fill: #8eb3ff; }
+    .arch-svg .wire { fill: none; stroke: #4bcddd; stroke-width: 2.4; marker-end: url(#arch-arrow); }
+    .arch-svg .wire-return { fill: none; stroke: #829fff; stroke-width: 2.2; marker-end: url(#arch-arrow-return); }
+    .arch-svg .wire-branch { fill: none; stroke: #a5baff; stroke-width: 2.1; marker-end: url(#arch-arrow-return); }
+    .arch-svg .bus-line { fill: none; stroke: #a5baff; stroke-width: 2.1; }
+    .arch-svg .boundary { fill: none; stroke: #ffffff26; stroke-width: 1.5; stroke-dasharray: 7 6; }
+    .arch-svg .boundary-label { fill: #91a6bd; font: 11px var(--sans); }
+    .arch-svg .legend { fill: #91a6bd; font: 10px var(--sans); }
+    .arch-panel[hidden] { display: none; }
+    .arch-foot { margin: 12px 0 0; color: var(--muted); font-size: 10px; text-align: center; }
+    .disasm { max-height: 240px; overflow: auto; display: grid; gap: 3px; }
+    .dis-line { display: grid; grid-template-columns: 34px 46px 1fr; gap: 7px; padding: 4px 6px; border-radius: 6px; color: #9eb1c5; font: 10px var(--mono); }
+    .dis-line.current { color: #f3fbff; background: #24bfd822; box-shadow: inset 2px 0 var(--cyan); }
+    .dis-line .addr { color: #718aa2; }
+    .dis-line .word { color: #6ddce8; }
+    .dis-line.current .asm { color: white; }
+    .cpu-readout { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .readout { padding: 9px 10px; border: 1px solid var(--line); border-radius: 9px; background: #0a1625; min-width: 0; }
+    .readout small { display: block; color: var(--muted); text-transform: uppercase; font-size: 9px; letter-spacing: .1em; }
+    .readout b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-top: 3px; font: 700 13px var(--mono); color: var(--cyan); }
+    .instruction-explain { margin-top: 10px; border-radius: 9px; padding: 9px 11px; background: #14243a; color: #b6c9dc; font-size: 11px; }
+    .fsm { display: flex; gap: 6px; margin-top: 11px; }
+    .fsm span { flex: 1; padding: 6px; border-radius: 7px; text-align: center; border: 1px solid var(--line); color: #7389a0; font: 10px var(--mono); }
+    .fsm .active { color: #06131b; border-color: transparent; background: var(--cyan); font-weight: 900; }
+    .reg-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
+    .reg { border: 1px solid var(--line); border-radius: 8px; padding: 7px 8px; background: #0a1625; }
+    .reg.changed { border-color: #36ba8c; box-shadow: inset 0 0 0 1px #36ba8c33; }
+    .reg small { display: block; color: var(--muted); font-size: 9px; }
+    .reg b { font: 700 13px var(--mono); color: var(--text); }
+    .flags { display: flex; gap: 6px; margin-top: 10px; }
+    .flag { flex: 1; padding: 5px 7px; border: 1px solid var(--line); border-radius: 7px; color: #71869b; font: 10px var(--mono); text-align: center; }
+    .flag.on { border-color: #c59635; color: var(--amber); background: #ffca6911; }
+    .alu-line { display: flex; justify-content: space-between; gap: 10px; margin-top: 10px; padding: 8px 10px; background: #101f32; border-radius: 8px; color: var(--muted); font-size: 10px; }
+    .alu-line b { color: var(--blue); font-family: var(--mono); }
+    .periph-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .periph-box { padding: 10px; border: 1px solid var(--line); border-radius: 10px; background: #0a1625; }
+    .periph-box h4 { display: flex; justify-content: space-between; gap: 8px; margin: 0 0 8px; font-size: 11px; }
+    .periph-box h4 span { color: var(--muted); font: 9px var(--mono); }
+    .led-row { display: flex; gap: 5px; justify-content: space-between; }
+    .led { display: grid; place-items: center; width: 19px; height: 19px; border-radius: 50%; border: 1px solid #37526b; background: #172538; color: #71869a; font: 8px var(--mono); }
+    .led.on { color: #092116; background: var(--green); border-color: #8df0bf; box-shadow: 0 0 12px #5de0a566; }
+    .periph-value { margin-top: 6px; color: var(--green); font: 11px var(--mono); }
+    .switches { display: flex; align-items: center; gap: 7px; margin-top: 7px; }
+    .switches input { width: 100%; }
+    .timer-info { display: grid; gap: 5px; color: #a9bdd1; font: 10px var(--mono); }
+    .timer-info strong { color: var(--amber); }
+    .pwm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .pwm-channel { padding: 10px; border: 1px solid #304463; border-radius: 10px; background: #0b1728; }
+    .pwm-channel h4 { margin: 0 0 7px; display: flex; justify-content: space-between; font-size: 11px; }
+    .pwm-channel h4 span { font: 9px var(--mono); color: var(--muted); }
+    .pwm-values { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; color: var(--muted); font-size: 9px; }
+    .pwm-values b { display: block; color: #dce8f4; font: 10px var(--mono); }
+    .pwm-values .freq { color: var(--cyan); }
+    .out-row { display: grid; grid-template-columns: 22px 1fr 22px 1fr; align-items: center; gap: 5px; margin-top: 8px; font: 9px var(--mono); color: var(--muted); }
+    .out-led { height: 10px; border-radius: 4px; border: 1px solid #31435b; background: #101928; }
+    .out-led.high { border-color: #77f2bd; background: var(--green); box-shadow: 0 0 9px #5de0a555; }
+    .wave-wrap { padding: 3px 12px 12px; }
+    .wave-card-head > div { display: grid; gap: 3px; }
+    .wave-card-head .btn { flex: 0 0 auto; min-height: 32px; padding: 6px 10px; font-size: 11px; }
+    .wave-status { margin: 0; color: var(--muted); font-size: 10px; }
+    .wave-status.success { color: var(--green); }
+    .wave-status.warning { color: var(--amber); }
+    canvas { display: block; width: 100%; height: 260px; }
+    .wave-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 9px 14px; color: var(--muted); font-size: 9px; padding: 5px 3px 0; }
+    .legend-dot { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 5px; }
+    .legend-period { display: inline-block; width: 18px; border-top: 2px dashed #8290a1; margin: 0 5px 3px 0; }
+    .wave-characteristics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+    .wave-channel { min-width: 0; padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel-2); }
+    .wave-channel-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+    .wave-channel-head strong { font-size: 13px; }
+    .wave-channel-head span { color: var(--muted); font: 10px var(--mono); }
+    .wave-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px 8px; }
+    .wave-metric { min-width: 0; }
+    .wave-metric span { display: block; color: var(--muted); font-size: 9px; text-transform: uppercase; letter-spacing: .06em; }
+    .wave-metric b { display: block; overflow-wrap: anywhere; color: var(--text); font: 600 12px var(--mono); }
+    .wave-channel-note, .wave-note { margin: 10px 0 0; color: var(--muted); font-size: 10px; line-height: 1.5; }
+    .wave-note { padding: 9px 10px; border-left: 3px solid var(--cyan); border-radius: 4px 8px 8px 4px; background: #087f980d; }
+    .memory-grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 3px; }
+    .mem-cell { min-width: 0; padding: 4px 2px; border-radius: 4px; text-align: center; background: #0a1625; color: #8fa4ba; font: 9px var(--mono); }
+    .mem-cell b { display: block; color: #637b93; font-size: 8px; font-weight: 400; }
+    .mem-cell.nonzero { color: var(--amber); background: #ffca6910; }
+    .trace { max-height: 150px; overflow: auto; color: #a7bbce; font: 9px/1.6 var(--mono); }
+    .trace div { white-space: pre; border-bottom: 1px solid #17283b; padding: 2px 0; }
+    .map { width: 100%; border-collapse: collapse; font-size: 10px; }
+    .map th, .map td { border-bottom: 1px solid #1d2c40; padding: 5px 4px; text-align: left; }
+    .map th { color: var(--muted); font-weight: 600; }
+    .map td:first-child { color: var(--cyan); font-family: var(--mono); white-space: nowrap; }
+    .footer-note { color: #71869b; font-size: 10px; padding: 18px 4px 0; text-align: center; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+    body {
+      background: radial-gradient(ellipse at 12% 0%, #d8f0f3 0, transparent 34rem),
+                  radial-gradient(ellipse at 90% 15%, #e3eafe 0, transparent 32rem), var(--bg);
+    }
+    .scope-pill, .pill, .toolbar, .card, .stat, .readout, .reg, .periph-box, .pwm-channel {
+      background-color: #fff;
+      border-color: #d3deea;
+      color: var(--text);
+    }
+    .scope-pill { background: #fff; }
+    .hero { border-color: #d1e0ec; background: linear-gradient(120deg, #fff, #edf6fb); box-shadow: 0 16px 42px #29456612; }
+    .hero p { color: #526a82; }
+    .hero-note { background: #fff6df; color: #624b19; }
+    .hero-note b { color: #8d5e00; }
+    .toolbar { background: #ffffffde; }
+    select, .btn, .speed { background: #f6f9fc; border-color: #cbd9e6; color: var(--text); }
+    select:focus, .btn:focus-visible { outline: 2px solid #087f9866; outline-offset: 2px; }
+    .btn:hover { border-color: #8da9c0; background: #eaf2f8; }
+    .btn.primary { color: #fff; background: #087f98; }
+    .btn.primary:hover { background: #086c83; }
+    .btn.run { color: #fff; background: #168252; }
+    .stat { background: #f5f9fc; }
+    .card { background: #ffffffed; box-shadow: 0 8px 24px #2945660d; }
+    .card-head { border-bottom-color: #dce5ed; }
+    .card-head span { color: #6b8196; }
+    .assembly { background: #f7fafc; border-color: #ccd9e5; color: #20354a; }
+    .assembly:focus { border-color: #138ca2; box-shadow: 0 0 0 3px #138ca21a; }
+    .arch-tab { background: #f4f8fb; border-color: #cbd8e4; color: #536b82; }
+    .arch-tab.active { border-color: #087f98; color: #fff; background: #087f98; }
+    .arch-caption { border-left-color: #087f98; background: #eaf6f8; color: #425d74; }
+    .arch-svg { border-color: #d4e0ea; background: #f9fbfd; }
+    .arch-svg .node { fill: #edf3f8; stroke: #9eb4c8; }
+    .arch-svg .node-cpu { fill: #dff3f5; stroke: #168899; }
+    .arch-svg .node-wrapper { fill: #e9edff; stroke: #6c7fe0; }
+    .arch-svg .node-peripheral { fill: #e5f4ee; stroke: #398d70; }
+    .arch-svg .node-timer { fill: #fff3d8; stroke: #bc8627; }
+    .arch-svg .node-pwm { fill: #f0eafa; stroke: #8565bb; }
+    .arch-svg .node-title { fill: #20374d; }
+    .arch-svg .node-sub { fill: #536a80; }
+    .arch-svg .path-label { fill: #087889; }
+    .arch-svg .path-label.return { fill: #4269a5; }
+    .arch-svg .boundary { stroke: #b6c6d5; }
+    .arch-svg .boundary-label, .arch-svg .legend { fill: #687e92; }
+    .dis-line { color: #5a7187; }
+    .dis-line.current { color: #173c53; background: #e4f5f7; box-shadow: inset 2px 0 #087f98; }
+    .dis-line .addr { color: #71869a; }
+    .dis-line .word { color: #087f98; }
+    .dis-line.current .asm { color: #173c53; }
+    .readout { background: #f5f9fc; }
+    .readout small, .reg small { color: #667d92; }
+    .instruction-explain { background: #eef5fa; color: #4e657b; }
+    .fsm span { border-color: #d1dce7; color: #6b8095; }
+    .fsm .active { color: #fff; background: #087f98; }
+    .reg { background: #f7fafc; }
+    .reg b { color: #20354a; }
+    .flag { border-color: #d4dfe8; color: #74879a; }
+    .flag.on { border-color: #c49336; color: #805500; background: #fff5dc; }
+    .alu-line { background: #eef4f8; color: #5d7388; }
+    .periph-box { background: #f7fafc; }
+    .periph-box h4 span, .pwm-channel h4 span { color: #70859a; }
+    .led { border-color: #bdcbd8; background: #e7edf3; color: #6d8194; }
+    .led.on { color: #fff; background: #168252; border-color: #168252; box-shadow: 0 0 10px #16825233; }
+    .periph-value { color: #168252; }
+    .timer-info { color: #536b82; }
+    .timer-info strong { color: #8a5d00; }
+    .pwm-channel { border-color: #d2deea; background: #f7fafc; }
+    .pwm-values { color: #62788d; }
+    .pwm-values b { color: #263d53; }
+    .out-led { border-color: #c4d1dc; background: #e6edf3; }
+    .out-led.high { border-color: #168252; background: #168252; box-shadow: 0 0 8px #16825233; }
+    .mem-cell { background: #f0f5f9; color: #61778d; }
+    .mem-cell b { color: #8092a3; }
+    .mem-cell.nonzero { color: #805500; background: #fff4d8; }
+    .trace { color: #536b82; }
+    .trace div { border-bottom-color: #e3eaf0; }
+    .map th, .map td { border-bottom-color: #e1e8ef; }
+    .footer-note { color: #6b8094; }
+
+    body { background: #f1f5f8; font-size: 15px; line-height: 1.55; }
+    .shell { max-width: 1640px; padding-top: 26px; }
+    .topbar { margin-bottom: 22px; }
+    .chip { width: 52px; height: 52px; border-radius: 12px; box-shadow: none; }
+    .brand h1 { font-size: 22px; letter-spacing: 0; }
+    .brand p { font-size: 13px; }
+    .scope-pill { font-size: 12px; padding: 8px 14px; }
+    .hero { border-radius: 16px; padding: 30px 32px; gap: 30px; }
+    .eyebrow { font-size: 12px; letter-spacing: .12em; }
+    .hero h2 { font-size: clamp(30px, 3vw, 40px); }
+    .hero p { font-size: 16px; line-height: 1.65; }
+    .hero-note { padding: 16px 18px; font-size: 14px; line-height: 1.6; }
+    .toolbar { gap: 11px; padding: 14px; border-radius: 12px; }
+    .toolbar label, .speed-wrap { font-size: 14px; }
+    select, .btn, .speed { min-height: 42px; padding: 8px 13px; font-size: 13px; }
+    select { min-width: 230px; }
+    .stat { min-width: 94px; padding: 8px 12px; }
+    .stat small { font-size: 10px; }
+    .stat b { font-size: 15px; }
+    .layout { gap: 18px; }
+    .column { gap: 18px; }
+    .card { border-radius: 13px; }
+    .card-head { min-height: 52px; padding: 13px 17px; }
+    .card-head h3 { font-size: 14px; letter-spacing: .06em; }
+    .card-head span { font-size: 12px; }
+    .card-body { padding: 16px 17px; }
+    .assembly { min-height: 330px; padding: 15px; font-size: 13px; line-height: 1.7; }
+    .editor-actions .btn { font-size: 13px; }
+    .message { min-height: 30px; margin-top: 10px; font-size: 13px; }
+    .message.success {
+      display: inline-flex; align-items: center; gap: 8px; padding: 6px 11px;
+      border: 1px solid #b9ddc7; border-radius: 8px; background: #eaf6ee;
+      color: #21643b; font-weight: 650;
+    }
+    .message.success::before {
+      content: "✓"; display: inline-grid; place-items: center; width: 19px; height: 19px;
+      border-radius: 50%; background: #21834f; color: white; font-size: 12px; font-weight: 800;
+    }
+    .message.warning { color: #76520c; border: 1px solid #e6d39f; border-radius: 8px; background: #fff7df; padding: 6px 10px; }
+    .message.error { padding: 6px 10px; border: 1px solid #efc3c9; border-radius: 8px; background: #fff0f1; }
+    .architecture-card { margin-bottom: 20px; }
+    .arch-tabs { padding: 15px 18px 0; gap: 10px; }
+    .arch-tab { padding: 10px 16px; font-size: 13px; }
+    .arch-caption { margin: 12px 18px 0; padding: 11px 14px; font-size: 13px; }
+    .diagram-viewport { padding: 15px 18px 20px; }
+    .arch-svg { min-width: 900px; border-radius: 10px; }
+    .arch-svg .node-title { font-size: 19px; }
+    .arch-svg .node-sub { font-size: 14px; }
+    .arch-svg .path-label { font-size: 13px; }
+    .arch-svg .boundary-label { font-size: 13px; }
+    .arch-svg .legend { font-size: 12px; }
+    .disasm { max-height: 300px; gap: 4px; }
+    .dis-line { grid-template-columns: 42px 58px 1fr; gap: 9px; padding: 6px 8px; font-size: 12px; }
+    .cpu-readout { gap: 10px; }
+    .readout { padding: 11px 12px; }
+    .readout small { font-size: 10px; }
+    .readout b { font-size: 15px; }
+    .instruction-explain { padding: 11px 13px; font-size: 13px; }
+    .fsm { gap: 8px; margin-top: 13px; }
+    .fsm span { padding: 8px; font-size: 12px; }
+    .reg-grid { gap: 9px; }
+    .reg { padding: 9px 10px; }
+    .reg small { font-size: 11px; }
+    .reg b { font-size: 15px; }
+    .flags { gap: 8px; margin-top: 12px; }
+    .flag { padding: 7px 8px; font-size: 11px; }
+    .alu-line { padding: 10px 12px; font-size: 12px; }
+    .periph-grid, .pwm-grid { gap: 11px; }
+    .periph-box { padding: 12px; }
+    .periph-box h4, .pwm-channel h4 { font-size: 13px; }
+    .periph-box h4 span, .pwm-channel h4 span { font-size: 10px; }
+    .timer-info { gap: 7px; font-size: 11px; }
+    .led { width: 22px; height: 22px; font-size: 9px; }
+    .periph-value { font-size: 13px; }
+    .pwm-channel { padding: 12px; }
+    .pwm-values { gap: 6px; font-size: 10px; }
+    .pwm-values b { font-size: 12px; }
+    .out-row { font-size: 11px; }
+    .wave-legend { font-size: 11px; }
+    .wave-channel { padding: 14px; }
+    .wave-channel-head strong { font-size: 14px; }
+    .wave-metric span { font-size: 10px; }
+    .wave-metric b { font-size: 13px; }
+    .wave-channel-note, .wave-note { font-size: 11px; }
+    .memory-grid { gap: 4px; }
+    .mem-cell { padding: 5px 3px; font-size: 11px; }
+    .mem-cell b { font-size: 9px; }
+    .trace { max-height: 190px; font-size: 11px; }
+    .map { font-size: 12px; }
+    .map th, .map td { padding: 7px 6px; }
+    .footer-note { font-size: 12px; }
+
+    @media (max-width: 1120px) {
+      .layout { grid-template-columns: minmax(260px, .82fr) minmax(340px, 1.18fr); }
+      .right-column { grid-column: 1 / -1; grid-template-columns: 1fr 1fr; align-items: start; }
+      .right-column .wave-card { grid-column: 1 / -1; }
+    }
+    @media (max-width: 720px) {
+      .shell { padding: 12px 10px 26px; }
+      .topbar { align-items: flex-start; }
+      .scope-pill { display: none; }
+      .hero { grid-template-columns: 1fr; padding: 19px; }
+      .layout { grid-template-columns: 1fr; }
+      .right-column { grid-column: auto; grid-template-columns: 1fr; }
+      .right-column .wave-card { grid-column: auto; }
+      .toolbar { gap: 7px; }
+      .stat-strip { width: 100%; margin-left: 0; }
+      .stat { flex: 1; }
+      .cpu-readout { grid-template-columns: repeat(2, 1fr); }
+      .assembly { min-height: 250px; }
+      .wave-characteristics { grid-template-columns: 1fr; }
+      .wave-card-head { align-items: flex-start; }
+      .wave-card-head .btn { white-space: normal; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="chip">DSD<br>8</div>
+        <div>
+          <h1>TrySync · DSD-8 Interactive Lab</h1>
+          <p>Baseline CPU · Timer/Counter · two-channel complementary PWM</p>
+        </div>
+      </div>
+      <div class="scope-pill"><strong>SIMULATION</strong> · browser-based logic model</div>
+    </header>
+
+    <section class="hero">
+      <div>
+        <div class="eyebrow">Digital System Design · interactive project demonstration</div>
+        <h2>Watch DSD-8 execute, step by step.</h2>
+        <p>Assemble a program, follow FETCH → EXECUTE → WRITEBACK, and see the register file, board I/O, Timer/Counter, and PWM outputs respond.</p>
+      </div>
+      <div class="hero-note"><b>Simulation scope:</b> the browser models the documented CPU instructions and timer/PWM behavior for learning. Slow I/O wait-state timing and physical hardware are not modeled; this is not a Verilog simulator, FPGA implementation, inverter controller, or safety test.</div>
+    </section>
+
+    <section class="toolbar" aria-label="Simulator controls">
+      <label for="demo-select">Load example</label>
+      <select id="demo-select">
+        <option value="pwm">PWM add-on · configure A + B</option>
+        <option value="multiply">Baseline CPU · multiply 5 × 3</option>
+        <option value="timer">Timer add-on · software polling</option>
+      </select>
+      <button class="btn primary" id="load-demo">Load program</button>
+      <button class="btn run" id="run-button">▶ Run</button>
+      <button class="btn" id="step-instruction">Step instruction</button>
+      <button class="btn" id="step-clock">Step clock</button>
+      <button class="btn" id="reset-button">Reset</button>
+      <div class="spacer"></div>
+      <label class="speed-wrap" for="speed-slider" title="Run advances one simulated clock edge per interval">Clock delay <input id="speed-slider" type="range" min="100" max="1000" step="100" value="1000"><b id="speed-label">1.0 s</b></label>
+      <div class="stat-strip">
+        <div class="stat"><small>Clock edges</small><b id="cycle-count">0</b></div>
+        <div class="stat"><small>Retired</small><b id="retired-count">0</b></div>
+        <div class="stat"><small>CPU state</small><b id="cpu-state">FETCH</b></div>
+      </div>
+    </section>
+
+    <article class="card architecture-card">
+      <div class="card-head"><h3>System architecture diagrams</h3><span>Compare the original baseline with the extended system</span></div>
+      <div class="arch-tabs" role="tablist" aria-label="Architecture diagram">
+        <button class="arch-tab" id="arch-baseline-tab" role="tab" aria-selected="false" aria-controls="arch-baseline">Baseline processor</button>
+        <button class="arch-tab active" id="arch-extended-tab" role="tab" aria-selected="true" aria-controls="arch-extended">After Timer + PWM add-ons</button>
+      </div>
+      <p class="arch-caption" id="arch-caption">Extended system: the original CPU and memories are retained; the add-on wrapper decodes I/O ports and routes reads/writes to standard I/O, Timer/Counter, or PWM.</p>
+      <div class="arch-panel" id="arch-baseline" role="tabpanel" aria-labelledby="arch-baseline-tab" hidden>
+        <div class="diagram-viewport">
+          <svg class="arch-svg" viewBox="0 0 960 470" role="img" aria-labelledby="base-svg-title base-svg-desc">
+            <title id="base-svg-title">Baseline DSD-8 processor architecture</title>
+            <desc id="base-svg-desc">Instruction and data memories connect to the DSD-8 CPU. The CPU connects directly to the standard I/O bus, which connects to switches, buttons, LEDs and display. No Timer/Counter or PWM add-on is present.</desc>
+            <defs>
+              <marker id="base-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#4bcddd"/></marker>
+              <marker id="base-arrow-return" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#829fff"/></marker>
+            </defs>
+            <rect class="boundary" x="18" y="18" width="924" height="430" rx="18"/>
+            <text class="boundary-label" x="38" y="42">BASELINE SYSTEM · dsd8_top</text>
+
+            <rect class="node" x="40" y="78" width="190" height="96" rx="13"/>
+            <text class="node-title" x="135" y="112">Instruction memory</text>
+            <text class="node-sub" x="135" y="139">512 × 16-bit words</text>
+            <rect class="node-cpu" x="335" y="55" width="290" height="142" rx="15"/>
+            <text class="node-title" x="480" y="88">DSD-8 CPU core</text>
+            <text class="node-sub" x="480" y="116">9-bit PC · decoder · control FSM</text>
+            <text class="node-sub" x="480" y="139">register file · ALU · Z/N/C/V flags</text>
+            <text class="node-sub" x="480" y="164">FETCH → EXECUTE → WRITEBACK</text>
+            <rect class="node" x="730" y="78" width="190" height="96" rx="13"/>
+            <text class="node-title" x="825" y="112">Data memory</text>
+            <text class="node-sub" x="825" y="139">256 × 8-bit bytes</text>
+
+            <path class="wire" d="M335 91 H232" marker-end="url(#base-arrow)"/>
+            <text class="path-label" x="283" y="80">PC address</text>
+            <path class="wire-return" d="M232 145 H335" marker-end="url(#base-arrow-return)"/>
+            <text class="path-label return" x="283" y="163">instruction word</text>
+            <path class="wire" d="M625 91 H728" marker-end="url(#base-arrow)"/>
+            <text class="path-label" x="677" y="80">address / control</text>
+            <path class="wire-return" d="M728 145 H625" marker-end="url(#base-arrow-return)"/>
+            <text class="path-label return" x="677" y="163">read / write data</text>
+
+            <rect class="node" x="350" y="292" width="260" height="91" rx="14"/>
+            <text class="node-title" x="480" y="325">Standard I/O bus</text>
+            <text class="node-sub" x="480" y="349">port decode · read data · io_ready</text>
+            <text class="node-sub" x="480" y="369">ports 0x00, 0x01, 0x02, 0x10, 0x11, 0x40</text>
+            <path class="wire" d="M430 197 V290" marker-end="url(#base-arrow)"/>
+            <text class="path-label" x="374" y="240">port / write data</text>
+            <path class="wire-return" d="M530 290 V199" marker-end="url(#base-arrow-return)"/>
+            <text class="path-label return" x="584" y="240">read data / ready</text>
+
+            <rect class="node" x="42" y="298" width="204" height="79" rx="13"/>
+            <text class="node-title" x="144" y="330">Board inputs</text>
+            <text class="node-sub" x="144" y="354">switches · buttons</text>
+            <path class="wire" d="M248 338 H348" marker-end="url(#base-arrow)"/>
+            <text class="path-label" x="298" y="326">read</text>
+            <rect class="node" x="714" y="298" width="204" height="79" rx="13"/>
+            <text class="node-title" x="816" y="330">Board outputs</text>
+            <text class="node-sub" x="816" y="354">LEDs · 7-segment display</text>
+            <path class="wire" d="M612 338 H712" marker-end="url(#base-arrow)"/>
+            <text class="path-label" x="662" y="326">write</text>
+            <text class="legend" x="40" y="418">In the baseline, the CPU talks directly to the standard I/O bus. Timer and PWM blocks are not included.</text>
+          </svg>
+        </div>
+      </div>
+      <div class="arch-panel" id="arch-extended" role="tabpanel" aria-labelledby="arch-extended-tab">
+        <div class="diagram-viewport">
+          <svg class="arch-svg" viewBox="0 0 960 560" role="img" aria-labelledby="ext-svg-title ext-svg-desc">
+            <title id="ext-svg-title">DSD-8 architecture after Timer and PWM add-ons</title>
+            <desc id="ext-svg-desc">The baseline processor and memories are unchanged. CPU I/O connects to dsd8_interrupt_top, which decodes addresses and routes accesses to the standard I/O bus, polling Timer/Counter, and two-channel PWM controller.</desc>
+            <defs>
+              <marker id="ext-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#4bcddd"/></marker>
+              <marker id="ext-arrow-return" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#829fff"/></marker>
+            </defs>
+            <rect class="boundary" x="18" y="18" width="924" height="524" rx="18"/>
+            <text class="boundary-label" x="38" y="42">EXTENDED SYSTEM · dsd8_interrupt_top</text>
+            <text class="legend" x="725" y="42">CPU core unchanged</text>
+
+            <rect class="node" x="40" y="76" width="190" height="91" rx="13"/>
+            <text class="node-title" x="135" y="111">Instruction memory</text>
+            <text class="node-sub" x="135" y="138">512 × 16-bit words</text>
+            <rect class="node-cpu" x="335" y="55" width="290" height="132" rx="15"/>
+            <text class="node-title" x="480" y="88">DSD-8 CPU core</text>
+            <text class="node-sub" x="480" y="115">PC · decoder · FSM · ALU</text>
+            <text class="node-sub" x="480" y="138">R0–R7 · flags · I/O interface</text>
+            <text class="node-sub" x="480" y="162">same baseline processor</text>
+            <rect class="node" x="730" y="76" width="190" height="91" rx="13"/>
+            <text class="node-title" x="825" y="111">Data memory</text>
+            <text class="node-sub" x="825" y="138">256 × 8-bit bytes</text>
+            <path class="wire" d="M335 91 H232" marker-end="url(#ext-arrow)"/>
+            <text class="path-label" x="283" y="80">PC address</text>
+            <path class="wire-return" d="M232 143 H335" marker-end="url(#ext-arrow-return)"/>
+            <text class="path-label return" x="283" y="160">instruction word</text>
+            <path class="wire" d="M625 91 H728" marker-end="url(#ext-arrow)"/>
+            <text class="path-label" x="677" y="80">address / control</text>
+            <path class="wire-return" d="M728 143 H625" marker-end="url(#ext-arrow-return)"/>
+            <text class="path-label return" x="677" y="160">read / write data</text>
+
+            <rect class="node-wrapper" x="335" y="232" width="290" height="88" rx="15"/>
+            <text class="node-title" x="480" y="266">Add-on system wrapper</text>
+            <text class="node-sub" x="480" y="291">dsd8_interrupt_top · address decode</text>
+            <text class="node-sub" x="480" y="309">read-data mux · io_ready combine</text>
+            <path class="wire" d="M430 187 V230" marker-end="url(#ext-arrow)"/>
+            <text class="path-label" x="363" y="214">I/O request</text>
+            <path class="wire-return" d="M530 230 V189" marker-end="url(#ext-arrow-return)"/>
+            <text class="path-label return" x="586" y="214">read data / ready</text>
+
+            <path class="bus-line" d="M480 320 V350 H155 M480 350 H805"/>
+            <path class="wire-branch" d="M155 350 V380" marker-end="url(#ext-arrow-return)"/>
+            <path class="wire-branch" d="M480 350 V380" marker-end="url(#ext-arrow-return)"/>
+            <path class="wire-branch" d="M805 350 V380" marker-end="url(#ext-arrow-return)"/>
+            <text class="path-label return" x="480" y="343">port select + write data · selected read data returns through wrapper</text>
+
+            <rect class="node-peripheral" x="35" y="385" width="240" height="125" rx="14"/>
+            <text class="node-title" x="155" y="419">Standard I/O bus</text>
+            <text class="node-sub" x="155" y="444">switches · buttons · LEDs · display</text>
+            <text class="node-sub" x="155" y="469">ports 0x00, 0x01, 0x02, 0x10, 0x11, 0x40</text>
+            <text class="node-sub" x="155" y="491">existing board interface</text>
+
+            <rect class="node-timer" x="360" y="385" width="240" height="125" rx="14"/>
+            <text class="node-title" x="480" y="419">Timer / Counter</text>
+            <text class="node-sub" x="480" y="444">interrupt_controller · 0x50–0x5F</text>
+            <text class="node-sub" x="480" y="469">timer/event flags and status</text>
+            <text class="node-sub" x="480" y="491">CPU polls · no automatic ISR</text>
+
+            <rect class="node-pwm" x="685" y="385" width="240" height="125" rx="14"/>
+            <text class="node-title" x="805" y="419">PWM controller</text>
+            <text class="node-sub" x="805" y="444">registers 0x60–0x6A</text>
+            <text class="node-sub" x="805" y="469">A/B complementary high / low pairs</text>
+            <text class="node-sub" x="805" y="491">independent channels · dead-time</text>
+            <text class="legend" x="38" y="529">Timer flags are serviced in software. PWM channels run independently and expose logic-level complementary outputs.</text>
+          </svg>
+        </div>
+      </div>
+    </article>
+
+    <main class="layout">
+      <section class="column">
+        <article class="card">
+          <div class="card-head"><h3>Assembly program</h3><span>DSD-8 instruction set</span></div>
+          <div class="card-body">
+            <label class="sr-only" for="assembly-editor">Assembly source code</label>
+            <textarea class="assembly" id="assembly-editor" spellcheck="false" aria-label="Assembly source code"></textarea>
+            <div class="editor-actions">
+              <button class="btn primary" id="assemble-load">Assemble &amp; load</button>
+              <button class="btn" id="restore-demo">Restore example</button>
+            </div>
+            <div class="message" id="assembly-message" role="status">Ready.</div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head"><h3>Program memory</h3><span>512 × 16-bit words · current PC highlighted</span></div>
+          <div class="card-body"><div class="disasm" id="disassembly"></div></div>
+        </article>
+
+      </section>
+
+      <section class="column">
+        <article class="card">
+          <div class="card-head"><h3>CPU datapath</h3><span id="instruction-label">Waiting for instruction</span></div>
+          <div class="card-body">
+            <div class="cpu-readout">
+              <div class="readout"><small>Program counter</small><b id="pc-value">0x000</b></div>
+              <div class="readout"><small>Instruction register</small><b id="ir-value">0x0000</b></div>
+              <div class="readout"><small>Decoded operation</small><b id="decoded-value">NOP</b></div>
+              <div class="readout"><small>Next effect</small><b id="effect-value">—</b></div>
+            </div>
+            <div class="fsm" aria-label="CPU state machine">
+              <span id="fsm-fetch" class="active">FETCH</span>
+              <span id="fsm-execute">EXECUTE</span>
+              <span id="fsm-writeback">WRITEBACK</span>
+              <span id="fsm-halted">HALTED</span>
+            </div>
+            <div class="instruction-explain" id="explanation">Choose an example and press Run or Step instruction. Ordinary instructions use FETCH → EXECUTE → WRITEBACK.</div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head"><h3>Register file &amp; status flags</h3><span>Eight 8-bit general-purpose registers</span></div>
+          <div class="card-body">
+            <div class="reg-grid" id="register-grid"></div>
+            <div class="flags">
+              <div class="flag" id="flag-z">Z · Zero <b>0</b></div>
+              <div class="flag" id="flag-n">N · Negative <b>0</b></div>
+              <div class="flag" id="flag-c">C · Carry <b>0</b></div>
+              <div class="flag" id="flag-v">V · Overflow <b>0</b></div>
+            </div>
+            <div class="alu-line"><span>ALU operands / result</span><b id="alu-summary">A 0x00 · B 0x00 · result 0x00</b></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head"><h3>Data memory</h3><span>First 32 bytes · 256 bytes total</span></div>
+          <div class="card-body"><div class="memory-grid" id="memory-grid"></div></div>
+        </article>
+
+        <article class="card">
+          <div class="card-head"><h3>Recent retired instructions</h3><span>PC · machine word · instruction</span></div>
+          <div class="card-body"><div class="trace" id="trace-list">No instructions retired yet.</div></div>
+        </article>
+      </section>
+
+      <section class="column right-column">
+        <article class="card">
+          <div class="card-head"><h3>Board I/O</h3><span>Ports 0x00–0x11</span></div>
+          <div class="card-body">
+            <div class="periph-grid">
+              <div class="periph-box">
+                <h4>LED output <span>OUT 0x02</span></h4>
+                <div class="led-row" id="led-row"></div>
+                <div class="periph-value" id="led-value">0x00</div>
+              </div>
+              <div class="periph-box">
+                <h4>Input switches <span>IN 0x00</span></h4>
+                <div class="switches"><input id="switch-slider" type="range" min="0" max="255" value="0"><b class="periph-value" id="switch-value">0x00</b></div>
+              </div>
+              <div class="periph-box">
+                <h4>Seven-segment value <span>OUT 0x10</span></h4>
+                <div class="periph-value" id="segment-value">0x00</div>
+              </div>
+              <div class="periph-box">
+                <h4>Button inputs <span>IN 0x01</span></h4>
+                <div class="timer-info">Simulated buttons: <strong>none pressed</strong></div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head"><h3>Timer / Counter</h3><span>software-polled · no CPU ISR entry</span></div>
+          <div class="card-body">
+            <div class="periph-grid">
+              <div class="periph-box">
+                <h4>Timer A <span>0x50–0x53</span></h4>
+                <div class="timer-info"><div>Count: <strong id="timer-a-count">0x0000</strong></div><div>Threshold: <strong id="timer-a-threshold">0x0000</strong></div><div>Enabled: <strong id="timer-a-enabled">no</strong></div></div>
+              </div>
+              <div class="periph-box">
+                <h4>Timer B <span>0x54–0x57</span></h4>
+                <div class="timer-info"><div>Count: <strong id="timer-b-count">0x0000</strong></div><div>Threshold: <strong id="timer-b-threshold">0x0000</strong></div><div>Enabled: <strong id="timer-b-enabled">no</strong></div></div>
+              </div>
+              <div class="periph-box">
+                <h4>Status <span>0x58</span></h4>
+                <div class="timer-info"><div>Timer A flag: <strong id="timer-a-flag">0</strong></div><div>Timer B flag: <strong id="timer-b-flag">0</strong></div><div>Any enabled pending: <strong id="timer-pending">0</strong></div><div>CPU response: <strong>software polls</strong></div></div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head"><h3>Two-channel PWM</h3><span>logic-level complementary outputs</span></div>
+          <div class="card-body"><div class="pwm-grid" id="pwm-cards"></div></div>
+        </article>
+
+        <article class="card wave-card">
+          <div class="card-head wave-card-head">
+            <div>
+              <h3>Live PWM waveforms</h3>
+              <span>sampled on each simulated clock edge</span>
+              <p class="wave-status" id="pwm-demo-status" role="status">Step or run the CPU to capture live PWM samples.</p>
+            </div>
+            <button class="btn primary" id="pwm-fast-forward" type="button" title="Execute the loaded program until both PWM channels are enabled, then capture waveform cycles">Fast-forward to PWM</button>
+          </div>
+          <div class="wave-wrap">
+            <canvas id="wave-canvas" aria-label="PWM waveform plot"></canvas>
+            <div class="wave-legend">
+              <span><i class="legend-dot" style="background:#168252"></i>A high</span>
+              <span><i class="legend-dot" style="background:#3267b2"></i>A low</span>
+              <span><i class="legend-dot" style="background:#b27600"></i>B high</span>
+              <span><i class="legend-dot" style="background:#8054b5"></i>B low</span>
+              <span><i class="legend-period"></i>channel period boundary</span>
+            </div>
+            <div class="wave-characteristics" id="wave-characteristics"></div>
+            <p class="wave-note">Frequency uses the illustrative 1 MHz clock. For 0 &lt; D &lt; P and T &lt; min(D, P−D): high-side width = D−T, low-side width = P−D−T, and both-low blanking = 2T per period. RTL outputs are logic-level signals, not gate-driver safety guarantees.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head"><h3>PWM register map</h3><span>I/O addresses</span></div>
+          <div class="card-body">
+            <table class="map">
+              <thead><tr><th>Port(s)</th><th>Meaning</th></tr></thead>
+              <tbody>
+                <tr><td>0x60</td><td>Enable A bit 0, B bit 1</td></tr>
+                <tr><td>0x61–0x62</td><td>A period low / high</td></tr>
+                <tr><td>0x63–0x64</td><td>A duty low / high</td></tr>
+                <tr><td>0x65</td><td>A dead-time clocks</td></tr>
+                <tr><td>0x66–0x67</td><td>B period low / high</td></tr>
+                <tr><td>0x68–0x69</td><td>B duty low / high</td></tr>
+                <tr><td>0x6A</td><td>B dead-time clocks</td></tr>
+              </tbody>
+            </table>
+            <p class="arch-foot">For period P &gt; 0: f<sub>PWM</sub> = f<sub>clock</sub> / P. The display assumes an illustrative 1 MHz clock. Both outputs go LOW during dead-time; this is not a gate-driver safety guarantee.</p>
+          </div>
+        </article>
+      </section>
+    </main>
+    <footer class="footer-note">Learning visualization of the DSD-8 project · baseline CPU + optional Timer/Counter + optional PWM · not physical hardware validation</footer>
+  </div>
+
+  <script>
+    "use strict";
+    const PROGRAMS = {
+      pwm: `; Configure both independent PWM channels through CPU OUT instructions
+; A: P=16, D=6, T=1   B: P=12, D=5, T=2
+LDI R0, 16
+OUT 0x61, R0
+LDI R0, 0
+OUT 0x62, R0
+LDI R0, 6
+OUT 0x63, R0
+LDI R0, 0
+OUT 0x64, R0
+LDI R0, 1
+OUT 0x65, R0
+LDI R0, 12
+OUT 0x66, R0
+LDI R0, 0
+OUT 0x67, R0
+LDI R0, 5
+OUT 0x68, R0
+LDI R0, 0
+OUT 0x69, R0
+LDI R0, 2
+OUT 0x6A, R0
+LDI R0, 3
+OUT 0x60, R0
+RUN: NOP
+JMP RUN`,
+      multiply: `; Baseline DSD-8 example: 5 × 3 using repeated addition
+LDI R1, 5
+LDI R2, 3
+LDI R3, 0
+LDI R4, 1
+LOOP: LDI R5, 0
+CMP R2, R5
+BEQ DONE
+ADD R3, R3, R1
+SUB R2, R2, R4
+JMP LOOP
+DONE: OUT 0x02, R3
+HLT`,
+      timer: `; Timer A reaches threshold 3; CPU discovers it by polling port 0x58
+LDI R0, 3
+OUT 0x52, R0
+LDI R0, 0
+OUT 0x53, R0
+LDI R0, 1
+OUT 0x5A, R0
+OUT 0x5C, R0
+WAIT: IN R4, 0x58
+LDI R5, 16
+AND R6, R4, R5
+BEQ WAIT
+LDI R7, 165
+OUT 0x02, R7
+LDI R0, 1
+OUT 0x59, R0
+HLT`
+    };
+
+    const S = {
+      pc: 0, regs: new Uint8Array(8), dmem: new Uint8Array(256), imem: new Uint16Array(512),
+      flags: { z: 0, n: 0, c: 0, v: 0 }, phase: "FETCH", ir: 0, irPc: 0,
+      cycles: 0, retired: 0, halted: false, trace: [], disasm: [], lastWrite: null,
+      aluA: 0, aluB: 0, aluResult: 0,
+      io: { switches: 0, buttons: 0, leds: 0, segment: 0, digitEnable: 0 },
+      timer: null, pwm: null, wave: [], changedRegister: -1
+    };
+    const OPCODES = { NOP:0, LDI:1, LD:2, ST:3, ADD:4, SUB:5, AND:6, OR:7, XOR:8, SHL:9, SHR:10, CMP:11, JMP:12, BEQ:13, BNE:13, BCS:13, BCC:13, BMI:13, BPL:13, BVS:13, BVC:13, IN:14, OUT:14, HLT:15 };
+    const CONDS = { BEQ:0, BNE:1, BCS:2, BCC:3, BMI:4, BPL:5, BVS:6, BVC:7 };
+    const COND_NAMES = ["BEQ","BNE","BCS","BCC","BMI","BPL","BVS","BVC"];
+    const byId = id => document.getElementById(id);
+    const hex = (n, width=2) => "0x" + (n >>> 0).toString(16).toUpperCase().padStart(width, "0");
+
+    function freshTimer() {
+      return {
+        aCount:0, aThreshold:0, aEnable:0, aMode:0,
+        bCount:0, bThreshold:0, bEnable:0, bMode:0,
+        irqEnable:0, vectorBase:0, aFlag:0, bFlag:0, eventFlag:0, manualFlag:0
+      };
+    }
+    function freshChannel() {
+      return { enable:0, period:0, duty:0, deadtime:0, phase:0, dtCount:0, pending:0, active:0, activeHigh:0, high:0, low:0 };
+    }
+    function resetMachine() {
+      S.pc = 0; S.regs.fill(0); S.dmem.fill(0);
+      S.flags = { z:0, n:0, c:0, v:0 }; S.phase = "FETCH"; S.ir = 0; S.irPc = 0;
+      S.cycles = 0; S.retired = 0; S.halted = false; S.trace = []; S.lastWrite = null;
+      S.aluA = 0; S.aluB = 0; S.aluResult = 0; S.changedRegister = -1;
+      S.io = { switches:Number(byId("switch-slider").value), buttons:0, leds:0, segment:0, digitEnable:0 };
+      S.timer = freshTimer(); S.pwm = { a:freshChannel(), b:freshChannel() }; S.wave = [];
+      const waveStatus=byId("pwm-demo-status");
+      if(waveStatus){waveStatus.textContent="Reset · step or run the loaded program to capture PWM samples.";waveStatus.className="wave-status";}
+      stopRun(); render();
+    }
+    function parseNumber(text, labels) {
+      const s = text.trim();
+      if (Object.prototype.hasOwnProperty.call(labels, s)) return labels[s];
+      if (/^0x[0-9a-f]+$/i.test(s)) return parseInt(s.slice(2), 16);
+      if (/^0b[01]+$/i.test(s)) return parseInt(s.slice(2), 2);
+      if (/^-?\d+$/.test(s)) return parseInt(s, 10);
+      throw new Error("Unknown number or label: " + s);
+    }
+    function parseRegister(text) {
+      const m = /^R([0-7])$/i.exec(text.trim());
+      if (!m) throw new Error("Invalid register: " + text);
+      return Number(m[1]);
+    }
+    function assemble(source) {
+      const cleaned = [], labels = Object.create(null);
+      let address = 0;
+      for (const raw of source.split(/\r?\n/)) {
+        let line = raw.split(";")[0].trim();
+        if (!line) continue;
+        const labelMatch = /^([A-Za-z_]\w*)\s*:\s*(.*)$/.exec(line);
+        if (labelMatch) {
+          if (Object.prototype.hasOwnProperty.call(labels, labelMatch[1])) throw new Error("Duplicate label: " + labelMatch[1]);
+          labels[labelMatch[1]] = address;
+          line = labelMatch[2].trim();
+          if (!line) continue;
+        }
+        cleaned.push({ address, line }); address++;
+      }
+      if (address > 512) throw new Error("Program exceeds 512 instruction words.");
+      const encoded = [];
+      for (const item of cleaned) {
+        const t = item.line.split(/[\s,]+/).filter(Boolean);
+        const m = t[0].toUpperCase(), a = t.slice(1);
+        const reg = i => parseRegister(a[i]);
+        const portOrImm = i => parseNumber(a[i], labels);
+        let word = 0;
+        if (m === "NOP") word = 0;
+        else if (m === "HLT") word = 0xF000;
+        else if (m === "MOV") {
+          const rd=reg(0), rs=reg(1); word=(7<<12)|(rd<<9)|(rs<<6)|(rs<<3);
+        } else if (m === "NOT") {
+          word=(8<<12)|(reg(0)<<9)|(reg(1)<<6)|(reg(2)<<3);
+        } else if (m === "LDI") word=(1<<12)|(reg(0)<<9)|(portOrImm(1)&255);
+        else if (m === "LD") word=(2<<12)|(reg(0)<<9)|(parseRegister(a[1].replace(/[\[\]]/g,""))<<6);
+        else if (m === "ST") word=(3<<12)|(parseRegister(a[0].replace(/[\[\]]/g,""))<<6)|(reg(1)<<9);
+        else if (["ADD","SUB","AND","OR","XOR"].includes(m)) word=(OPCODES[m]<<12)|(reg(0)<<9)|(reg(1)<<6)|(reg(2)<<3);
+        else if (m==="SHL" || m==="SHR") word=(OPCODES[m]<<12)|(reg(0)<<9)|(reg(1)<<6);
+        else if (m==="CMP") word=(11<<12)|(reg(0)<<6)|(reg(1)<<3);
+        else if (m==="JMP") word=(12<<12)|(portOrImm(0)&0x1ff);
+        else if (Object.prototype.hasOwnProperty.call(CONDS,m)) word=(13<<12)|(CONDS[m]<<9)|(portOrImm(0)&0x1ff);
+        else if (m==="IN") word=(14<<12)|(reg(0)<<9)|(portOrImm(1)&255);
+        else if (m==="OUT") word=(14<<12)|(reg(1)<<9)|(1<<8)|(portOrImm(0)&255);
+        else throw new Error("Unsupported instruction: " + m);
+        encoded.push({ address:item.address, word:word&0xffff, text:item.line });
+      }
+      return encoded;
+    }
+    function loadSource(source) {
+      try {
+        const program = assemble(source);
+        S.imem.fill(0); S.disasm = program;
+        for (const row of program) S.imem[row.address] = row.word;
+        byId("assembly-message").textContent = "Loaded " + program.length + " instructions · ready to run";
+        byId("assembly-message").className = "message success";
+        resetMachine();
+        drawDisassembly(); render();
+      } catch (error) {
+        byId("assembly-message").textContent = error.message;
+        byId("assembly-message").className = "message error";
+      }
+    }
+    function loadSelectedDemo() {
+      const key = byId("demo-select").value;
+      byId("assembly-editor").value = PROGRAMS[key];
+      loadSource(PROGRAMS[key]);
+    }
+
+    function getDecoded(ir) {
+      const op=(ir>>>12)&15, rd=(ir>>>9)&7, rs1=(ir>>>6)&7, rs2=(ir>>>3)&7;
+      const imm=ir&255, addr=ir&511, port=ir&255, dir=(ir>>>8)&1, cond=(ir>>>9)&7;
+      const names=["NOP","LDI","LD","ST","ADD","SUB","AND","OR","XOR","SHL","SHR","CMP","JMP","BR","IO","HLT"];
+      let text=names[op];
+      if (op===1) text=`LDI R${rd}, ${hex(imm)}`;
+      else if (op===2) text=`LD R${rd}, [R${rs1}]`;
+      else if (op===3) text=`ST [R${rs1}], R${rd}`;
+      else if (op>=4 && op<=8) text=`${names[op]} R${rd}, R${rs1}, R${rs2}`;
+      else if (op===9 || op===10) text=`${names[op]} R${rd}, R${rs1}`;
+      else if (op===11) text=`CMP R${rs1}, R${rs2}`;
+      else if (op===12) text=`JMP ${hex(addr,3)}`;
+      else if (op===13) text=`${COND_NAMES[cond]} ${hex(addr,3)}`;
+      else if (op===14) text=dir ? `OUT ${hex(port)}, R${rd}` : `IN R${rd}, ${hex(port)}`;
+      return {op,rd,rs1,rs2,imm,addr,port,dir,cond,text};
+    }
+    function readPort(port) {
+      const t=S.timer, p=S.pwm;
+      if (port===0x00) return S.io.switches;
+      if (port===0x01) return S.io.buttons;
+      if (port===0x40) return 0;
+      if (port===0x50) return t.aCount&255;
+      if (port===0x51) return (t.aCount>>>8)&255;
+      if (port===0x52) return t.aThreshold&255;
+      if (port===0x53) return (t.aThreshold>>>8)&255;
+      if (port===0x54) return t.bCount&255;
+      if (port===0x55) return (t.bCount>>>8)&255;
+      if (port===0x56) return t.bThreshold&255;
+      if (port===0x57) return (t.bThreshold>>>8)&255;
+      if (port===0x58) {
+        const pending=(t.aFlag&& (t.irqEnable&1))||(t.bFlag&&(t.irqEnable&2))||(t.eventFlag&&(t.irqEnable&4))||(t.manualFlag&&(t.irqEnable&8));
+        return (t.aFlag)|(t.bFlag<<1)|(t.eventFlag<<2)|(t.manualFlag<<3)|(Number(!!pending)<<4);
+      }
+      if (port===0x5a) return (t.vectorBase&0xf0)|(t.irqEnable&15);
+      if (port===0x5b) {
+        if (t.aFlag&&(t.irqEnable&1)) return 0;
+        if (t.bFlag&&(t.irqEnable&2)) return 1;
+        if (t.eventFlag&&(t.irqEnable&4)) return 2;
+        if (t.manualFlag&&(t.irqEnable&8)) return 3;
+        return 0;
+      }
+      if (port===0x60) return p.a.enable|(p.b.enable<<1);
+      if (port===0x61) return p.a.period&255;
+      if (port===0x62) return (p.a.period>>>8)&255;
+      if (port===0x63) return p.a.duty&255;
+      if (port===0x64) return (p.a.duty>>>8)&255;
+      if (port===0x65) return p.a.deadtime;
+      if (port===0x66) return p.b.period&255;
+      if (port===0x67) return (p.b.period>>>8)&255;
+      if (port===0x68) return p.b.duty&255;
+      if (port===0x69) return (p.b.duty>>>8)&255;
+      if (port===0x6a) return p.b.deadtime;
+      return 0;
+    }
+    function writeTimer(port, value) {
+      const t=S.timer; value&=255;
+      switch(port) {
+        case 0x50:t.aCount=(t.aCount&0xff00)|value;break;
+        case 0x51:t.aCount=(t.aCount&0x00ff)|(value<<8);break;
+        case 0x52:t.aThreshold=(t.aThreshold&0xff00)|value;break;
+        case 0x53:t.aThreshold=(t.aThreshold&0x00ff)|(value<<8);break;
+        case 0x54:t.bCount=(t.bCount&0xff00)|value;break;
+        case 0x55:t.bCount=(t.bCount&0x00ff)|(value<<8);break;
+        case 0x56:t.bThreshold=(t.bThreshold&0xff00)|value;break;
+        case 0x57:t.bThreshold=(t.bThreshold&0x00ff)|(value<<8);break;
+        case 0x59:
+          if(value&1)t.aFlag=0; if(value&2)t.bFlag=0;
+          if(value&4)t.eventFlag=0; if(value&8)t.manualFlag=0; break;
+        case 0x5a:t.irqEnable=value&15;t.vectorBase=value&0xf0;break;
+        case 0x5c:
+          t.aEnable=value&1; t.aMode=(value>>>1)&1; t.bEnable=(value>>>3)&1; t.bMode=(value>>>4)&1;
+          if(value&4)t.aCount=t.aThreshold; if(value&32)t.bCount=t.bThreshold; break;
+        case 0x5d:if((value&1)&&(t.irqEnable&4))t.eventFlag=1;break;
+        case 0x5e:if((value&1)&&(t.irqEnable&8))t.manualFlag=1;break;
+      }
+    }
+    function tickTimer(outWrite) {
+      const t=S.timer;
+      const controlWrite=outWrite && outWrite.port===0x5c;
+      if(t.aEnable&&!controlWrite) {
+        if(t.aMode) {
+          if(t.aCount===1){t.aCount=0;t.aEnable=0;if(t.irqEnable&1)t.aFlag=1;}
+          else if(t.aCount===0){t.aEnable=0;if(t.irqEnable&1)t.aFlag=1;}
+          else t.aCount=(t.aCount-1)&0xffff;
+        } else {
+          const match=(((t.aCount+1)&0xffff)===t.aThreshold);
+          t.aCount=(t.aCount+1)&0xffff;
+          if(match&&(t.irqEnable&1))t.aFlag=1;
+        }
+      }
+      if(t.bEnable&&!controlWrite) {
+        if(t.bMode) {
+          if(t.bCount===1){t.bCount=0;t.bEnable=0;if(t.irqEnable&2)t.bFlag=1;}
+          else if(t.bCount===0){t.bEnable=0;if(t.irqEnable&2)t.bFlag=1;}
+          else t.bCount=(t.bCount-1)&0xffff;
+        } else {
+          const match=(((t.bCount+1)&0xffff)===t.bThreshold);
+          t.bCount=(t.bCount+1)&0xffff;
+          if(match&&(t.irqEnable&2))t.bFlag=1;
+        }
+      }
+      if(outWrite&&outWrite.port>=0x50&&outWrite.port<=0x5f)writeTimer(outWrite.port,outWrite.value);
+    }
+    function writePwm(port, value) {
+      const p=S.pwm; value&=255;
+      if(port===0x60){p.a.enable=value&1;p.b.enable=(value>>>1)&1;}
+      else if(port===0x61)p.a.period=(p.a.period&0xff00)|value;
+      else if(port===0x62)p.a.period=(p.a.period&0xff)|(value<<8);
+      else if(port===0x63)p.a.duty=(p.a.duty&0xff00)|value;
+      else if(port===0x64)p.a.duty=(p.a.duty&0xff)|(value<<8);
+      else if(port===0x65)p.a.deadtime=value;
+      else if(port===0x66)p.b.period=(p.b.period&0xff00)|value;
+      else if(port===0x67)p.b.period=(p.b.period&0xff)|(value<<8);
+      else if(port===0x68)p.b.duty=(p.b.duty&0xff00)|value;
+      else if(port===0x69)p.b.duty=(p.b.duty&0xff)|(value<<8);
+      else if(port===0x6a)p.b.deadtime=value;
+    }
+    function tickPwmChannel(ch) {
+      const old={...ch};
+      if(!old.enable||old.period===0||old.duty===0) {
+        ch.phase=0;ch.dtCount=0;ch.active=0;ch.high=0;ch.low=0;
+        return;
+      }
+      const desired=(old.duty!==0&&(old.duty>=old.period||old.phase<old.duty))?1:0;
+      ch.phase=(old.phase>=old.period-1)?0:(old.phase+1)&0xffff;
+      if(old.dtCount!==0) {
+        if(desired!==old.pending) {
+          ch.pending=desired;ch.dtCount=old.deadtime;
+        } else {
+          ch.dtCount=old.dtCount-1;
+          if(old.dtCount===1) {
+            ch.active=1;ch.activeHigh=old.pending;ch.high=old.pending;ch.low=1-old.pending;
+          }
+        }
+      } else if(!old.active||desired!==old.activeHigh) {
+        ch.pending=desired;ch.activeHigh=desired;ch.high=0;ch.low=0;
+        if(old.deadtime===0) {
+          ch.active=1;ch.high=desired;ch.low=1-desired;
+        } else {
+          ch.active=0;ch.dtCount=old.deadtime;
+        }
+      }
+    }
+    function tickPwm(outWrite) {
+      tickPwmChannel(S.pwm.a); tickPwmChannel(S.pwm.b);
+      if(outWrite&&outWrite.port>=0x60&&outWrite.port<=0x6a)writePwm(outWrite.port,outWrite.value);
+    }
+    function writeStandardPort(port, value) {
+      if(port===0x02)S.io.leds=value;
+      else if(port===0x10)S.io.segment=value;
+      else if(port===0x11)S.io.digitEnable=value&15;
+    }
+    function applyCpuInstruction(ioRead) {
+      const d=getDecoded(S.ir), oldPc=S.irPc;
+      let next=(oldPc+1)&0x1ff, writeReg=-1, writeValue=0;
+      const a=S.regs[d.rs1], b=S.regs[d.rs2];
+      if(d.op===1){writeReg=d.rd;writeValue=d.imm;}
+      else if(d.op===2){writeReg=d.rd;writeValue=S.dmem[a];}
+      else if(d.op===3){S.dmem[a]=S.regs[d.rd];}
+      else if(d.op>=4&&d.op<=11) {
+        let result=0,carry=0,overflow=0;
+        if(d.op===4) {
+          const sum=a+b;result=sum&255;carry=sum>255?1:0;
+          overflow=(((a^result)&(b^result)&0x80)!==0)?1:0;
+        } else if(d.op===5||d.op===11) {
+          const diff=a-b;result=diff&255;carry=a>=b?1:0;
+          overflow=(((a^b)&(a^result)&0x80)!==0)?1:0;
+        } else if(d.op===6)result=a&b;
+        else if(d.op===7)result=a|b;
+        else if(d.op===8)result=a^b;
+        else if(d.op===9){result=(a<<1)&255;carry=(a>>>7)&1;}
+        else if(d.op===10){result=a>>>1;carry=a&1;}
+        S.aluA=a;S.aluB=b;S.aluResult=result;
+        S.flags={z:result===0?1:0,n:(result>>>7)&1,c:carry,v:overflow};
+        if(d.op!==11){writeReg=d.rd;writeValue=result;}
+      } else if(d.op===12)next=d.addr;
+      else if(d.op===13) {
+        const f=S.flags;
+        const taken=[f.z,!f.z,f.c,!f.c,f.n,!f.n,f.v,!f.v][d.cond];
+        if(taken)next=d.addr;
+      } else if(d.op===14&&!d.dir){writeReg=d.rd;writeValue=ioRead&255;}
+      else if(d.op===15){S.halted=true;next=oldPc;}
+      if(writeReg>=0){S.regs[writeReg]=writeValue&255;S.changedRegister=writeReg;}
+      S.pc=next;
+      S.retired++;
+      S.trace.push(`${String(S.retired).padStart(3,"0")}  ${hex(oldPc,3)}  ${hex(S.ir,4)}  ${d.text}`);
+      if(S.trace.length>70)S.trace.shift();
+      if(d.op===15)S.phase="HALTED";else S.phase="FETCH";
+    }
+    function stepClock() {
+      const phase=S.phase, decoded=getDecoded(S.ir);
+      const ioRead=phase==="WRITEBACK"&&decoded.op===14&&!decoded.dir?readPort(decoded.port):0;
+      const outWrite=phase==="EXECUTE"&&decoded.op===14&&decoded.dir
+        ?{port:decoded.port,value:S.regs[decoded.rd]}:null;
+      tickTimer(outWrite); tickPwm(outWrite);
+      if(outWrite)writeStandardPort(outWrite.port,outWrite.value);
+      S.cycles++;
+      if(phase==="FETCH"&&!S.halted) {
+        S.irPc=S.pc;S.ir=S.imem[S.pc];S.phase="EXECUTE";S.changedRegister=-1;
+      } else if(phase==="EXECUTE"&&!S.halted) S.phase="WRITEBACK";
+      else if(phase==="WRITEBACK"&&!S.halted) applyCpuInstruction(ioRead);
+      else if(S.halted)S.phase="HALTED";
+      S.wave.push([
+        S.pwm.a.high,S.pwm.a.low,S.pwm.b.high,S.pwm.b.low,
+        S.pwm.a.phase,S.pwm.b.phase,S.cycles,S.pwm.a.period,S.pwm.b.period,
+        S.pwm.a.enable,S.pwm.b.enable,S.pwm.a.duty,S.pwm.b.duty
+      ]);
+      if(S.wave.length>180)S.wave.shift();
+    }
+    function stepInstruction() {
+      const target=S.retired+1;
+      let guard=0;
+      while(S.retired<target&&!S.halted&&guard<200){stepClock();guard++;}
+      if(S.halted&&guard===0)stepClock();
+      render();
+    }
+    let runHandle=null;
+    function stopRun() {
+      if(runHandle!==null){clearInterval(runHandle);runHandle=null;}
+      const b=byId("run-button"); if(b){b.textContent="▶ Run";b.classList.add("run");}
+    }
+    function fastForwardToPwm() {
+      stopRun();
+      const startCycle=S.cycles,limit=5000;
+      let advanced=0;
+      while(!(S.pwm.a.enable&&S.pwm.b.enable)&&!S.halted&&advanced<limit) {
+        stepClock();advanced++;
+      }
+      const message=byId("pwm-demo-status");
+      if(S.pwm.a.enable&&S.pwm.b.enable) {
+        const period=Math.max(S.pwm.a.period,S.pwm.b.period);
+        const deadtime=Math.max(S.pwm.a.deadtime,S.pwm.b.deadtime);
+        const captureCycles=Math.min(2000,Math.max(32,period*2+deadtime*2));
+        for(let i=0;i<captureCycles;i++)stepClock();
+        message.textContent=`Both channels enabled by the loaded program; captured ${S.cycles-startCycle} clock edges.`;
+        message.className="wave-status success";
+      } else {
+        message.textContent="The loaded program did not enable both PWM channels. Load the PWM demo or a program that configures both channels.";
+        message.className="wave-status warning";
+      }
+      render();
+    }
+    function toggleRun() {
+      if(runHandle!==null){stopRun();return;}
+      byId("run-button").textContent="Ⅱ Pause";byId("run-button").classList.remove("run");
+      runHandle=setInterval(()=>{stepClock();render();},Number(byId("speed-slider").value));
+    }
+    function updateClockDelay() {
+      const delay=Number(byId("speed-slider").value);
+      byId("speed-label").textContent=delay>=1000?(delay/1000).toFixed(1)+" s":delay+" ms";
+      if(runHandle!==null) {
+        clearInterval(runHandle);
+        runHandle=setInterval(()=>{stepClock();render();},delay);
+      }
+    }
+    function selectArchitecture(mode) {
+      const baseline=mode==="baseline";
+      byId("arch-baseline").hidden=!baseline;
+      byId("arch-extended").hidden=baseline;
+      byId("arch-baseline-tab").classList.toggle("active",baseline);
+      byId("arch-extended-tab").classList.toggle("active",!baseline);
+      byId("arch-baseline-tab").setAttribute("aria-selected",String(baseline));
+      byId("arch-extended-tab").setAttribute("aria-selected",String(!baseline));
+      byId("arch-caption").textContent=baseline
+        ?"Baseline system: dsd8_top connects the original CPU and memories directly to the standard I/O bus. Timer/Counter and PWM add-ons are not present."
+        :"Extended system: the original CPU and memories are retained; the add-on wrapper decodes I/O ports and routes reads/writes to standard I/O, Timer/Counter, or PWM.";
+    }
+    function drawDisassembly() {
+      const root=byId("disassembly");root.textContent="";
+      for(const row of S.disasm) {
+        const line=document.createElement("div");line.className="dis-line";line.dataset.pc=row.address;
+        const pc=document.createElement("span");pc.className="addr";pc.textContent=row.address.toString(16).toUpperCase().padStart(3,"0");
+        const word=document.createElement("span");word.className="word";word.textContent=row.word.toString(16).toUpperCase().padStart(4,"0");
+        const asm=document.createElement("span");asm.className="asm";asm.textContent=row.text;
+        line.append(pc,word,asm);root.appendChild(line);
+      }
+    }
+    function renderRegisters() {
+      const root=byId("register-grid");root.textContent="";
+      for(let i=0;i<8;i++) {
+        const cell=document.createElement("div");cell.className="reg"+(S.changedRegister===i?" changed":"");
+        const label=document.createElement("small");label.textContent="R"+i;
+        const value=document.createElement("b");value.textContent=hex(S.regs[i]);
+        cell.append(label,value);root.appendChild(cell);
+      }
+      for(const key of ["z","n","c","v"]) {
+        const el=byId("flag-"+key);el.querySelector("b").textContent=S.flags[key];
+        el.classList.toggle("on",!!S.flags[key]);
+      }
+      byId("alu-summary").textContent=`A ${hex(S.aluA)} · B ${hex(S.aluB)} · result ${hex(S.aluResult)}`;
+    }
+    function renderMemory() {
+      const root=byId("memory-grid");root.textContent="";
+      for(let i=0;i<32;i++) {
+        const cell=document.createElement("div");cell.className="mem-cell"+(S.dmem[i]?" nonzero":"");
+        const address=document.createElement("b");address.textContent=i.toString(16).toUpperCase().padStart(2,"0");
+        cell.append(address,document.createTextNode(S.dmem[i].toString(16).toUpperCase().padStart(2,"0")));root.appendChild(cell);
+      }
+    }
+    function renderPeripherals() {
+      const ledRoot=byId("led-row");ledRoot.textContent="";
+      for(let i=7;i>=0;i--) {
+        const led=document.createElement("span");led.className="led"+((S.io.leds>>>i)&1?" on":"");led.textContent=i;led.title=`LED ${i}`;ledRoot.appendChild(led);
+      }
+      byId("led-value").textContent=hex(S.io.leds);
+      byId("switch-value").textContent=hex(S.io.switches);
+      byId("segment-value").textContent=hex(S.io.segment);
+      const t=S.timer;
+      byId("timer-a-count").textContent=hex(t.aCount,4);
+      byId("timer-a-threshold").textContent=hex(t.aThreshold,4);
+      byId("timer-a-enabled").textContent=t.aEnable?"yes":"no";
+      byId("timer-b-count").textContent=hex(t.bCount,4);
+      byId("timer-b-threshold").textContent=hex(t.bThreshold,4);
+      byId("timer-b-enabled").textContent=t.bEnable?"yes":"no";
+      byId("timer-a-flag").textContent=String(t.aFlag);
+      byId("timer-b-flag").textContent=String(t.bFlag);
+      const pending=(t.aFlag&&(t.irqEnable&1))||(t.bFlag&&(t.irqEnable&2))||(t.eventFlag&&(t.irqEnable&4))||(t.manualFlag&&(t.irqEnable&8));
+      byId("timer-pending").textContent=pending?"1":"0";
+      const root=byId("pwm-cards");root.textContent="";
+      [["A",S.pwm.a],["B",S.pwm.b]].forEach(([name,ch])=>{
+        const box=document.createElement("div");box.className="pwm-channel";
+        const title=document.createElement("h4");title.textContent=`Channel ${name}`;
+        const enabled=document.createElement("span");enabled.textContent=ch.enable?"ENABLED":"DISABLED";title.appendChild(enabled);
+        const vals=document.createElement("div");vals.className="pwm-values";
+        const freq=ch.period?`${(1e3/ch.period).toFixed(ch.period>100?2:1)} kHz`:"—";
+        vals.innerHTML=`<div>PERIOD<b>${hex(ch.period,4)}</b></div><div>DUTY<b>${hex(ch.duty,4)}</b></div><div>DEAD-TIME<b>${ch.deadtime} clk</b></div><div class="freq">FREQ @1MHz<b>${freq}</b></div><div>PHASE<b>${hex(ch.phase,4)}</b></div><div>BLANK<b>${ch.dtCount} clk</b></div>`;
+        const outputs=document.createElement("div");outputs.className="out-row";
+        outputs.innerHTML=`<span>H</span><i class="out-led${ch.high?" high":""}"></i><span>L</span><i class="out-led${ch.low?" high":""}"></i>`;
+        box.append(title,vals,outputs);root.appendChild(box);
+      });
+    }
+    function renderWaveCharacteristics() {
+      const root=byId("wave-characteristics");root.textContent="";
+      [["A",S.pwm.a],["B",S.pwm.b]].forEach(([name,ch])=>{
+        let frequency="—",duty="—",high="0 clocks",low="0 clocks",blanking="—";
+        let note="Period is zero; both outputs remain LOW.";
+        if(ch.period>0) {
+          const hz=1e6/ch.period;
+          frequency=hz>=1000?`${Number((hz/1000).toFixed(2))} kHz`:`${Number(hz.toFixed(1))} Hz`;
+          duty=`${(ch.duty/ch.period*100).toFixed(1)}%`;
+          if(ch.duty===0) {
+            blanking="0 clocks";
+            note="Duty is zero; both outputs remain LOW.";
+          } else if(ch.duty>=ch.period) {
+            high="continuous";
+            blanking=`startup ${ch.deadtime} clk`;
+            note="Duty is at least the period; the high-side output is requested continuously after startup dead-time.";
+          } else {
+            high=`${Math.max(0,ch.duty-ch.deadtime)} clocks`;
+            low=`${Math.max(0,ch.period-ch.duty-ch.deadtime)} clocks`;
+            if(ch.deadtime<Math.min(ch.duty,ch.period-ch.duty)) {
+              blanking=`${2*ch.deadtime} clocks`;
+              note="Expected steady-state widths under the stated dead-time condition.";
+            } else {
+              blanking="may suppress pulses";
+              note="Dead-time is at least the shorter requested interval; one or both output pulses may be suppressed.";
+            }
+          }
+        }
+        if(!ch.enable)note+=" PWM is disabled; outputs are held LOW.";
+        const card=document.createElement("section");card.className="wave-channel";
+        const head=document.createElement("div");head.className="wave-channel-head";
+        const title=document.createElement("strong");title.textContent=`Channel ${name}`;
+        const state=document.createElement("span");state.textContent=ch.enable?"ENABLED":"DISABLED";
+        head.append(title,state);
+        const metrics=document.createElement("div");metrics.className="wave-metrics";
+        [
+          ["Period",ch.period?`${ch.period} clocks`:"0 clocks"],
+          ["Frequency @ 1 MHz",frequency],
+          ["Requested duty",duty],
+          ["High-side width",high],
+          ["Low-side width",low],
+          ["Both-low blanking",blanking]
+        ].forEach(([label,value])=>{
+          const metric=document.createElement("div");metric.className="wave-metric";
+          const caption=document.createElement("span");caption.textContent=label;
+          const reading=document.createElement("b");reading.textContent=value;
+          metric.append(caption,reading);metrics.appendChild(metric);
+        });
+        const detail=document.createElement("p");detail.className="wave-channel-note";detail.textContent=note;
+        card.append(head,metrics,detail);root.appendChild(card);
+      });
+    }
+    function renderTrace() {
+      const root=byId("trace-list");root.textContent="";
+      if(!S.trace.length){root.textContent="No instructions retired yet.";return;}
+      for(const text of S.trace.slice(-12)){const row=document.createElement("div");row.textContent=text;root.appendChild(row);}
+      root.scrollTop=root.scrollHeight;
+    }
+    function drawWave() {
+      const canvas=byId("wave-canvas"), rect=canvas.getBoundingClientRect();
+      if(!rect.width)return;
+      const dpr=window.devicePixelRatio||1;
+      const w=rect.width,h=260,left=60,right=12,top=12,bottom=40,plotW=w-left-right;
+      canvas.width=Math.floor(w*dpr);canvas.height=Math.floor(h*dpr);
+      const ctx=canvas.getContext("2d");ctx.setTransform(dpr,0,0,dpr,0,0);
+      ctx.clearRect(0,0,w,h);ctx.fillStyle="#f9fbfd";ctx.fillRect(0,0,w,h);
+      const colors=["#168252","#3267b2","#b27600","#8054b5"];
+      const labels=["A high","A low","B high","B low"];
+      const rowH=(h-top-bottom)/4;
+      ctx.font="10px Consolas, monospace";ctx.textBaseline="middle";
+      const count=S.wave.length;
+      if(count) {
+        const tickCount=Math.min(4,count-1);
+        ctx.textAlign="center";ctx.fillStyle="#708090";ctx.strokeStyle="#e1e7ed";ctx.lineWidth=1;
+        for(let tick=0;tick<=tickCount;tick++) {
+          const index=tickCount?Math.round(tick*(count-1)/tickCount):0;
+          const x=left+(count>1?index*plotW/(count-1):0);
+          ctx.beginPath();ctx.moveTo(x,top);ctx.lineTo(x,top+rowH*4);ctx.stroke();
+          ctx.fillText(String(S.wave[index][6]),x,h-24);
+        }
+        ctx.textAlign="left";ctx.fillStyle="#708090";ctx.fillText("simulated clock cycle",left,h-7);
+      }
+      for(let row=0;row<4;row++) {
+        const y0=top+row*rowH;
+        ctx.strokeStyle="#dce5ed";ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(left,y0+rowH-2);ctx.lineTo(w-right,y0+rowH-2);ctx.stroke();
+        ctx.fillStyle=colors[row];ctx.textAlign="left";ctx.fillText(labels[row],4,y0+rowH/2);
+        ctx.fillStyle="#8795a3";ctx.textAlign="right";ctx.fillText("1",left-8,y0+7);ctx.fillText("0",left-8,y0+rowH-8);
+        if(!count)continue;
+        const valueAt=i=>S.wave[i][row]?1:0;
+        const xStep=plotW/Math.max(1,count-1);
+        ctx.strokeStyle=colors[row];ctx.lineWidth=1.6;ctx.beginPath();
+        for(let i=0;i<count;i++) {
+          const x=left+i*xStep, y=y0+(valueAt(i)?5:rowH-7);
+          if(i===0)ctx.moveTo(x,y);else {
+            const prev=y0+(valueAt(i-1)?5:rowH-7);ctx.lineTo(x,prev);ctx.lineTo(x,y);
+          }
+        }
+        ctx.stroke();
+      }
+      if(count) {
+        const xAt=i=>left+i*plotW/Math.max(1,count-1);
+        [[4,7,9,11,0,2,"#168252"],[5,8,10,12,2,4,"#8054b5"]].forEach(([phaseIndex,periodIndex,enableIndex,dutyIndex,firstRow,lastRow,color])=>{
+          ctx.save();ctx.strokeStyle=color;ctx.globalAlpha=.42;ctx.lineWidth=1;ctx.setLineDash([4,4]);
+          for(let i=1;i<count;i++) {
+            const phase=S.wave[i][phaseIndex],period=S.wave[i][periodIndex];
+            const active=S.wave[i][enableIndex]&&S.wave[i][dutyIndex]>0&&period>0;
+            const wrapped=active&&(period===1||(period>1&&phase===0&&S.wave[i-1][phaseIndex]!==0));
+            if(wrapped) {
+              const x=xAt(i),y1=top+rowH*firstRow,y2=top+rowH*lastRow;
+              ctx.beginPath();ctx.moveTo(x,y1);ctx.lineTo(x,y2);ctx.stroke();
+            }
+          }
+          ctx.restore();
+        });
+      } else {
+        ctx.fillStyle="#708090";ctx.textAlign="center";
+        ctx.fillText("Run or step the processor to capture clock-edge samples.",left+plotW/2,h/2);
+      }
+    }
+    function render() {
+      byId("cycle-count").textContent=S.cycles;
+      byId("retired-count").textContent=S.retired;
+      byId("cpu-state").textContent=S.phase;
+      byId("pc-value").textContent=hex(S.pc,3);
+      byId("ir-value").textContent=hex(S.ir,4);
+      const d=getDecoded(S.ir);
+      byId("decoded-value").textContent=d.text.split(" ")[0];
+      byId("instruction-label").textContent=S.disasm.find(row=>row.address===S.irPc)?.text||"No instruction loaded";
+      byId("effect-value").textContent=d.op===14?(d.dir?"I/O write":"I/O read"):d.op===15?"halt":d.op>=4&&d.op<=11?"ALU / flags":d.op===12||d.op===13?"PC branch":"register / memory";
+      const current=S.phase;
+      ["fetch","execute","writeback","halted"].forEach((name,index)=>{
+        const states=["FETCH","EXECUTE","WRITEBACK","HALTED"];
+        byId("fsm-"+name).classList.toggle("active",current===states[index]);
+      });
+      const phaseText={
+        FETCH:"FETCH: instruction memory presents the word at PC; the CPU latches the instruction and its address.",
+        EXECUTE:d.op===14&&d.dir?`EXECUTE: OUT writes ${hex(S.regs[d.rd])} to I/O port ${hex(d.port)}. The address decoder selects the peripheral.`:"EXECUTE: the control unit decodes the instruction and selects the required datapath operation.",
+        WRITEBACK:"WRITEBACK: register, memory, flags, or the program counter are updated; the instruction retires.",
+        HALTED:"HALTED: the CPU waits for reset. Clocked peripherals can continue changing on later simulated clock edges."
+      };
+      byId("explanation").textContent=phaseText[current]||"";
+      renderRegisters();renderMemory();renderPeripherals();renderWaveCharacteristics();renderTrace();
+      document.querySelectorAll(".dis-line").forEach(row=>row.classList.toggle("current",Number(row.dataset.pc)===S.pc));
+      drawWave();
+    }
+
+    byId("load-demo").addEventListener("click",loadSelectedDemo);
+    byId("demo-select").addEventListener("change",loadSelectedDemo);
+    byId("assemble-load").addEventListener("click",()=>loadSource(byId("assembly-editor").value));
+    byId("restore-demo").addEventListener("click",()=>{byId("assembly-editor").value=PROGRAMS[byId("demo-select").value];loadSource(byId("assembly-editor").value);});
+    byId("assembly-editor").addEventListener("input",()=>{
+      const message=byId("assembly-message");
+      if(message.classList.contains("success")) {
+        message.textContent="Source changed · assemble to load these edits";
+        message.className="message warning";
+      }
+    });
+    byId("reset-button").addEventListener("click",resetMachine);
+    byId("step-clock").addEventListener("click",()=>{stepClock();render();});
+    byId("step-instruction").addEventListener("click",stepInstruction);
+    byId("pwm-fast-forward").addEventListener("click",fastForwardToPwm);
+    byId("run-button").addEventListener("click",toggleRun);
+    byId("speed-slider").addEventListener("input",updateClockDelay);
+    byId("arch-baseline-tab").addEventListener("click",()=>selectArchitecture("baseline"));
+    byId("arch-extended-tab").addEventListener("click",()=>selectArchitecture("extended"));
+    byId("switch-slider").addEventListener("input",()=>{S.io.switches=Number(byId("switch-slider").value);renderPeripherals();});
+    window.addEventListener("resize",drawWave);
+    byId("assembly-editor").value=PROGRAMS.pwm;
+    loadSource(PROGRAMS.pwm);
+  </script>
+</body>
+</html>

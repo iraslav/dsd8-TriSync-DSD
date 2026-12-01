@@ -1,6 +1,14 @@
 # Timer/Counter Interrupt Add-On for DSD-8
 ## START HERE — Getting Started Guide
 
+> **Historical starter template:** Parts of this guide describe proposed
+> dispatcher/handler work and integration that differ from the current RTL.
+> The implemented add-on is software-polled, is connected through
+> `dsd8_interrupt_top`, and does not provide automatic CPU interrupt entry or
+> vectoring. Port `0x5A` is read/write storage; its vector-base nibble is not
+> used by the CPU. For current instructions, use
+> [doc/interrupt_addon.md](doc/interrupt_addon.md).
+
 ---
 
 ## What You're Building

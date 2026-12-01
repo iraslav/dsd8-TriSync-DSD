@@ -1,186 +1,283 @@
-# DSD-8 Processor Project
+# TrySync DSD-8 Processor
 
-For a complete, beginner-friendly explanation of the frozen processor
-architecture and optional timer/interrupt add-on, see
-[`final.md`](final.md).
+TrySync is an 8-bit Harvard-architecture processor written in Verilog. The
+baseline CPU and standard I/O system are complemented by optional timer/event
+and complementary PWM peripherals. This README describes the RTL as
+implemented; it does not claim hardware interrupt entry or FPGA verification.
 
-An 8-bit Harvard microprocessor designed in Verilog according to the **DSD-8 Specification v1.0**.
+## Features and architecture
 
----
-
-## 🚀 Quick Start
-
-### 1. Run the Entire Regression (Unit Tests + 40-Test Conformance Suite)
-```bash
-python scripts/run_all.py
-```
-*Or using make:*
-```bash
-make all
-```
-> **Waves are automatic:** every run also writes a `.vcd` waveform + `.gtkw` GTKWave
-> view per test into `sim/waves/` (9 unit + 40 conformance = 49 pairs).
-> Pass `--no-waves` to `scripts/run_all.py` for the old wave-free quick regression.
-
-### 2. Launch the Interactive Web Simulation Dashboard
-```bash
-python run_dashboard.py
-```
-Opens an interactive dashboard in your browser (`http://localhost:8080`) where you can:
-- Step through CPU micro-cycles (`FETCH` → `EXECUTE` → `WRITEBACK`)
-- Inspect registers R0–R7, condition flags (Z, N, C, V), and 256B data memory in real-time
-- Simulate FPGA board hardware (Switches, Push-buttons, LEDs, 7-Segment display)
-- Assemble and execute custom DSD-8 assembly programs
-- View full 40/40 test conformance verification traces and ALU coverage
-
-### 3. View Waveforms (GTKWave + VCD)
-The bundled toolchain (`tools/iverilog/app/`) ships **Icarus Verilog 12.0** and **GTKWave 3.3**.
-Every testbench carries an opt-in `+VCD=<file>` plusarg, and **the regression runner
-(`python scripts/run_all.py` / `make all`) activates it automatically** — so a fresh
-`.vcd` + `.gtkw` pair for every test appears in `sim/waves/` after each run.
-
-One-command wave generation + viewer:
-```bash
-make wave TB=tb_alu                     # ALU unit testbench waves
-make wave TB=tb_dsd8 TEST=T36           # conformance test T36 (multiply) waves
-make wave TB=tb_dsd8 ASM=bubblesort     # bubble-sort demo waves
-```
-Or directly:
-```bash
-python scripts/run_wave.py tb_alu                     # opens GTKWave automatically
-python scripts/run_wave.py tb_dsd8 --test T01         # PC/IR/FSM/retire-bus view
-python scripts/run_wave.py tb_alu --no-view           # only produce sim/waves/*.vcd
-```
-Waveforms land in `sim/waves/` together with a `.gtkw` save file that pre-loads the important
-signals (`clk`, `rst_n`, `retire` bus, `leds/seg`, plus CPU internals `pc_reg`, `instr_reg`,
-`in_fetch`, FSM `state`). Open any `.vcd` manually with:
-```bash
-tools/iverilog/app/gtkwave/bin/gtkwave.exe sim/waves/tb_dsd8_T01.vcd
-```
-
----
-
-## 📁 Repository Directory Structure
+- 8-bit datapath; 16-bit instructions; 9-bit program counter.
+- 512 × 16-bit instruction memory and 256 × 8-bit data memory.
+- Eight 8-bit registers (`R0`–`R7`) and `Z`, `N`, `C`, `V` status flags.
+- 16 opcode values and a multi-cycle FSM (`FETCH`, `EXECUTE`, `IO_WAIT`,
+  `WRITEBACK`, `HALTED`).
+- Baseline standard I/O and optional software-polled timer/event and PWM
+  add-ons.
 
 ```text
-├── rtl/                   – Synthesizable Verilog modules (Frozen interfaces per §5)
-│   ├── alu.v              – Purely combinational ALU with single 9-bit adder (R15)
-│   ├── control_unit.v     – Multi-cycle FSM control unit and branch sequencer
-│   ├── data_memory.v      – 256×8 DMEM with synchronous reset-clear (R16)
-│   ├── dsd8_cpu.v         – Top-level processor core with trace interface (§5.2)
-│   ├── dsd8_top.v         – System top level with FPGA board peripherals (§5.1)
-│   ├── dsd8_interrupt_top.v – Optional system top with timer/interrupt add-on
-│   ├── interrupt_controller.v – Polling timer/event peripheral (ports 0x50–0x5F)
-│   ├── flags_reg.v        – Architectural Z, N, C, V flag registers
-│   ├── instr_decoder.v    – Purely combinational 16-bit instruction decoder
-│   ├── instr_memory.v     – 512×16 instruction memory loaded via $readmemh
-│   ├── io_bus.v           – I/O bus controller with SLOW_ECHO handshake (§7.2)
-│   ├── prog_counter.v     – 9-bit program counter with branch load
-│   └── register_file.v    – 8×8 register file with R14 read-during-write semantics
-│
-├── tb/                    – Self-checking unit and system testbenches
-│   ├── tb_alu.v           – Systematic unit test for all 8 ALU operations
-│   ├── tb_alu_random.v    – 12,200 constrained-random vectors + corner-case coverage (R24/R25)
-│   ├── tb_control_unit.v  – Unit test for FSM states, opcode decodes, and branch conditions
-│   ├── tb_data_memory.v   – Unit test for DMEM clear on reset and walking ones
-│   ├── tb_dsd8.v          – System testbench harness (§8.3) generating execution traces
-│   ├── tb_flags_reg.v     – Unit test for flag register latching and holding
-│   ├── tb_instr_decoder.v – Unit test for 5 instruction formats and field overlap
-│   ├── tb_io_bus.v        – Unit test for port decoding and io_ready handshake
-│   ├── tb_interrupt_controller.v – Unit test for timers, flags, and priority
-│   ├── tb_dsd8_interrupt_top.v – CPU-level test of the polling interrupt add-on
-│   ├── tb_prog_counter.v  – Unit test for PC reset, increment, load, and 511->0 wrap
-│   ├── tb_register_file.v – Unit test for independent writes and R14 semantics
-│   └── wave_dump.vh       – Shared opt-in +VCD waveform capture block
-│
-├── sim/                   – Simulation hex images, test programs, and golden traces
-│   ├── multiply.asm       – Worked example B.1 (13 × 7 = 91)
-│   ├── popcount.asm       – Worked example B.2 (Population count of 0xB7 = 6)
-│   ├── bubblesort.asm     – Worked example B.3 (8-byte bubble sort in DMEM)
-│   ├── interrupt_smoke.asm – CPU-level interrupt add-on smoke test
-│   └── tests/             – Complete 40-test Conformance Suite (T01 - T40)
-│
-├── scripts/               – Build, verification, and regression scripts
-│   ├── run_all.py         – Master test runner for unit tests and conformance suite
-│   ├── run_wave.py        – One-command waveform runner (compile -> +VCD -> GTKWave)
-│   └── generate_conformance.py – Generator for all 40 conformance programs and traces
-│
-├── web/                   – Interactive Web GUI Simulator & Dashboard
-│   ├── index.html         – Modern HTML5 interface
-│   ├── style.css          – Dark cyberpunk styling system
-│   └── app.js             – Client-side DSD-8 emulator, live assembler & test runner
-│
-├── dsd8asm.py             – Official DSD-8 Assembler (ASM -> HEX)
-├── dsd8sim.py             – Official Golden Reference Simulator (§8.2 Trace generator)
-├── run_dashboard.py       – Web server launcher with live test API
-└── Makefile               – Standard targets: all, test, conformance, lint, clean
+                  +--------------------------+
+                  | Instruction memory       |
+                  | 512 x 16                 |
+                  +------------+-------------+
+                               | instruction
+                               v
++-------------+   +------------+-------------+   +------------------+
+| 9-bit PC    |-->| CPU: decoder, control,   |<->| Data memory      |
+|             |   | ALU, registers, flags    |   | 256 x 8          |
++-------------+   +------------+-------------+   +------------------+
+                               | I/O requests
+                               v
+                  +-------------+------------+
+                                | I/O requests
+                                v
+                  +-------------+------------+
+                  | dsd8_interrupt_top       |
+                  | address/read-data decode |
+                  +-----+-----------+--------+
+                        |           |
+           +------------+--+     +--+-----------------+
+           | Standard I/O |     | Optional add-ons   |
+           | bus          |     |                    |
+           +------+-------+     | 0x50-0x5F Timer    |
+                  |             | 0x60-0x6A PWM      |
+          switches/buttons     +----+-----------+----+
+          LEDs / display            |           |
+                                event flags   PWM outputs
 ```
 
-### Optional Timer/Interrupt Add-on
+The optional units are in `dsd8_interrupt_top`; the timer/event unit is not
+connected to a CPU interrupt pin. The program polls status, checks the pending
+source, handles the event in software, and clears its flag. The vector-base
+field at `0x5A` is storage/readback only; it does not cause automatic
+vectoring. The timer/event controller and PWM controller occupy disjoint I/O
+ranges. The two PWM channel pairs are exposed as logic-level top-level outputs.
 
-The frozen CPU, standard I/O bus, and `dsd8_top` remain unchanged. To include
-the polling-based timer/event peripheral, instantiate `dsd8_interrupt_top`
-instead. It retains the standard board I/O and adds ports `0x50`–`0x5F`.
-The CPU does not receive a hardware interrupt signal; software polls the IRQ
-status and dispatches to handlers.
+For detailed architecture, instruction formats, ALU semantics, and I/O
+handshaking, see [final.md](./final.md). The add-on register reference is
+[doc/interrupt_addon.md](./doc/interrupt_addon.md). For oral-exam preparation,
+see [DSD8_TECHNICAL_VIVA_GUIDE.md](./DSD8_TECHNICAL_VIVA_GUIDE.md).
 
-| Port(s) | Purpose |
+## Interactive browser simulator
+
+Open [DSD8_Interactive_Processor_Simulator.html](./DSD8_Interactive_Processor_Simulator.html)
+directly in a modern browser; it is a standalone file and needs no server or
+installation. The default example configures both PWM channels through CPU
+assembly writes. Its architecture section has separate diagrams for the
+baseline `dsd8_top` and the extended `dsd8_interrupt_top` with Timer/Counter
+and PWM. Use **Step clock**, **Step instruction**, or **Run** to watch the CPU
+state machine, registers, I/O, timer polling, and PWM waveforms. Run advances
+one simulated clock edge per interval (1 second by default); adjust the clock
+delay slider to change the pace. Other examples demonstrate baseline arithmetic
+and the software-polled timer. The page is an educational JavaScript model,
+not a Verilog simulator; use the project regression and RTL testbenches for
+implementation verification. The PWM panel can fast-forward the loaded program
+until both channels are enabled, then shows the captured clock-cycle waveforms,
+period boundaries, and calculated frequency/duty/dead-time characteristics. Its
+frequency calculation assumes an illustrative 1 MHz clock.
+
+## Instruction set
+
+| Opcode | Instructions | Operation |
+|---:|---|---|
+| `0x0` | `NOP` | No operation |
+| `0x1` | `LDI` | Load an 8-bit immediate |
+| `0x2`–`0x3` | `LD`, `ST` | Read/write data memory |
+| `0x4`–`0x8` | `ADD`, `SUB`, `AND`, `OR`, `XOR` | Register ALU operations |
+| `0x9`–`0xA` | `SHL`, `SHR` | Logical shifts |
+| `0xB` | `CMP` | Subtract for flags only |
+| `0xC` | `JMP` | Absolute jump |
+| `0xD` | `BEQ`, `BNE`, `BCS`, `BCC`, `BMI`, `BPL`, `BVS`, `BVC` | Conditional branch |
+| `0xE` | `IN`, `OUT` | I/O read/write |
+| `0xF` | `HLT` | Halt until reset |
+
+`MOV` and `NOT` are assembler conveniences rather than additional opcodes.
+Instructions are 16 bits; the assembler and instruction-field table are
+described in [final.md](./final.md).
+
+## Standard I/O map
+
+| Port | Access | Function |
+|---:|:---:|---|
+| `0x00` | R | Eight switches |
+| `0x01` | R | Five buttons in bits `[4:0]` |
+| `0x02` | W | Latched LEDs |
+| `0x10` | W | Seven-segment value, low seven bits |
+| `0x11` | W | Digit enables, low four bits |
+| `0x40` | R/W | Delayed `SLOW_ECHO` test peripheral |
+
+Other read ports return zero and writes are discarded. `io_ready` allows
+`SLOW_ECHO` to stall the CPU while it is busy.
+
+## Timer/event add-on
+
+Use the optional `rtl/dsd8_interrupt_top.v` wrapper. The key registers are:
+
+| Port(s) | Function |
 |---|---|
 | `0x50`–`0x51`, `0x54`–`0x55` | Timer A/B 16-bit counters (low byte, high byte) |
-| `0x52`–`0x53`, `0x56`–`0x57` | Timer A/B 16-bit thresholds |
-| `0x58` | IRQ flags in bits 0–3; bit 4 indicates an enabled pending source |
-| `0x59` | Write 1 to clear IRQ flags |
-| `0x5A`–`0x5B` | IRQ enables/vector-base readback and priority-encoded source |
-| `0x5C` | Timer enable, count mode, and load/reset controls |
-| `0x5D`–`0x5E` | Software event and manual IRQ triggers |
+| `0x52`–`0x53`, `0x56`–`0x57` | Timer A/B thresholds |
+| `0x58` | Sticky source flags in bits 0–3; bit 4 is enabled-pending |
+| `0x59` | Write one to clear source flags |
+| `0x5A` | Source enables in bits 0–3; vector-base nibble in bits 7–4, read/write |
+| `0x5B` | Priority-selected enabled source ID |
+| `0x5C` | Timer enable, direction/mode, and threshold-load controls |
+| `0x5D`–`0x5E` | Software event and manual-source triggers |
 
-Timer mode 0 counts up to a threshold; mode 1 counts down from the threshold
-and stops at zero. IRQ flags are sticky until cleared. See
-[`doc/interrupt_addon.md`](doc/interrupt_addon.md) for bit-level definitions,
-semantics, and the complete test procedure.
+The flags are software-polled. The CPU has no interrupt signal, automatic
+handler entry, or vectoring logic. Timer mode 0 counts up and matches the
+threshold; mode 1 counts down from the threshold and stops at zero. See the
+add-on reference for full bit-level behavior and examples.
 
-#### Build and test the add-on
+## PWM add-on
 
-From the project folder, run one command to assemble the CPU smoke-test
-program, compile and execute both add-on testbenches, save their GTKWave
-waveforms under `sim\waves\`, and open GTKWave with the integration waveform:
+The optional wrapper exposes two complementary PWM pairs:
+`pwm_a_high`/`pwm_a_low` and `pwm_b_high`/`pwm_b_low`. Ports `0x60`–`0x6A`
+configure each channel independently:
+
+| Port | Function |
+|---:|---|
+| `0x60` | Enable A in bit 0 and B in bit 1 |
+| `0x61`–`0x62` | Channel A period, low byte then high byte |
+| `0x63`–`0x64` | Channel A high-side duty count, low byte then high byte |
+| `0x65` | Channel A dead-time in clocks |
+| `0x66`–`0x67` | Channel B period, low byte then high byte |
+| `0x68`–`0x69` | Channel B high-side duty count, low byte then high byte |
+| `0x6A` | Channel B dead-time in clocks |
+
+For period `P > 0`, the counter visits `0..P-1`, so
+`f_pwm = f_clk / P`. For `0 < D < P` with dead-time disabled, the requested
+high-side duty fraction is `D/P`. With nonzero dead-time `T`, both switching
+edges insert `T` blank clocks; once settled and when `T` is shorter than both
+intervals, the high and low active widths are `D-T` and `P-D-T`. For example,
+at an illustrative 1 MHz clock, channel A's demonstration values
+`P=16, D=6, T=1` produce a 62.5 kHz period, 5 high-side clocks, 9 low-side
+clocks, and two blank clocks per period. The configured duty is the comparator
+count, not the realized high-side fraction when dead-time is enabled.
+
+Write both bytes and dead-time while disabled, then enable with bit 0 (A) or
+bit 1 (B) at `0x60`. Byte writes are individually visible, not atomically
+shadowed. A live period decrease below the current phase count wraps to phase
+zero on the next PWM clock; live duty changes affect the next comparator
+sample. Zero period or zero duty holds both outputs low. Duty at least the
+period requests continuous high-side output after startup dead-time.
+
+These are logic-level signals only. The PWM RTL does not replace inverter
+gate drivers, independent hardware interlocks/protection, or board-level
+validation. See [doc/interrupt_addon.md](./doc/interrupt_addon.md) for the full
+register map and behavior, and
+[PWM_TECHNICAL_DEFENCE_GUIDE.md](./PWM_TECHNICAL_DEFENCE_GUIDE.md) for module
+details and viva preparation.
+
+## Repository layout
+
+| Path | Contents |
+|---|---|
+| `rtl/` | CPU datapath/control, memories, I/O, and add-on modules |
+| `tb/` | Unit, integration, and conformance testbenches |
+| `sim/tests/` | 40 baseline `.hex` images and golden traces |
+| `tests/conformance/` | Two additional deterministic assembly samples |
+| `sim/` | Example programs and simulation artifacts |
+| `sim/waves/` | Existing VCD evidence and GTKWave save files |
+| `scripts/` | Test runners, waveform helper, and utilities |
+| `tools/` | Bundled Icarus Verilog and GTKWave binaries |
+| `doc/` | Current add-on reference |
+
+`dsd8asm.py` assembles programs. `dsd8sim.py` is the golden reference
+simulator used for the additional samples. `final.md` is the detailed
+architecture and toolchain guide.
+
+## Requirements and setup
+
+- Windows (the bundled Icarus executables are Windows builds), Python 3, and
+  GNU Make for the documented `make` commands.
+- Icarus Verilog and GTKWave are bundled under `tools/iverilog/app/`; they do
+  not need to be installed separately.
+- From the repository root, confirm Python and Make are available:
 
 ```powershell
-python run_interrupt_tests.py
+python --version
+make --version
 ```
 
-The first test covers timers, flags, masking, and priority. The integration
-test runs an assembled program that polls Timer A, updates the LEDs, clears the
-IRQ flag, and halts. The runner uses bundled Icarus Verilog and GTKWave tools
-if available, or `iverilog`, `vvp`, and `gtkwave` on `PATH`.
+The master runner temporarily maps the repository to an unused drive letter
+when the Windows path contains spaces, then removes that mapping on exit. This
+works around the bundled Icarus launcher’s path parsing without moving the
+project or leaving a permanent alias.
 
----
+## Build, simulation, and tests
 
-## 🛠 Command Line Tools
+Run the complete regression and RTL syntax check:
 
-### 1. Assembler (`dsd8asm.py`)
-Assembles assembly files into 16-bit hex machine code:
-```bash
-python dsd8asm.py sim/multiply.asm -o sim/multiply.hex -v
+```powershell
+make all
 ```
 
-### 2. Golden Reference Simulator (`dsd8sim.py`)
-Simulates machine code and generates the official Section 8.2 execution trace:
-```bash
-python dsd8sim.py sim/multiply.hex -t sim/multiply_gold.trace
+The master runner executes each discovered unit/integration testbench, all 40
+baseline golden-trace comparisons, both additional assembly sample pipelines,
+and `make lint`. The samples have identical machine images and golden traces
+to baseline cases T36 and T37, so they are reported as two additional
+toolchain/pipeline checks but are not double-counted as unique test cases.
+The regression therefore has 54 unique cases (14 unit/integration and 40
+baseline). It prints individual PASS/FAIL/BLOCKED results and exits nonzero if
+any case or pipeline check fails or is blocked. Use the focused targets when
+needed:
+
+```powershell
+make test
+make conformance
+make lint
 ```
 
-### 3. Run Individual Testbench via Icarus Verilog
-```bash
-tools/iverilog/app/bin/iverilog.exe -g2012 -o sim/tb_alu.vvp tb/tb_alu.v rtl/alu.v
-tools/iverilog/app/bin/vvp.exe sim/tb_alu.vvp
+To assemble and simulate a program manually:
+
+```powershell
+python dsd8asm.py sim\multiply.asm -o sim\multiply.hex -v
+python dsd8sim.py sim\multiply.hex -t sim\multiply_gold.trace
 ```
 
----
+The `tb_dsd8` testbench accepts `+IMAGE=<hex-file>` and `+TRACE=<trace-file>`.
+`make wave TB=tb_alu` or `make wave TB=tb_dsd8 TEST=T36` creates a VCD and
+opens GTKWave when available. Run
+`python scripts/run_wave.py tb_pwm_demo --no-view` to generate a compact
+two-channel PWM demonstration waveform. Use
+`python scripts/run_wave.py tb_dsd8_interrupt_top --no-view` for the CPU-to-I/O
+configuration path. The regression does not regenerate waveforms; see
+[TESTING_REPORT.md](./TESTING_REPORT.md) for verification results and manual
+inspection instructions. Curated save files separate basic timing, complementary
+dead-time, dual-channel behavior, and CPU register programming.
 
-## 📊 Verification & Conformance Score
+## Example programs
 
-- **Frozen-baseline self-checking unit testbenches:** 9 / 9 PASSED (100%)
-- **Constrained-Random ALU Test (R24/R25):** 12,200 vectors, 0 errors, 100% coverage on all corner cases (`0x00`, `0x01`, `0x7F`, `0x80`, `0xFF`)
-- **Conformance Suite (T01 – T40):** 40 / 40 PASSED (100.0% match with Golden Reference Model)
-- **Interrupt add-on:** controller unit test and CPU-level polling integration test both pass
+- `sim/multiply.asm`: repeated addition; **R3 = 91 (`0x5B`)**.
+- `sim/popcount.asm`: counts set bits in `0xB7`; **R2 = 6**.
+- `sim/bubblesort.asm`: initializes and sorts eight bytes; final data memory is
+  **1, 2, 3, 4, 5, 7, 8, 9**.
+- `sim/interrupt_smoke.asm`: configures both PWM channels, reads configuration
+  back into data memory, configures Timer A, polls its status, updates the LEDs
+  to **`0xA5`**, clears the flag, disables PWM, and halts.
+
+The two `tests/conformance/sample*.asm` programs are included in
+`make conformance`; the sample suite compares the RTL trace with the software
+reference simulator. The multiply, popcount, and bubble-sort examples were
+also assembled and simulated against the RTL during final verification.
+
+## Verification status
+
+The most recent full regression result and environment are recorded in
+[TESTING_REPORT.md](./TESTING_REPORT.md). Simulation and syntax checks do not
+establish formal specification coverage, FPGA synthesis, timing closure, or
+physical-hardware operation.
+
+## Known limitations and future work
+
+- Timer/event handling is polling-based. Hardware interrupt requests and
+  automatic vector dispatch are not implemented.
+- `0x5A` stores/readbacks the vector-base nibble; the CPU does not use it.
+- The baseline system top and instruction memory do not have standalone
+  unit benches; they are exercised through integration/conformance tests.
+- GTKWave GUI inspection, synthesis, FPGA implementation, and board-level
+  verification remain separate activities.
+- Potential follow-up work includes broader timer boundary/mode coverage,
+  direct top-level tests, an optional hardware interrupt architecture, and
+  FPGA validation.

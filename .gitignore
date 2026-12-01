@@ -7,3 +7,22 @@ sim/*.trace
 sim/waves/
 tools/iverilog/
 test_compile.vvp
+
+# Generated build and test outputs
+build/
+
+# Temporary bundled utility
+tools/innoextract.exe
+
+# Local working notes
+conversation_log.md
+guide_ppt_text.txt
+interrupt_ppt_text.txt
+kickoff_text.txt
+spec_text.txt
+
+# Keep curated presentation views while ignoring large/generated wave data.
+!sim/waves/
+sim/waves/*
+!sim/waves/DSD8_Demo_*.gtkw
+!sim/waves/PWM_*.gtkw

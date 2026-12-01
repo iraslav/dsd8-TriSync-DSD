@@ -1,6 +1,16 @@
 # Timer/Counter Interrupt Add-On for DSD-8 Processor
 ## Complete Technical Specification
 
+> **Implementation status:** This is the original design proposal, not an
+> as-built RTL specification. Some sections below describe proposed automatic
+> handler/vector behavior that is not implemented. The current RTL uses
+> software polling only: the CPU has no interrupt input or automatic handler
+> entry, and `0x5A` is read/write storage for source enables and the vector-base
+> nibble. The implemented wrapper is `rtl/dsd8_interrupt_top.v`, not
+> `dsd8_top.v`. For authoritative register behavior, see
+> [doc/interrupt_addon.md](doc/interrupt_addon.md) and
+> [rtl/interrupt_controller.v](rtl/interrupt_controller.v).
+
 ---
 
 ## 1. Overview

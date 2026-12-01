@@ -105,6 +105,10 @@ def main():
                 print(f"    {line}")
     print("-" * 50)
     print(f"Passed: {counts['PASS']}  Failed: {counts['FAIL']}  Blocked: {counts['BLOCKED']}")
+    print(
+        f"SUMMARY: PASS={counts['PASS']} FAIL={counts['FAIL']} "
+        f"BLOCKED={counts['BLOCKED']} TOTAL={len(results)}"
+    )
     print()
 
     sys.exit(0 if counts["FAIL"] == 0 and counts["BLOCKED"] == 0 else 1)

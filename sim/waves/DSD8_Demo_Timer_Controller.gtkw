@@ -1,0 +1,26 @@
+[dumpfile] "sim/waves/GTKwave_interrupt_controller.vcd"
+[savefile] "sim/waves/DSD8_Demo_Timer_Controller.gtkw"
+[timestart] 0
+[size] 1600 900
+[pos] -1 -1
+[sst_width] 260
+[signals_length] 300
+[sst_height] 520
+[sst_spacing] 80
+[cycle_master] 1
+[treeopen] tb_interrupt_controller.
+[signals] tb_interrupt_controller.clk c 1
+tb_interrupt_controller.rst_n c 1
+tb_interrupt_controller.io_port c 1
+tb_interrupt_controller.io_wdata c 1
+tb_interrupt_controller.io_wr c 1
+tb_interrupt_controller.io_rd c 1
+tb_interrupt_controller.io_rdata c 1
+tb_interrupt_controller.dut.timer_a_count c 1
+tb_interrupt_controller.dut.timer_a_threshold c 1
+tb_interrupt_controller.dut.timer_a_enable c 1
+tb_interrupt_controller.dut.timer_a_irq c 1
+tb_interrupt_controller.dut.timer_b_count c 1
+tb_interrupt_controller.dut.irq_enable c 1
+tb_interrupt_controller.dut.irq_any_pending c 1
+tb_interrupt_controller.dut.irq_source c 1

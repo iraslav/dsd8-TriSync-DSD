@@ -1,5 +1,32 @@
 # Timer/Counter Interrupt System - Quick Reference
 
+> **Current implementation note:** This file preserves an earlier planning
+> reference; several later sections are historical and may describe proposed
+> behavior. In the RTL, the add-on is software-polled, uses
+> `dsd8_interrupt_top`, and never causes automatic CPU handler entry. Port
+> `0x5A` is read/write; the vector-base nibble is stored/read back only. The
+> current authoritative register reference is
+> [doc/interrupt_addon.md](doc/interrupt_addon.md).
+
+## Implemented register map
+
+| Port | Access | Implemented behavior |
+|---|---|---|
+| `0x50`–`0x51` | R/W | Timer A counter, low/high byte |
+| `0x52`–`0x53` | W | Timer A threshold, low/high byte |
+| `0x54`–`0x55` | R/W | Timer B counter, low/high byte |
+| `0x56`–`0x57` | W | Timer B threshold, low/high byte |
+| `0x58` | R | Sticky source flags `[3:0]`; bit 4 is enabled-pending |
+| `0x59` | W | Write 1 to clear corresponding flags |
+| `0x5A` | R/W | Enable bits `[3:0]`; vector-base nibble `[7:4]` stored/read back |
+| `0x5B` | R | Priority-encoded enabled source ID `[3:0]` |
+| `0x5C` | W | Timer enable/mode/load controls |
+| `0x5D`–`0x5E` | W | Enabled software event/manual source triggers |
+| `0x5F` | W | Reserved |
+
+The remainder of this file is preserved historical planning material and
+should not be treated as a description of implemented features.
+
 ## Port Map Summary
 
 ```
@@ -8,7 +35,7 @@ Ports 0x50–0x5F: Interrupt Controller
 ├─ 0x54–0x57: Timer B (counter, threshold)
 ├─ 0x58: IRQ_STATUS (R) — read interrupt flags
 ├─ 0x59: IRQ_CLEAR (W) — clear interrupt flags
-├─ 0x5A: IRQ_PRIORITY (W) — enable sources + vector base
+├─ 0x5A: IRQ_PRIORITY (R/W) — enable sources + stored vector-base nibble
 ├─ 0x5B: IRQ_SOURCE (R) — which interrupt has priority
 ├─ 0x5C: TIMER_CTRL (W) — enable/mode/reset timers
 ├─ 0x5D: EVENT_TRIGGER (W) — software event

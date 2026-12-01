@@ -1,142 +1,198 @@
-# DSD-8 Processor Testing and Verification Report
+# DSD-8 Processor and PWM Verification Report
 
-**Project:** DSD-8 Processor — TrySync
-**Verification date:** 2026-11-03
-**Verification update:** Testing infrastructure fixes were verified on 2026-11-03. Processor RTL, expected results, and golden traces were not modified.
+**Verification date:** 2026-11-19
+**Project root:** `E:\University\BE-CSE Vll\DSD\Project DSD`
+**Scope:** Baseline regression, Timer/Counter add-on, PWM unit and CPU
+integration, sample assembly pipelines, RTL syntax check, and generated VCD
+signal validation.
 
-## A. Project Overview
+## 1. Result summary
 
-This verification exercised the DSD-8 baseline processor, its ALU and datapath/control modules, standard I/O, the 40-program conformance suite, sample assembly programs, and the optional timer/event controller and `dsd8_interrupt_top` wrapper. It also checked RTL syntax, generated VCD/GTKWave save files, and compared the add-on register behavior and documentation with the RTL.
+| Category | PASS | FAIL | BLOCKED | Result |
+|---|---:|---:|---:|---|
+| Unit/integration benches | 14 | 0 | 0 | PASS |
+| Baseline conformance cases T01–T40 | 40 | 0 | 0 | PASS |
+| Unique test cases | 54 | 0 | 0 | PASS |
+| Additional sample pipelines | 2 | 0 | 0 | PASS |
+| RTL syntax lint | — | — | — | PASS |
 
-The add-on is polling-based: it exposes sticky event flags to software and does **not** assert a CPU interrupt input or automatically vector execution to a handler.
+Both sample pipelines are additional checks that match baseline T36/T37 by
+machine image and golden trace. They are reported separately and are not
+double-counted as unique cases. Overall master-runner result: **PASS**.
 
-## B. Environment
+## 2. Environment and HDL mode
 
-| Tool / environment | Version / status |
+| Item | Observed value |
 |---|---|
-| Operating system | Windows 11 Pro, 64-bit, build 10.0.26200 |
+| Operating system | Windows |
 | Python | 3.14.7 |
-| Icarus Verilog (`iverilog`) | Bundled; 12.0 (devel), `s20150603-1539-g2693dd32b` |
-| Icarus runtime (`vvp`) | Bundled; same 12.0 (devel) build |
 | GNU Make | 4.4.1 |
-| GTKWave | Bundled executable present; project documentation identifies it as 3.3. GTKWave was not launched or visually inspected. |
-| Simulation flow | Icarus Verilog compile → `vvp`; baseline traces compared with `dsd8sim.py` |
+| Icarus Verilog | 12.0 development build, `s20150603-1539-g2693dd32b` |
+| Simulator | Icarus `iverilog` compile and `vvp` runtime |
+| Waveform viewer | Bundled GTKWave; VCDs and save files generated, GUI visual inspection incomplete |
 
-The bundled Icarus executables were not on `PATH`. Direct execution of the project’s hard-coded absolute executable paths failed because this workspace path contains spaces. The passing suite runs used a temporary `R:` drive alias to avoid that tool/path interaction; no project source paths were changed.
+The unit/integration runner and RTL syntax check use Icarus `-g2012`, selecting
+its IEEE 1800-2012 language generation. The conformance runner uses `-g2005`,
+selecting IEEE 1364-2005 mode. A successful Icarus compile is not a formal
+language compliance certificate. The project lint target is an RTL syntax
+check, not a separate style, synthesis, timing, or safety analysis.
 
-## C. Test Results
+The repository path contains spaces. `python scripts/run_all.py` handles the
+bundled Windows Icarus launcher through the repository's temporary drive
+mapping helper. No dependencies were installed.
 
-**This verification run:** **54 passed, 0 failed, 0 blocked** (12 module/testbench tests, 40 baseline conformance cases, and 2 additional conformance programs). RTL lint also passed.
+## 3. Unit and integration testbenches
 
-| Test Name | Execution Status | Result | Details |
-|---|---|---|---|
-| `tb_alu.v` — directed ALU test | Executed | PASS | All directed ALU checks passed. |
-| `tb_alu_random.v` — ALU random test | Executed | PASS | 12,200 vectors; zero mismatches and all documented corner operands covered. |
-| `tb_alu_example.v` — worked ALU example | Executed | PASS | Compiled with `-g2012`; direct function-result indexing was replaced with a local 8-bit value and bit-select. Original vectors and expected results are unchanged. |
-| `tb_control_unit.v` | Executed | PASS | Control and branch checks passed. |
-| `tb_data_memory.v` | Executed | PASS | Data memory checks passed. |
-| `tb_dsd8_interrupt_top.v` | Executed | PASS | Polling add-on integration test passed. |
-| `tb_flags_reg.v` | Executed | PASS | Flag register checks passed. |
-| `tb_instr_decoder.v` | Executed | PASS | Instruction decode checks passed. |
-| `tb_interrupt_controller.v` | Executed | PASS | Timer, flags, masking, and priority checks passed. |
-| `tb_io_bus.v` | Executed | PASS | Standard I/O checks passed. |
-| `tb_prog_counter.v` | Executed | PASS | Program counter checks passed. |
-| `tb_register_file.v` | Executed | PASS | Register file checks passed. |
-| Unit runner (`scripts/run_unit_tests.py`) | Executed | PASS — 12/12 | Correctly recognized the different bench verdict formats; zero compilation/runtime failures or blocked benches. |
-| Baseline conformance T01–T40 | Executed | PASS — 40/40 | DUT traces matched the baseline suite’s golden traces. |
-| `sample01_multiply.asm` | Executed | PASS | DUT trace matched the generated golden reference trace; 51 retired instructions. |
-| `sample02_popcount.asm` | Executed | PASS | DUT trace matched the generated golden reference trace; 44 retired instructions. |
-| Conformance runner (`scripts/run_conformance.py`) | Executed | PASS — 2/2 | Uses the testbench’s `+IMAGE` and `+TRACE` runtime plusargs and compares traces. |
-| `make lint` | Executed | PASS | Icarus syntax check of all RTL modules; zero errors. |
+| Testbench | Result | Verified scope |
+|---|---|---|
+| `tb_alu.v` | PASS | Directed ALU operations and flags |
+| `tb_alu_example.v` | PASS | ALU example results |
+| `tb_alu_random.v` | PASS | 12,200 random/directed vectors with no mismatch |
+| `tb_control_unit.v` | PASS | FSM states, decode, and branch control |
+| `tb_data_memory.v` | PASS | Data-memory reset and access |
+| `tb_dsd8_interrupt_top.v` | PASS | CPU configures PWM A/B, reads back registers, polls Timer A, updates LEDs, disables PWM, halts |
+| `tb_flags_reg.v` | PASS | Flag update and hold behavior |
+| `tb_instr_decoder.v` | PASS | Instruction field decoding |
+| `tb_interrupt_controller.v` | PASS | Timer modes, flags, masking, priority, and software triggers |
+| `tb_io_bus.v` | PASS | Baseline I/O decode and ready handshake |
+| `tb_prog_counter.v` | PASS | Reset, increment, load, and wrap |
+| `tb_pwm_controller.v` | PASS | PWM register map, exact timing, dead-time, boundaries, and live changes |
+| `tb_pwm_demo.v` | PASS | Exact basic PWM and complementary dead-time demonstration |
+| `tb_register_file.v` | PASS | Register reads and writes |
 
-Test-case totals count each bench/program once: 12 unit/integration benches + 40 baseline cases + 2 additional sample programs = **54 PASS, 0 FAIL, 0 BLOCKED**. `make lint` is a separate successful check.
+**Subtotal: 14 PASS, 0 FAIL, 0 BLOCKED.**
 
-## D. Errors and Warnings
+### PWM-specific checks
 
-- **Initial syntax issue fixed:** Icarus does not accept a bit-select applied directly to a function-call result in this context. `expected_overflow` now stores the function result in a local `reg [7:0]` before selecting bit 7.
-- **Path with spaces:** The bundled Windows Icarus launcher does not accept this workspace’s original spaced absolute path. Tests were run from a temporary `R:` `subst` alias; both Python runners preserve that alias when locating the repository root.
-- **Test runner fixes:** The unit runner recognizes `PASS: <testbench>`, `STATUS: PASS`, and `TESTBENCH: PASS`; it reports compilation/no-verdict cases as BLOCKED, runtime/assertion errors as FAIL, and returns nonzero for either. The conformance runner now supplies `+IMAGE` and `+TRACE` at simulation time and compares DUT and golden traces.
-- **Warnings/errors in requested verification:** None after the fixes. No dependencies were installed. Waveform GUI inspection and synthesis were not part of this infrastructure-fix verification.
+- Independent A and B register settings, phase counters, and outputs.
+- Exact A and B period/duty sequences with zero dead-time.
+- Exact A-channel waveform and B-channel `P12,D5,T2` phase placement:
+  three high clocks, five low clocks, and four blank clocks per period.
+- Complementary non-overlap and exact blank-cycle counts on both switching
+  directions.
+- Low-byte/high-byte readback for period and duty registers.
+- Zero period, zero duty, duty equal to period, and duty greater than period.
+- Small periods `P=1` and `P=2`, including exact `P=2,D=1` alternation.
+- Maximum period `P=0xFFFF`: one `D=1` high-side sample per 65,535-clock
+  period, checked across a complete counter wrap.
+- Maximum duty `D=0xFFFF` and maximum dead-time `T=0xFF`.
+- Long dead-time `T=3` against a two-clock high interval: no high pulse passes,
+  low-side operation continues, and complementary outputs do not overlap.
+- Live period update from 10 to 4 while the phase count is 6: phase returns to
+  zero on the next channel clock instead of waiting for 16-bit overflow.
+- Live duty update while enabled: exact clock on which the comparator change
+  takes effect.
+- Disable/re-enable, reset while PWM is active, and safe low outputs after
+  reset/disable.
 
-## E. Integration Verification
+## 4. CPU-to-PWM integration
 
-The [dsd8_interrupt_top RTL](./rtl/dsd8_interrupt_top.v) connects the CPU and instruction memory to the existing standard I/O bus and the interrupt controller. It selects the controller for ports `0x50`–`0x5F`, routes reads through the controller-data mux, and combines the bus-ready signals. The [interrupt controller RTL](./rtl/interrupt_controller.v) exposes the documented counter, threshold, status, clear, enable/vector-base, priority-source, timer-control, event, and manual-trigger registers.
+The program `sim/interrupt_smoke.asm` uses existing `LDI`, `OUT`, `IN`, and
+`ST` instructions. It writes:
 
-The standalone controller test passed for Timer A count-up, Timer B countdown, flag clearing, enable masking, priority selection, and event/manual flags. The CPU-level wrapper test passed through the documented I/O interface: the program configured Timer A, polled status at `0x58`, wrote LEDs at `0x02`, cleared the flag through `0x59`, and halted.
+| Channel | Period | Duty count | Dead-time |
+|---|---:|---:|---:|
+| A | 16 clocks | 6 clocks | 1 clock |
+| B | 24 clocks | 9 clocks | 2 clocks |
 
-**Interrupt behavior is polling, not automatic hardware interrupt entry.** No interrupt pin is connected to the CPU. `0x5A` stores and reads back the vector-base nibble, but the CPU does not use it to calculate a handler address or vector automatically. The integration test demonstrates software polling and clearing, not hardware preemption or a full multi-source dispatcher.
+It enables both channels via `0x60`, reads ports `0x61`–`0x6A` and `0x60`
+back with `IN`, stores the bytes in data memory `0xF0`–`0xFA`, runs the
+Timer A polling example, writes the LED value `0xA5`, clears the timer flag,
+disables both PWM channels, and halts.
 
-The standard I/O, data memory, register file, control unit, ALU, and processor execution paths are exercised by the unit and conformance tests. `instr_memory` is exercised by the wrapper integration test, but it has no standalone unit testbench. The baseline `dsd8_top` board wrapper also lacks a direct top-level testbench.
+`tb_dsd8_interrupt_top.v` confirms the readback bytes, both channels' high and
+low activity, no simultaneous high complementary outputs, final disabled
+outputs/enables, LED `0xA5`, and cleared Timer A flag. The assembly image was
+reassembled and matched the 512-word `sim/interrupt_smoke.hex` exactly.
 
-## F. Waveform Results
+## 5. Baseline conformance and sample pipelines
 
-Earlier verification generated the waveform pairs listed below. This testing-infrastructure run did not regenerate waveforms or open GTKWave; it ran the unit suite without VCD capture and baseline conformance with waves disabled. Existing [sim/waves/](./sim/waves/) files were left unchanged.
+All **T01–T40** baseline golden-trace comparisons passed. No baseline CPU
+instructions, processor state, trace expectations, or golden image/trace files
+were modified for the PWM work.
 
-New focused waveform names:
+| Additional pipeline | Result | Duplicate of |
+|---|---|---|
+| `sample01_multiply.asm` | PASS | T36 image and trace |
+| `sample02_popcount.asm` | PASS | T37 image and trace |
 
-- `verified_interrupt_controller.vcd` / `.gtkw`
-- `verified_dsd8_interrupt_top.vcd` / `.gtkw`
-- `sample_multiply.vcd` / `.gtkw`
-- `sample_popcount.vcd` / `.gtkw`
-- `sample_bubblesort.vcd` / `.gtkw`
+The pipelines still assemble, run the reference simulator, execute RTL, and
+compare traces. Their duplication is determined from generated images and
+golden traces, independently of DUT pass/fail.
 
-Baseline waveform names are `tb_<unit>.vcd` and `T01.vcd` through `T40.vcd`, each paired with a `.gtkw` save file.
+## 6. Lint and commands
 
-The VCD headers include useful signals:
-
-- **CPU/conformance:** `pc_reg`, `pc_out`, `instr_reg`, `imem_data`, `alu_result`, ALU flags, `retire`, `retire_rf_we`, `retire_rf_addr`, `retire_rf_data`, memory writeback, I/O ports/data, and control state.
-- **Timer/controller:** `timer_a_count`, `timer_b_count`, thresholds, enables, `timer_a_irq`, `timer_b_irq`, event/manual flags, `irq_enable`, `irq_source`, `irq_any_pending`, and I/O status/data.
-- **Wrapper integration:** CPU internals plus `irq_port_selected`, controller I/O signals, LEDs, and `halted`.
-
-The generated add-on `.gtkw` files select top-level testbench signals by default; for a detailed view, add the hierarchical CPU and controller signals from the VCD in GTKWave. Useful presentation captures are the multiply or bubble-sort CPU waveforms and the interrupt integration waveform showing the Timer A count, pending flag, CPU polling I/O, LED write, and flag clear. GTKWave GUI inspection remains outstanding.
-
-## G. Remaining Work
-
-### Critical issues
-
-- None identified by the executed tests. This is not a claim of exhaustive formal or hardware verification.
-
-### Important improvements
-
-- Reconcile older interrupt documents with the RTL: [Timer_Counter_Interrupt_Specification.md](./Timer_Counter_Interrupt_Specification.md) describes the vector base as driving CPU handler-address calculation and labels `0x5A` write-only; [Interrupt_Quick_Reference.md](./Interrupt_Quick_Reference.md) also labels `0x5A` write-only and describes status bit 4 as any active flag. In RTL, `0x5A` is read/write, bit 4 means an **enabled** pending source, and the CPU does not vector. [Interrupt_Implementation_Roadmap.md](./Interrupt_Implementation_Roadmap.md) describes integration into `dsd8_top`, while the implementation uses the separate `dsd8_interrupt_top` wrapper. The newer [final.md](./final.md) and [doc/interrupt_addon.md](./doc/interrupt_addon.md) describe the polling behavior accurately.
-- Add direct coverage for the baseline `dsd8_top` and `instr_memory`, timer 16-bit boundary/wrap behavior, additional mode/configuration combinations, and a multi-source software dispatcher if that is a project requirement.
-- Run synthesis or FPGA implementation checks in the intended hardware toolchain; this verification covered simulation and RTL syntax only.
-
-### Optional improvements
-
-- Open the generated waveforms in GTKWave and visually validate the signal groups intended for the presentation.
-- Update historical planning documents and test instructions so they distinguish implemented behavior from proposed or unimplemented features.
-
-## H. Final Assessment
-
-**The requested testing-infrastructure verification passed:** 12/12 unit/integration benches, 40/40 baseline conformance cases, and 2/2 additional conformance samples passed; `make lint` passed. No processor RTL, architecture, expected result, or golden trace was changed. Remaining work includes the documentation/coverage items above and verification outside this task, such as synthesis or visual GTKWave inspection.
-
-## Commands Executed
-
-The bundled Windows Icarus launcher does not work with this repository’s original absolute path containing spaces. Commands were run from a temporary `R:` alias. From PowerShell:
+The full regression and its integrated lint passed:
 
 ```powershell
-subst R: "E:\University\BE-CSE Vll\DSD\Project DSD"
-Push-Location R:\
-New-Item -ItemType Directory -Force -Path build\unit | Out-Null
-tools\iverilog\app\bin\iverilog.exe -g2012 -s tb_alu_example -o build\unit\tb_alu_example_explicit.vvp tb\tb_alu_example.v rtl\alu.v
-tools\iverilog\app\bin\vvp.exe build\unit\tb_alu_example_explicit.vvp
-python scripts/run_unit_tests.py
-python scripts/run_conformance.py
-python -c "import sys; sys.path.insert(0,'.'); from scripts.run_all import run_conformance_suite; sys.exit(0 if run_conformance_suite(with_waves=False) else 1)"
-make lint
-python -m py_compile scripts\run_unit_tests.py scripts\run_conformance.py
-python -c "import sys; sys.path.insert(0,'scripts'); from run_unit_tests import classify_output; cases=[('PASS: tb_alu passed all unit checks!','tb_alu',0,'PASS'),('STATUS: PASS (vectors verified)','tb_alu_random',0,'PASS'),('FAIL R21: mismatch','tb_io_bus',0,'FAIL'),('TESTBENCH: PASS','tb_alu_example',1,'FAIL'),('simulator emitted no verdict','tb_alu',0,'BLOCKED')]; results=[classify_output(out,name,code)[0] for out,name,code,_ in cases]; print(list(zip(results,[expected for _,_,_,expected in cases]))); raise SystemExit(0 if results==[expected for _,_,_,expected in cases] else 1)"
-Pop-Location
-subst R: /d
+python scripts/run_all.py
 ```
 
-The unit runner executed the directed, random, and example ALU tests along with every other `tb_*.v` unit/integration bench. The additional sample runner assembled both samples and compared their DUT traces with generated golden traces. The baseline suite was run through `run_conformance_suite(with_waves=False)` to avoid modifying waveforms.
+The explicit standalone supported lint command also passed:
 
-## Generated Files
+```powershell
+python scripts/run_all.py --lint-only
+```
 
-- Modified files: `tb/tb_alu_example.v`, `scripts/run_unit_tests.py`, `scripts/run_conformance.py`, and `TESTING_REPORT.md`.
-- The runners created temporary `.vvp`, `.hex`, and trace files under `build/`; these outputs were removed after verification.
-- No waveform files were generated or changed during this run. Existing waveform outputs from earlier project verification were retained.
+Additional verification commands run:
 
-No RTL, processor architecture, expected result, golden trace, or unrelated worktree file was modified.
+```powershell
+python scripts/run_all.py --unit-only
+python dsd8asm.py sim\interrupt_smoke.asm -o sim\interrupt_smoke.hex -v
+python scripts/run_wave.py tb_pwm_demo --no-view
+python scripts/run_wave.py tb_dsd8_interrupt_top --no-view
+python -m py_compile scripts\run_wave.py scripts\run_all.py scripts\run_unit_tests.py scripts\run_conformance.py
+git diff --check
+```
+
+## 7. Timing reference and waveforms
+
+For period `P > 0`, `phase_count` cycles `0..P-1`:
+
+```text
+T_pwm = P / f_clk
+f_pwm = f_clk / P
+requested high fraction (T=0, 0<D<P) = D / P
+steady-state high width with dead-time T = D - T
+steady-state low width with dead-time T = P - D - T
+blank clocks per period = 2T
+```
+
+At an illustrative 1 MHz clock, demo A (`P16,D6,T1`) runs at 62.5 kHz with
+5 high, 9 low, and 2 blank clocks. Demo B (`P24,D9,T2`) runs at about
+41.67 kHz with 7 high, 13 low, and 4 blank clocks. When T equals or exceeds
+either desired interval, that side's active pulse can be suppressed.
+
+Generated waveform data and views:
+
+| View | GTKWave save file | Source VCD |
+|---|---|---|
+| Basic PWM | `sim/waves/PWM_Basic.gtkw` | `sim/waves/tb_pwm_demo.vcd` |
+| Complementary outputs/dead-time | `sim/waves/PWM_Complementary_Deadtime.gtkw` | `sim/waves/tb_pwm_demo.vcd` |
+| Independent channels A and B | `sim/waves/PWM_Two_Channel.gtkw` | `sim/waves/tb_pwm_demo.vcd` |
+| CPU I/O configuration path | `sim/waves/PWM_CPU_Configuration.gtkw` | `sim/waves/tb_dsd8_interrupt_top.vcd` |
+
+The save-file signal paths were checked programmatically against their VCD
+headers. The testbench assertions verify the expected timing and output
+responses. **GTKWave GUI visual inspection was not completed**: during the
+attempt, the viewer became inaccessible/off-screen. Open the listed VCD and
+matching `.gtkw` save file manually to complete visual confirmation.
+
+## 8. Scope, safety, and Git hygiene
+
+- The original `dsd8_cpu.v`, `dsd8_top.v`, `io_bus.v`, and
+  `interrupt_controller.v` were not changed during the PWM completion work.
+  Baseline and Timer/Counter tests remain in the full passing regression.
+- `rtl/dsd8_interrupt_top.v` provides the optional add-on address decode and
+  peripheral integration. PWM register range `0x60`–`0x6A` is separate from
+  Timer/Counter `0x50`–`0x5F`.
+- Period and duty bytes are not atomic; configure while disabled where a
+  transient byte value is unacceptable. Live changes are synchronous and can
+  change pulse timing.
+- Outputs are synchronous logic levels only. No fault input, asynchronous
+  shutdown, gate-driver interlock, overcurrent protection, analog behavior,
+  hardware timing closure, FPGA deployment, or physical inverter test is
+  demonstrated.
+- No baseline golden HEX or trace was changed. No paths are staged in Git.
+  `build/`, `*.vcd`, `*.vvp`, and `tools/iverilog/` are ignored; curated
+  `PWM_*.gtkw` files are small text deliverables.

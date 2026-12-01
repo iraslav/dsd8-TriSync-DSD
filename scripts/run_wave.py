@@ -25,11 +25,13 @@ Notes:
 import os
 import re
 import glob
+import pathlib
 import sys
 import time
 import subprocess
 
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ORIGINAL_ROOT_DIR = os.environ.get("DSD8_ORIGINAL_ROOT", ROOT_DIR)
 IVERILOG = os.path.join(ROOT_DIR, "tools", "iverilog", "app", "bin", "iverilog.exe")
 VVP      = os.path.join(ROOT_DIR, "tools", "iverilog", "app", "bin", "vvp.exe")
 GTKWAVE  = os.path.join(ROOT_DIR, "tools", "iverilog", "app", "gtkwave", "bin", "gtkwave.exe")
@@ -37,6 +39,11 @@ TB_DIR   = os.path.join(ROOT_DIR, "tb")
 RTL_DIR  = os.path.join(ROOT_DIR, "rtl")
 SIM_DIR  = os.path.join(ROOT_DIR, "sim")
 TESTS_DIR = os.path.join(SIM_DIR, "tests")
+
+try:
+    from .windows_path import repository_path
+except ImportError:
+    from windows_path import repository_path
 
 HELPER_VAR = "wave_vcd_file"  # dump-control reg in tb/wave_dump.vh (hide from views)
 
@@ -50,6 +57,8 @@ UNIT_TB_RTL = {
     "tb_data_memory":    ["data_memory.v"],
     "tb_control_unit":   ["control_unit.v"],
     "tb_io_bus":         ["io_bus.v"],
+    "tb_pwm_controller": ["pwm_controller.v"],
+    "tb_pwm_demo":       ["pwm_controller.v"],
     "tb_alu_random":     ["alu.v"],
 }
 
@@ -121,7 +130,7 @@ def resolve_image(opts):
 
 
 def collect_rtl(opts):
-    if opts["tb"] == "tb_dsd8":
+    if opts["tb"] in ("tb_dsd8", "tb_dsd8_interrupt_top"):
         return sorted(glob.glob(os.path.join(RTL_DIR, "*.v")))
     if opts["tb"] in UNIT_TB_RTL:
         return [os.path.join(RTL_DIR, r) for r in UNIT_TB_RTL[opts["tb"]]]
@@ -234,7 +243,7 @@ def write_gtkw(gtkw_path, vcd_path, top_scope, signals):
         fh.write("\n".join(lines) + "\n")
 
 
-def main():
+def run_wave_main():
     opts = parse_args(sys.argv[1:])
     hex_path, suffix = resolve_image(opts)
     if hex_path and not os.path.isfile(hex_path):
@@ -254,14 +263,18 @@ def main():
     gtkw_file = os.path.join(waves_dir, base + ".gtkw")
 
     # Rebuild only when the testbench or RTL is newer than the compiled image
-    src_times = [os.path.getmtime(tb_path)] + [os.path.getmtime(r) for r in collect_rtl(opts)]
+    src_times = [os.path.getmtime(tb_path), os.path.getmtime(__file__)]
+    src_times += [os.path.getmtime(r) for r in collect_rtl(opts)]
     fresh = os.path.isfile(vvp_file) and os.path.getmtime(vvp_file) > max(src_times)
 
     if fresh:
         print(f"{opts['tb']}.vvp is up to date - reusing compiled image")
     else:
         print(f"Compiling {opts['tb']}.v ...")
-        compile_cmd = [IVERILOG, "-g2012", "-o", fwd(rel(vvp_file)), fwd(rel(tb_path))]
+        compile_cmd = [
+            IVERILOG, "-g2012", "-s", opts["tb"], "-o",
+            fwd(rel(vvp_file)), fwd(rel(tb_path)),
+        ]
         compile_cmd += [fwd(rel(r)) for r in collect_rtl(opts)]
         res = subprocess.run(compile_cmd, cwd=ROOT_DIR, text=True,
                              stdout=subprocess.PIPE, stderr=subprocess.PIPE)
@@ -306,15 +319,47 @@ def main():
     # ------------------------------------------------------------------ GTKWave
     if opts["no_view"]:
         print("\n--no-view: waveform saved. Open it later with:")
-        print(f'  "{GTKWAVE}" "{vcd_file}" "{gtkw_file}"')
+        print(
+            f'  "{os.path.join(ORIGINAL_ROOT_DIR, "tools", "iverilog", "app", "gtkwave", "bin", "gtkwave.exe")}" '
+            f'"{os.path.join(ORIGINAL_ROOT_DIR, "sim", "waves", os.path.basename(vcd_file))}" '
+            f'"{os.path.join(ORIGINAL_ROOT_DIR, "sim", "waves", os.path.basename(gtkw_file))}"'
+        )
         return 0
     if not os.path.isfile(GTKWAVE):
         print(f"ERROR: GTKWave not found at {GTKWAVE}")
         print("Open the .vcd manually with any waveform viewer.")
         return 1
     print("\nOpening GTKWave ...")
-    subprocess.Popen([GTKWAVE, rel(vcd_file), rel(gtkw_file)], cwd=ROOT_DIR)
+    viewer = os.path.join(
+        ORIGINAL_ROOT_DIR, "tools", "iverilog", "app", "gtkwave", "bin",
+        "gtkwave.exe",
+    )
+    waveform = os.path.join(
+        ORIGINAL_ROOT_DIR, "sim", "waves", os.path.basename(vcd_file)
+    )
+    savefile = os.path.join(
+        ORIGINAL_ROOT_DIR, "sim", "waves", os.path.basename(gtkw_file)
+    )
+    subprocess.Popen([viewer, waveform, savefile], cwd=ORIGINAL_ROOT_DIR)
     return 0
+
+
+def main():
+    try:
+        with repository_path(pathlib.Path(ROOT_DIR)) as root:
+            if root != pathlib.Path(ROOT_DIR):
+                environment = os.environ.copy()
+                environment["DSD8_ORIGINAL_ROOT"] = ROOT_DIR
+                result = subprocess.run(
+                    [sys.executable, str(root / "scripts" / "run_wave.py"),
+                     *sys.argv[1:]],
+                    cwd=root, env=environment,
+                )
+                return result.returncode
+            return run_wave_main()
+    except OSError as exc:
+        print(f"ERROR: {exc}")
+        return 1
 
 
 if __name__ == "__main__":

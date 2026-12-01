@@ -1,0 +1,28 @@
+[dumpfile] "sim/waves/T36.vcd"
+[savefile] "sim/waves/DSD8_Demo_CPU_T36.gtkw"
+[timestart] 0
+[size] 1600 900
+[pos] -1 -1
+[sst_width] 260
+[signals_length] 300
+[sst_height] 520
+[sst_spacing] 80
+[cycle_master] 1
+[treeopen] tb_dsd8.
+[signals] tb_dsd8.clk c 1
+tb_dsd8.rst_n c 1
+tb_dsd8.imem_addr c 1
+tb_dsd8.imem_data c 1
+tb_dsd8.u_cpu.pc_reg c 1
+tb_dsd8.u_cpu.instr_reg c 1
+tb_dsd8.u_cpu.u_ctrl.state c 1
+tb_dsd8.retire c 1
+tb_dsd8.retire_pc c 1
+tb_dsd8.retire_ir c 1
+tb_dsd8.u_cpu.alu_result c 1
+tb_dsd8.retire_rf_we c 1
+tb_dsd8.retire_rf_addr c 1
+tb_dsd8.retire_rf_data c 1
+tb_dsd8.retire_flags c 1
+tb_dsd8.leds c 1
+tb_dsd8.halted c 1
