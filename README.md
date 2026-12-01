@@ -184,3 +184,5 @@ tools/iverilog/app/bin/vvp.exe sim/tb_alu.vvp
 - **Constrained-Random ALU Test (R24/R25):** 12,200 vectors, 0 errors, 100% coverage on all corner cases (`0x00`, `0x01`, `0x7F`, `0x80`, `0xFF`)
 - **Conformance Suite (T01 – T40):** 40 / 40 PASSED (100.0% match with Golden Reference Model)
 - **Interrupt add-on:** controller unit test and CPU-level polling integration test both pass
+
+Faroooq Ahmed
