@@ -45,6 +45,13 @@ module tb_pwm_controller;
 
     always #5 clk = ~clk;
 
+    // Outputs are registered: check every settled edge, across ALL scenarios.
+    always @(negedge clk) if (rst_n) begin
+        if ((^{pwm_a_high,pwm_a_low,pwm_b_high,pwm_b_low}) === 1'bx ||
+            (pwm_a_high && pwm_a_low) || (pwm_b_high && pwm_b_low))
+            $fatal(1,"FAIL: unknown or overlapping PWM outputs");
+    end
+
     task write_port;
         input [7:0] port;
         input [7:0] data;
@@ -467,6 +474,9 @@ module tb_pwm_controller;
 
         @(negedge clk);
         rst_n = 1'b0;
+        #1;
+        if ({pwm_a_high,pwm_a_low} !== 2'b10)
+            $fatal(1,"FAIL: active pair changed before synchronous reset edge");
         @(posedge clk);
         #1;
         if (pwm_a_high || pwm_a_low || pwm_b_high || pwm_b_low) begin

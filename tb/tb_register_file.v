@@ -91,9 +91,7 @@ module tb_register_file;
         @(posedge clk); // Clock edge happens
         #1; // Sample immediately after edge
         if (rd1 !== 8'hAA) begin
-            // Wait, R14 says: "A write and a read of the same register in the same cycle
-            // shall return the old value on the read ports; the new value becomes visible on the following cycle."
-            // Before the clock edge (during the cycle): rd1 returns old value (8'h13).
+            $fatal(1, "FAIL: R3 write not visible after rising edge");
         end
 
         // Let's explicitly test within the cycle before clock edge:
