@@ -636,7 +636,7 @@ hardware interrupt entry or vectoring.
 
 ### 10.4 Inspect waveforms and interact with the processor
 
-The project bundles Icarus Verilog and GTKWave. The PWM demonstration writes
+This workspace has a local Icarus/GTKWave distribution; it is ignored by Git. A fresh clone needs installed tools. The PWM demonstration writes
 compact VCD evidence and a GTKWave save file:
 
 ```powershell

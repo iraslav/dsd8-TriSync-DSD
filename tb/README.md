@@ -20,7 +20,7 @@ result, and returns a nonzero exit code for a failed or blocked bench.
 
 ## Coverage
 
-- ALU: directed checks, 12,200 constrained-random vectors, and the worked
+- ALU: 200 directed corner combinations, 12,000 bounded-random vectors, and the worked
   example in `tb_alu_example.v`.
 - Datapath/control: program counter, register file, flags, decoder, data
   memory, and control unit.
@@ -39,8 +39,9 @@ result, and returns a nonzero exit code for a failed or blocked bench.
 - Complete CPU: `tb_dsd8.v` loads a program with `+IMAGE=<path>`, writes its
   retire trace to `+TRACE=<path>`, and is used by golden-trace comparisons.
 
-The baseline `dsd8_top` and `instr_memory` do not have standalone unit
-benches; they are exercised through integration and conformance simulations.
+`tb_dsd8_top` directly exercises the baseline wrapper/ROM, `tb_instr_memory`
+checks a sparse image at both endpoints without a clock, and `tb_cpu_handshake`
+checks volatile read responses, stable requests and retirement across stalls.
 The timer add-on test verifies software polling, not automatic hardware
 interrupt entry or vectoring.
 The PWM test verifies RTL logic levels only; it does not verify inverter

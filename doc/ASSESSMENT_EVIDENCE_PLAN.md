@@ -1,5 +1,7 @@
 # Faculty Assessment Evidence Plan — TrySync DSD-8
 
+> Archived pre-audit planning document (`49641cc`). For the as-run tests, actual waveforms, measured CPI, confirmed Git attributions and remaining tasks see the [delivery matrix](../docs/IMPLEMENTATION_AUDIT.md#delivery-matrix).
+
 **Purpose:** Turn existing verified RTL into a credible public-facing engineering report. This is a task and evidence tracker, not a claim that missing work has been completed.
 
 ## Rubric checklist

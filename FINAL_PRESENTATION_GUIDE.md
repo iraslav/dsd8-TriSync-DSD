@@ -109,17 +109,14 @@ checked before taking presentation screenshots.
 - **Main points:** Existing VCD evidence for ALU, CPU execution, timer
   behavior, and CPU/add-on integration; curated GTKWave save files select
   useful signals.
-- **Suggested visual:** After manual GTKWave inspection, capture the ALU,
-  T36, timer-controller, and polling-integration views.
+- **Suggested visual:** Use the [captured T36, timer and CPU/PWM views](docs/index.html#waveforms) with the linked VCD-derived diagrams.
 - **Simple explanation:** “Waveforms show how signals change over simulation
   time, including the timer flag and the CPU’s I/O requests.”
-- **Speaker notes:** “The VCD headers and transitions were checked
-  programmatically. We still need to open GTKWave and visually confirm the
-  final signal layout before presenting screenshots.”
+- **Speaker notes:** “Five GTKWave captures and the source VCDs are archived. Read the accepting edge and the writeback edge separately.”
 
 ## Slide 11 — Testing Methodology
 
-- **Main points:** 12 module/integration testbenches; 40 baseline golden-trace
+- **Main points:** 17 module/integration testbenches; 40 baseline golden-trace
   cases; additional assembly/reference/DUT pipeline checks; RTL syntax lint.
 - **Suggested visual:** Flow diagram: assemble/reference → Icarus simulation
   → trace comparison → summary.
@@ -130,7 +127,7 @@ checked before taking presentation screenshots.
 
 ## Slide 12 — Testing Results
 
-- **Main points:** 52 unique regression cases passed; zero failed and zero
+- **Main points:** 57 unique regression cases passed; zero failed and zero
   blocked; two additional sample pipelines passed but duplicate T36/T37;
   `make lint` passed.
 - **Suggested visual:** Actual `make all` summary output, with the duplicate
@@ -138,7 +135,7 @@ checked before taking presentation screenshots.
 - **Simple explanation:** “All included tests passed. The two samples are
   useful pipeline checks, but they are not counted twice because they match
   baseline cases.”
-- **Speaker notes:** “The unique count is 12 plus 40, which is 52. Both sample
+- **Speaker notes:** “The unique count is 17 plus 40, which is 57. Both sample
   programs also passed assembly, reference simulation, and RTL trace
   comparison, and their images and traces match T36 and T37.”
 
@@ -146,12 +143,11 @@ checked before taking presentation screenshots.
 
 - **Main points:** No hardware interrupt entry or vectoring; `0x5A` vector
   base is unused by the CPU; no synthesis, FPGA, physical-board, or formal
-  verification; GUI waveform review remains.
+  verification; external partner testing remains.
 - **Suggested visual:** “Implemented” versus “Future work” two-column list.
 - **Simple explanation:** “Simulation evidence is strong for the included
   cases, but it does not prove FPGA or physical-hardware operation.”
-- **Speaker notes:** “Future work could add more timer boundary tests, direct
-  top-level tests, waveform screenshots, synthesis, and board validation.”
+- **Speaker notes:** “Next steps include an independent peer bench, a named board, constraints and board validation.”
 
 ## Slide 14 — Conclusion
 
@@ -162,19 +158,17 @@ checked before taking presentation screenshots.
 - **Simple explanation:** “The project demonstrates a complete simulated
   processor system and its verified capabilities.”
 - **Speaker notes:** “We have a passing regression and an honest description
-  of what is and is not implemented. Our next step is to finish manual
-  waveform review and prepare the demonstration.”
+  of what is and is not implemented. Our next step is to record the demonstration.”
 
 ## Recommended waveform launch commands
 
-Run these from the project root in PowerShell. GTKWave GUI inspection and
-screenshots are still to be completed.
+Run these from the project root in PowerShell for a live view. The [published captures](docs/index.html#waveforms) are also available offline.
 
 ```powershell
-& ".\tools\iverilog\app\gtkwave\bin\gtkwave.exe" ".\sim\waves\tb_alu.vcd" ".\sim\waves\DSD8_Demo_ALU.gtkw"
-& ".\tools\iverilog\app\gtkwave\bin\gtkwave.exe" ".\sim\waves\T36.vcd" ".\sim\waves\DSD8_Demo_CPU_T36.gtkw"
-& ".\tools\iverilog\app\gtkwave\bin\gtkwave.exe" ".\sim\waves\GTKwave_interrupt_controller.vcd" ".\sim\waves\DSD8_Demo_Timer_Controller.gtkw"
-& ".\tools\iverilog\app\gtkwave\bin\gtkwave.exe" ".\sim\waves\GTKwave.vcd" ".\sim\waves\DSD8_Demo_Polling_Integration.gtkw"
+python scripts/run_wave.py tb_alu
+python scripts/run_wave.py tb_dsd8 --test T36
+python scripts/run_wave.py tb_interrupt_controller
+python scripts/run_wave.py tb_dsd8_interrupt_top
 ```
 
 See [TESTING_REPORT.md](./TESTING_REPORT.md) for the full execution record and

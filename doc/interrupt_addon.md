@@ -55,21 +55,20 @@ no new instruction or CPU interrupt signal is added.
 | `0x59` | W | Write 1 to clear corresponding IRQ flag in bits 0–3 |
 | `0x5A` | R/W | IRQ enables in bits 0–3; vector base in bits 7–4 |
 | `0x5B` | R | Highest-priority enabled pending source (0–3) |
-| `0x5C` | W | Timer A enable/mode/reset in bits 0/1/2; Timer B in 3/4/5 |
+| `0x5C` | W | Timer A enable/mode/load in bits 0/1/2; Timer B in 3/4/5 |
 | `0x5D` | W | Write bit 0 to trigger the enabled event source |
 | `0x5E` | W | Write bit 0 to trigger the enabled manual source |
 | `0x5F` | W | Reserved |
 
 Timer mode 0 counts up and sets its sticky flag when the next count equals the
-threshold. Mode 1 loads the threshold on reset and counts down to zero; on
+threshold. A `0x5C` load strobe copies the threshold into its counter; system reset instead clears both. Mode 1 counts down to zero; on
 terminal count it sets the flag and disables that timer. The counter can be
 read or written while stopped or running. Timer/event flags are latched only when their corresponding IRQ-enable bit is
 set. If a latched source is later masked, its flag remains visible in bits 0–3
 but is excluded from bit 4 and priority selection until re-enabled or cleared.
 The vector-base nibble is stored and read back for software use; the CPU does
 not automatically vector to a handler.
-The controller does not drive a CPU interrupt pin: software polls `0x58`,
-dispatches based on `0x5B`, and clears serviced flags through `0x59`.
+The controller does not drive a CPU interrupt pin. Software may use `0x5B` for dispatch; the single-source smoke program polls `0x58` and clears A through `0x59` without reading the source ID.
 
 ## PWM registers and outputs
 

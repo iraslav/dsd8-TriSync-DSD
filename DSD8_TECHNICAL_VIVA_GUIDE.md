@@ -383,7 +383,7 @@ interfaces. No DOI, safety certification, or custom standard is claimed.
 
 ## 8. Verification evidence and what it proves
 
-The last reported full run on 2026-11-19:
+Historical PWM milestone run (2026-11-19). For the current results, added benches, handshake correction and actual GUI captures use the [engineering report](docs/index.html) and [current verification ledger](docs/results.html):
 
 | Category | Result |
 |---|---:|

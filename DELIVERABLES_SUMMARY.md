@@ -2,7 +2,7 @@
 
 **Verification date:** 2026-11-19
 
-This index describes the current implementation and its verified deliverables.
+**Historical PWM milestone index.** Counts and GUI status below are for the previous run. The [current portfolio](docs/index.html), [published waves](docs/assets/waveforms/manifest.json) and [final delivery matrix](docs/IMPLEMENTATION_AUDIT.md#delivery-matrix) supersede this snapshot.
 The original DSD-8 processor remains the baseline. Timer/Counter events and
 PWM are separate optional peripherals connected through
 `rtl/dsd8_interrupt_top.v`.

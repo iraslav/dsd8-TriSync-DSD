@@ -1,5 +1,7 @@
 # TrySync DSD-8 Processor — Final Project Completion Report
 
+> **Historical pre-PWM snapshot.** The counts, GUI status and missing benches below describe that earlier milestone only. For the submitted design, measurements and remaining work use the [current final report](docs/index.html), [verification report](TESTING_REPORT.md) and [delivery matrix](docs/IMPLEMENTATION_AUDIT.md#delivery-matrix).
+
 ## Executive summary
 
 The project is ready for a **simulation-based final demonstration**, subject
