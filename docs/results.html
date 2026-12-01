@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Verification & performance | TrySync DSD-8</title><link rel="stylesheet" href="assets/report.css"></head>
+<body><a class="skip" href="#main">Skip to content</a><nav aria-label="Report"><a class="brand" href="index.html">TrySync <b>/</b> DSD-8</a><div><a href="modules.html">RTL atlas</a><a href="execution.html">Execution</a><a href="index.html#addons">Peripherals</a><a href="results.html">Lab results</a><a href="index.html#team">Team</a></div></nav><main id="main" class="wrap"><header class="pagehead"><p class="eyebrow">03 / Laboratory record</p><h1>Verification & performance</h1><p class="lead">Case-by-case results and clock-edge measurements from Icarus RTL simulation.</p></header><div class="strip"><div><strong>17</strong>bench passes</div><div><strong>40</strong>trace matches</div><div><strong>2</strong>duplicate pipelines</div><div><strong>PASS</strong>Icarus syntax</div></div>
+<p>2026-12-01 · Windows / Python 3.14.7 / Icarus Verilog version 12.0 (devel) (s20150603-1539-g2693dd32b). <a href="evidence/results.json">Case ledger</a> · <a href="evidence/regression.log">Console log</a> · <a href="evidence/baseline-traces.zip">40 actual DUT traces</a>.</p>
+<h2 id="performance">What costs a clock?</h2><p>The CPU is measured on rising edges from the first FETCH with reset released through the WB edge retiring HLT, inclusive. <b>CPI = execution edges / retired instructions.</b> Three reset edges and post-HLT observation are excluded. Total to HLT includes reset; no five-edge harness drain is charged. Stalls count active read/write requests with ready low at the edge, not all edges in IO_WAIT (the last one can accept). Polling that retires instructions is work, not a bus stall.</p><div class="scroll" tabindex="0"><table><thead><tr><th>Program / source VCD</th><th>Total to HLT</th><th>Execution</th><th>Retired</th><th>Stalls</th><th>CPI</th><th>ROM words /512 (executed)</th><th>RAM bytes /256</th><th>LED</th></tr></thead><tbody>
+<tr><td><a href="assets/waveforms/tb_dsd8_interrupt_top.vcd.gz">interrupt_smoke</a></td><td>228</td><td>225</td><td>75</td><td>0</td><td>3.000</td><td>71 (71)</td><td>11</td><td>A5</td></tr>
+<tr><td><a href="assets/waveforms/tb_dsd8_top.vcd.gz">walkthrough</a></td><td>50</td><td>47</td><td>14</td><td>5</td><td>3.357</td><td>16 (14)</td><td>1</td><td>05</td></tr>
+<tr><td><a href="assets/waveforms/tb_dsd8_top_T34.vcd.gz">tests/T34</a></td><td>17</td><td>14</td><td>4</td><td>2</td><td>3.500</td><td>4 (4)</td><td>0</td><td>00</td></tr>
+<tr><td><a href="assets/waveforms/tb_dsd8_top_bubblesort.vcd.gz">bubblesort</a></td><td>1437</td><td>1434</td><td>478</td><td>0</td><td>3.000</td><td>46 (46)</td><td>8</td><td>00</td></tr>
+<tr><td><a href="assets/waveforms/tb_dsd8_top_multiply.vcd.gz">multiply</a></td><td>156</td><td>153</td><td>51</td><td>0</td><td>3.000</td><td>12 (12)</td><td>0</td><td>5B</td></tr>
+<tr><td><a href="assets/waveforms/tb_dsd8_top_popcount.vcd.gz">popcount</a></td><td>135</td><td>132</td><td>44</td><td>0</td><td>3.000</td><td>11 (11)</td><td>0</td><td>06</td></tr>
+</tbody></table></div><div class="panel"><h3>Execution length · clock edges</h3><div class="barrow"><span>interrupt_smoke</span><meter min="0" max="1434" value="225">225</meter><b>225</b></div><div class="barrow"><span>walkthrough</span><meter min="0" max="1434" value="47">47</meter><b>47</b></div><div class="barrow"><span>tests/T34</span><meter min="0" max="1434" value="14">14</meter><b>14</b></div><div class="barrow"><span>bubblesort</span><meter min="0" max="1434" value="1434">1434</meter><b>1434</b></div><div class="barrow"><span>multiply</span><meter min="0" max="1434" value="153">153</meter><b>153</b></div><div class="barrow"><span>popcount</span><meter min="0" max="1434" value="132">132</meter><b>132</b></div></div><p>ROM utilization counts assembled words, including NOPs and skipped sentinels, before zero padding. RAM utilization counts the union of distinct LD/ST byte addresses; reset clearing does not count. Five baseline profiles use the real dsd8_top and compare every retired record with tools/dsd8sim.py; the extended smoke uses its own integration expectations. <a href="evidence/performance.json">Measurements, monitor lines and final stores</a>.</p>
+<p>Sort retires 478 instructions (24 preload instructions plus the 454-instruction sort) and touches eight bytes. Its cost is loop trips and instruction count, not I/O wait. Hoisting loop-invariant loads or reducing redundant comparisons needs a new trace/cycle comparison. T34 loses two cycles to echo; isolate busy by selected port before considering a more complex pipeline. Neither optimization has a measured speedup here.</p>
+<h2>Bench results</h2><p>Directed scoreboards isolate module behaviour. The ALU checks 200 systematic corner combinations and 12,000 bounded-random vectors with an independent behavioural model. Operand bins are measured for both ports; the opcode hit count must sum to 12,000. PWM assertions include one full 65,535-clock wrap, non-overlap, dead-time and live updates. <a href="evidence/alu-coverage.txt">Actual opcode and corner counts</a>.</p><div class="scroll" tabindex="0"><table><thead><tr><th>Self-checking bench</th><th>Result</th></tr></thead><tbody>
+<tr><td>tb_alu.v</td><td>PASS</td></tr>
+<tr><td>tb_alu_example.v</td><td>PASS</td></tr>
+<tr><td>tb_alu_random.v</td><td>PASS</td></tr>
+<tr><td>tb_control_unit.v</td><td>PASS</td></tr>
+<tr><td>tb_cpu_handshake.v</td><td>PASS</td></tr>
+<tr><td>tb_data_memory.v</td><td>PASS</td></tr>
+<tr><td>tb_dsd8_interrupt_top.v</td><td>PASS</td></tr>
+<tr><td>tb_dsd8_top.v</td><td>PASS</td></tr>
+<tr><td>tb_flags_reg.v</td><td>PASS</td></tr>
+<tr><td>tb_instr_decoder.v</td><td>PASS</td></tr>
+<tr><td>tb_instr_memory.v</td><td>PASS</td></tr>
+<tr><td>tb_interrupt_controller.v</td><td>PASS</td></tr>
+<tr><td>tb_io_bus.v</td><td>PASS</td></tr>
+<tr><td>tb_prog_counter.v</td><td>PASS</td></tr>
+<tr><td>tb_pwm_controller.v</td><td>PASS</td></tr>
+<tr><td>tb_pwm_demo.v</td><td>PASS</td></tr>
+<tr><td>tb_register_file.v</td><td>PASS</td></tr>
+</tbody></table></div><h2>Conformance ledger</h2><p>The public starter did not contain all 40 private grader images. These are the <em>repository</em> T01–T40. The collector also reassembles every source and replays the course functional model; uppercase-normalized ten-field traces must agree with both stored gold and RTL. A passing T40 does not validate a UART.</p><div class="scroll" tabindex="0"><table><thead><tr><th>Image</th><th>Result</th><th>Retired</th><th>First actual record</th><th>Last actual record</th></tr></thead><tbody>
+<tr><td>T01</td><td>PASS</td><td>9</td><td><code>0001 000 1010 1 0 10 0 00 00 0000</code></td><td><code>0009 008 F000 0 0 00 0 00 00 0000</code></td></tr>
+<tr><td>T02</td><td>PASS</td><td>6</td><td><code>0001 000 1000 1 0 00 0 00 00 0000</code></td><td><code>0006 005 F000 0 0 00 0 00 00 0000</code></td></tr>
+<tr><td>T03</td><td>PASS</td><td>9</td><td><code>0001 000 10A5 1 0 A5 0 00 00 0000</code></td><td><code>0009 008 F000 0 0 00 0 00 00 0100</code></td></tr>
+<tr><td>T04</td><td>PASS</td><td>7</td><td><code>0001 000 1001 1 0 01 0 00 00 0000</code></td><td><code>0007 007 F000 0 0 00 0 00 00 1010</code></td></tr>
+<tr><td>T05</td><td>PASS</td><td>5</td><td><code>0001 000 0000 0 0 00 0 00 00 0000</code></td><td><code>0005 004 F000 0 0 00 0 00 00 0000</code></td></tr>
+<tr><td>T06</td><td>PASS</td><td>5</td><td><code>0001 000 1212 1 1 12 0 00 00 0000</code></td><td><code>0005 004 F000 0 0 00 0 00 00 0000</code></td></tr>
+<tr><td>T07</td><td>PASS</td><td>3</td><td><code>0001 000 1420 1 2 20 0 00 00 0000</code></td><td><code>0003 002 F000 0 0 00 0 00 00 0000</code></td></tr>
+<tr><td>T08</td><td>PASS</td><td>3</td><td><code>0001 000 1615 1 3 15 0 00 00 0000</code></td><td><code>0003 002 F000 0 0 00 0 00 00 0000</code></td></tr>
+<tr><td>T09</td><td>PASS</td><td>7</td><td><code>0001 000 1000 1 0 00 0 00 00 0000</code></td><td><code>0007 006 F000 0 0 00 0 00 00 0000</code></td></tr>
+<tr><td>T10</td><td>PASS</td><td>9</td><td><code>0001 000 1000 1 0 00 0 00 00 0000</code></td><td><code>0009 008 F000 0 0 00 0 00 00 0000</code></td></tr>
+<tr><td>T11</td><td>PASS</td><td>6</td><td><code>0001 000 1825 1 4 25 0 00 00 0000</code></td><td><code>0006 005 F000 0 0 00 0 00 00 0000</code></td></tr>
+<tr><td>T12</td><td>PASS</td><td>4</td><td><code>0001 000 1402 1 2 02 0 00 00 0000</code></td><td><code>0004 003 F000 0 0 00 0 00 00 0000</code></td></tr>
+<tr><td>T13</td><td>PASS</td><td>21</td><td><code>0001 000 1000 1 0 00 0 00 00 0000</code></td><td><code>0021 014 F000 0 0 00 0 00 00 0000</code></td></tr>
+<tr><td>T14</td><td>PASS</td><td>8</td><td><code>0001 000 1000 1 0 00 0 00 00 0000</code></td><td><code>0008 008 F000 0 0 00 0 00 00 1010</code></td></tr>
+<tr><td>T15</td><td>PASS</td><td>10</td><td><code>0001 000 10FF 1 0 FF 0 00 00 0000</code></td><td><code>0010 009 F000 0 0 00 0 00 00 0101</code></td></tr>
+<tr><td>T16</td><td>PASS</td><td>7</td><td><code>0001 000 100A 1 0 0A 0 00 00 0000</code></td><td><code>0007 006 F000 0 0 00 0 00 00 0100</code></td></tr>
+<tr><td>T17</td><td>PASS</td><td>7</td><td><code>0001 000 107F 1 0 7F 0 00 00 0000</code></td><td><code>0007 006 F000 0 0 00 0 00 00 1010</code></td></tr>
+<tr><td>T18</td><td>PASS</td><td>10</td><td><code>0001 000 10FF 1 0 FF 0 00 00 0000</code></td><td><code>0010 009 F000 0 0 00 0 00 00 1000</code></td></tr>
+<tr><td>T19</td><td>PASS</td><td>5</td><td><code>0001 000 1080 1 0 80 0 00 00 0000</code></td><td><code>0005 004 F000 0 0 00 0 00 00 1010</code></td></tr>
+<tr><td>T20</td><td>PASS</td><td>3</td><td><code>0001 000 1080 1 0 80 0 00 00 0000</code></td><td><code>0003 002 F000 0 0 00 0 00 00 0000</code></td></tr>
+<tr><td>T21</td><td>PASS</td><td>7</td><td><code>0001 000 1220 1 1 20 0 00 00 0000</code></td><td><code>0007 006 F000 0 0 00 0 00 00 0100</code></td></tr>
+<tr><td>T22</td><td>PASS</td><td>5</td><td><code>0001 000 1284 1 1 84 0 00 00 0000</code></td><td><code>0005 004 F000 0 0 00 0 00 00 0100</code></td></tr>
+<tr><td>T23</td><td>PASS</td><td>5</td><td><code>0001 000 1001 1 0 01 0 00 00 0000</code></td><td><code>0005 006 F000 0 0 00 0 00 00 0000</code></td></tr>
+<tr><td>T24</td><td>PASS</td><td>11</td><td><code>0001 000 1005 1 0 05 0 00 00 0000</code></td><td><code>0011 00C F000 0 0 00 0 00 00 0100</code></td></tr>
+<tr><td>T25</td><td>PASS</td><td>7</td><td><code>0001 000 1005 1 0 05 0 00 00 0000</code></td><td><code>0007 007 F000 0 0 00 0 00 00 0100</code></td></tr>
+<tr><td>T26</td><td>PASS</td><td>10</td><td><code>0001 000 1203 1 1 03 0 00 00 0000</code></td><td><code>0010 005 F000 0 0 00 0 00 00 1010</code></td></tr>
+<tr><td>T27</td><td>PASS</td><td>7</td><td><code>0001 000 1005 1 0 05 0 00 00 0000</code></td><td><code>0007 008 F000 0 0 00 0 00 00 1010</code></td></tr>
+<tr><td>T28</td><td>PASS</td><td>6</td><td><code>0001 000 1080 1 0 80 0 00 00 0000</code></td><td><code>0006 007 F000 0 0 00 0 00 00 0011</code></td></tr>
+<tr><td>T29</td><td>PASS</td><td>6</td><td><code>0001 000 1001 1 0 01 0 00 00 0000</code></td><td><code>0006 007 F000 0 0 00 0 00 00 0100</code></td></tr>
+<tr><td>T30</td><td>PASS</td><td>772</td><td><code>0001 000 1200 1 1 00 0 00 00 0000</code></td><td><code>0772 006 F000 0 0 00 0 00 00 1010</code></td></tr>
+<tr><td>T31</td><td>PASS</td><td>4</td><td><code>0001 000 1255 1 1 55 0 00 00 0000</code></td><td><code>0004 003 F000 0 0 00 0 00 00 0000</code></td></tr>
+<tr><td>T32</td><td>PASS</td><td>4</td><td><code>0001 000 E299 1 1 00 0 00 00 0000</code></td><td><code>0004 003 F000 0 0 00 0 00 00 0000</code></td></tr>
+<tr><td>T33</td><td>PASS</td><td>6</td><td><code>0001 000 1005 1 0 05 0 00 00 0000</code></td><td><code>0006 005 F000 0 0 00 0 00 00 0000</code></td></tr>
+<tr><td>T34</td><td>PASS</td><td>4</td><td><code>0001 000 1203 1 1 03 0 00 00 0000</code></td><td><code>0004 003 F000 0 0 00 0 00 00 0000</code></td></tr>
+<tr><td>T35</td><td>PASS</td><td>8</td><td><code>0001 000 1005 1 0 05 0 00 00 0000</code></td><td><code>0008 009 F000 0 0 00 0 00 00 1010</code></td></tr>
+<tr><td>T36</td><td>PASS</td><td>51</td><td><code>0001 000 120D 1 1 0D 0 00 00 0000</code></td><td><code>0051 00B F000 0 0 00 0 00 00 1010</code></td></tr>
+<tr><td>T37</td><td>PASS</td><td>44</td><td><code>0001 000 12B7 1 1 B7 0 00 00 0000</code></td><td><code>0044 00A F000 0 0 00 0 00 00 1010</code></td></tr>
+<tr><td>T38</td><td>PASS</td><td>478</td><td><code>0001 000 1000 1 0 00 0 00 00 0000</code></td><td><code>0478 02D F000 0 0 00 0 00 00 1010</code></td></tr>
+<tr><td>T39</td><td>PASS</td><td>21</td><td><code>0001 000 1000 1 0 00 0 00 00 0000</code></td><td><code>0021 015 F000 0 0 00 0 00 00 0100</code></td></tr>
+<tr><td>T40</td><td>PASS</td><td>5</td><td><code>0001 000 1200 1 1 00 0 00 00 0000</code></td><td><code>0005 004 F000 0 0 00 0 00 00 0000</code></td></tr>
+</tbody></table></div><div class="scroll" tabindex="0"><table><thead><tr><th>Additional assembly → reference → RTL</th><th>Result</th><th>Same image and trace as</th></tr></thead><tbody>
+<tr><td>sample01_multiply</td><td>PASS</td><td>T36</td></tr>
+<tr><td>sample02_popcount</td><td>PASS</td><td>T37</td></tr>
+</tbody></table></div><p>The unique total counts benches plus baseline images. Lint, profiles, screenshots and duplicate pipelines are not extra passing cases. No partner result was supplied. <a href="CROSS_TEAM.md">Compatible bench import contract</a>.</p></main><footer>TrySync / Digital System Design · <a href="index.html">Report home</a> · <a href="IMPLEMENTATION_AUDIT.md">Implementation audit</a></footer></body></html>
