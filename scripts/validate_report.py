@@ -17,6 +17,7 @@ from build_evidence import ROOT, DATA, WAVES, PROFILES, profile, pwm_counts, pwm
 from render_report import DOC, pages
 from vcd import VCD
 from wave_views import CURATED, VIEWS, layout, render, scope
+from build_clock_evidence import check as check_clock_evidence
 
 
 class Links(HTMLParser):
@@ -123,6 +124,47 @@ def check_waves():
     print(f'Waveforms: {len(manifest["sources"])} raw hashes, {len(VIEWS)} exact SVG re-renders, {len(screens)} GTKWave PNGs; {len(performance)} profiles recomputed.')
 
 
+def check_submission():
+    peer=load(DATA/'partner-haq-flags.json')
+    digest=hashlib.sha256((ROOT/'tests/partner/haq_flags.v').read_bytes()).hexdigest()
+    require(peer['status']=='PASS' and peer['sha256']==peer['upstream_sha256']==digest,'peer source provenance')
+    require(peer['log']==(DATA/'partner-haq-flags.log').read_text(encoding='utf-8')
+            and 'TESTBENCH: PASS' in peer['log'],'peer console record')
+    repos=load(DATA/'external-repositories.json')
+    require(len(repos)==9 and len({r['repo'] for r in repos})==9
+            and all(r['status']=='INSPECTED' and len(r['commit'])==40 and r['files'] for r in repos),'external survey')
+    # Inspect the actual editable deck without optional python-pptx/Pillow.
+    with zipfile.ZipFile(DOC/'assets/presentation/TriSync_DSD8_Final_Viva.pptx') as deck:
+        slides=[n for n in deck.namelist() if re.fullmatch(r'ppt/slides/slide\d+\.xml',n)]
+        notes=[n for n in deck.namelist() if re.fullmatch(r'ppt/notesSlides/notesSlide\d+\.xml',n)]
+        require(len(slides)==len(notes)==31,'presentation slide/notes count')
+        ns={'a':'http://schemas.openxmlformats.org/drawingml/2006/main'}
+        for note in notes:
+            texts=ET.fromstring(deck.read(note)).findall('.//a:t',ns)
+            require(len(' '.join(t.text or '' for t in texts))>80,note+' lacks speaker notes')
+        content=' '.join(deck.read(n).decode('utf-8') for n in slides)
+        require('52 edges, 17 retirements' in content,'deck missing concurrent measurement')
+    # New/updated handoff links, including actual RTL source links, must resolve.
+    files=['README.md',*['docs/'+n for n in ('PROFESSOR_AUDIO_REQUIREMENTS.md','CLOCK_LEVEL_ENGINEERING.md',
+        'GROUP_COMPARISON.md','FINAL_PROJECT_AUDIT.md','PUBLICATION.md','PULL_REQUEST_BODY.md',
+        'CROSS_TEAM.md','FINAL_SUBMISSION_CHECKLIST.md')]]
+    count=0
+    for name in files:
+        path=ROOT/name
+        for ref in re.findall(r'!?\[[^\]\n]+\]\(([^\s)]+)\)',path.read_text(encoding='utf-8')):
+            u=urlsplit(ref)
+            if u.scheme or not u.path:
+                continue
+            target=(path.parent/unquote(u.path)).resolve()
+            require(target.exists(),name+': missing '+ref)
+            if u.fragment and target.suffix=='.md':
+                headings=re.findall(r'^#+\s+(.+)$',target.read_text(encoding='utf-8'),re.M)
+                anchors={re.sub(r'[^\w\- ]','',h.lower()).replace(' ','-') for h in headings}
+                require(unquote(u.fragment) in anchors,name+': missing Markdown anchor '+ref)
+            count+=1
+    print(f'Submission: pinned external bench, nine-group survey, 31-slide deck with notes, {count} local Markdown targets.')
+
+
 if __name__=='__main__':
     ap=argparse.ArgumentParser(description=__doc__); ap.add_argument('--external',action='store_true'); a=ap.parse_args()
-    check_results(); check_waves(); check_site(a.external)
+    check_results(); check_waves(); check_clock_evidence(); check_submission(); check_site(a.external)

@@ -6,6 +6,8 @@ An 8-bit Harvard CPU executes a frozen 16-opcode ISA and configures two compleme
 
 **Start with the [engineering report](docs/index.html)** (open the file locally for the rendered site). It works offline, including the diagrams and measurements. The [audit and delivery matrix](docs/IMPLEMENTATION_AUDIT.md), [test report](TESTING_REPORT.md), [team record](docs/TEAM.md) and [video storyboard](docs/VIDEO.md) are readable directly on GitHub. A recorded video is pending.
 
+**Final audit · 3 December:** [requirement/status/evidence matrix](docs/FINAL_PROJECT_AUDIT.md) · [every-clock engineering notebook](docs/cycles.html) · [architecture and worked examples](docs/CLOCK_LEVEL_ENGINEERING.md) · [nine-group comparison](docs/GROUP_COMPARISON.md). The requested audio is absent from this checkout; [no transcript is claimed](docs/PROFESSOR_AUDIO_REQUIREMENTS.md). The instructor's default `main` still lacks key source/evidence additions: [full-project publication status](docs/PUBLICATION.md).
+
 ![Actual RTL timing: two PWM channels driven by independent periods and blanking counters](docs/assets/waveforms/pwm.svg)
 
 *Icarus capture, unit demo.* B requests a high side for 5 of 12 clocks. With 2 clocks of dead-time at each switch, only **3** are high-side active, **5** low-side active and **4** both-off. [GTKWave screenshot](docs/assets/waveforms/pwm-gtkw.png) · [original VCD, gzip](docs/assets/waveforms/tb_pwm_demo.vcd.gz).
@@ -21,10 +23,13 @@ An 8-bit Harvard CPU executes a frozen 16-opcode ISA and configures two compleme
 | CPU-programmed PWM | Ports `60–6A`, two independent 16-bit periods/duties and 8-bit dead-times. [Actual writes and readbacks](docs/evidence/smoke-io.tsv); [programmed vs actual width](docs/evidence/pwm.json). Logic signals only. |
 | Period-255 PWM sweep | Duties 0/64/128/191/255 are measured over full RTL periods with zero dead-time. The zero-duty case holds both pins low. [Counts and VCD-derived views](docs/evidence/pwm-duty-sweep.json). |
 | CMP/BNE loop example | Supplementary eight-word program retires 16 instructions and matches the course reference trace. Final state: R1=00, R2=03. It is not counted as an extra baseline case. [Source](sim/compare_loop.asm) · [RTL trace](docs/evidence/compare_loop.trace). |
+| Exact standalone LDI/ADD | `1205 1403 4650 F000`: 12 clocks / 4 retirements; R3=08 and ZNCV=0000 at 115 ns. [Real waveform](docs/assets/waveforms/viva-add.svg) · [every-edge data](docs/evidence/clock-level.json). |
+| Autonomous PWM during timer software | One integrated capture: 52 edges, 17 retirements, no PWM writes; A/B periods 160/240 ns and dead-time 1/2 clocks. [Combined waveform](docs/assets/waveforms/concurrent-pwm.svg). |
+| Genuine external module bench | Public HAQ flags bench: five directed + 3000 random cycles PASS against our RTL, separately counted. [Pinned source and actual result](docs/evidence/partner-haq-flags.json). |
 
 ### Architecture and limits
 
-`dsd8_top` = ROM + CPU (PC, IR/decoder, FSM, RF, ALU, flags, RAM) + standard I/O. `dsd8_interrupt_top` adds timer/event and PWM to that system. [Module atlas](docs/modules.html) covers the pins, timing, implementation excerpts and limitations of all fourteen modules. The 9-bit PC addresses 512 × 16 words; data memory is 256 × 8 bytes. Instructions commit in order. HLT retires once. I/O requests may wait; IN is sampled on the accepting edge, not the following writeback cycle.
+`dsd8_top` = ROM + CPU (PC, IR/decoder, FSM, RF, ALU, flags, RAM) + standard I/O. `dsd8_interrupt_top` adds timer/event and PWM to that system. [Module atlas](docs/modules.html) covers all fourteen RTL files and separately details the fifteenth module definition, `pwm_channel`. The 9-bit PC addresses 512 × 16 words; data memory is 256 × 8 bytes. Instructions commit in order. HLT retires once. I/O requests may wait; IN is sampled on the accepting edge, not the following writeback cycle.
 
 * The baseline bus implements switches/buttons `00/01`, latched LEDs/display bits `02/10/11` and deterministic echo `40`. No serial UART, standard `30/31` timer or scanned hex driver is connected. Local T40 is **not** a scripted UART echo test. `sim/peripherals.v` is a separate simulation model.
 * The original professor’s [specification](DSD8-Processor-Project-Specification.pdf) and kickoff are retained. The repository’s 40 cases are not independent evidence of passing a private grading suite.
@@ -47,11 +52,12 @@ python scripts/run_wave.py tb_dsd8 --test T36 --no-view
 
 ```powershell
 python scripts/build_evidence.py      # fresh regression, course-model diff, capture and measure
+python scripts/build_clock_evidence.py # exact teaching runs, every-edge tables, concurrent PWM proof
 python scripts/render_report.py       # rebuild the static data-driven report pages
 python scripts/validate_report.py     # validate links, renders, measurements and case ledger
 ```
 
-For optional **Windows GUI** recapture (interactive desktop + Pillow ≥11.2.1), run `python scripts/capture_gtkw.py fetch transfer configure timers pwm` after the build and before validation if source dumps have changed. The [manifest](docs/assets/waveforms/manifest.json) gives a single reproduction command per dump. [Partner bench import](docs/CROSS_TEAM.md) is separate from the regression; no other group’s bench has been submitted.
+For optional **Windows GUI** recapture (interactive desktop + Pillow ≥11.2.1), run `python scripts/capture_gtkw.py fetch transfer configure timers pwm` after the build and before validation if source dumps have changed. The [manifest](docs/assets/waveforms/manifest.json) gives a single reproduction command per dump. [Partner bench testing](docs/CROSS_TEAM.md) is separate from the local regression; reproduce the pinned HAQ test with `python scripts/run_partner.py tests/partner/haq_flags.v --top tb_flags_reg`. A reciprocal partner design review remains pending.
 
 ## Final viva materials
 

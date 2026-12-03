@@ -176,9 +176,9 @@ Each slide contains editable PowerPoint speaker notes. The notes below give a pl
 
 **Simple explanation:** The peripheral produces pulses independently of the instruction sequence.
 
-**Speaker notes:** Show the CPU configuration capture, then the PWM demo capture. The smoke program writes and reads back the PWM registers. The independent PWM phase engine continues on the shared clock while the CPU executes and retires other instructions.
+**Speaker notes:** This is one integrated RTL capture showing CPU retirement, status reads, timer count and both PWM engines together. The displayed cut is 1500–2020 ns; the full measured interval is 1665–2175 ns. Seventeen instructions retire during 52 active edges, with no writes to PWM configuration. A high rises at 1755, 1915 and 2075 ns; B at 1845 and 2085 ns. The parser verifies phase advance every edge, the actual periods, one/two-clock both-off gaps and no recorded output overlap after reset. Polling is software execution, not a hardware ISR.
 
-**Evidence:** `docs/assets/waveforms/configure-gtkw.png · docs/assets/waveforms/pwm-gtkw.png · docs/evidence/smoke-io.tsv`
+**Evidence:** `docs/assets/waveforms/concurrent-pwm.svg · docs/evidence/clock-level.json · docs/CLOCK_LEVEL_ENGINEERING.md`
 
 ## Slide 23 — Software polling, not automatic interrupts
 
@@ -198,11 +198,11 @@ Each slide contains editable PowerPoint speaker notes. The notes below give a pl
 
 ## Slide 25 — 58 unique checks passed
 
-**Simple explanation:** The current total is 58 because a new PWM sweep check was added.
+**Simple explanation:** Fifty-eight local checks pass; the external module result is reported separately.
 
-**Speaker notes:** The earlier audited result was 57 unique cases from 17 benches plus 40 traces. Final viva preparation added one focused PWM duty sweep that asserts all five requested period-255 duty cases, so the current total is 58. The two duplicate sample pipelines remain excluded from the unique total.
+**Speaker notes:** Eighteen local benches plus forty trace cases produce 58 unique PASS. Two sample pipelines duplicate T36/T37. A reviewed unchanged public HAQ flags-register bench also passes five directed checks and 3000 random cycles against our RTL. Its source commit and exact upstream/local hash are retained. This is a module result, not a peer CPU result, reciprocal design review or private grader certification. The extra teaching captures do not inflate the regression total.
 
-**Evidence:** `docs/evidence/results.json · docs/evidence/regression.log · docs/evidence/pwm-duty-sweep.json`
+**Evidence:** `docs/evidence/results.json · docs/evidence/partner-haq-flags.json · docs/CROSS_TEAM.md`
 
 ## Slide 26 — CPI is measured, not guessed
 

@@ -45,13 +45,13 @@ try {
   const result=[];
   for(const width of [390,1440]) {
     await call('Emulation.setDeviceMetricsOverride',{width,height:width===390?844:900,deviceScaleFactor:1,mobile:false});
-    for(const name of ['index','modules','execution','results','handoff']) {
+    for(const name of ['index','modules','execution','cycles','results','handoff']) {
       await open(`docs/${name}.html`);
       const r=await evaluate(`(async()=>{for(const i of document.images)i.loading='eager'; await Promise.all([...document.images].map(i=>i.decode())); return {viewport:document.documentElement.clientWidth, pageWidth:document.documentElement.scrollWidth, images:document.images.length, heading:document.querySelector('h1').textContent}})()`);
       assert.ok(r.pageWidth<=r.viewport,`${name} overflows at ${width}: ${JSON.stringify(r)}`);
       result.push({name,width,...r});
-      if(name==='index') { const {data}=await call('Page.captureScreenshot',{format:'png'});
-        await writeFile(path.join(out,`report-${width}.png`),Buffer.from(data,'base64')); }
+      if(name==='index'||name==='cycles') { const {data}=await call('Page.captureScreenshot',{format:'png'});
+        await writeFile(path.join(out,`${name==='index'?'report':'cycles'}-${width}.png`),Buffer.from(data,'base64')); }
     }
   }
   // The stand-alone tutorial should also run the actual ready-I/O smoke image.

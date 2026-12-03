@@ -1,5 +1,7 @@
 # DSD-8 implementation audit · 2026-12-01
 
+**2026-12-03 follow-up:** [current final audit](FINAL_PROJECT_AUDIT.md) adds the exact minimal ADD run, per-clock tables, combined autonomous-PWM proof, a genuine scoped [HAQ module-bench PASS](CROSS_TEAM.md), nine-group comparison and instructor-publication status. Historical findings below retain their original scope.
+
 **Finding:** the 8-bit core runs the repository’s 40 programs in order, but those programs do not establish complete conformance to the professor’s specification. The PWM and timer/event functions exist only in the extended system. Their strongest evidence is a CPU program that writes the registers, reads them back, drives both PWM pairs, polls a real timer flag, clears it and halts with LEDs = `A5`.
 
 ## Scope and starting point
@@ -70,7 +72,7 @@ T01–08 exercise movement but T03 chains registers rather than every pair. T09�
 | Responsive report, diagrams, module timing, real captures | Yes | Local link/image checks, VCD re-render and GUI capture | [Report](index.html), [capture manifest](assets/waveforms/manifest.json) | Publication is a separate repository setting |
 | Regression, syntax lint, measurements | Yes | 58 unique, 2 duplicate pipelines, 6 measured runs, 29 waveform views | [Results](results.html), [counts](evidence/results.json) | Verilator style lint, synthesis and formal analysis not run |
 | Editable viva deck and notes | Yes | 28 main + 3 backup slides; notes on each slide | [PowerPoint](assets/presentation/TriSync_DSD8_Final_Viva.pptx), [speaking notes](FINAL_PRESENTATION_NOTES.md) | Team review/sign-off and video recording |
-| Cross-team test | Import interface | Adapter exercised using local source only | [Handoff](CROSS_TEAM.md) | Partner bench, provenance and review |
+| Cross-team test | Import interface and public HAQ flags bench | Five directed + 3000 random cycles PASS; source hash verified | [Actual external result](CROSS_TEAM.md) | Partner CPU/system test and signed reciprocal review |
 | Physical implementation / PCB | Proposal only | No | [Concept drawing](assets/physical.svg) | Exact board/part, pins/clock constraints, tools, build and bench capture |
 | Team evidence / Gantt | Commit timeline, course milestones and separate proposal | Checked local and fork history | [Editable record](TEAM.md) | Individual sign-off, personal reflections, original dated plan |
 | Demonstration video | Storyboard, narration and checklist | Sources exercised; recording absent | [Recording packet](VIDEO.md) | Record, review and publish URL |

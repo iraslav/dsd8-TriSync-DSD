@@ -12,7 +12,7 @@ from vcd import VCD
 from wave_views import VIEWS, scope
 
 DOC=ROOT/'docs'
-NAV='<nav aria-label="Report"><a class="brand" href="index.html">TrySync <b>/</b> DSD-8</a><div><a href="modules.html">RTL atlas</a><a href="execution.html">Execution</a><a href="index.html#addons">Peripherals</a><a href="results.html">Lab results</a><a href="index.html#team">Team</a></div></nav>'
+NAV='<nav aria-label="Report"><a class="brand" href="index.html">TrySync <b>/</b> DSD-8</a><div><a href="modules.html">RTL atlas</a><a href="execution.html">Execution</a><a href="cycles.html">Clock edges</a><a href="index.html#addons">Peripherals</a><a href="results.html">Lab results</a><a href="index.html#team">Team</a></div></nav>'
 
 
 def page(title,kicker,intro,body):
@@ -42,11 +42,14 @@ def modules():
         ports=re.findall(r'^\s*(input|output)\s+(?:reg|wire)\s+(\[[^]]+\])?\s*(\w+)',src.split('endmodule')[0],re.M)
         pins=[' · '.join('<code>'+n+w+'</code>' for dr,w,n in ports if dr==direction) for direction in ('input','output')]
         cap=VIEWS[cut]['capture']; v=VCD(WAVES/(cap+'.vcd.gz')); observed=v.number(scope(cap)+'.'+probe,round(ns*1000/v.tick_ps)); require(observed==val,name+' sample mismatch')
-        body+=f'''<section class="module" id="{name}"><p class="eyebrow">RTL / {i:02} &nbsp; · &nbsp; rtl/{name}.v</p><h2>{name}</h2><p class="lead">{purpose}</p>
+        body+=f'''<section class="module" id="{name}"><p class="eyebrow">RTL / {i:02} &nbsp; · &nbsp; <a href="../rtl/{name}.v">rtl/{name}.v</a></p><h2>{name}</h2><p class="lead">{purpose}</p>
 <div class="pair"><div><h3>State &amp; timing</h3><p>{timing}</p><h3>Connections</h3><p>{path}</p></div><div class="panel"><h3>Inputs</h3><p>{pins[0]}</p><h3>Outputs</h3><p>{pins[1]}</p></div></div>
 <pre><code>{snippet}</code></pre><p><b>Bench:</b> <code>{bench}</code>. <b>Expected:</b> {expect} <b>Observed:</b> <code>{probe} = 0x{observed:X}</code> at {ns} ns (settled VCD).</p>
 {fig(cut)}<p class="note"><b>Boundary.</b> {limit}</p></section>'''
-    return page('RTL atlas','01 / Hardware reference','Fourteen modules, from instruction address to output pins. Ports and excerpts below come from the Verilog files; every timing figure is cut from a retained Icarus dump.',body)
+    body+='''<section class="module" id="pwm_channel"><p class="eyebrow">RTL / submodule · <a href="../rtl/pwm_controller.v">rtl/pwm_controller.v</a></p><h2>pwm_channel</h2><p class="lead">One independent complementary phase engine, instantiated twice by pwm_controller.</p>
+<div class="pair"><div><h3>Inputs and outputs</h3><p>Inputs: clk, synchronous active-low rst_n, enable, period[15:0], duty[15:0], deadtime[7:0]. Registered outputs: pwm_high and pwm_low.</p><h3>Internal state</h3><p>phase_count[15:0], deadtime_count[7:0], pending_high, output_active and active_high. Counter wraps at period−1. Comparator requests high for duty≠0 and (duty≥period or phase&lt;duty).</p></div><div><h3>Clock/reset and integration</h3><p>Reset, disable, zero period or zero duty blanks both pins on the sampling edge. A polarity change blanks both pins and counts dead-time before activating the pending side. The two instances share the clock but no phase/state register.</p><h3>Challenge and measured result</h3><p>If the requested side changes while blanking, the pending side and blanking count restart; sufficiently short pulses can disappear. In tb_pwm_demo, B uses P=12,D=5,T=2: actual high=3, low=5 and both-off=4 clocks per period; no observed overlap. CPU-concurrent phase advance and gaps are checked separately.</p></div></div>
+<p><a href="../tb/tb_pwm_controller.v">Boundary/live-update bench</a> · <a href="../tb/tb_pwm_demo.v">Two-channel bench</a> · <a href="../tb/tb_pwm_duty_sweep.v">Five-duty bench</a> · <a href="cycles.html#concurrent">Combined CPU/PWM proof</a>.</p>'''+fig('pwm','Both independent phase_count signals and B deadtime_count are present in this genuine RTL view.')+'</section>'
+    return page('RTL atlas','01 / Hardware reference','Fourteen RTL source files and fifteen module definitions, from instruction address to output pins. The PWM channel submodule is detailed separately below. Ports and excerpts come from Verilog; every timing figure comes from a retained Icarus dump.',body)
 
 
 def execution():
@@ -108,12 +111,34 @@ def results():
 <h2>Bench results</h2><p>Directed scoreboards isolate module behaviour. The ALU checks 200 systematic corner combinations and 12,000 bounded-random vectors with an independent behavioural model. Operand bins are measured for both ports; the opcode hit count must sum to 12,000. PWM assertions include one full 65,535-clock wrap, non-overlap, dead-time and live updates. <a href="evidence/alu-coverage.txt">Actual opcode and corner counts</a>.</p>'''
     body+=table(['Self-checking bench','Result'],[[r['name'],r['status']] for r in j['unit']]); body+='<h2>Conformance ledger</h2><p>The public starter did not contain all 40 private grader images. These are the <em>repository</em> T01–T40. The collector also reassembles every source and replays the course functional model; uppercase-normalized ten-field traces must agree with both stored gold and RTL. A passing T40 does not validate a UART.</p>'
     body+=table(['Image','Result','Retired','First actual record','Last actual record'],[[r['name'],r['status'],r['retired'],'<code>'+r['first']+'</code>','<code>'+r['last']+'</code>'] for r in j['baseline']])
-    body+=table(['Additional assembly → reference → RTL','Result','Same image and trace as'],[[r['name'],r['status'],r['duplicate_of']] for r in j['pipelines']]); body+='''<p>The unique total counts benches plus baseline images. Lint, profiles, screenshots and duplicate pipelines are not extra passing cases. No partner result was supplied. <a href="CROSS_TEAM.md">Compatible bench import contract</a>.</p>'''
+    body+=table(['Additional assembly → reference → RTL','Result','Same image and trace as'],[[r['name'],r['status'],r['duplicate_of']] for r in j['pipelines']]); body+='''<p>The unique total counts benches plus baseline images. Lint, profiles, screenshots and duplicate pipelines are not extra passing cases. Separately, a public HAQ flags-register bench passed five directed checks and 3000 random cycles against our RTL. <a href="evidence/partner-haq-flags.json">Pinned source hash and actual result</a> · <a href="CROSS_TEAM.md">Scope and reproduction</a>.</p>'''
     return page('Verification & performance','03 / Laboratory record','Case-by-case results and clock-edge measurements from Icarus RTL simulation.',body)
 
 
+def clock_edges():
+    record=json.loads((DATA/'clock-level.json').read_text(encoding='utf-8'))
+    body='''<p><a href="CLOCK_LEVEL_ENGINEERING.md">Architecture and step-by-step engineering explanation</a> · <a href="evidence/clock-level.json">Machine measurements and capture hashes</a> · <a href="evidence/clock-cycles.md">Portable clock table</a> · <a href="FINAL_PROJECT_AUDIT.md">Final requirement audit</a></p>
+<h2>Exact four-instruction demonstration</h2><pre><code>000: 1205  LDI R1,5
+001: 1403  LDI R2,3
+002: 4650  ADD R3,R1,R2
+003: F000  HLT</code></pre><p>In this standalone run R1 receives 05 at 55 ns, R2 receives 03 at 85 ns, and R3 receives 08 with ZNCV=0000 at 115 ns. HLT retires at 145 ns: 12 active edges, four instructions, CPI=3.00. The older walkthrough includes an initial R0 load and therefore has different timestamps.</p>
+<figure><a href="assets/waveforms/viva-add.svg"><img src="assets/waveforms/viva-add.svg" alt="Real ROM, decode, ALU and writeback signals for the exact four-instruction ADD program"></a><figcaption><a href="assets/waveforms/viva-add.vcd.gz">Original standalone VCD</a> · <a href="../sim/ldi_add.asm">ASM</a> · <a href="../sim/ldi_add.hex">HEX</a></figcaption></figure>
+<h2 id="concurrent">One capture proves concurrent operation</h2><p>From 1665 to 2175 ns the CPU programs/polls/clears Timer A while PWM A/B continue: 52 active edges, 17 retirements, zero PWM configuration writes. A has successive high rises at 1755/1915/2075 ns (16 clocks); B at 1845/2085 ns (24 clocks). Measured both-off gaps are one and two clocks, respectively. Every phase advance and every output-change timestamp is checked for the stated properties.</p>
+<figure><a href="assets/waveforms/concurrent-pwm.svg"><img loading="lazy" src="assets/waveforms/concurrent-pwm.svg" alt="Same integrated RTL capture showing CPU retirement, Timer A polling and independent PWM A and B"></a><figcaption><a href="assets/waveforms/tb_dsd8_interrupt_top.vcd.gz">Original integrated VCD</a>; this displayed cut is 1500–2020 ns. Full measurement window is 1665–2175 ns.</figcaption></figure>
+<h2>Every active rising edge</h2><p>Controls, operands, IR and FSM state are sampled before the edge. Arrows, architectural flags and LED values include the settled effects after that edge. On FETCH the instruction shown is ROM[PC]; the old IR and its combinational ALU may still show the preceding instruction. Full before/after IR values are retained in JSON. RF snapshots are reconstructed from real retirement writes and cross-checked against the course model for baseline programs.</p>'''
+    for name in ('ldi_add','compare_loop','walkthrough','interrupt_smoke'):
+        item=record[name]
+        body+=f'<details{ " open" if name=="ldi_add" else ""}><summary>{name}: {item["execution"]} edges / {item["retired"]} instructions = {item["cpi"]:.6f} CPI; {item["stalls"]} stalls</summary>'
+        body+=table(['Cycle / ns','PC → next','HEX / assembly','FSM → next','A / B / ALU','Register change','ZNCV','RAM write','I/O and LED'],[
+            [f"{r['cycle']} / {r['ns']:g}",f"{r['pc']} → {r['next_pc']}",e(r['ir']+' '+r['asm']),
+             r['state']+' → '+r['state_after'],f"{r['a']} / {r['b']} / {r['alu']}",e(r['register_change']),
+             e(r['flags']),e(r['memory']),e(r['output']+'; LED='+r['leds'])] for r in item['cycles']])
+        body+='</details>'
+    return page('Clock edges, not estimates','05 / Measured viva experiments','Exact instruction demonstrations and autonomous PWM while software polls the timer, derived from actual RTL value changes.',body)
+
+
 def pages():
-    return {'modules.html':modules(), 'execution.html':execution(), 'results.html':results(), 'handoff.html':handoff()}
+    return {'modules.html':modules(), 'execution.html':execution(), 'results.html':results(), 'handoff.html':handoff(), 'cycles.html':clock_edges()}
 
 
 def handoff():
@@ -137,7 +162,7 @@ def handoff():
         ('bugs','What failed and how we know','BUG_HISTORY.md',''),('team','Confirmed contributions','TEAM.md',''),
         ('recording','7:30 screen-recording script','VIDEO.md','')]:
         body+=f'<section id="{anchor}"><h2>{title}</h2><p><a href="{file}">Editable source and supporting notes</a></p>'+source_table(file,heading)+'</section>'
-    body+='<p class="note">Recording and member reflections await team sign-off. No video URL or external verification result has been supplied.</p>'
+    body+='<p class="note">Recording and member reflections await team sign-off. A public HAQ flags-register bench now has a <a href="evidence/partner-haq-flags.json">separately archived PASS</a>; reciprocal partner design review remains open. <a href="FINAL_PROJECT_AUDIT.md">Current complete delivery audit</a> · <a href="PUBLICATION.md">Instructor publication status</a>.</p>'
     return page('Defence & handoff','04 / Review packet','A checklist an examiner can inspect and the team can update after the simulation work.',body)
 
 

@@ -1,0 +1,80 @@
+# Final project audit · 2026-12-03
+
+**TrySync DSD-8 · Sukkur IBA University, Pakistan · Digital System Design**
+
+**Muhammad Zuhaib · Farooq Ahmed · Abdul Wasia**
+
+## Main finding
+
+The existing CPU, PWM, timers, test infrastructure and report already implement most of the written request. The current regression reproduces **18 benches + 40 local golden-trace comparisons = 58 unique PASS**, zero failures/blocked, and **two separately reported duplicate sample pipelines**. Icarus null-target syntax/elaboration passes. Fresh evidence generation reproduces the archived six performance profiles and five period-255 PWM duty cases.
+
+The recording is missing and speech recognition is unavailable: [audio status and written requirements](PROFESSOR_AUDIO_REQUIREMENTS.md). Therefore **what the professor actually said in the audio is unknown**. The original e-learning announcement is also unavailable; the checklist below is the one supplied in the user's written request.
+
+## Requirement / implementation / verification / evidence / remaining work
+
+COMPLETE means the stated local engineering deliverable is present and verified to the described scope. PARTIAL indicates a genuine remaining delivery requirement. BLOCKED is used where missing input/tooling prevents verification. OPTIONAL means no mandatory requirement was established by the retained specification; it can become required after instructor confirmation.
+
+| Requirement | Implemented | Verified | Evidence | Remaining Work |
+|---|---|---|---|---|
+| Audio transcript and authenticated spoken instructions | BLOCKED | No audio was listened to/transcribed | [Audio record](PROFESSOR_AUDIO_REQUIREMENTS.md) | Supply recording, recognition engine and reviewed multilingual transcript |
+| 8-bit CPU, RF/ALU, 9-bit PC, 512×16 ROM, 256-byte RAM | COMPLETE | RTL audit, module benches and local traces | [Width/source explanation](CLOCK_LEVEL_ENGINEERING.md), [atlas](modules.html) | Private grading suite remains independent |
+| Exact LDI/ADD teaching program | COMPLETE | 1205/1403/4650/F000, 12 edges/4 retirements, R3=08, ZNCV=0000 | [ASM](../sim/ldi_add.asm), [real waveform](assets/waveforms/viva-add.svg), [record](evidence/clock-level.json) | Team must rehearse signal tracing |
+| CMP/branch three-iteration demo | COMPLETE | 48 edges/16 retirements; taken/taken/not-taken; final R1=00,R2=03 | [Cycle ledger](evidence/clock-cycles.md), [real ROM/top VCD](assets/waveforms/viva-loop.vcd.gz) | None for stated example |
+| ST/LD and delayed IN/OUT | COMPLETE | Walkthrough 47 edges; RAM[2A]=05; accepted IN at 385 ns, WB at 395 ns | [Engineering explanation](CLOCK_LEVEL_ENGINEERING.md), [edge ledger](evidence/clock-cycles.md) | Baseline UART/30–31 timer/scanned display are separately incomplete |
+| PWM dual channels, period/duty/dead-time/readback/reset | COMPLETE | Unit/integration benches, limits, full 65535 wrap, live writes | [PWM RTL](../rtl/pwm_controller.v), [pulse counts](evidence/pwm.json), [atlas](modules.html) | No analog/board claims |
+| Five P=255,T=0 PWM duty cases | COMPLETE | 0/64/128/191/255 actual high samples per period | [Sweep dataset](evidence/pwm-duty-sweep.json), [five waveform views](execution.html#pwm-duty) | None for stated simulated sweep |
+| PWM independence during CPU timer work | COMPLETE | 52-edge interval, 17 retirements, no PWM writes; phase advance, 160/240 ns periods, 1/2-clock gaps | [Combined waveform](assets/waveforms/concurrent-pwm.svg), [machine record](evidence/clock-level.json) | None for stated digital proof |
+| Timer/event polling and clearing | COMPLETE | Threshold, one-shot countdown, masks, W1C, priority, CPU polls 00/11 | [Timer explanation](CLOCK_LEVEL_ENGINEERING.md), [source](../rtl/interrupt_controller.v), [waveform](assets/waveforms/poll.svg) | No automatic CPU IRQ/ISR exists |
+| Local verification and six measured performance profiles | COMPLETE | 58 local cases + 2 duplicate pipelines; all retained VCDs and values rechecked | [Regression](evidence/regression.log), [results](evidence/results.json), [CPI](evidence/performance.json) | Independent private grader results |
+| Another group's compatible bench | COMPLETE for module scope | HAQ flags bench PASS: 5 directed + 3000 random cycles | [Pinned source](../tests/partner/haq_flags.v), [provenance/result](evidence/partner-haq-flags.json) | Does not establish cross-team CPU/system verification or a signed design review |
+| Nine-group engineering comparison | COMPLETE | Public inventories and README contents inspected, revision-pinned | [Matrix](GROUP_COMPARISON.md), [inventory](evidence/external-repositories.json) | Peer results other than the named bench not reproduced |
+| Architecture/FSM/datapath/module documentation | COMPLETE | Source-aligned diagrams, interface excerpts, local links and VCD views | [Atlas](modules.html), [schematic supplement](CLOCK_LEVEL_ENGINEERING.md) | No synthesized schematic is claimed |
+| Generic synthesis/resource counts | BLOCKED | Yosys, yowasp/Amaranth Yosys, Vivado and Quartus not available in checked tool locations/PATH | [Physical scope below](#physical-scope) | Install compatible tool; run and archive real netlist/stat/warnings |
+| Physical FPGA/PCB implementation | OPTIONAL / not implemented | No board/constraints/build/measurements | [Proposed implementation](index.html#physical) | Confirm course requirement, board/part/clock/pins/toolchain, implementation and bench capture |
+| Presentation and speaker notes | COMPLETE | Existing 31 slides reviewed; all have notes; concurrent-PWM slide updated | [Editable deck](assets/presentation/TriSync_DSD8_Final_Viva.pptx), [notes](FINAL_PRESENTATION_NOTES.md) | Team approval and practice |
+| Recorded 5–10-minute video | PARTIAL | Script exists; recording absent | [7:30 script](VIDEO.md) | Record, review and publish with viewer permissions |
+| Team contributions and original dated Gantt | PARTIAL | Names and dated Git milestones exist | [Team record](TEAM.md), [timeline](index.html#team) | Individual sign-off, personal reflections and original schedule confirmation |
+| Full project visible to instructor | PARTIAL | Full prior project is on instructor-hosted `docs/organize-reference-files-2026-12-03`; default main lacks key engineering additions | [Publication record](PUBLICATION.md) | Publish new commits and merge full branch into instructor main |
+
+## E-learning checklist supplied in the request
+
+| # | Item | Status | Evidence / action |
+|---|---|---|---|
+| 1 | Introduction | COMPLETE | [Report brief](index.html#overview) |
+| 2 | Team and task delegation | PARTIAL | [Team record](TEAM.md); named personal ownership needs member confirmation |
+| 3 | Implementation Gantt chart | PARTIAL | [Dated milestones and clearly labeled proposed windows](index.html#team); original duration plan unavailable |
+| 4 | Tools and selection reasons | COMPLETE | [Tools cards](index.html#tools), presentation slide 7 |
+| 5 | System requirements | COMPLETE | [R1–R25 audit](IMPLEMENTATION_AUDIT.md), [source-width explanation](CLOCK_LEVEL_ENGINEERING.md) |
+| 6 | Additional part introduction | COMPLETE | [PWM architecture/register map](index.html#addons) |
+| 7 | Development process | COMPLETE | [Design decisions, before/after](IMPLEMENTATION_AUDIT.md), [bug history](BUG_HISTORY.md), Git milestones |
+| 8 | Module-by-module implementation | COMPLETE | [All fourteen RTL files plus the PWM channel submodule](modules.html) |
+| 9 | Gradual integration | COMPLETE | [Unit→core→real-top→extended-system evidence](IMPLEMENTATION_AUDIT.md), [verification results](results.html) |
+| 10 | Bugs and solutions | COMPLETE | [Actual failures and fixes](BUG_HISTORY.md) |
+| 11 | Testbench strategy | COMPLETE | [Verification strategy](results.html), [ALU coverage](evidence/alu-coverage.txt) |
+| 12 | Own-testbench performance | COMPLETE | [58-case ledger](evidence/results.json), [CPI](evidence/performance.json) |
+| 13 | Another group's testbench performance | COMPLETE for a module | [HAQ flags result](evidence/partner-haq-flags.json), [limits](CROSS_TEAM.md) |
+| 14 | CPI and bottlenecks | COMPLETE | [Measured supplement](CLOCK_LEVEL_ENGINEERING.md), [performance report](results.html#performance) |
+| 15 | Possible improvements | COMPLETE | [Evidence-based design limits](IMPLEMENTATION_AUDIT.md), [physical proposal](index.html#physical) |
+| 16 | Engineering lessons learned | COMPLETE at group level | [Three evidence-supported lessons](index.html#reflection); individual reflections pending |
+| 17 | References | COMPLETE | [Original specification and tool references](index.html#references), [pinned peer sources](GROUP_COMPARISON.md) |
+| 18 | Five-to-ten-minute video | PARTIAL | [Script and checklist](VIDEO.md); real recording is missing |
+
+## New work performed in this audit
+
+* Re-ran regression, explicit syntax checking, original evidence generation and report validation against the existing implementation.
+* Added the exact minimal assembly/HEX demonstration and fresh real-ROM/top captures for it and the existing three-iteration loop.
+* Implemented `scripts/build_clock_evidence.py`: reads actual VCD values before/after every active edge, compares baseline retirement sequences and RF reconstruction to the course model, verifies CPI accounting, and measures autonomous PWM period/dead-time/non-overlap during timer software execution.
+* Added 332 active-edge records across four programs (12+48+47+225), an offline-checkable machine record, cycle tables and two new waveform views. The six original performance profiles and 58-case count retain their meanings.
+* Ran the reviewed public HAQ bench unchanged against TrySync `flags_reg`; archived exact matching upstream/local SHA-256, pinned commit, scope and console PASS. No external RTL was imported.
+* Surveyed all nine requested instructor-hosted repositories; added source-pinned comparison and publication-gap records.
+* Linked the evidence into the engineering site and updated the presentation's autonomy claim to use a combined integrated trace.
+
+No RTL defect was demonstrated by the current tests, so this audit's engineering changes concern **verification and missing evidence**, not a replacement CPU/ISA. The old idle-ready and late-IN fixes belong to earlier commit `6328113`, not this audit. Development-time checker errors were corrected before publishing the new artifacts; they were not hidden RTL failures or additional passing test cases.
+
+## Physical scope
+
+The original specification §9.3 requires a demonstration of at least two integration programs with visible results and an individual oral defence. It does not explicitly demand board programming, PCB manufacture or FPGA timing closure. The retained simulation profiles show multiply LED=5B and popcount LED=06, with true RTL captures. The requested audio/e-learning clarification is unavailable, so a later physical requirement needs human confirmation. Generic synthesis has not been run; Icarus `-t null` is **not** a latch/resource/timing report. [The existing board proposal](index.html#physical) supplies the implementation prerequisites without fabricating a part, pins or utilization.
+
+## Human completion and publication
+
+Supply the audio/e-learning announcement; confirm contributions and schedule; conduct/answer the partner design review; record the video; confirm board expectations and private grading. [Safe publication instructions](PUBLICATION.md) preserve history and include the full branch, not just a README. New local commits and publication status are summarized in the final agent handoff; an unpushed commit is not available to the instructor remotely.
