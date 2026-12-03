@@ -9,4 +9,5 @@ jobs:
       - uses: actions/checkout@v4
       - run: sudo apt-get update && sudo apt-get install -y iverilog
       - run: python3 scripts/run_all.py
+      - run: python3 scripts/run_partner.py tests/partner/haq_flags.v --top tb_flags_reg
       - run: python3 scripts/validate_report.py

@@ -97,7 +97,7 @@ def render(vcd, spec):
            '<style>text{font:14px monospace;fill:#eff7fb}.bus{font-size:12px;fill:#abf3d9}.note{font-size:12px;fill:#a3c0cd}</style>',
            '<rect width="100%" height="100%" rx="8" fill="#102732"/>',
            f'<text x="18" y="25">{escape(spec["title"])}</text>',
-           f'<text class="note" x="18" y="48">VCD-derived · {spec["capture"]}.vcd · buses in hex · x = unknown · time in ns</text>']
+            f'<text class="note" x="18" y="48">VCD-derived · {escape(spec.get("display_source", spec["capture"]+".vcd"))} · buses in hex · x = unknown · time in ns</text>']
     for i in range(6):
         tick = start+(end-start)*i/5; xpos = x(tick)
         svg += [f'<path d="M{xpos:.2f} 75V{height-12}" stroke="#33515f"/>',
