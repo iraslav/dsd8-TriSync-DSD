@@ -1,0 +1,438 @@
+{
+  "unit": [
+    {
+      "name": "tb_alu.v",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "tb_alu_example.v",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "tb_alu_random.v",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "tb_control_unit.v",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "tb_cpu_handshake.v",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "tb_data_memory.v",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "tb_dsd8_interrupt_top.v",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "tb_dsd8_top.v",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "tb_flags_reg.v",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "tb_instr_decoder.v",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "tb_instr_memory.v",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "tb_interrupt_controller.v",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "tb_io_bus.v",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "tb_prog_counter.v",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "tb_pwm_controller.v",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "tb_pwm_demo.v",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "tb_pwm_duty_sweep.v",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "tb_register_file.v",
+      "status": "PASS",
+      "detail": null
+    }
+  ],
+  "baseline": [
+    {
+      "name": "T01",
+      "status": "PASS",
+      "detail": null,
+      "retired": 9,
+      "first": "0001 000 1010 1 0 10 0 00 00 0000",
+      "last": "0009 008 F000 0 0 00 0 00 00 0000"
+    },
+    {
+      "name": "T02",
+      "status": "PASS",
+      "detail": null,
+      "retired": 6,
+      "first": "0001 000 1000 1 0 00 0 00 00 0000",
+      "last": "0006 005 F000 0 0 00 0 00 00 0000"
+    },
+    {
+      "name": "T03",
+      "status": "PASS",
+      "detail": null,
+      "retired": 9,
+      "first": "0001 000 10A5 1 0 A5 0 00 00 0000",
+      "last": "0009 008 F000 0 0 00 0 00 00 0100"
+    },
+    {
+      "name": "T04",
+      "status": "PASS",
+      "detail": null,
+      "retired": 7,
+      "first": "0001 000 1001 1 0 01 0 00 00 0000",
+      "last": "0007 007 F000 0 0 00 0 00 00 1010"
+    },
+    {
+      "name": "T05",
+      "status": "PASS",
+      "detail": null,
+      "retired": 5,
+      "first": "0001 000 0000 0 0 00 0 00 00 0000",
+      "last": "0005 004 F000 0 0 00 0 00 00 0000"
+    },
+    {
+      "name": "T06",
+      "status": "PASS",
+      "detail": null,
+      "retired": 5,
+      "first": "0001 000 1212 1 1 12 0 00 00 0000",
+      "last": "0005 004 F000 0 0 00 0 00 00 0000"
+    },
+    {
+      "name": "T07",
+      "status": "PASS",
+      "detail": null,
+      "retired": 3,
+      "first": "0001 000 1420 1 2 20 0 00 00 0000",
+      "last": "0003 002 F000 0 0 00 0 00 00 0000"
+    },
+    {
+      "name": "T08",
+      "status": "PASS",
+      "detail": null,
+      "retired": 3,
+      "first": "0001 000 1615 1 3 15 0 00 00 0000",
+      "last": "0003 002 F000 0 0 00 0 00 00 0000"
+    },
+    {
+      "name": "T09",
+      "status": "PASS",
+      "detail": null,
+      "retired": 7,
+      "first": "0001 000 1000 1 0 00 0 00 00 0000",
+      "last": "0007 006 F000 0 0 00 0 00 00 0000"
+    },
+    {
+      "name": "T10",
+      "status": "PASS",
+      "detail": null,
+      "retired": 9,
+      "first": "0001 000 1000 1 0 00 0 00 00 0000",
+      "last": "0009 008 F000 0 0 00 0 00 00 0000"
+    },
+    {
+      "name": "T11",
+      "status": "PASS",
+      "detail": null,
+      "retired": 6,
+      "first": "0001 000 1825 1 4 25 0 00 00 0000",
+      "last": "0006 005 F000 0 0 00 0 00 00 0000"
+    },
+    {
+      "name": "T12",
+      "status": "PASS",
+      "detail": null,
+      "retired": 4,
+      "first": "0001 000 1402 1 2 02 0 00 00 0000",
+      "last": "0004 003 F000 0 0 00 0 00 00 0000"
+    },
+    {
+      "name": "T13",
+      "status": "PASS",
+      "detail": null,
+      "retired": 21,
+      "first": "0001 000 1000 1 0 00 0 00 00 0000",
+      "last": "0021 014 F000 0 0 00 0 00 00 0000"
+    },
+    {
+      "name": "T14",
+      "status": "PASS",
+      "detail": null,
+      "retired": 8,
+      "first": "0001 000 1000 1 0 00 0 00 00 0000",
+      "last": "0008 008 F000 0 0 00 0 00 00 1010"
+    },
+    {
+      "name": "T15",
+      "status": "PASS",
+      "detail": null,
+      "retired": 10,
+      "first": "0001 000 10FF 1 0 FF 0 00 00 0000",
+      "last": "0010 009 F000 0 0 00 0 00 00 0101"
+    },
+    {
+      "name": "T16",
+      "status": "PASS",
+      "detail": null,
+      "retired": 7,
+      "first": "0001 000 100A 1 0 0A 0 00 00 0000",
+      "last": "0007 006 F000 0 0 00 0 00 00 0100"
+    },
+    {
+      "name": "T17",
+      "status": "PASS",
+      "detail": null,
+      "retired": 7,
+      "first": "0001 000 107F 1 0 7F 0 00 00 0000",
+      "last": "0007 006 F000 0 0 00 0 00 00 1010"
+    },
+    {
+      "name": "T18",
+      "status": "PASS",
+      "detail": null,
+      "retired": 10,
+      "first": "0001 000 10FF 1 0 FF 0 00 00 0000",
+      "last": "0010 009 F000 0 0 00 0 00 00 1000"
+    },
+    {
+      "name": "T19",
+      "status": "PASS",
+      "detail": null,
+      "retired": 5,
+      "first": "0001 000 1080 1 0 80 0 00 00 0000",
+      "last": "0005 004 F000 0 0 00 0 00 00 1010"
+    },
+    {
+      "name": "T20",
+      "status": "PASS",
+      "detail": null,
+      "retired": 3,
+      "first": "0001 000 1080 1 0 80 0 00 00 0000",
+      "last": "0003 002 F000 0 0 00 0 00 00 0000"
+    },
+    {
+      "name": "T21",
+      "status": "PASS",
+      "detail": null,
+      "retired": 7,
+      "first": "0001 000 1220 1 1 20 0 00 00 0000",
+      "last": "0007 006 F000 0 0 00 0 00 00 0100"
+    },
+    {
+      "name": "T22",
+      "status": "PASS",
+      "detail": null,
+      "retired": 5,
+      "first": "0001 000 1284 1 1 84 0 00 00 0000",
+      "last": "0005 004 F000 0 0 00 0 00 00 0100"
+    },
+    {
+      "name": "T23",
+      "status": "PASS",
+      "detail": null,
+      "retired": 5,
+      "first": "0001 000 1001 1 0 01 0 00 00 0000",
+      "last": "0005 006 F000 0 0 00 0 00 00 0000"
+    },
+    {
+      "name": "T24",
+      "status": "PASS",
+      "detail": null,
+      "retired": 11,
+      "first": "0001 000 1005 1 0 05 0 00 00 0000",
+      "last": "0011 00C F000 0 0 00 0 00 00 0100"
+    },
+    {
+      "name": "T25",
+      "status": "PASS",
+      "detail": null,
+      "retired": 7,
+      "first": "0001 000 1005 1 0 05 0 00 00 0000",
+      "last": "0007 007 F000 0 0 00 0 00 00 0100"
+    },
+    {
+      "name": "T26",
+      "status": "PASS",
+      "detail": null,
+      "retired": 10,
+      "first": "0001 000 1203 1 1 03 0 00 00 0000",
+      "last": "0010 005 F000 0 0 00 0 00 00 1010"
+    },
+    {
+      "name": "T27",
+      "status": "PASS",
+      "detail": null,
+      "retired": 7,
+      "first": "0001 000 1005 1 0 05 0 00 00 0000",
+      "last": "0007 008 F000 0 0 00 0 00 00 1010"
+    },
+    {
+      "name": "T28",
+      "status": "PASS",
+      "detail": null,
+      "retired": 6,
+      "first": "0001 000 1080 1 0 80 0 00 00 0000",
+      "last": "0006 007 F000 0 0 00 0 00 00 0011"
+    },
+    {
+      "name": "T29",
+      "status": "PASS",
+      "detail": null,
+      "retired": 6,
+      "first": "0001 000 1001 1 0 01 0 00 00 0000",
+      "last": "0006 007 F000 0 0 00 0 00 00 0100"
+    },
+    {
+      "name": "T30",
+      "status": "PASS",
+      "detail": null,
+      "retired": 772,
+      "first": "0001 000 1200 1 1 00 0 00 00 0000",
+      "last": "0772 006 F000 0 0 00 0 00 00 1010"
+    },
+    {
+      "name": "T31",
+      "status": "PASS",
+      "detail": null,
+      "retired": 4,
+      "first": "0001 000 1255 1 1 55 0 00 00 0000",
+      "last": "0004 003 F000 0 0 00 0 00 00 0000"
+    },
+    {
+      "name": "T32",
+      "status": "PASS",
+      "detail": null,
+      "retired": 4,
+      "first": "0001 000 E299 1 1 00 0 00 00 0000",
+      "last": "0004 003 F000 0 0 00 0 00 00 0000"
+    },
+    {
+      "name": "T33",
+      "status": "PASS",
+      "detail": null,
+      "retired": 6,
+      "first": "0001 000 1005 1 0 05 0 00 00 0000",
+      "last": "0006 005 F000 0 0 00 0 00 00 0000"
+    },
+    {
+      "name": "T34",
+      "status": "PASS",
+      "detail": null,
+      "retired": 4,
+      "first": "0001 000 1203 1 1 03 0 00 00 0000",
+      "last": "0004 003 F000 0 0 00 0 00 00 0000"
+    },
+    {
+      "name": "T35",
+      "status": "PASS",
+      "detail": null,
+      "retired": 8,
+      "first": "0001 000 1005 1 0 05 0 00 00 0000",
+      "last": "0008 009 F000 0 0 00 0 00 00 1010"
+    },
+    {
+      "name": "T36",
+      "status": "PASS",
+      "detail": null,
+      "retired": 51,
+      "first": "0001 000 120D 1 1 0D 0 00 00 0000",
+      "last": "0051 00B F000 0 0 00 0 00 00 1010"
+    },
+    {
+      "name": "T37",
+      "status": "PASS",
+      "detail": null,
+      "retired": 44,
+      "first": "0001 000 12B7 1 1 B7 0 00 00 0000",
+      "last": "0044 00A F000 0 0 00 0 00 00 1010"
+    },
+    {
+      "name": "T38",
+      "status": "PASS",
+      "detail": null,
+      "retired": 478,
+      "first": "0001 000 1000 1 0 00 0 00 00 0000",
+      "last": "0478 02D F000 0 0 00 0 00 00 1010"
+    },
+    {
+      "name": "T39",
+      "status": "PASS",
+      "detail": null,
+      "retired": 21,
+      "first": "0001 000 1000 1 0 00 0 00 00 0000",
+      "last": "0021 015 F000 0 0 00 0 00 00 0100"
+    },
+    {
+      "name": "T40",
+      "status": "PASS",
+      "detail": null,
+      "retired": 5,
+      "first": "0001 000 1200 1 1 00 0 00 00 0000",
+      "last": "0005 004 F000 0 0 00 0 00 00 0000"
+    }
+  ],
+  "pipelines": [
+    {
+      "name": "sample01_multiply",
+      "status": "PASS",
+      "detail": null,
+      "duplicate_of": "T36"
+    },
+    {
+      "name": "sample02_popcount",
+      "status": "PASS",
+      "detail": null,
+      "duplicate_of": "T37"
+    }
+  ],
+  "unique": 58,
+  "lint": "PASS",
+  "lint_command": "iverilog -g2012 -t null rtl/*.v",
+  "date": "2026-12-03",
+  "rtl_revision": "5978aad90a7e2233753f9c974f46c483a994fa2d",
+  "python": "3.14.7",
+  "system": "Windows",
+  "compiler": "Icarus Verilog version 12.0 (devel) (s20150603-1539-g2693dd32b)"
+}

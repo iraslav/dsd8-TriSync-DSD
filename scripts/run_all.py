@@ -78,15 +78,6 @@ def summarize_child(result, error, expected_count, expected_pipeline, label):
         "BLOCKED": int(match.group(3)),
     }
     reported_total = int(match.group(4))
-    summary_ok = (
-        reported_total == expected_count
-        and reported_total == sum(counts.values())
-    )
-    if not summary_ok:
-        print(
-            f"{label}: FAIL - reported total {reported_total} does not match "
-            f"expected {expected_count} and component counts {sum(counts.values())}"
-        )
     pipeline_ok = True
     if expected_pipeline:
         pipeline_match = PIPELINE_RE.search(result.stdout)
@@ -103,43 +94,30 @@ def summarize_child(result, error, expected_count, expected_pipeline, label):
             pipeline_ok = (
                 int(pipeline_match.group(4)) == expected_pipeline
                 and sum(pipeline_counts.values()) == expected_pipeline
+                and int(pipeline_match.group(5)) <= expected_pipeline
             )
+            expected_count += expected_pipeline - int(pipeline_match.group(5))
+    summary_ok = reported_total == expected_count == sum(counts.values())
+    if not summary_ok:
+        print(f"{label}: FAIL - reported {reported_total}, components sum to "
+              f"{sum(counts.values())}, expected {expected_count} cases")
     exit_ok = result.returncode == 0
     if summary_ok and not exit_ok:
         print(f"{label}: FAIL - runner exited with code {result.returncode}")
     return counts, pipeline_counts, summary_ok and pipeline_ok and exit_ok
 
 
-def lint(root):
-    command = ["make", "lint"]
-    try:
-        result = subprocess.run(
-            command, cwd=root, capture_output=True, text=True
-        )
-    except OSError as exc:
-        print(f"LINT: BLOCKED - could not run make lint: {exc}")
-        return "BLOCKED", False
-
-    if result.stdout:
-        print(result.stdout, end="" if result.stdout.endswith("\n") else "\n")
-    if result.stderr:
-        print(result.stderr, file=sys.stderr, end="" if result.stderr.endswith("\n") else "\n")
-    if result.returncode == 0:
-        return "PASS", True
-    return "FAIL", False
-
-
 def lint_only(root):
     rtl_files = sorted((root / "rtl").glob("*.v"))
     if not rtl_files:
         print("LINT: BLOCKED - no RTL Verilog files found")
-        return 1
+        return 2
 
     bundled = root / "tools" / "iverilog" / "app" / "bin" / "iverilog.exe"
-    compiler = str(bundled) if bundled.is_file() else shutil.which("iverilog")
+    compiler = str(bundled) if os.name == 'nt' and bundled.is_file() else shutil.which("iverilog")
     if compiler is None:
         print("LINT: BLOCKED - Icarus Verilog is not installed or not on PATH")
-        return 1
+        return 2
 
     result = subprocess.run(
         [compiler, "-g2012", "-t", "null", *[str(path) for path in rtl_files]],
@@ -204,7 +182,9 @@ def main():
                 lint_status, lint_ok = "NOT RUN", True
             else:
                 print("=== RTL lint ===")
-                lint_status, lint_ok = lint(root)
+                code = lint_only(root)
+                lint_ok = code == 0
+                lint_status = {0:'PASS', 1:'FAIL', 2:'BLOCKED'}[code]
 
             print()
             print(

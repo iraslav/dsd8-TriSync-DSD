@@ -1,0 +1,4 @@
+VCD info: dumpfile build/synthesis/system-gate.vcd opened for output.
+VCD warning: $dumpvars: Package ($unit) is not dumpable with VCD.
+FATAL: sim/tb_synth_system.v:32: FAIL: synthesized system postcondition cycles=300 LED=00
+       Time: 3026000  Scope: tb_synth_system

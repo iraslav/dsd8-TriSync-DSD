@@ -1,0 +1,173 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 449" role="img">
+<title>Live writes · phase recovery and new duty sample</title>
+<style>text{font:14px monospace;fill:#eff7fb}.bus{font-size:12px;fill:#abf3d9}.note{font-size:12px;fill:#a3c0cd}</style>
+<rect width="100%" height="100%" rx="8" fill="#102732"/>
+<text x="18" y="25">Live writes · phase recovery and new duty sample</text>
+<text class="note" x="18" y="48">VCD-derived · tb_pwm_controller.vcd · buses in hex · x = unknown · time in ns</text>
+<path d="M235.00 75V437" stroke="#33515f"/>
+<text class="note" x="235.00" y="70" text-anchor="middle">955</text>
+<path d="M424.00 75V437" stroke="#33515f"/>
+<text class="note" x="424.00" y="70" text-anchor="middle">989</text>
+<path d="M613.00 75V437" stroke="#33515f"/>
+<text class="note" x="613.00" y="70" text-anchor="middle">1023</text>
+<path d="M802.00 75V437" stroke="#33515f"/>
+<text class="note" x="802.00" y="70" text-anchor="middle">1057</text>
+<path d="M991.00 75V437" stroke="#33515f"/>
+<text class="note" x="991.00" y="70" text-anchor="middle">1091</text>
+<path d="M1180.00 75V437" stroke="#33515f"/>
+<text class="note" x="1180.00" y="70" text-anchor="middle">1125</text>
+<g><title>tb_pwm_controller.clk</title><text x="18" y="98">clk</text>
+<path d="M235.00 87H262.79" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M262.79 101H290.59M262.79 87v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M290.59 87H318.38M290.59 87v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M318.38 101H346.18M318.38 87v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M346.18 87H373.97M346.18 87v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M373.97 101H401.76M373.97 87v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M401.76 87H429.56M401.76 87v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M429.56 101H457.35M429.56 87v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M457.35 87H485.15M457.35 87v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M485.15 101H512.94M485.15 87v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M512.94 87H540.74M512.94 87v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M540.74 101H568.53M540.74 87v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M568.53 87H596.32M568.53 87v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M596.32 101H624.12M596.32 87v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M624.12 87H651.91M624.12 87v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M651.91 101H679.71M651.91 87v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M679.71 87H707.50M679.71 87v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M707.50 101H735.29M707.50 87v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M735.29 87H763.09M735.29 87v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M763.09 101H790.88M763.09 87v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M790.88 87H818.68M790.88 87v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M818.68 101H846.47M818.68 87v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M846.47 87H874.26M846.47 87v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M874.26 101H902.06M874.26 87v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M902.06 87H929.85M902.06 87v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M929.85 101H957.65M929.85 87v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M957.65 87H985.44M957.65 87v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M985.44 101H1013.24M985.44 87v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M1013.24 87H1041.03M1013.24 87v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M1041.03 101H1068.82M1041.03 87v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M1068.82 87H1096.62M1068.82 87v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M1096.62 101H1124.41M1096.62 87v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M1124.41 87H1152.21M1124.41 87v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M1152.21 101H1180.00M1152.21 87v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+</g>
+<g><title>tb_pwm_controller.rst_n</title><text x="18" y="129">rst_n</text>
+<path d="M235.00 118H1180.00" fill="none" stroke="#73e0bf" stroke-width="2"/>
+</g>
+<g><title>tb_pwm_controller.io_wr</title><text x="18" y="160">io_wr</text>
+<path d="M235.00 163H540.74" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M540.74 149H574.09M540.74 149v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M574.09 163H651.91M574.09 149v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M651.91 149H685.26M651.91 149v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M685.26 163H707.50M685.26 149v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M707.50 149H740.85M707.50 149v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M740.85 163H763.09M740.85 149v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M763.09 149H796.44M763.09 149v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M796.44 163H818.68M796.44 149v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M818.68 149H852.03M818.68 149v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M852.03 163H1041.03M852.03 149v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M1041.03 149H1074.38M1041.03 149v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M1074.38 163H1152.21M1074.38 149v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M1152.21 149H1180.00M1152.21 149v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+</g>
+<g><title>tb_pwm_controller.io_port</title><text x="18" y="191">io_port[7:0]</text>
+<polygon points="235.00,187 239.00,178 536.74,178 540.74,187 536.74,196 239.00,196" stroke="#73e0bf" fill="#193c49"><title>955 ns: 60</title></polygon>
+<text class="bus" x="387.87" y="191" text-anchor="middle">60</text>
+<polygon points="540.74,187 544.74,178 647.91,178 651.91,187 647.91,196 544.74,196" stroke="#73e0bf" fill="#193c49"><title>1010 ns: 61</title></polygon>
+<text class="bus" x="596.32" y="191" text-anchor="middle">61</text>
+<polygon points="651.91,187 655.91,178 703.50,178 707.50,187 703.50,196 655.91,196" stroke="#73e0bf" fill="#193c49"><title>1030 ns: 60</title></polygon>
+<text class="bus" x="679.71" y="191" text-anchor="middle">60</text>
+<polygon points="707.50,187 711.50,178 759.09,178 763.09,187 759.09,196 711.50,196" stroke="#73e0bf" fill="#193c49"><title>1040 ns: 61</title></polygon>
+<text class="bus" x="735.29" y="191" text-anchor="middle">61</text>
+<polygon points="763.09,187 767.09,178 814.68,178 818.68,187 814.68,196 767.09,196" stroke="#73e0bf" fill="#193c49"><title>1050 ns: 63</title></polygon>
+<text class="bus" x="790.88" y="191" text-anchor="middle">63</text>
+<polygon points="818.68,187 822.68,178 1037.03,178 1041.03,187 1037.03,196 822.68,196" stroke="#73e0bf" fill="#193c49"><title>1060 ns: 60</title></polygon>
+<text class="bus" x="929.85" y="191" text-anchor="middle">60</text>
+<polygon points="1041.03,187 1045.03,178 1148.21,178 1152.21,187 1148.21,196 1045.03,196" stroke="#73e0bf" fill="#193c49"><title>1100 ns: 63</title></polygon>
+<text class="bus" x="1096.62" y="191" text-anchor="middle">63</text>
+<polygon points="1152.21,187 1156.21,178 1176.00,178 1180.00,187 1176.00,196 1156.21,196" stroke="#73e0bf" fill="#193c49"><title>1120 ns: 60</title></polygon>
+<text class="bus" x="1166.10" y="191" text-anchor="middle">60</text>
+</g>
+<g><title>tb_pwm_controller.io_wdata</title><text x="18" y="222">io_wdata[7:0]</text>
+<polygon points="235.00,218 239.00,209 536.74,209 540.74,218 536.74,227 239.00,227" stroke="#73e0bf" fill="#193c49"><title>955 ns: 01</title></polygon>
+<text class="bus" x="387.87" y="222" text-anchor="middle">01</text>
+<polygon points="540.74,218 544.74,209 647.91,209 651.91,218 647.91,227 544.74,227" stroke="#73e0bf" fill="#193c49"><title>1010 ns: 04</title></polygon>
+<text class="bus" x="596.32" y="222" text-anchor="middle">04</text>
+<polygon points="651.91,218 655.91,209 703.50,209 707.50,218 703.50,227 655.91,227" stroke="#73e0bf" fill="#193c49"><title>1030 ns: 00</title></polygon>
+<text class="bus" x="679.71" y="222" text-anchor="middle">00</text>
+<polygon points="707.50,218 711.50,209 759.09,209 763.09,218 759.09,227 711.50,227" stroke="#73e0bf" fill="#193c49"><title>1040 ns: 08</title></polygon>
+<text class="bus" x="735.29" y="222" text-anchor="middle">08</text>
+<polygon points="763.09,218 767.09,209 814.68,209 818.68,218 814.68,227 767.09,227" stroke="#73e0bf" fill="#193c49"><title>1050 ns: 06</title></polygon>
+<text class="bus" x="790.88" y="222" text-anchor="middle">06</text>
+<polygon points="818.68,218 822.68,209 1037.03,209 1041.03,218 1037.03,227 822.68,227" stroke="#73e0bf" fill="#193c49"><title>1060 ns: 01</title></polygon>
+<text class="bus" x="929.85" y="222" text-anchor="middle">01</text>
+<polygon points="1041.03,218 1045.03,209 1148.21,209 1152.21,218 1148.21,227 1045.03,227" stroke="#73e0bf" fill="#193c49"><title>1100 ns: 02</title></polygon>
+<text class="bus" x="1096.62" y="222" text-anchor="middle">02</text>
+<polygon points="1152.21,218 1156.21,209 1176.00,209 1180.00,218 1176.00,227 1156.21,227" stroke="#73e0bf" fill="#193c49"><title>1120 ns: 00</title></polygon>
+<text class="bus" x="1166.10" y="222" text-anchor="middle">00</text>
+</g>
+<g><title>tb_pwm_controller.dut.enable_a</title><text x="18" y="253">enable_a</text>
+<path d="M235.00 242H679.71" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M679.71 256H846.47M679.71 242v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M846.47 242H1180.00M846.47 242v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+</g>
+<g><title>tb_pwm_controller.dut.period_a</title><text x="18" y="284">period_a[15:0]</text>
+<polygon points="235.00,280 239.00,271 564.53,271 568.53,280 564.53,289 239.00,289" stroke="#73e0bf" fill="#193c49"><title>955 ns: 000A</title></polygon>
+<text class="bus" x="401.76" y="284" text-anchor="middle">000A</text>
+<polygon points="568.53,280 572.53,271 731.29,271 735.29,280 731.29,289 572.53,289" stroke="#73e0bf" fill="#193c49"><title>1015 ns: 0004</title></polygon>
+<text class="bus" x="651.91" y="284" text-anchor="middle">0004</text>
+<polygon points="735.29,280 739.29,271 1176.00,271 1180.00,280 1176.00,289 739.29,289" stroke="#73e0bf" fill="#193c49"><title>1045 ns: 0008</title></polygon>
+<text class="bus" x="957.65" y="284" text-anchor="middle">0008</text>
+</g>
+<g><title>tb_pwm_controller.dut.duty_a</title><text x="18" y="315">duty_a[15:0]</text>
+<polygon points="235.00,311 239.00,302 786.88,302 790.88,311 786.88,320 239.00,320" stroke="#73e0bf" fill="#193c49"><title>955 ns: 0008</title></polygon>
+<text class="bus" x="512.94" y="315" text-anchor="middle">0008</text>
+<polygon points="790.88,311 794.88,302 1064.82,302 1068.82,311 1064.82,320 794.88,320" stroke="#73e0bf" fill="#193c49"><title>1055 ns: 0006</title></polygon>
+<text class="bus" x="929.85" y="315" text-anchor="middle">0006</text>
+<polygon points="1068.82,311 1072.82,302 1176.00,302 1180.00,311 1176.00,320 1072.82,320" stroke="#73e0bf" fill="#193c49"><title>1105 ns: 0002</title></polygon>
+<text class="bus" x="1124.41" y="315" text-anchor="middle">0002</text>
+</g>
+<g><title>tb_pwm_controller.dut.u_pwm_a.phase_count</title><text x="18" y="346">A.phase_count[15:0]</text>
+<polygon points="235.00,342 239.00,333 286.59,333 290.59,342 286.59,351 239.00,351" stroke="#73e0bf" fill="#193c49"><title>955 ns: 0001</title></polygon>
+<text class="bus" x="262.79" y="346" text-anchor="middle">0001</text>
+<polygon points="290.59,342 294.59,333 342.18,333 346.18,342 342.18,351 294.59,351" stroke="#73e0bf" fill="#193c49"><title>965 ns: 0002</title></polygon>
+<text class="bus" x="318.38" y="346" text-anchor="middle">0002</text>
+<polygon points="346.18,342 350.18,333 397.76,333 401.76,342 397.76,351 350.18,351" stroke="#73e0bf" fill="#193c49"><title>975 ns: 0003</title></polygon>
+<text class="bus" x="373.97" y="346" text-anchor="middle">0003</text>
+<polygon points="401.76,342 405.76,333 453.35,333 457.35,342 453.35,351 405.76,351" stroke="#73e0bf" fill="#193c49"><title>985 ns: 0004</title></polygon>
+<text class="bus" x="429.56" y="346" text-anchor="middle">0004</text>
+<polygon points="457.35,342 461.35,333 508.94,333 512.94,342 508.94,351 461.35,351" stroke="#73e0bf" fill="#193c49"><title>995 ns: 0005</title></polygon>
+<text class="bus" x="485.15" y="346" text-anchor="middle">0005</text>
+<polygon points="512.94,342 516.94,333 564.53,333 568.53,342 564.53,351 516.94,351" stroke="#73e0bf" fill="#193c49"><title>1005 ns: 0006</title></polygon>
+<text class="bus" x="540.74" y="346" text-anchor="middle">0006</text>
+<polygon points="568.53,342 572.53,333 620.12,333 624.12,342 620.12,351 572.53,351" stroke="#73e0bf" fill="#193c49"><title>1015 ns: 0007</title></polygon>
+<text class="bus" x="596.32" y="346" text-anchor="middle">0007</text>
+<polygon points="624.12,342 628.12,333 675.71,333 679.71,342 675.71,351 628.12,351" stroke="#73e0bf" fill="#193c49"><title>1025 ns: 0000</title></polygon>
+<text class="bus" x="651.91" y="346" text-anchor="middle">0000</text>
+<polygon points="679.71,342 683.71,333 731.29,333 735.29,342 731.29,351 683.71,351" stroke="#73e0bf" fill="#193c49"><title>1035 ns: 0001</title></polygon>
+<text class="bus" x="707.50" y="346" text-anchor="middle">0001</text>
+<polygon points="735.29,342 739.29,333 898.06,333 902.06,342 898.06,351 739.29,351" stroke="#73e0bf" fill="#193c49"><title>1045 ns: 0000</title></polygon>
+<text class="bus" x="818.68" y="346" text-anchor="middle">0000</text>
+<polygon points="902.06,342 906.06,333 953.65,333 957.65,342 953.65,351 906.06,351" stroke="#73e0bf" fill="#193c49"><title>1075 ns: 0001</title></polygon>
+<text class="bus" x="929.85" y="346" text-anchor="middle">0001</text>
+<polygon points="957.65,342 961.65,333 1009.24,333 1013.24,342 1009.24,351 961.65,351" stroke="#73e0bf" fill="#193c49"><title>1085 ns: 0002</title></polygon>
+<text class="bus" x="985.44" y="346" text-anchor="middle">0002</text>
+<polygon points="1013.24,342 1017.24,333 1064.82,333 1068.82,342 1064.82,351 1017.24,351" stroke="#73e0bf" fill="#193c49"><title>1095 ns: 0003</title></polygon>
+<text class="bus" x="1041.03" y="346" text-anchor="middle">0003</text>
+<polygon points="1068.82,342 1072.82,333 1120.41,333 1124.41,342 1120.41,351 1072.82,351" stroke="#73e0bf" fill="#193c49"><title>1105 ns: 0004</title></polygon>
+<text class="bus" x="1096.62" y="346" text-anchor="middle">0004</text>
+<polygon points="1124.41,342 1128.41,333 1176.00,333 1180.00,342 1176.00,351 1128.41,351" stroke="#73e0bf" fill="#193c49"><title>1115 ns: 0005</title></polygon>
+<text class="bus" x="1152.21" y="346" text-anchor="middle">0005</text>
+</g>
+<g><title>tb_pwm_controller.pwm_a_high</title><text x="18" y="377">pwm_a_high</text>
+<path d="M235.00 366H735.29" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M735.29 380H902.06M735.29 366v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M902.06 366H1124.41M902.06 366v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M1124.41 380H1180.00M1124.41 366v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+</g>
+<g><title>tb_pwm_controller.pwm_a_low</title><text x="18" y="408">pwm_a_low</text>
+<path d="M235.00 411H1124.41" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M1124.41 397H1180.00M1124.41 397v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+</g>
+</svg>

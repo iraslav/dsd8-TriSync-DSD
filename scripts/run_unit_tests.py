@@ -12,6 +12,7 @@ Exit code is non-zero if any testbench fails, is missing the expected
 output line, or does not compile.
 """
 import os
+import json
 import pathlib
 import re
 import shutil
@@ -26,7 +27,7 @@ BUILD_DIR = REPO_ROOT / "build" / "unit"
 
 def find_tool(name):
     bundled = REPO_ROOT / "tools" / "iverilog" / "app" / "bin" / f"{name}.exe"
-    if bundled.is_file():
+    if os.name == 'nt' and bundled.is_file():
         return str(bundled)
     return shutil.which(name)
 
@@ -39,7 +40,7 @@ def classify_output(output, test_name, returncode):
     lines = output.splitlines()
     failure = next(
         (line for line in lines if re.search(
-            r"^\s*(?:FAIL\b|TESTBENCH:\s*FAIL\b|STATUS:\s*FAIL\b)", line)),
+            r"^\s*(?:FAIL\b|FATAL:|ERROR:|TESTBENCH:\s*FAIL\b|STATUS:\s*FAIL\b)", line)),
         None,
     )
     if returncode != 0:
@@ -79,7 +80,7 @@ def main():
             continue
 
         compile_cmd = [
-            tools["iverilog"], "-g2012", "-o", str(sim_bin),
+            tools["iverilog"], "-g2012", "-s", tb_path.stem, "-o", str(sim_bin),
             *map(str, rtl_sources), str(tb_path),
         ]
         compiled = run(compile_cmd)
@@ -90,9 +91,13 @@ def main():
 
         r = run([tools["vvp"], str(sim_bin)])
         output = r.stdout + r.stderr
+        (BUILD_DIR / (tb_path.stem + '.log')).write_text(output, encoding='utf-8')
         status, detail = classify_output(output, tb_path.stem, r.returncode)
         results.append((tb_path.name, status, detail))
 
+    (BUILD_DIR / 'results.json').write_text(json.dumps([
+        dict(name=name, status=status, detail=detail) for name,status,detail in results
+    ], indent=2) + '\n', encoding='utf-8')
     print()
     print(f"{'TESTBENCH':30s} RESULT")
     print("-" * 50)
@@ -105,6 +110,10 @@ def main():
                 print(f"    {line}")
     print("-" * 50)
     print(f"Passed: {counts['PASS']}  Failed: {counts['FAIL']}  Blocked: {counts['BLOCKED']}")
+    print(
+        f"SUMMARY: PASS={counts['PASS']} FAIL={counts['FAIL']} "
+        f"BLOCKED={counts['BLOCKED']} TOTAL={len(results)}"
+    )
     print()
 
     sys.exit(0 if counts["FAIL"] == 0 and counts["BLOCKED"] == 0 else 1)

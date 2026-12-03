@@ -1,0 +1,50 @@
+{
+   "creator": "Yosys 0.71 (git sha1 b4c586fd3, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)",
+   "invocation": "stat -json ",
+   "modules": {
+      "\\interrupt_controller": {
+         "num_wires":         448,
+         "num_wire_bits":     1082,
+         "num_pub_wires":     27,
+         "num_pub_wire_bits": 119,
+         "num_ports":         8,
+         "num_port_bits":     29,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         980,
+         "num_submodules":       0,
+         "num_cells_by_type": {
+            "$_AND_": 249,
+            "$_MUX_": 264,
+            "$_NOT_": 56,
+            "$_OR_": 239,
+            "$_SDFFE_PN0P_": 44,
+            "$_SDFF_PN0_": 36,
+            "$_XOR_": 92
+         }
+      }
+   },
+      "design": {
+         "num_wires":         448,
+         "num_wire_bits":     1082,
+         "num_pub_wires":     27,
+         "num_pub_wire_bits": 119,
+         "num_ports":         8,
+         "num_port_bits":     29,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         980,
+         "num_submodules":       0,
+         "num_cells_by_type": {
+            "$_AND_": 249,
+            "$_MUX_": 264,
+            "$_NOT_": 56,
+            "$_OR_": 239,
+            "$_SDFFE_PN0P_": 44,
+            "$_SDFF_PN0_": 36,
+            "$_XOR_": 92
+         }
+      }
+}

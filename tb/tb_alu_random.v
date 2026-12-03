@@ -128,17 +128,18 @@ module tb_alu_random;
         // 2. Run 10,000+ constrained-random test vectors
         for (i = 0; i < 12000; i = i + 1) begin
             // 20% of the time pick a corner case, 80% uniform random
-            if ($random % 5 == 0)
-                a = corner_cases[$random % 5];
+            if ($urandom_range(4) == 0)
+                a = corner_cases[$urandom_range(4)];
             else
-                a = $random & 8'hFF;
+                a = $urandom_range(255);
 
-            if ($random % 5 == 0)
-                b = corner_cases[$random % 5];
+            if ($urandom_range(4) == 0)
+                b = corner_cases[$urandom_range(4)];
             else
-                b = $random & 8'hFF;
+                b = $urandom_range(255);
 
-            op = op_list[$random % 8];
+            op = op_list[$urandom_range(7)];
+            if ((^{a,b,op}) === 1'bx) $fatal(1,"FAIL: unknown random stimulus");
 
             // Update coverage counters
             if (a == 8'h00) cov_a_00 = cov_a_00 + 1;
@@ -164,7 +165,13 @@ module tb_alu_random;
             end
         end
 
-        // Coverage Evidence Report per Requirement R25
+        i = 0;
+        for (k = 4; k <= 11; k = k + 1) begin
+            if (!op_counts[k]) $fatal(1,"FAIL: missing opcode %h", k);
+            i = i + op_counts[k];
+        end
+        if (i != 12000) $fatal(1,"FAIL: random opcode bins sum to %0d",i);
+        // Bins below count random trials; the separate directed matrix adds 200.
         $display("=================================================================");
         $display("           ALU RANDOM VERIFICATION & COVERAGE REPORT             ");
         $display("=================================================================");

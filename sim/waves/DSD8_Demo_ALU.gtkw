@@ -1,0 +1,13 @@
+[dumpfile] "sim/waves/tb_alu.vcd"
+[size] 1230 650
+[timestart] 0
+@22
+tb_alu.op[3:0]
+tb_alu.a[7:0]
+tb_alu.b[7:0]
+tb_alu.dut.adder_sum[8:0]
+tb_alu.result[7:0]
+tb_alu.flag_z
+tb_alu.flag_n
+tb_alu.flag_c
+tb_alu.flag_v

@@ -1,142 +1,40 @@
-# DSD-8 Processor Testing and Verification Report
+# Verification report · 2026-12-03
 
-**Project:** DSD-8 Processor — TrySync
-**Verification date:** 2026-11-03
-**Verification update:** Testing infrastructure fixes were verified on 2026-11-03. Processor RTL, expected results, and golden traces were not modified.
+**58 unique PASS, 0 FAIL, 0 BLOCKED; 2 additional pipeline PASS; RTL syntax PASS.** [Case-by-case HTML](docs/results.html) · [JSON](docs/evidence/results.json) · [actual console output](docs/evidence/regression.log) · [specification traceability](docs/IMPLEMENTATION_AUDIT.md). The pre-audit run had 54 unique cases; the latest additions include a real instruction ROM, baseline wrapper, direct CPU/volatile responder and a full-period PWM duty sweep.
 
-## A. Project Overview
+## Method and evidence
 
-This verification exercised the DSD-8 baseline processor, its ALU and datapath/control modules, standard I/O, the 40-program conformance suite, sample assembly programs, and the optional timer/event controller and `dsd8_interrupt_top` wrapper. It also checked RTL syntax, generated VCD/GTKWave save files, and compared the add-on register behavior and documentation with the RTL.
+* **Unit**: PC increment/load/hold/wrap; independent RF reads and write collision; all 256 RAM locations cleared, then walking-one writes/reads; sparse ROM endpoints and no clock; field decoder, flags and ALU; control predicates across 8 conditions × 16 flag words. See the [module atlas](docs/modules.html) for each bench, expectation and observed sample.
+* **Random and directed**: 200 deterministic corner triples (5×5×8) and 12,000 valid bounded-random operand/operation triples against a behavioural ALU reference. The ten operand corner bins and eight opcode bins are recorded in the [simulator report](docs/evidence/alu-coverage.txt). Zero unknown stimuli permitted. Hitting these bins does not mean every operand pair or transition has been tried.
+* **Integration**: `tb_dsd8_top` uses the actual ROM and asserts the walkthrough's LED, RAM, flags, HLT PC, instruction count and post-HLT quiescence. `tb_cpu_handshake` drives a transfer-scoped read value, waits in both directions and checks the held request and exactly two accepts. [Handshake bug and negative result](docs/BUG_HISTORY.md).
+* **Golden comparison**: each local T01–T40 image executes in `tb_dsd8`. Compare ten fields per retirement (uppercase normalization), including zero unused write fields and final HLT. The evidence build additionally reassembles every input with the course assembler and checks the stored gold against course simulator and [actual DUT traces](docs/evidence/baseline-traces.zip). Two extra sample pipelines run all steps separately but duplicate T36/T37; do not add them to the coverage total.
+* **Timer**: A up match, B loaded countdown, continuation/stop, simultaneous 16-bit wrap, sticky sources, pending mask, 5A readback, W1C and fixed-priority order. In the CPU run only A is enabled, polled twice at 58, reported and cleared. The priority ID demonstration is in the **unit** bench. No automatic interrupt entry was tested or implemented.
+* **PWM**: separate A/B phase engines, exact output sequences and startup, non-overlap/unknown checks, exact blank counts on both transitions, direct read/write of bytes and integrated readback to RAM F0–FA. Directed tests include zero/one/two/FFFF periods, D=0, D=P, D>P, max duty/dead-time, pulse suppression, one complete 65,535-clock wrap, synchronous reset while active, disable/re-enable and live period/duty changes. See [actual pulse counts](docs/evidence/pwm.json) and [CPU port transactions](docs/evidence/smoke-io.tsv). Multi-byte writes are not atomic.
+* **Duty sweep**: the separate period-255 test checks all 255 phase clocks for each duty 0, 64, 128, 191 and 255 with zero dead-time. Measured A-high/A-low/both-off counts are 0/0/255, 64/191/0, 128/127/0, 191/64/0 and 255/0/0, respectively. The zero-duty both-off behavior reflects current RTL; there is no analog voltage measurement. [VCD-derived summary](docs/evidence/pwm-duty-sweep.json).
+* **Supplementary clock evidence**: exact four-word LDI/ADD run takes 12 edges/4 retirements, produces R3=08 and flags=0000; existing three-iteration loop takes 48 edges/16 retirements on the real ROM/top with race-free reset release. Both traces match the course reference. [332-edge ledger across four programs](docs/evidence/clock-cycles.md), [raw captures and measurements](docs/evidence/clock-level.json).
+* **Autonomous PWM**: a single integrated capture measures 17 CPU retirements over 52 edges during timer programming/polling/clearing, with no PWM writes. A/B phase advances continue every edge, measured periods are 160/240 ns, blank gaps are 1/2 clocks, and all recorded output changes after synchronous reset are checked for non-overlap. [Combined waveform](docs/assets/waveforms/concurrent-pwm.svg).
+* **Actual external bench**: public HAQ `tb_flags_reg.v` at pinned commit `022e2752fda1f636df160e2a1add99304b05f8ac` passes five directed checks and 3000 random cycles against our RTL. Exact upstream/local hashes match. This separately reported module test is not added to the 58 local cases or described as an external CPU/system result. [Source/provenance/console](docs/CROSS_TEAM.md).
+* **Generic synthesis and netlist testing**: Yosys 0.71 synthesizes the CPU, PWM, timer and IMAGE-bound extended top with zero inferred latch cells and zero logged Yosys warnings. Actual mapped JSON/Verilog, statistics and module hierarchies are archived. All 40 synthesized-CPU traces match, and five netlist benches pass, including the full 225-clock LED=A5 timer/PWM program. The original ROM frontend failure and intermediate zero-ROM failure are retained; the corrected synthesis branch uses only padded-image initialization. [Full results and scope](docs/SYNTHESIS.md). The 45 netlist executions are separate from the 58-case RTL total and do not imply routed timing.
 
-The add-on is polling-based: it exposes sticky event flags to software and does **not** assert a CPU interrupt input or automatically vector execution to a handler.
+## Clock accounting
 
-## B. Environment
+Count the rising edges from first active FETCH through the edge committing HLT inclusive; count `retire` at setup on those edges. Count stalls when `(rd || wr) && !ready`. Exclude reset and observation/drain cycles. Count unique LD/ST addresses, not nonzero bytes or reset writes. Use assembler instruction count before padding for ROM storage. Compare the bench counters with a second pass over the VCD; this is RTL time, not host runtime or functional simulator steps.
 
-| Tool / environment | Version / status |
-|---|---|
-| Operating system | Windows 11 Pro, 64-bit, build 10.0.26200 |
-| Python | 3.14.7 |
-| Icarus Verilog (`iverilog`) | Bundled; 12.0 (devel), `s20150603-1539-g2693dd32b` |
-| Icarus runtime (`vvp`) | Bundled; same 12.0 (devel) build |
-| GNU Make | 4.4.1 |
-| GTKWave | Bundled executable present; project documentation identifies it as 3.3. GTKWave was not launched or visually inspected. |
-| Simulation flow | Icarus Verilog compile → `vvp`; baseline traces compared with `dsd8sim.py` |
+| Program | Reset + execution to HLT | Execution | Retired | Stalled edges | CPI | ROM / 512 words | RAM touched / 256 B |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| multiply | 156 | 153 | 51 | 0 | 3.000 | 12 | 0 |
+| popcount | 135 | 132 | 44 | 0 | 3.000 | 11 | 0 |
+| bubblesort (includes preload) | 1437 | 1434 | 478 | 0 | 3.000 | 46 | 8 |
+| T34 echo | 17 | 14 | 4 | 2 | 3.500 | 4 | 0 |
+| walkthrough | 50 | 47 | 14 | 5 | 3.357 | 16 | 1 |
+| interrupt_smoke (extended top) | 228 | 225 | 75 | 0 | 3.000 | 71 | 11 |
 
-The bundled Icarus executables were not on `PATH`. Direct execution of the project’s hard-coded absolute executable paths failed because this workspace path contains spaces. The passing suite runs used a temporary `R:` drive alias to avoid that tool/path interaction; no project source paths were changed.
+The original harness's final `Cycles` is not this measurement. It releases reset at a clock edge and waits additional edges to flush the trace. Dedicated profile benches release reset at a falling edge. [Underlying monitors, executed addresses count, final LEDs and last stores](docs/evidence/performance.json). Baseline profiles compare to the course model; add-on expectations come from the unit/integration scoreboards because that model does not implement PWM or timer events.
 
-## C. Test Results
+## Reproduction and closure
 
-**This verification run:** **54 passed, 0 failed, 0 blocked** (12 module/testbench tests, 40 baseline conformance cases, and 2 additional conformance programs). RTL lint also passed.
+The [README commands](README.md#reproduce-from-the-repository-root) ran with Windows, Python 3.14.7, Icarus 12.0 development build `s20150603-1539-g2693dd32b`, vvp and GTKWave 3.3.100. Unit/wave/syntax use `-g2012`; frozen trace comparison uses `-g2005`. The five named GTKWave captures were opened and inspected; [source hashes and windows](docs/assets/waveforms/manifest.json) accompany the full compressed dumps, PNGs and scalable timing views. The VCD warning that Icarus cannot dump the SystemVerilog `$unit` package does not refer to any measured signal. Short course-assembler images can produce `$readmemh` short-file warnings; IMEM is zero-filled first.
 
-| Test Name | Execution Status | Result | Details |
-|---|---|---|---|
-| `tb_alu.v` — directed ALU test | Executed | PASS | All directed ALU checks passed. |
-| `tb_alu_random.v` — ALU random test | Executed | PASS | 12,200 vectors; zero mismatches and all documented corner operands covered. |
-| `tb_alu_example.v` — worked ALU example | Executed | PASS | Compiled with `-g2012`; direct function-result indexing was replaced with a local 8-bit value and bit-select. Original vectors and expected results are unchanged. |
-| `tb_control_unit.v` | Executed | PASS | Control and branch checks passed. |
-| `tb_data_memory.v` | Executed | PASS | Data memory checks passed. |
-| `tb_dsd8_interrupt_top.v` | Executed | PASS | Polling add-on integration test passed. |
-| `tb_flags_reg.v` | Executed | PASS | Flag register checks passed. |
-| `tb_instr_decoder.v` | Executed | PASS | Instruction decode checks passed. |
-| `tb_interrupt_controller.v` | Executed | PASS | Timer, flags, masking, and priority checks passed. |
-| `tb_io_bus.v` | Executed | PASS | Standard I/O checks passed. |
-| `tb_prog_counter.v` | Executed | PASS | Program counter checks passed. |
-| `tb_register_file.v` | Executed | PASS | Register file checks passed. |
-| Unit runner (`scripts/run_unit_tests.py`) | Executed | PASS — 12/12 | Correctly recognized the different bench verdict formats; zero compilation/runtime failures or blocked benches. |
-| Baseline conformance T01–T40 | Executed | PASS — 40/40 | DUT traces matched the baseline suite’s golden traces. |
-| `sample01_multiply.asm` | Executed | PASS | DUT trace matched the generated golden reference trace; 51 retired instructions. |
-| `sample02_popcount.asm` | Executed | PASS | DUT trace matched the generated golden reference trace; 44 retired instructions. |
-| Conformance runner (`scripts/run_conformance.py`) | Executed | PASS — 2/2 | Uses the testbench’s `+IMAGE` and `+TRACE` runtime plusargs and compares traces. |
-| `make lint` | Executed | PASS | Icarus syntax check of all RTL modules; zero errors. |
+The regression establishes an RTL simulation baseline for the included programs. It does not establish complete spec peripheral coverage, unbounded formal properties, X-propagation under arbitrary inputs, timing closure, physical non-overlap or a private grader score. The explicit remaining risks, peer-bench handoff and board prerequisites are listed in the [delivery matrix](docs/IMPLEMENTATION_AUDIT.md#delivery-matrix).
 
-Test-case totals count each bench/program once: 12 unit/integration benches + 40 baseline cases + 2 additional sample programs = **54 PASS, 0 FAIL, 0 BLOCKED**. `make lint` is a separate successful check.
-
-## D. Errors and Warnings
-
-- **Initial syntax issue fixed:** Icarus does not accept a bit-select applied directly to a function-call result in this context. `expected_overflow` now stores the function result in a local `reg [7:0]` before selecting bit 7.
-- **Path with spaces:** The bundled Windows Icarus launcher does not accept this workspace’s original spaced absolute path. Tests were run from a temporary `R:` `subst` alias; both Python runners preserve that alias when locating the repository root.
-- **Test runner fixes:** The unit runner recognizes `PASS: <testbench>`, `STATUS: PASS`, and `TESTBENCH: PASS`; it reports compilation/no-verdict cases as BLOCKED, runtime/assertion errors as FAIL, and returns nonzero for either. The conformance runner now supplies `+IMAGE` and `+TRACE` at simulation time and compares DUT and golden traces.
-- **Warnings/errors in requested verification:** None after the fixes. No dependencies were installed. Waveform GUI inspection and synthesis were not part of this infrastructure-fix verification.
-
-## E. Integration Verification
-
-The [dsd8_interrupt_top RTL](./rtl/dsd8_interrupt_top.v) connects the CPU and instruction memory to the existing standard I/O bus and the interrupt controller. It selects the controller for ports `0x50`–`0x5F`, routes reads through the controller-data mux, and combines the bus-ready signals. The [interrupt controller RTL](./rtl/interrupt_controller.v) exposes the documented counter, threshold, status, clear, enable/vector-base, priority-source, timer-control, event, and manual-trigger registers.
-
-The standalone controller test passed for Timer A count-up, Timer B countdown, flag clearing, enable masking, priority selection, and event/manual flags. The CPU-level wrapper test passed through the documented I/O interface: the program configured Timer A, polled status at `0x58`, wrote LEDs at `0x02`, cleared the flag through `0x59`, and halted.
-
-**Interrupt behavior is polling, not automatic hardware interrupt entry.** No interrupt pin is connected to the CPU. `0x5A` stores and reads back the vector-base nibble, but the CPU does not use it to calculate a handler address or vector automatically. The integration test demonstrates software polling and clearing, not hardware preemption or a full multi-source dispatcher.
-
-The standard I/O, data memory, register file, control unit, ALU, and processor execution paths are exercised by the unit and conformance tests. `instr_memory` is exercised by the wrapper integration test, but it has no standalone unit testbench. The baseline `dsd8_top` board wrapper also lacks a direct top-level testbench.
-
-## F. Waveform Results
-
-Earlier verification generated the waveform pairs listed below. This testing-infrastructure run did not regenerate waveforms or open GTKWave; it ran the unit suite without VCD capture and baseline conformance with waves disabled. Existing [sim/waves/](./sim/waves/) files were left unchanged.
-
-New focused waveform names:
-
-- `verified_interrupt_controller.vcd` / `.gtkw`
-- `verified_dsd8_interrupt_top.vcd` / `.gtkw`
-- `sample_multiply.vcd` / `.gtkw`
-- `sample_popcount.vcd` / `.gtkw`
-- `sample_bubblesort.vcd` / `.gtkw`
-
-Baseline waveform names are `tb_<unit>.vcd` and `T01.vcd` through `T40.vcd`, each paired with a `.gtkw` save file.
-
-The VCD headers include useful signals:
-
-- **CPU/conformance:** `pc_reg`, `pc_out`, `instr_reg`, `imem_data`, `alu_result`, ALU flags, `retire`, `retire_rf_we`, `retire_rf_addr`, `retire_rf_data`, memory writeback, I/O ports/data, and control state.
-- **Timer/controller:** `timer_a_count`, `timer_b_count`, thresholds, enables, `timer_a_irq`, `timer_b_irq`, event/manual flags, `irq_enable`, `irq_source`, `irq_any_pending`, and I/O status/data.
-- **Wrapper integration:** CPU internals plus `irq_port_selected`, controller I/O signals, LEDs, and `halted`.
-
-The generated add-on `.gtkw` files select top-level testbench signals by default; for a detailed view, add the hierarchical CPU and controller signals from the VCD in GTKWave. Useful presentation captures are the multiply or bubble-sort CPU waveforms and the interrupt integration waveform showing the Timer A count, pending flag, CPU polling I/O, LED write, and flag clear. GTKWave GUI inspection remains outstanding.
-
-## G. Remaining Work
-
-### Critical issues
-
-- None identified by the executed tests. This is not a claim of exhaustive formal or hardware verification.
-
-### Important improvements
-
-- Reconcile older interrupt documents with the RTL: [Timer_Counter_Interrupt_Specification.md](./Timer_Counter_Interrupt_Specification.md) describes the vector base as driving CPU handler-address calculation and labels `0x5A` write-only; [Interrupt_Quick_Reference.md](./Interrupt_Quick_Reference.md) also labels `0x5A` write-only and describes status bit 4 as any active flag. In RTL, `0x5A` is read/write, bit 4 means an **enabled** pending source, and the CPU does not vector. [Interrupt_Implementation_Roadmap.md](./Interrupt_Implementation_Roadmap.md) describes integration into `dsd8_top`, while the implementation uses the separate `dsd8_interrupt_top` wrapper. The newer [final.md](./final.md) and [doc/interrupt_addon.md](./doc/interrupt_addon.md) describe the polling behavior accurately.
-- Add direct coverage for the baseline `dsd8_top` and `instr_memory`, timer 16-bit boundary/wrap behavior, additional mode/configuration combinations, and a multi-source software dispatcher if that is a project requirement.
-- Run synthesis or FPGA implementation checks in the intended hardware toolchain; this verification covered simulation and RTL syntax only.
-
-### Optional improvements
-
-- Open the generated waveforms in GTKWave and visually validate the signal groups intended for the presentation.
-- Update historical planning documents and test instructions so they distinguish implemented behavior from proposed or unimplemented features.
-
-## H. Final Assessment
-
-**The requested testing-infrastructure verification passed:** 12/12 unit/integration benches, 40/40 baseline conformance cases, and 2/2 additional conformance samples passed; `make lint` passed. No processor RTL, architecture, expected result, or golden trace was changed. Remaining work includes the documentation/coverage items above and verification outside this task, such as synthesis or visual GTKWave inspection.
-
-## Commands Executed
-
-The bundled Windows Icarus launcher does not work with this repository’s original absolute path containing spaces. Commands were run from a temporary `R:` alias. From PowerShell:
-
-```powershell
-subst R: "E:\University\BE-CSE Vll\DSD\Project DSD"
-Push-Location R:\
-New-Item -ItemType Directory -Force -Path build\unit | Out-Null
-tools\iverilog\app\bin\iverilog.exe -g2012 -s tb_alu_example -o build\unit\tb_alu_example_explicit.vvp tb\tb_alu_example.v rtl\alu.v
-tools\iverilog\app\bin\vvp.exe build\unit\tb_alu_example_explicit.vvp
-python scripts/run_unit_tests.py
-python scripts/run_conformance.py
-python -c "import sys; sys.path.insert(0,'.'); from scripts.run_all import run_conformance_suite; sys.exit(0 if run_conformance_suite(with_waves=False) else 1)"
-make lint
-python -m py_compile scripts\run_unit_tests.py scripts\run_conformance.py
-python -c "import sys; sys.path.insert(0,'scripts'); from run_unit_tests import classify_output; cases=[('PASS: tb_alu passed all unit checks!','tb_alu',0,'PASS'),('STATUS: PASS (vectors verified)','tb_alu_random',0,'PASS'),('FAIL R21: mismatch','tb_io_bus',0,'FAIL'),('TESTBENCH: PASS','tb_alu_example',1,'FAIL'),('simulator emitted no verdict','tb_alu',0,'BLOCKED')]; results=[classify_output(out,name,code)[0] for out,name,code,_ in cases]; print(list(zip(results,[expected for _,_,_,expected in cases]))); raise SystemExit(0 if results==[expected for _,_,_,expected in cases] else 1)"
-Pop-Location
-subst R: /d
-```
-
-The unit runner executed the directed, random, and example ALU tests along with every other `tb_*.v` unit/integration bench. The additional sample runner assembled both samples and compared their DUT traces with generated golden traces. The baseline suite was run through `run_conformance_suite(with_waves=False)` to avoid modifying waveforms.
-
-## Generated Files
-
-- Modified files: `tb/tb_alu_example.v`, `scripts/run_unit_tests.py`, `scripts/run_conformance.py`, and `TESTING_REPORT.md`.
-- The runners created temporary `.vvp`, `.hex`, and trace files under `build/`; these outputs were removed after verification.
-- No waveform files were generated or changed during this run. Existing waveform outputs from earlier project verification were retained.
-
-No RTL, processor architecture, expected result, golden trace, or unrelated worktree file was modified.
+The final [requirement audit](docs/FINAL_PROJECT_AUDIT.md) records missing audio/e-learning inputs, recording/member sign-off and instructor-main publication work. The validator also checks the 31-slide editable deck and speaker notes, local source/report links and the new clock evidence. Headless Edge checks all six report pages at 390- and 1440-pixel viewports, decodes their images, and exercises the existing teaching model/offline dashboard behavior; those browser checks are distinct from RTL results.

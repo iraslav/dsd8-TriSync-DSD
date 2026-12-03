@@ -27,6 +27,8 @@ module tb_control_unit;
     wire       retire;
 
     integer errors = 0;
+    integer c, f;
+    reg [7:0] truth;
 
     control_unit dut (
         .clk(clk),
@@ -122,6 +124,18 @@ module tb_control_unit;
         end
         @(posedge clk);
 
+        // All 8 predicates for all 16 flag words, including complements.
+        for (f = 0; f < 16; f = f+1) begin
+            flags = f[3:0];
+            truth = {~flags[0],flags[0],~flags[2],flags[2],~flags[1],flags[1],~flags[3],flags[3]};
+            for (c = 0; c < 8; c = c+1) begin
+                @(negedge clk); opcode = 4'hD; cond = c[2:0];
+                step_instruction;
+                if ({retire,pc_en,pc_load,flags_we,rf_we,mem_we} !== {2'b11,truth[c],3'b000})
+                    $fatal(1,"FAIL: branch cond=%d flags=%h",c,flags);
+                @(posedge clk);
+            end
+        end
         if (errors == 0)
             $display("PASS: tb_control_unit passed all checks!");
         else

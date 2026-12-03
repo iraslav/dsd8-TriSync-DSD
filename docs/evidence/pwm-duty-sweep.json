@@ -1,0 +1,52 @@
+{
+  "period": 255,
+  "deadtime": 0,
+  "clock_ns": 10.0,
+  "cases": [
+    {
+      "duty": 0,
+      "high": 0,
+      "low": 0,
+      "both_off": 255,
+      "duty_percent": 0.0,
+      "start_ns": 116,
+      "end_ns": 2656
+    },
+    {
+      "duty": 64,
+      "high": 64,
+      "low": 191,
+      "both_off": 0,
+      "duty_percent": 25.1,
+      "start_ns": 2746,
+      "end_ns": 5286
+    },
+    {
+      "duty": 128,
+      "high": 128,
+      "low": 127,
+      "both_off": 0,
+      "duty_percent": 50.2,
+      "start_ns": 5376,
+      "end_ns": 7916
+    },
+    {
+      "duty": 191,
+      "high": 191,
+      "low": 64,
+      "both_off": 0,
+      "duty_percent": 74.9,
+      "start_ns": 8006,
+      "end_ns": 10546
+    },
+    {
+      "duty": 255,
+      "high": 255,
+      "low": 0,
+      "both_off": 0,
+      "duty_percent": 100.0,
+      "start_ns": 10636,
+      "end_ns": 13176
+    }
+  ]
+}

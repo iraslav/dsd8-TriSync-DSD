@@ -177,11 +177,19 @@ module dsd8_cpu (
         .rdata(dmem_rdata)
     );
 
-    // Writeback mux: 0=ALU, 1=DMEM, 2=imm8, 3=io_rdata
+    // A peripheral owes data only at the rd && ready edge (R11/R19).
+    // WRITEBACK is a later cycle; the peripheral may already have changed.
+    reg [7:0] io_sample;
+    always @(posedge clk) begin
+        if (!rst_n) io_sample <= 8'h00;
+        else if (io_rd && io_ready) io_sample <= io_rdata;
+    end
+
+    // Writeback mux: 0=ALU, 1=DMEM, 2=imm8, 3=accepted I/O byte
     assign rf_wd_w = (wb_sel == 2'd0) ? alu_result :
                      (wb_sel == 2'd1) ? dmem_rdata :
                      (wb_sel == 2'd2) ? dec_imm8   :
-                     /* 2'd3 */         io_rdata;
+                     /* 2'd3 */         io_sample;
 
     // =========================================================================
     // Control Unit

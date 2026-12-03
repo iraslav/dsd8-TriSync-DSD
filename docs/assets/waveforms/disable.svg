@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 449" role="img">
+<title>Disable · register write precedes channel shutdown</title>
+<style>text{font:14px monospace;fill:#eff7fb}.bus{font-size:12px;fill:#abf3d9}.note{font-size:12px;fill:#a3c0cd}</style>
+<rect width="100%" height="100%" rx="8" fill="#102732"/>
+<text x="18" y="25">Disable · register write precedes channel shutdown</text>
+<text class="note" x="18" y="48">VCD-derived · tb_pwm_demo.vcd · buses in hex · x = unknown · time in ns</text>
+<path d="M235.00 75V437" stroke="#33515f"/>
+<text class="note" x="235.00" y="70" text-anchor="middle">565</text>
+<path d="M424.00 75V437" stroke="#33515f"/>
+<text class="note" x="424.00" y="70" text-anchor="middle">579.2</text>
+<path d="M613.00 75V437" stroke="#33515f"/>
+<text class="note" x="613.00" y="70" text-anchor="middle">593.4</text>
+<path d="M802.00 75V437" stroke="#33515f"/>
+<text class="note" x="802.00" y="70" text-anchor="middle">607.6</text>
+<path d="M991.00 75V437" stroke="#33515f"/>
+<text class="note" x="991.00" y="70" text-anchor="middle">621.8</text>
+<path d="M1180.00 75V437" stroke="#33515f"/>
+<text class="note" x="1180.00" y="70" text-anchor="middle">636</text>
+<g><title>tb_pwm_demo.clk</title><text x="18" y="98">clk</text>
+<path d="M235.00 87H301.55" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M301.55 101H368.10M301.55 87v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M368.10 87H434.65M368.10 87v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M434.65 101H501.20M434.65 87v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M501.20 87H567.75M501.20 87v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M567.75 101H634.30M567.75 87v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M634.30 87H700.85M634.30 87v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M700.85 101H767.39M700.85 87v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M767.39 87H833.94M767.39 87v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M833.94 101H900.49M833.94 87v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M900.49 87H967.04M900.49 87v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M967.04 101H1033.59M967.04 87v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M1033.59 87H1100.14M1033.59 87v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M1100.14 101H1166.69M1100.14 87v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M1166.69 87H1180.00M1166.69 87v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+</g>
+<g><title>tb_pwm_demo.rst_n</title><text x="18" y="129">rst_n</text>
+<path d="M235.00 118H1180.00" fill="none" stroke="#73e0bf" stroke-width="2"/>
+</g>
+<g><title>tb_pwm_demo.io_wr</title><text x="18" y="160">io_wr</text>
+<path d="M235.00 163H967.04" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M967.04 149H1046.90M967.04 149v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M1046.90 163H1180.00M1046.90 149v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+</g>
+<g><title>tb_pwm_demo.io_port</title><text x="18" y="191">io_port[7:0]</text>
+<polygon points="235.00,187 239.00,178 1176.00,178 1180.00,187 1176.00,196 239.00,196" stroke="#73e0bf" fill="#193c49"><title>565 ns: 60</title></polygon>
+<text class="bus" x="707.50" y="191" text-anchor="middle">60</text>
+</g>
+<g><title>tb_pwm_demo.io_wdata</title><text x="18" y="222">io_wdata[7:0]</text>
+<polygon points="235.00,218 239.00,209 963.04,209 967.04,218 963.04,227 239.00,227" stroke="#73e0bf" fill="#193c49"><title>565 ns: 03</title></polygon>
+<text class="bus" x="601.02" y="222" text-anchor="middle">03</text>
+<polygon points="967.04,218 971.04,209 1176.00,209 1180.00,218 1176.00,227 971.04,227" stroke="#73e0bf" fill="#193c49"><title>620 ns: 00</title></polygon>
+<text class="bus" x="1073.52" y="222" text-anchor="middle">00</text>
+</g>
+<g><title>tb_pwm_demo.dut.enable_a</title><text x="18" y="253">enable_a</text>
+<path d="M235.00 242H1033.59" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M1033.59 256H1180.00M1033.59 242v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+</g>
+<g><title>tb_pwm_demo.dut.enable_b</title><text x="18" y="284">enable_b</text>
+<path d="M235.00 273H1033.59" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M1033.59 287H1180.00M1033.59 273v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+</g>
+<g><title>tb_pwm_demo.pwm_a_high</title><text x="18" y="315">pwm_a_high</text>
+<path d="M235.00 304H368.10" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M368.10 318H1033.59M368.10 304v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M1033.59 304H1166.69M1033.59 304v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M1166.69 318H1180.00M1166.69 304v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+</g>
+<g><title>tb_pwm_demo.pwm_a_low</title><text x="18" y="346">pwm_a_low</text>
+<path d="M235.00 349H368.10" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M368.10 335H1033.59M368.10 335v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M1033.59 349H1180.00M1033.59 335v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+</g>
+<g><title>tb_pwm_demo.pwm_b_high</title><text x="18" y="377">pwm_b_high</text>
+<path d="M235.00 380H1180.00" fill="none" stroke="#73e0bf" stroke-width="2"/>
+</g>
+<g><title>tb_pwm_demo.pwm_b_low</title><text x="18" y="408">pwm_b_low</text>
+<path d="M235.00 411H368.10" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M368.10 397H1033.59M368.10 397v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M1033.59 411H1180.00M1033.59 397v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+</g>
+</svg>

@@ -1,7 +1,7 @@
 // =============================================================================
 // Module: dsd8_interrupt_top
 // Description: Interrupt-enabled system top. The existing dsd8_top and its
-//              baseline I/O bus remain unchanged; this top adds ports 0x50-5F.
+//              baseline I/O bus remain unchanged; this top adds ports 0x50-6A.
 // =============================================================================
 
 module dsd8_interrupt_top #(
@@ -14,7 +14,11 @@ module dsd8_interrupt_top #(
     output wire [7:0] leds,
     output wire [6:0] seg,
     output wire [3:0] an,
-    output wire       halted
+    output wire       halted,
+    output wire       pwm_a_high,
+    output wire       pwm_a_low,
+    output wire       pwm_b_high,
+    output wire       pwm_b_low
 );
 
     wire [8:0]  imem_addr;
@@ -23,16 +27,23 @@ module dsd8_interrupt_top #(
     wire [7:0]  io_wdata;
     wire [7:0]  base_io_rdata;
     wire [7:0]  irq_io_rdata;
+    wire [7:0]  pwm_io_rdata;
     wire [7:0]  io_rdata;
     wire        io_rd;
     wire        io_wr;
     wire        base_io_ready;
     wire        irq_io_ready;
+    wire        pwm_io_ready;
     wire        irq_port_selected = (io_port[7:4] == 4'h5);
+    wire        pwm_port_selected = (io_port >= 8'h60) &&
+                                   (io_port <= 8'h6A);
     wire        io_ready = base_io_ready &&
-                           (!irq_port_selected || irq_io_ready);
+                           (!irq_port_selected || irq_io_ready) &&
+                           (!pwm_port_selected || pwm_io_ready);
     wire        irq_io_rd = io_rd && base_io_ready;
     wire        irq_io_wr = io_wr && base_io_ready;
+    wire        pwm_io_rd = io_rd && base_io_ready;
+    wire        pwm_io_wr = io_wr && base_io_ready;
 
     instr_memory #(.IMAGE(IMAGE)) u_imem (
         .clk  (clk),
@@ -91,6 +102,23 @@ module dsd8_interrupt_top #(
         .io_ready (irq_io_ready)
     );
 
-    assign io_rdata = irq_port_selected ? irq_io_rdata : base_io_rdata;
+    pwm_controller u_pwm_controller (
+        .clk       (clk),
+        .rst_n     (rst_n),
+        .io_port   (io_port),
+        .io_wdata  (io_wdata),
+        .io_rdata  (pwm_io_rdata),
+        .io_rd     (pwm_io_rd),
+        .io_wr     (pwm_io_wr),
+        .io_ready  (pwm_io_ready),
+        .pwm_a_high(pwm_a_high),
+        .pwm_a_low (pwm_a_low),
+        .pwm_b_high(pwm_b_high),
+        .pwm_b_low (pwm_b_low)
+    );
+
+    assign io_rdata = irq_port_selected ? irq_io_rdata :
+                      pwm_port_selected ? pwm_io_rdata :
+                                          base_io_rdata;
 
 endmodule

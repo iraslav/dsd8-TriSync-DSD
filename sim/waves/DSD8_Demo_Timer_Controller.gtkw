@@ -1,0 +1,16 @@
+[dumpfile] "sim/waves/tb_interrupt_controller.vcd"
+[size] 1230 650
+[timestart] 0
+@22
+tb_interrupt_controller.clk
+tb_interrupt_controller.rst_n
+tb_interrupt_controller.io_wr
+tb_interrupt_controller.io_port[7:0]
+tb_interrupt_controller.dut.timer_a_threshold[15:0]
+tb_interrupt_controller.dut.timer_a_count[15:0]
+tb_interrupt_controller.dut.timer_b_threshold[15:0]
+tb_interrupt_controller.dut.timer_b_count[15:0]
+tb_interrupt_controller.dut.timer_a_irq
+tb_interrupt_controller.dut.timer_b_irq
+tb_interrupt_controller.dut.irq_any_pending
+tb_interrupt_controller.dut.irq_source[3:0]

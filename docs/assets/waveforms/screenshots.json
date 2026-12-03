@@ -1,0 +1,101 @@
+{
+  "pwm": {
+    "view": "pwm",
+    "source": "tb_pwm_demo",
+    "vcd_sha256": "83d3bccb0e0865264705f7315e862b7cc4933595493d7baab19feab9dbeeeba8",
+    "png_sha256": "333637c59698714ba636f9d6bde0474c0d4d1cf01c5e808d98101f8a7148ee03",
+    "signals": [
+      "tb_pwm_demo.clk",
+      "tb_pwm_demo.rst_n",
+      "tb_pwm_demo.dut.enable_a",
+      "tb_pwm_demo.dut.u_pwm_a.phase_count[15:0]",
+      "tb_pwm_demo.pwm_a_high",
+      "tb_pwm_demo.pwm_a_low",
+      "tb_pwm_demo.dut.u_pwm_b.phase_count[15:0]",
+      "tb_pwm_demo.dut.u_pwm_b.deadtime_count[7:0]",
+      "tb_pwm_demo.pwm_b_high",
+      "tb_pwm_demo.pwm_b_low"
+    ]
+  },
+  "fetch": {
+    "view": "fetch",
+    "source": "tb_dsd8_T36",
+    "vcd_sha256": "f40c05c91fbfa68d24669d8e1b9aae942cc0201d4d44fedc495e3aa61c016eca",
+    "png_sha256": "b24205187d44e97f1a0354d7bd24f71c3777d2fe94b3bf310e1610ba0f94814c",
+    "signals": [
+      "tb_dsd8.clk",
+      "tb_dsd8.rst_n",
+      "tb_dsd8.imem_addr[8:0]",
+      "tb_dsd8.imem_data[15:0]",
+      "tb_dsd8.u_cpu.instr_reg[15:0]",
+      "tb_dsd8.u_cpu.dec_opcode[3:0]",
+      "tb_dsd8.u_cpu.u_ctrl.state[2:0]",
+      "tb_dsd8.retire",
+      "tb_dsd8.retire_rf_we",
+      "tb_dsd8.retire_rf_addr[2:0]",
+      "tb_dsd8.retire_rf_data[7:0]"
+    ]
+  },
+  "configure": {
+    "view": "configure",
+    "source": "tb_dsd8_interrupt_top",
+    "vcd_sha256": "467f7ddbb0fde89e6e7787b1b5b7b8be28368a73527c8eb89668ca8addcbe587",
+    "png_sha256": "0df2fb845c63bcb868f1c9ff8e293f99c21670e37a25edf28f89d2e5671564f2",
+    "signals": [
+      "tb_dsd8_interrupt_top.clk",
+      "tb_dsd8_interrupt_top.rst_n",
+      "tb_dsd8_interrupt_top.dut.u_cpu.instr_reg[15:0]",
+      "tb_dsd8_interrupt_top.dut.io_wr",
+      "tb_dsd8_interrupt_top.dut.io_rd",
+      "tb_dsd8_interrupt_top.dut.io_ready",
+      "tb_dsd8_interrupt_top.dut.io_port[7:0]",
+      "tb_dsd8_interrupt_top.dut.io_wdata[7:0]",
+      "tb_dsd8_interrupt_top.dut.io_rdata[7:0]",
+      "tb_dsd8_interrupt_top.dut.u_pwm_controller.enable_a",
+      "tb_dsd8_interrupt_top.pwm_a_high",
+      "tb_dsd8_interrupt_top.pwm_b_high",
+      "tb_dsd8_interrupt_top.dut.u_cpu.retire"
+    ]
+  },
+  "timers": {
+    "view": "timers",
+    "source": "tb_interrupt_controller",
+    "vcd_sha256": "c185b358f71f381b66429fabc2abc96338f72ad924c75a7e52fa906f5cf8581c",
+    "png_sha256": "7b96263965ed665fb44b33d7df99677fa8cd7fcc574068a7f232eccd8edf911c",
+    "signals": [
+      "tb_interrupt_controller.clk",
+      "tb_interrupt_controller.rst_n",
+      "tb_interrupt_controller.io_wr",
+      "tb_interrupt_controller.io_port[7:0]",
+      "tb_interrupt_controller.dut.timer_a_threshold[15:0]",
+      "tb_interrupt_controller.dut.timer_a_count[15:0]",
+      "tb_interrupt_controller.dut.timer_b_threshold[15:0]",
+      "tb_interrupt_controller.dut.timer_b_count[15:0]",
+      "tb_interrupt_controller.dut.timer_a_irq",
+      "tb_interrupt_controller.dut.timer_b_irq",
+      "tb_interrupt_controller.dut.irq_any_pending",
+      "tb_interrupt_controller.dut.irq_source[3:0]"
+    ]
+  },
+  "transfer": {
+    "view": "transfer",
+    "source": "tb_dsd8_top",
+    "vcd_sha256": "347fb67744714c8250aec35c087bdbc97a832d41e4c32b90c6cb4ea965bd8627",
+    "png_sha256": "f48d5013fa4174da3cf9fe5dfcd71efbabeef12bbf471e54f79ce0c6deb6c7ae",
+    "signals": [
+      "tb_dsd8_top.clk",
+      "tb_dsd8_top.rst_n",
+      "tb_dsd8_top.dut.imem_addr[8:0]",
+      "tb_dsd8_top.dut.u_cpu.instr_reg[15:0]",
+      "tb_dsd8_top.dut.u_cpu.u_ctrl.state[2:0]",
+      "tb_dsd8_top.dut.io_port[7:0]",
+      "tb_dsd8_top.dut.io_wdata[7:0]",
+      "tb_dsd8_top.dut.io_wr",
+      "tb_dsd8_top.dut.io_rd",
+      "tb_dsd8_top.dut.io_ready",
+      "tb_dsd8_top.dut.u_cpu.io_sample[7:0]",
+      "tb_dsd8_top.dut.cpu_retire_rf_data[7:0]",
+      "tb_dsd8_top.dut.cpu_retire"
+    ]
+  }
+}

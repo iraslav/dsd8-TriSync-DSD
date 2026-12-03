@@ -56,6 +56,11 @@ module tb_io_bus;
         #20;
         rst_n = 1;
 
+        if (io_ready !== 0) begin
+            $display("FAIL R20: idle bus acknowledged without a request");
+            errors = errors + 1;
+        end
+
         // 1. Read Switches (Port 0x00)
         io_port = 8'h00;
         io_rd = 1;
@@ -77,11 +82,11 @@ module tb_io_bus;
         io_rd = 0;
 
         // 3. Write LEDs (Port 0x02)
-        @(posedge clk);
+        @(negedge clk);
         io_port = 8'h02;
         io_wdata = 8'h5B;
         io_wr = 1;
-        @(posedge clk);
+        @(negedge clk);
         io_wr = 0;
         #1;
         if (leds !== 8'h5B) begin

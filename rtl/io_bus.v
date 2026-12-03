@@ -10,7 +10,7 @@
 //                0x11 = SEG_ENABLE (write)
 //                0x40 = SLOW_ECHO (r/w, test peripheral with variable delay)
 //              Unmapped read ports return 0x00; unmapped writes are discarded.
-//              io_ready is always 1 for standard ports (no stall).
+//              Idle cycles are not acknowledged (R20).
 // =============================================================================
 
 module io_bus (
@@ -36,8 +36,7 @@ module io_bus (
     reg [2:0] slow_delay_counter;
     reg       slow_busy;
 
-    // io_ready: low only when SLOW_ECHO is busy
-    assign io_ready = ~slow_busy;
+    assign io_ready = (io_rd || io_wr) && !slow_busy;
 
     // Combinational read mux based on io_port
     always @(*) begin

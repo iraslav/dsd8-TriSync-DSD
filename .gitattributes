@@ -1,0 +1,2 @@
+# Preserve the reviewed upstream testbench's exact bytes on Windows and Linux.
+tests/partner/haq_flags.v text eol=lf

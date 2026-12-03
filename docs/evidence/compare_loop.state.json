@@ -1,0 +1,26 @@
+{
+  "registers": [
+    0,
+    0,
+    3,
+    1,
+    0,
+    0,
+    0,
+    0
+  ],
+  "flags": {
+    "Z": 1,
+    "N": 0,
+    "C": 1,
+    "V": 0
+  },
+  "halted": true,
+  "instructions_retired": 16,
+  "leds": 0,
+  "seg_value": 0,
+  "seg_enable": 0,
+  "uart_tx": [],
+  "dmem_nonzero": {},
+  "hit_instruction_limit": false
+}

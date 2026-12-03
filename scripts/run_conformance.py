@@ -2,6 +2,7 @@
 """Run baseline golden-trace cases and the additional assembly samples."""
 
 import argparse
+import json
 import os
 import pathlib
 import shutil
@@ -30,7 +31,7 @@ class ToolNotFound(Exception):
 
 def find_tool(name):
     bundled = TOOLS / "iverilog" / "app" / "bin" / f"{name}.exe"
-    if bundled.is_file():
+    if os.name == 'nt' and bundled.is_file():
         return str(bundled)
     tool = shutil.which(name)
     if tool is None:
@@ -164,7 +165,7 @@ def compile_harness():
 
     sim_bin = BUILD_DIR / "tb_dsd8.vvp"
     result = run([
-        find_tool("iverilog"), "-g2005", "-o", relative(sim_bin),
+        find_tool("iverilog"), "-g2005", "-s", "tb_dsd8", "-o", relative(sim_bin),
         *[relative(source) for source in sources],
     ])
     if result.returncode:
@@ -190,7 +191,7 @@ def simulate_image(name, image_path, expected_path, sim_bin, work_dir):
         f"+TRACE={relative(dut_trace)}",
     ])
     output = result.stdout + result.stderr
-    if result.returncode:
+    if result.returncode or 'Halted=1,' not in output or 'ERROR:' in output:
         return "FAIL", f"vvp exited with code {result.returncode}:\n{output}", None
     if not dut_trace.is_file() or dut_trace.stat().st_size == 0:
         return "FAIL", f"simulation did not create a non-empty DUT trace:\n{output}", None
@@ -278,6 +279,10 @@ def main():
             pipeline_results.append((case[0], status, detail, duplicate))
 
     print()
+    (BUILD_DIR / 'results.json').write_text(json.dumps({
+        'baseline': [dict(name=n,status=s,detail=d) for n,s,d in results],
+        'pipelines': [dict(name=n,status=s,detail=d,duplicate_of=i) for n,s,d,i in pipeline_results],
+    }, indent=2) + '\n', encoding='utf-8')
     print(f"{'TEST CASE':32s} RESULT")
     print("-" * 48)
     counts = {"PASS": 0, "FAIL": 0, "BLOCKED": 0}

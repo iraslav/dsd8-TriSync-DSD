@@ -10,8 +10,16 @@ module tb_dsd8_interrupt_top;
     wire [6:0] seg;
     wire [3:0] an;
     wire       halted;
+    wire       pwm_a_high;
+    wire       pwm_a_low;
+    wire       pwm_b_high;
+    wire       pwm_b_low;
     integer    cycles;
     integer    errors;
+    reg        seen_pwm_a_high;
+    reg        seen_pwm_a_low;
+    reg        seen_pwm_b_high;
+    reg        seen_pwm_b_low;
 
     dsd8_interrupt_top #(.IMAGE("sim/interrupt_smoke.hex")) dut (
         .clk      (clk),
@@ -21,7 +29,11 @@ module tb_dsd8_interrupt_top;
         .leds     (leds),
         .seg      (seg),
         .an       (an),
-        .halted   (halted)
+        .halted   (halted),
+        .pwm_a_high(pwm_a_high),
+        .pwm_a_low (pwm_a_low),
+        .pwm_b_high(pwm_b_high),
+        .pwm_b_low (pwm_b_low)
     );
 
     always #5 clk = ~clk;
@@ -33,6 +45,10 @@ module tb_dsd8_interrupt_top;
         buttons = 5'h00;
         cycles = 0;
         errors = 0;
+        seen_pwm_a_high = 1'b0;
+        seen_pwm_a_low = 1'b0;
+        seen_pwm_b_high = 1'b0;
+        seen_pwm_b_low = 1'b0;
 
         repeat (3) @(posedge clk);
         @(negedge clk);
@@ -42,6 +58,18 @@ module tb_dsd8_interrupt_top;
             @(posedge clk);
             #1;
             cycles = cycles + 1;
+            if (pwm_a_high && pwm_a_low) begin
+                $display("FAIL: integrated channel A outputs overlap");
+                errors = errors + 1;
+            end
+            if (pwm_b_high && pwm_b_low) begin
+                $display("FAIL: integrated channel B outputs overlap");
+                errors = errors + 1;
+            end
+            if (pwm_a_high) seen_pwm_a_high = 1'b1;
+            if (pwm_a_low) seen_pwm_a_low = 1'b1;
+            if (pwm_b_high) seen_pwm_b_high = 1'b1;
+            if (pwm_b_low) seen_pwm_b_low = 1'b1;
         end
 
         if (!halted) begin
@@ -54,6 +82,30 @@ module tb_dsd8_interrupt_top;
         end
         if (dut.u_interrupt_controller.timer_a_irq !== 1'b0) begin
             $display("FAIL: Timer A IRQ flag was not cleared by the program");
+            errors = errors + 1;
+        end
+        if (!seen_pwm_a_high || !seen_pwm_a_low ||
+            !seen_pwm_b_high || !seen_pwm_b_low) begin
+            $display("FAIL: CPU program did not drive both integrated PWM channels");
+            errors = errors + 1;
+        end
+        if (dut.u_cpu.u_dmem.mem[8'hF0] !== 8'h10 ||
+            dut.u_cpu.u_dmem.mem[8'hF1] !== 8'h00 ||
+            dut.u_cpu.u_dmem.mem[8'hF2] !== 8'h06 ||
+            dut.u_cpu.u_dmem.mem[8'hF3] !== 8'h00 ||
+            dut.u_cpu.u_dmem.mem[8'hF4] !== 8'h01 ||
+            dut.u_cpu.u_dmem.mem[8'hF5] !== 8'h18 ||
+            dut.u_cpu.u_dmem.mem[8'hF6] !== 8'h00 ||
+            dut.u_cpu.u_dmem.mem[8'hF7] !== 8'h09 ||
+            dut.u_cpu.u_dmem.mem[8'hF8] !== 8'h00 ||
+            dut.u_cpu.u_dmem.mem[8'hF9] !== 8'h02 ||
+            dut.u_cpu.u_dmem.mem[8'hFA] !== 8'h03) begin
+            $display("FAIL: CPU PWM register readback did not match programmed settings");
+            errors = errors + 1;
+        end
+        if (pwm_a_high || pwm_a_low || pwm_b_high || pwm_b_low ||
+            dut.u_pwm_controller.enable_a || dut.u_pwm_controller.enable_b) begin
+            $display("FAIL: CPU program did not safely disable both PWM channels before halt");
             errors = errors + 1;
         end
 

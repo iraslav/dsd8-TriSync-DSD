@@ -1,30 +1,51 @@
-# tb/ -- testbenches
+# Testbenches
 
-## `tb_dsd8.v` -- the conformance harness
+The testbenches cover individual modules, timer/event and PWM peripherals, the
+timer CPU-level polling integration, and complete baseline instruction traces.
 
-This is "the supplied harness" from Section 8.3 of the spec. It is run
-by `scripts/run_conformance.py`, not by hand, and you do not modify it
--- everyone is graded against the same file. See the comments at the
-top of `tb_dsd8.v` for exactly what it wires up.
+## Run the tests
 
-## Your own unit testbenches (Section 8.5, R24)
+From the project root:
 
-Every module in `rtl/` needs its own self-checking testbench, written
-by its owner. `tb_alu_example.v` is a worked example of the pattern:
+```powershell
+make test
+make conformance
+```
 
-1. Instantiate the DUT.
-2. Compute the expected result **independently** -- do not copy the
-   DUT's own logic into the testbench, or a bug you make once will
-   agree with itself twice.
-3. Apply a set of vectors (directed for a first pass; the ALU
-   additionally needs a **constrained-random** loop of at least 10,000
-   operand pairs per R24, covering the corner-case operands in R25).
-4. Count mismatches and print exactly one final line:
-   `TESTBENCH: PASS` or `TESTBENCH: FAIL (N errors)`.
+`make test` discovers every `tb_*.v` except `tb_dsd8.v`, which is the
+conformance harness used by `make conformance`. The unit runner recognizes the
+PASS formats currently printed by the benches, reports each PASS/FAIL/BLOCKED
+result, and returns a nonzero exit code for a failed or blocked bench.
+`make all` runs both groups and the RTL lint check.
 
-`scripts/run_unit_tests.py` looks for those two exact strings on
-stdout -- keep the convention in every testbench you add, and name
-files `tb_<module>.v` so the script finds them automatically.
+## Coverage
 
-`tb_alu_example.v` will **fail** against the placeholder `alu.v` in
-this template. That is correct: the module is not implemented yet.
+- ALU: 200 directed corner combinations, 12,000 bounded-random vectors, and the worked
+  example in `tb_alu_example.v`.
+- Datapath/control: program counter, register file, flags, decoder, data
+  memory, and control unit.
+- I/O: standard ports and the `io_ready` handshake.
+- Timer/event add-on: standalone timer/flag/masking/priority checks and a
+  processor integration program that configures PWM, reads back registers,
+  polls the timer, updates LEDs, clears the flag, disables PWM, and halts.
+- PWM add-on: register access, complementary output behavior, configurable
+  dead-time in both switching directions, exact period/duty checks through
+  period `0xFFFF`, maximum dead-time `0xFF`, small-period and zero/boundary
+  cases, live period/duty changes, reset, independent channel operation, and
+  processor-level register readback.
+- PWM waveform demonstration: `tb_pwm_demo.v` verifies 48 exact A-channel
+  cycles and repeated B-channel transitions with two blank clocks, and is the
+  source for the curated PWM GTKWave views.
+- PWM duty sweep: `tb_pwm_duty_sweep.v` verifies all 255 phase clocks for
+  duties 0, 64, 128, 191 and 255 at period 255 with zero dead-time, including
+  exact high/low/both-off output counts.
+- Complete CPU: `tb_dsd8.v` loads a program with `+IMAGE=<path>`, writes its
+  retire trace to `+TRACE=<path>`, and is used by golden-trace comparisons.
+
+`tb_dsd8_top` directly exercises the baseline wrapper/ROM, `tb_instr_memory`
+checks a sparse image at both endpoints without a clock, and `tb_cpu_handshake`
+checks volatile read responses, stable requests and retirement across stalls.
+The timer add-on test verifies software polling, not automatic hardware
+interrupt entry or vectoring.
+The PWM test verifies RTL logic levels only; it does not verify inverter
+drivers, protection circuitry, FPGA timing, or board-level behavior.

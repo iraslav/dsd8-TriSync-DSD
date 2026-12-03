@@ -6,8 +6,11 @@ This guide explains the DSD-8 microprocessor from two perspectives:
 
 - **The frozen baseline**: the original, fixed DSD-8 processor architecture and
   its standard I/O system.
-- **The optional timer/interrupt add-on**: an additional I/O peripheral that
-  works with the existing CPU without changing its instruction set or RTL.
+- **The optional Timer/Counter event add-on**: software-polled timer/event
+  registers that work with the existing CPU without changing its instruction
+  set or RTL.
+- **The optional two-channel PWM add-on**: independently configured
+  complementary logic-level outputs with programmable dead-time.
 
 It is intended for readers with and without a digital-design background. Plain
 language introductions are followed by the hardware details. The implementation
@@ -18,7 +21,9 @@ to change the frozen baseline.
 > interrupt pins, an interrupt stack, or automatic vectoring. The add-on
 > produces sticky event flags. The program checks those flags using ordinary
 > `IN`, branch, and `OUT` instructions, then runs the appropriate handler in
-> software. This is called **polling-based interrupt handling**.
+> software. This is called **polling-based interrupt handling**. The PWM
+> controller is a separate peripheral; it does not change CPU timing or the
+> original Timer/Counter implementation.
 
 ## 2. At a glance
 
@@ -34,7 +39,8 @@ to change the frozen baseline.
 | Instruction set                      | 16 opcodes, including `NOP` and `HLT`            |
 | CPU execution model                  | Multi-cycle finite-state machine                     |
 | Standard I/O address space           | 256 8-bit port addresses                             |
-| Optional add-on ports                | `0x50`–`0x5F`                                   |
+| Optional Timer/Counter ports         | `0x50`–`0x5F`                                   |
+| Optional PWM ports                   | `0x60`–`0x6A`                                   |
 | Baseline CPU modification for add-on | None                                                 |
 
 The small size is intentional: it makes the instruction path, control logic,
@@ -70,22 +76,34 @@ memory behavior, and I/O protocol understandable and testable.
 ### 3.2 System with the optional add-on
 
 ```text
-                       +----------------------------+
-                       | dsd8_interrupt_top         |
-                       |                            |
-                       |   unchanged DSD-8 CPU      |
-                       |       |                    |
-                       |       +---- I/O bus -------+---- standard I/O bus
-                       |       |                    |
-                       |       +------------------------ interrupt controller
-                       +----------------------------+       ports 0x50–0x5F
+ Instruction memory <----> unchanged DSD-8 CPU <----> Data memory
+                                  |
+                      io_port, io_wdata, io_rd/io_wr
+                                  |
+                                  v
+                  +---------------+-------------------+
+                  | dsd8_interrupt_top address decode |
+                  +-------+-------------------+-------+
+                          |                   |
+                 0x50-0x5F                    0x60-0x6A
+             +------------+---+          +----+-------------+
+             | Timer/event   |          | pwm_controller   |
+             | controller   |          |   |           |   |
+             +--------------+          | pwm_channel A/B   |
+                                       +---+-----------+----+
+                                           |           |
+                                        A high/low   B high/low
+
+                  Other ports --> unchanged standard I/O bus
 ```
 
 The new top-level wrapper is `rtl/dsd8_interrupt_top.v`. It instantiates the
 same CPU, instruction memory, and standard I/O bus as the baseline, and adds
-`rtl/interrupt_controller.v`. The original `dsd8_top`, `dsd8_cpu`, and
-`io_bus` remain unchanged. The add-on therefore reuses the processor's
-existing `IN`/`OUT` mechanism rather than adding a CPU interrupt input.
+`rtl/interrupt_controller.v` and `rtl/pwm_controller.v`. The timer/event
+controller decodes `0x50`–`0x5F`; PWM decodes `0x60`–`0x6A`. The original
+`dsd8_top`, `dsd8_cpu`, and `io_bus` remain unchanged. Both add-ons reuse the
+processor's existing `IN`/`OUT` mechanism rather than adding CPU instructions
+or changing the baseline interfaces.
 
 ## 4. How a program runs
 
@@ -492,15 +510,85 @@ organize handler code and register use explicitly.
 
 | File                             | Purpose                                                                                      |
 | -------------------------------- | -------------------------------------------------------------------------------------------- |
-| `rtl/interrupt_controller.v`   | Timer counters, flags, enables, triggers, and priority readback.                             |
-| `rtl/dsd8_interrupt_top.v`     | Optional system top that joins the unchanged processor and standard I/O with the controller. |
-| `tb/tb_interrupt_controller.v` | Standalone tests for timer operation, sticky flags, mask behavior, and priority.             |
-| `sim/interrupt_smoke.asm`      | Small assembled program that polls Timer A, updates LEDs, clears the flag, and halts.        |
-| `tb/tb_dsd8_interrupt_top.v`   | CPU-level test of the smoke program and add-on integration.                                  |
-| `doc/interrupt_addon.md`       | Short add-on register and test reference.                                                    |
+| `rtl/interrupt_controller.v`   | Timer counters, flags, enables, triggers, and priority readback.                               |
+| `rtl/pwm_controller.v`         | Register interface, two independent PWM channel instances, and complementary output logic.    |
+| `rtl/dsd8_interrupt_top.v`     | Optional system top, I/O address decode, read-data mux, and add-on output ports.                |
+| `tb/tb_interrupt_controller.v` | Standalone tests for timer operation, sticky flags, mask behavior, and priority.               |
+| `tb/tb_pwm_controller.v`       | Exact PWM period/duty, boundary, live-update, reset, and channel-independence tests.             |
+| `tb/tb_pwm_demo.v`             | Compact two-channel, dead-time-checked GTKWave demonstration test.                             |
+| `sim/interrupt_smoke.asm`      | CPU program for PWM setup/readback, Timer A polling, LED update, and PWM disable.                |
+| `tb/tb_dsd8_interrupt_top.v`   | CPU-level integration test, including PWM register readback and disable behavior.               |
+| `doc/interrupt_addon.md`       | Current timer and PWM registers, configuration, and verification instructions.                 |
 
-The add-on uses the available `0x50`–`0x5F` range, which does not overlap the
-standard board ports or the baseline `SLOW_ECHO` port `0x40`.
+The Timer/Counter uses `0x50`–`0x5F`, while PWM uses `0x60`–`0x6A`. The
+baseline `dsd8_top`, CPU, and standard I/O logic are not changed.
+
+### 9.7 Two-channel complementary PWM
+
+The PWM peripheral comprises `pwm_controller` and two `pwm_channel` instances
+(`u_pwm_a` and `u_pwm_b`). The wrapper decodes the PWM range and routes the
+existing CPU I/O request and write-data signals to this controller. Each
+channel has its own phase counter, dead-time counter, pending direction, and
+two registered outputs. There is no shared timer state between channels.
+
+#### Register map
+
+| Port | Access | Definition |
+|---|---|---|
+| `0x60` | R/W | Enable A=`bit 0`, B=`bit 1`; other bits read zero |
+| `0x61`, `0x62` | R/W | A period `[7:0]`, `[15:8]` |
+| `0x63`, `0x64` | R/W | A duty `[7:0]`, `[15:8]` |
+| `0x65` | R/W | A dead-time in clocks |
+| `0x66`, `0x67` | R/W | B period `[7:0]`, `[15:8]` |
+| `0x68`, `0x69` | R/W | B duty `[7:0]`, `[15:8]` |
+| `0x6A` | R/W | B dead-time in clocks |
+
+#### Counter, frequency, duty, and dead-time
+
+For a nonzero period `P`, `phase_count` cycles from zero through `P-1`, so
+`T_pwm = P/f_clk` and `f_pwm = f_clk/P`. For `0 < D < P` with dead-time zero,
+the desired high-side waveform is active while `phase_count < D`; its
+requested high fraction is `D/P`. Period zero or duty zero holds both outputs
+low. A duty value at least as large as period requests continuous high-side
+output after startup dead-time.
+
+At stable intermediate settings with `T < min(D, P-D)`, each polarity change
+inserts `T` clocks where both outputs are low. The high-side active width is
+`D-T`, the low-side active width is `P-D-T`, and there are two blanking
+intervals of `T` clocks per period. Example: the demonstration configures A as
+`P=16,D=6,T=1`, and B as `P=24,D=9,T=2`. At an illustrative 1 MHz clock, their
+PWM frequencies are 62.5 kHz and 41.67 kHz. A has 5 high-side, 9 low-side, and
+2 blank clocks; B has 7 high-side, 13 low-side, and 4 blank clocks. This is
+steady-state digital timing; the initial enable interval also includes
+dead-time.
+
+Dead-time is applied on both switching directions: the active side is turned
+off before the opposite side is activated. As a result, dead-time reduces
+both conduction intervals; it is not an additive delay that preserves the
+requested high-side pulse width. If dead-time is as long as or longer than a
+desired interval, that side's pulses may disappear. The RTL guarantees no
+simultaneous high values in the modeled outputs for known binary conditions,
+but does not prove analog, gate-driver, or power-stage safety.
+
+#### CPU configuration and live writes
+
+`LDI` loads a value into a CPU register; `OUT port, reg` creates the existing
+I/O write; the wrapper selects `pwm_controller`; the controller updates the
+addressed configuration byte; the channel consumes the register values on
+clock edges; its outputs appear at the wrapper pins. `IN` reads combinational
+register data through the wrapper's address-selected read mux. The integration
+smoke program stores read-back bytes from ports `0x60`–`0x6A` in data memory
+`0xF0`–`0xFA` and the testbench checks all values.
+
+The period and duty bytes are separately visible writes, not shadowed or
+atomically committed. Prefer programming while disabled. If a live period
+decrease makes the current count larger than the new terminal value, the
+counter restarts at zero on the next clock (`phase_count >= period-1`); this
+prevents waiting for a 16-bit overflow. A live duty write affects the
+comparator on the next clock and can change the output mid-period, with the
+configured dead-time applied to the transition. Reset and disable are
+synchronous: they hold both outputs low and reset the channel state on the
+active clock edge.
 
 ## 10. Building, running, and observing the design
 
@@ -508,47 +596,59 @@ standard board ports or the baseline `SLOW_ECHO` port `0x40`.
 
 ```powershell
 python dsd8asm.py sim\multiply.asm -o sim\multiply.hex -v
+python dsd8asm.py sim\interrupt_smoke.asm -o sim\interrupt_smoke.hex -v
 ```
 
 The assembler writes a 512-word hex image, filling unused locations with
 `NOP` (`0x0000`). `instr_memory` loads the selected image through its `IMAGE`
 parameter at simulation start.
 
-### 10.2 Run the baseline regression
+### 10.2 Run the complete regression
 
 ```powershell
-python scripts\run_all.py --no-waves
+make all
 ```
 
-This runs the existing self-checking RTL unit testbenches and the 40-program
-conformance suite. The suite compares the hardware execution trace with the
-golden reference behavior.
+The master command runs the unit/integration benches, the 40 baseline
+golden-trace programs, both additional sample assemble/simulate/compare flows,
+and RTL lint. The two samples match baseline cases T36 and T37 by both machine
+image and golden trace, so they are reported as pipeline checks rather than
+counted again as unique regression cases. Each test receives an individual
+PASS, FAIL, or BLOCKED result; any failure or blocked test makes the command
+exit nonzero.
 
-### 10.3 Test the interrupt add-on
+### 10.3 Test the Timer/Counter and PWM add-ons
 
-From the project root, use the included runner to assemble the smoke program,
-compile both add-on testbenches, run them, save waveform and GTKWave view files,
-and open GTKWave with the CPU-level integration waveform:
+The complete regression includes the standalone controller and processor
+integration tests. To run just the unit and integration testbenches:
 
 ```powershell
-python run_interrupt_tests.py
+make test
 ```
 
-The standalone test exercises peripheral registers. The CPU-level test checks
-that a real DSD-8 program can configure a timer, poll the flag, write to the
-standard LED port, clear the flag, and halt. The runner automatically uses the
-bundled Icarus Verilog and GTKWave tools if available or
-`iverilog`/`vvp`/`gtkwave` on `PATH`. Waveforms are named
-`sim/waves/GTKwave.vcd` and `sim/waves/GTKwave_interrupt_controller.vcd`, with
-matching `.gtkw` save files.
+The standalone timer and PWM benches check peripheral behavior. The CPU-level
+integration program configures both PWM channels, reads configuration back
+through `IN`, stores the bytes in data memory, configures Timer A, polls its
+status, updates LEDs, clears the flag, disables PWM, and halts. The testbench
+checks the readback and final disabled outputs. This verifies software
+polling and CPU-to-PWM I/O configuration; it does not demonstrate automatic
+hardware interrupt entry or vectoring.
 
 ### 10.4 Inspect waveforms and interact with the processor
 
-The project bundles Icarus Verilog and GTKWave. Existing unit and conformance
-tests can emit VCD waveform files for cycle-by-cycle inspection. The web
-dashboard, launched with `python run_dashboard.py`, provides a visual
-simulator for stepping through programs and observing CPU state, memory, flags,
-and board I/O.
+This workspace has a local Icarus/GTKWave distribution; it is ignored by Git. A fresh clone needs installed tools. The PWM demonstration writes
+compact VCD evidence and a GTKWave save file:
+
+```powershell
+python scripts/run_wave.py tb_pwm_demo --no-view
+python scripts/run_wave.py tb_dsd8_interrupt_top --no-view
+```
+
+Use the curated PWM views for basic PWM, complementary dead-time, both
+independent channels, and CPU register configuration. The CPU view shows
+I/O write request/address/data, the updated PWM registers, and channel
+outputs. The commands do not make test runs part of the regression; they
+generate standalone waveform evidence.
 
 ## 11. Verification approach and current evidence
 
@@ -560,10 +660,12 @@ Verification is performed at several levels:
    cases in addition to directed examples.
 3. **Conformance tests** run complete programs and compare retired-instruction
    traces with the golden reference simulator.
-4. **Add-on unit test** checks its own timer, status, clear, mask, and priority
-   behavior.
+4. **Add-on unit tests** check timer status/clear/masking/priority and PWM
+   exact period/duty, channel independence, dead-time, reset, boundary, and
+   live configuration behavior.
 5. **Add-on integration test** runs an assembled program on the optional top,
-   ensuring the processor, bus, timer, and standard LEDs work together.
+   checking the CPU, I/O decoder, timer, PWM register readback, outputs, and
+   standard LEDs together.
 
 The CPU exposes a retirement trace interface for verification. On instruction
 completion, it reports the instruction's PC and 16-bit word, whether a
@@ -572,14 +674,16 @@ the architectural flags after the instruction. A write-enable of zero has
 zeroed address/data trace fields. This makes a mismatch diagnosable at the
 instruction that caused it, rather than only by observing a final LED value.
 
-The latest recorded baseline run passed **9/9 baseline unit tests** and
-**40/40 conformance tests**. The interrupt-controller test and the CPU-level
-interrupt smoke test also passed. The system RTL compiled successfully with
-the bundled Icarus Verilog compiler.
+The latest verified test totals and waveform status are maintained in
+[TESTING_REPORT.md](./TESTING_REPORT.md). The master runner discovers unit
+benches by filename and checks all baseline images against their stored golden
+traces. The two additional sample programs are also assembled and simulated;
+their identical images and traces overlap baseline cases T36 and T37 and are
+not double-counted.
 
-The baseline conformance suite validates the frozen processor behavior; it
-does not replace the two separate add-on tests. Run both test classes when
-checking the complete extended system.
+Simulation and syntax checks do not constitute formal verification,
+specification completeness proof, synthesis, timing closure, FPGA validation,
+or physical board testing.
 
 ## 12. Design boundaries and limitations
 
@@ -602,6 +706,14 @@ checking the complete extended system.
   `dsd8_interrupt_top` when building or simulating the extended system.
 - Ports `0x5F` and currently unimplemented reads in the add-on range return no
   useful configured value; reserved port `0x5F` is for future extension.
+- PWM period/duty byte writes are not atomic and the block has no shadow
+  configuration registers. Configure while disabled when transient values
+  would be unacceptable.
+- PWM reset/disable are synchronous and there are no fault inputs, gate-driver
+  interlocks, overcurrent protection, analog validation, or power-stage
+  guarantees. Treat the outputs as logic-level demonstration signals.
+- No synthesis, static timing analysis, FPGA implementation, or physical PWM
+  measurements are included in the verification evidence.
 
 ## 13. Glossary
 
@@ -631,10 +743,67 @@ checking the complete extended system.
   start.
 - `DSD8-Processor-Project-Specification.pdf` — frozen baseline requirements
   and architecture specification.
-- `Timer_Counter_Interrupt_Specification.md` — detailed add-on design
-  specification and rationale.
-- `Interrupt_Quick_Reference.md` — compact add-on port map and usage notes.
-- `Interrupt_Implementation_Roadmap.md` — proposed implementation and
-  verification roadmap.
+- `docs/reference/Timer_Counter_Interrupt_Specification.md` — historical add-on proposal;
+  not an as-built RTL specification.
+- `docs/reference/Interrupt_Quick_Reference.md` — current register map at the top, followed
+  by preserved historical planning notes.
+- `docs/reference/Interrupt_Implementation_Roadmap.md` — archived proposed implementation
+  plan, not an implementation record.
 - `rtl/` — baseline and add-on Verilog source.
 - `tb/` and `sim/` — testbenches and example programs.
+- `docs/reference/PWM_TECHNICAL_DEFENCE_GUIDE.md` — PWM module walkthrough, signal/register
+  glossary, timing examples, and viva questions.
+
+## 15. HDL standards and technical references
+
+These are references for language semantics, simulator selection, and PWM
+design concepts. They are not claims of formal standards certification or
+power-electronics safety.
+
+### Formal HDL standards
+
+1. **IEEE Std 1364-2005, _IEEE Standard for Verilog Hardware Description
+   Language_.** IEEE SA approved it in 2005 and published it in 2006; the
+   standard defines Verilog HDL syntax and semantics. The conformance runner
+   compiles the baseline RTL/testbench path with Icarus `-g2005`, which selects
+   that language generation. The existence of a successful compile is not an
+   IEEE compliance certificate.
+   [IEEE SA record](https://standards.ieee.org/standard/1364-2005.html)
+
+2. **IEEE Std 1800-2012, _IEEE Standard for SystemVerilog—Unified Hardware
+   Design, Specification, and Verification Language_.** This standard defines
+   SystemVerilog design and verification language semantics. Unit/integration
+   tests and RTL syntax checks use Icarus `-g2012`, selecting its IEEE 1800-2012
+   language mode. The RTL uses Verilog-style module/always/continuous
+   assignment constructs; the test flow does not claim complete language
+   conformance.
+   [IEEE SA record](https://standards.ieee.org/standard/1800-2012.html)
+
+### Simulator and design references
+
+3. **Icarus Verilog documentation, _iverilog Command Line Flags_.** The
+   project-specific tool guide maps `-g2005` to IEEE 1364-2005 and `-g2012` to
+   IEEE 1800-2012. The project uses bundled Icarus Verilog 12.0 development
+   build, `vvp` for execution, and GTKWave for VCD inspection. This is tool
+   documentation, not a normative HDL standard.
+   [Icarus Verilog documentation](https://steveicarus.github.io/iverilog/usage/command_line_flags.html)
+
+4. **Marlyn Rosales and Nima Eskandari, Texas Instruments, _C2000 ePWM
+   Developer's Guide_, Application Report SPRAD12A, July 2022, revised
+   February 2023 (Revision A).** This
+   technical design reference discusses a C2000 time-base, counter-compare,
+   action-qualifier, and dead-band submodules. It provides design vocabulary
+   and examples for frequency, compare-based duty, and complementary output
+   blanking. DSD-8 uses the general counter/compare and dead-band concepts but
+   has its own compact register map and directly coded RTL; it does not
+   implement the TI peripheral architecture or claim to be equivalent.
+   [Texas Instruments report](https://www.ti.com/lit/an/sprad12a/sprad12a.pdf)
+
+### Project-specific decisions
+
+The port map `0x60`–`0x6A`, low-byte/high-byte access order, 16-bit phase and
+duty values, 8-bit dead-time, reset behavior, and synchronous update semantics
+are DSD-8 design choices. No cited standard defines those registers or
+certifies the PWM for an inverter. The actual supported compile flags are
+visible in `scripts/run_unit_tests.py`, `scripts/run_conformance.py`, and
+`scripts/run_all.py`.

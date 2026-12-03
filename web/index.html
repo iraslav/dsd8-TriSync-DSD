@@ -4,9 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>DSD-8 Microprocessor Architecture & Verification Dashboard</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -26,11 +23,11 @@
     <div class="tab-group">
       <button id="tab-sim-btn" class="tab-btn active" onclick="switchTab('sim')">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg>
-        Live CPU Simulator
+        CPU teaching model
       </button>
       <button id="tab-tests-btn" class="tab-btn" onclick="switchTab('tests')">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-        Verification Suite (40/40 PASS)
+        RTL verification
       </button>
       <button id="tab-spec-btn" class="tab-btn" onclick="switchTab('spec')">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
@@ -321,81 +318,12 @@
        VIEW 2: VERIFICATION SUITE (40/40 CONFORMANCE & ALU COVERAGE)
        ========================================================================= -->
   <main id="view-tests" class="view-content">
-    <div class="conformance-banner">
-      <div class="banner-stat">
-        <div class="huge-number text-emerald">40 / 40</div>
-        <div class="stat-desc">Conformance Tests Passed</div>
-      </div>
-      <div class="banner-stat">
-        <div class="huge-number text-cyan">100.0%</div>
-        <div class="stat-desc">Trace Identity against Golden Model</div>
-      </div>
-      <div class="banner-stat">
-        <div class="huge-number text-purple">12,200</div>
-        <div class="stat-desc">Random ALU Operand Pairs Tested</div>
-      </div>
-      <div class="banner-stat">
-        <div class="huge-number text-amber">9 / 9</div>
-        <div class="stat-desc">Unit Testbenches Verified</div>
-      </div>
-      <button class="btn btn-primary" onclick="reRunAllTests()">
-        <span>⚡</span> Re-Run Entire Suite
-      </button>
-    </div>
-
-    <div class="conformance-layout">
-      <!-- Grouped Test Grid -->
-      <div class="tests-column">
-        <h3 class="section-title">40 Conformance Tests (Section 8.4)</h3>
-        <div class="test-groups-container" id="test-groups-container">
-          <!-- Populated dynamically: T1 to T6 -->
-        </div>
-      </div>
-
-      <!-- Test Detail Inspector -->
-      <div class="test-detail-column">
-        <div class="card detail-card" id="test-detail-card">
-          <div class="card-header">
-            <h3 id="test-detail-title">Select a test to inspect trace diff</h3>
-            <span id="test-detail-badge" class="badge badge-emerald">PASS</span>
-          </div>
-          <div class="detail-body">
-            <div class="detail-desc" id="test-detail-desc">Click any test card on the left to see its assembly code, cycle count, instruction count, and comparison with the golden trace.</div>
-            
-            <div class="diff-split">
-              <div class="diff-pane">
-                <div class="pane-title">Verilog RTL DUT Trace (dut.trace)</div>
-                <pre class="pane-code mono" id="dut-trace-preview">// Select test</pre>
-              </div>
-              <div class="diff-pane">
-                <div class="pane-title">Golden Reference Trace (gold.trace)</div>
-                <pre class="pane-code mono" id="gold-trace-preview">// Select test</pre>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- ALU Coverage Evidence Box -->
-        <div class="card coverage-card">
-          <div class="card-header">
-            <h3>ALU Corner-Case Coverage Evidence (Requirement R25)</h3>
-            <span class="badge badge-emerald">100% COVERAGE</span>
-          </div>
-          <div class="coverage-grid">
-            <div class="cov-item"><span>Op A: 0x00</span><strong class="mono">516 hits</strong></div>
-            <div class="cov-item"><span>Op A: 0x01</span><strong class="mono">286 hits</strong></div>
-            <div class="cov-item"><span>Op A: 0x7F</span><strong class="mono">271 hits</strong></div>
-            <div class="cov-item"><span>Op A: 0x80</span><strong class="mono">261 hits</strong></div>
-            <div class="cov-item"><span>Op A: 0xFF</span><strong class="mono">306 hits</strong></div>
-            <div class="cov-item"><span>Op B: 0x00</span><strong class="mono">543 hits</strong></div>
-            <div class="cov-item"><span>Op B: 0x01</span><strong class="mono">266 hits</strong></div>
-            <div class="cov-item"><span>Op B: 0x7F</span><strong class="mono">284 hits</strong></div>
-            <div class="cov-item"><span>Op B: 0x80</span><strong class="mono">236 hits</strong></div>
-            <div class="cov-item"><span>Op B: 0xFF</span><strong class="mono">279 hits</strong></div>
-          </div>
-        </div>
-      </div>
-    </div>
+    <section class="card"><div class="card-header"><h3>RTL verification</h3></div><div class="detail-body">
+      <p>The CPU tab is a JavaScript teaching model. Inspect the archived Icarus run for actual per-case traces, coverage and performance.</p>
+      <a class="btn btn-secondary" href="../docs/results.html">Open measured case ledger</a>
+      <button class="btn btn-primary" onclick="reRunAllTests(this)">Run local RTL regression</button>
+      <pre class="pane-code mono" id="run-output" aria-live="polite">No live run requested.</pre>
+    </div></section>
   </main>
 
   <!-- =========================================================================

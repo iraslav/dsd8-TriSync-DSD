@@ -1,0 +1,6 @@
+{
+  "command": "read_verilog -sv -defer rtl/*.v; hierarchy -check -top dsd8_interrupt_top",
+  "returncode": 1,
+  "source_revision": "c6e6aac13113d6b54d2afeae034da06234831aac",
+  "source_sha256": "f295869f6283b8b4a13090e1f03b1ef4cf2a85050b7776e5d909d2526b380ab3"
+}

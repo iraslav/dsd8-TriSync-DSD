@@ -1,0 +1,42 @@
+--- tb_alu_example @ 4c5c52e | exit=2 ---
+build\negative-controls\tb_alu_example.v:89: syntax error
+build\negative-controls\tb_alu_example.v:89: error: malformed statement
+--- tb_cpu_handshake @ 6328113, dsd8_cpu.v @ 073d18b | exit=1 ---
+FATAL: build\negative-controls\tb_cpu_handshake.v:35: FAIL: IN accepted A6 but wrote de
+       Time: 95000  Scope: tb_cpu_handshake
+--- tb_io_bus @ 6328113, io_bus.v @ 073d18b | exit=0 ---
+FAIL R20: idle bus acknowledged without a request
+FAIL: tb_io_bus encountered 1 errors!
+build\negative-controls\tb_io_bus.v:112: $finish called at 42000 (1ps)
+--- tb_alu_random @ 073d18b | exit=0 ---
+=================================================================
+           ALU RANDOM VERIFICATION & COVERAGE REPORT
+=================================================================
+Total vectors simulated: 12200
+Mismatches found       : 0
+-----------------------------------------------------------------
+Opcode Coverage:
+  ADD (0x4): 1522 hits
+  SUB (0x5): 702 hits
+  AND (0x6): 768 hits
+  OR  (0x7): 776 hits
+  XOR (0x8): 755 hits
+  SHL (0x9): 747 hits
+  SHR (0xA): 738 hits
+  CMP (0xB): 710 hits
+-----------------------------------------------------------------
+Corner-case Coverage Evidence (R25):
+  Operand A [0x00]: 516 hits
+  Operand A [0x01]: 286 hits
+  Operand A [0x7F]: 271 hits
+  Operand A [0x80]: 261 hits
+  Operand A [0xFF]: 306 hits
+  Operand B [0x00]: 543 hits
+  Operand B [0x01]: 266 hits
+  Operand B [0x7F]: 284 hits
+  Operand B [0x80]: 236 hits
+  Operand B [0xFF]: 279 hits
+=================================================================
+STATUS: PASS (All 12,200 vectors verified, 100% corner coverage achieved)
+build\negative-controls\tb_alu_random.v:205: $finish called at 12200000 (1ps)
+Opcode hits summed: 6718 / 12000 random trials.

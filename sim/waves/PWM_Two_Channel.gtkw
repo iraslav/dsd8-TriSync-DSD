@@ -1,0 +1,14 @@
+[dumpfile] "sim/waves/tb_pwm_demo.vcd"
+[size] 1230 650
+[timestart] 0
+@22
+tb_pwm_demo.clk
+tb_pwm_demo.rst_n
+tb_pwm_demo.dut.enable_a
+tb_pwm_demo.dut.u_pwm_a.phase_count[15:0]
+tb_pwm_demo.pwm_a_high
+tb_pwm_demo.pwm_a_low
+tb_pwm_demo.dut.u_pwm_b.phase_count[15:0]
+tb_pwm_demo.dut.u_pwm_b.deadtime_count[7:0]
+tb_pwm_demo.pwm_b_high
+tb_pwm_demo.pwm_b_low

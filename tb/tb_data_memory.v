@@ -52,21 +52,21 @@ module tb_data_memory;
         rst_n = 1;
 
         // Write walking ones pattern on negedge clk
-        for (i = 0; i < 8; i = i + 1) begin
+        for (i = 0; i < 256; i = i + 1) begin
             @(negedge clk);
             we = 1;
             addr = i[7:0];
-            wdata = (8'h01 << i);
+            wdata = (8'h01 << (i % 8));
         end
         @(negedge clk);
         we = 0;
 
         // Verify walking ones read back
-        for (i = 0; i < 8; i = i + 1) begin
+        for (i = 0; i < 256; i = i + 1) begin
             addr = i[7:0];
             #1;
-            if (rdata !== (8'h01 << i)) begin
-                $display("FAIL: DMEM[0x%02X] expected %02X, got %02X", i, (8'h01 << i), rdata);
+            if (rdata !== (8'h01 << (i % 8))) begin
+                $display("FAIL: DMEM[0x%02X] expected %02X, got %02X", i, (8'h01 << (i % 8)), rdata);
                 errors = errors + 1;
             end
         end

@@ -138,6 +138,22 @@ module tb_interrupt_controller;
         write_port(8'h59, 8'h01);
         check_port(8'h58, 8'h00, "clear unmasked Timer A flag");
 
+        // Both counters wrap into a zero threshold together. Preserve flags
+        // while changing masks and walk every source in priority order.
+        write_port(8'h5C, 0);
+        write_port(8'h50, 8'hFF); write_port(8'h51, 8'hFF);
+        write_port(8'h54, 8'hFF); write_port(8'h55, 8'hFF);
+        write_port(8'h52, 0); write_port(8'h56, 0);
+        write_port(8'h5A, 8'hAF); check_port(8'h5A, 8'hAF, "vector/enable readback");
+        write_port(8'h5D, 1); write_port(8'h5E, 1);
+        write_port(8'h5C, 8'h09);
+        @(posedge clk); #1;
+        check_port(8'h58, 8'h1F, "both wrap flags plus both triggers");
+        check_port(8'h5B, 0, "A outranks all");
+        write_port(8'h59, 1); check_port(8'h5B, 1, "B outranks software");
+        write_port(8'h59, 2); check_port(8'h5B, 2, "event outranks manual");
+        write_port(8'h59, 4); check_port(8'h5B, 3, "manual last");
+        write_port(8'h59, 8); check_port(8'h58, 0, "all clear");
         if (errors == 0)
             $display("PASS: tb_interrupt_controller");
         else

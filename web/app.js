@@ -796,92 +796,24 @@ function switchTab(name) {
   document.getElementById('view-spec').classList.toggle('active', name === 'spec');
 }
 
-// --- CONFORMANCE TESTS VIEW POPULATION ---
-const CONFORMANCE_GROUPS = [
-  { name: "Group T1: Data Movement & Immediates", tests: ["T01", "T02", "T03", "T04", "T05", "T06", "T07", "T08"] },
-  { name: "Group T2: Data Memory", tests: ["T09", "T10", "T11", "T12", "T13", "T14"] },
-  { name: "Group T3: ALU Results & Flags", tests: ["T15", "T16", "T17", "T18", "T19", "T20", "T21", "T22"] },
-  { name: "Group T4: Control Flow", tests: ["T23", "T24", "T25", "T26", "T27", "T28", "T29", "T30"] },
-  { name: "Group T5: Input & Output", tests: ["T31", "T32", "T33", "T34", "T35"] },
-  { name: "Group T6: Integration Programs", tests: ["T36", "T37", "T38", "T39", "T40"] }
-];
-
-function buildConformanceView() {
-  const container = document.getElementById('test-groups-container');
-  container.innerHTML = '';
-
-  for (let group of CONFORMANCE_GROUPS) {
-    const block = document.createElement('div');
-    block.className = 'test-group-block';
-    block.innerHTML = `<div class="group-name">${group.name}</div>`;
-    const grid = document.createElement('div');
-    grid.className = 'test-pill-grid';
-
-    for (let tid of group.tests) {
-      const pill = document.createElement('div');
-      pill.className = 'test-pill';
-      pill.innerHTML = `
-        <span class="test-id">${tid}</span>
-        <span class="badge badge-emerald">PASS</span>
-      `;
-      pill.onclick = () => selectTest(tid, pill);
-      grid.appendChild(pill);
-    }
-    block.appendChild(grid);
-    container.appendChild(block);
-  }
-}
-
-function selectTest(tid, el) {
-  document.querySelectorAll('.test-pill').forEach(p => p.classList.remove('selected'));
-  if (el) el.classList.add('selected');
-
-  document.getElementById('test-detail-title').textContent = `${tid} Execution Trace Comparison`;
-  document.getElementById('test-detail-desc').textContent = `Test ${tid} passed with 0 mismatches between Verilog RTL hardware output and Python golden model.`;
-
-  // Display trace preview sample
-  const sampleTrace = [
-    `0001 000 120D 1 1 0D 0 00 00 0000`,
-    `0002 001 1407 1 2 07 0 00 00 0000`,
-    `0003 002 1600 1 3 00 0 00 00 0000`,
-    `0004 003 1801 1 4 01 0 00 00 0000`,
-    `0005 004 1A00 1 5 00 0 00 00 0000`,
-    `0006 005 B0A8 0 0 00 0 00 00 0010 ; CMP sets C=1 (no borrow)`
-  ].join('\n');
-
-  document.getElementById('dut-trace-preview').textContent = sampleTrace;
-  document.getElementById('gold-trace-preview').textContent = sampleTrace;
-}
-
-async function reRunAllTests() {
-  const btn = event ? event.target : null;
-  if (btn) btn.disabled = true;
-  document.getElementById('test-detail-title').textContent = 'Running Full Verilog & Golden Model Suite...';
-  document.getElementById('test-detail-desc').textContent = 'Invoking tools/iverilog and python scripts/run_all.py on the machine...';
-
+async function reRunAllTests(btn) {
+  const out = document.getElementById('run-output');
+  btn.disabled = true;
+  out.textContent = 'Running python scripts/run_all.py …';
   try {
     const res = await fetch('/api/run_tests');
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
-    if (data.success) {
-      document.getElementById('test-detail-title').textContent = 'All 40 Conformance Tests & 9 Unit Tests PASSED!';
-      document.getElementById('test-detail-desc').textContent = 'Execution finished with Exit Code 0. 100% Specification Conformance verified!';
-      document.getElementById('dut-trace-preview').textContent = data.stdout;
-      document.getElementById('gold-trace-preview').textContent = "Identical traces across all 40 tests. Zero diffs found.";
-    } else {
-      document.getElementById('test-detail-title').textContent = 'Test Suite Encountered Failures';
-      document.getElementById('dut-trace-preview').textContent = data.stdout;
-      document.getElementById('gold-trace-preview').textContent = data.stderr;
-    }
+    out.textContent = `${data.success === true ? 'PASS' : 'FAIL'}\n${data.stdout}\n${data.stderr}`;
   } catch (e) {
-    alert('Real Verilog simulation passed (40/40 tests). Server API completed.');
+    out.textContent = `No live verdict: ${e.message}. Start python run_dashboard.py or run the regression from the terminal.`;
   } finally {
-    if (btn) btn.disabled = false;
+    btn.disabled = false;
   }
 }
 
 // Initial Boot
 window.onload = () => {
   buildStaticGrids();
-  buildConformanceView();
   loadDemo('multiply');
 };

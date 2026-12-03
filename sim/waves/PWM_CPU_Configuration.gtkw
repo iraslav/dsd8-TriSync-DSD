@@ -1,0 +1,17 @@
+[dumpfile] "sim/waves/tb_dsd8_interrupt_top.vcd"
+[size] 1230 650
+[timestart] 0
+@22
+tb_dsd8_interrupt_top.clk
+tb_dsd8_interrupt_top.rst_n
+tb_dsd8_interrupt_top.dut.u_cpu.instr_reg[15:0]
+tb_dsd8_interrupt_top.dut.io_wr
+tb_dsd8_interrupt_top.dut.io_rd
+tb_dsd8_interrupt_top.dut.io_ready
+tb_dsd8_interrupt_top.dut.io_port[7:0]
+tb_dsd8_interrupt_top.dut.io_wdata[7:0]
+tb_dsd8_interrupt_top.dut.io_rdata[7:0]
+tb_dsd8_interrupt_top.dut.u_pwm_controller.enable_a
+tb_dsd8_interrupt_top.pwm_a_high
+tb_dsd8_interrupt_top.pwm_b_high
+tb_dsd8_interrupt_top.dut.u_cpu.retire

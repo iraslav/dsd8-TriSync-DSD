@@ -1,0 +1,46 @@
+# Final submission checklist · 2026-12-03
+
+## Prepared and locally verified
+
+- [x] Editable 16:9 viva deck with 28 main slides, 3 backup slides and notes on every slide.
+- [x] Plain-English slide-by-slide notes and source references.
+- [x] LDI, ADD and CMP/BNE loop examples include actual HEX and VCD-derived timing views.
+- [x] The supplementary CMP/BNE loop retires 16 instructions; its RTL trace matches the course reference trace and finishes with R1=00, R2=03.
+- [x] PWM duty sweep at period 255 and dead-time 0 measures the output pins for duties 0, 64, 128, 191 and 255.
+- [x] Regression: 18 self-checking benches + 40 repository traces = 58 unique PASS; 2 duplicate sample pipelines are reported separately.
+- [x] Report validator checks retained VCD hashes, 29 original plus 2 supplementary waveform views, 5 GTKWave screenshots, 6 original performance profiles plus 2 teaching runs, and local HTML/Markdown targets.
+- [x] External links cited by the report returned HTTP 200 in the link check.
+- [x] Video narration and recording checklist are prepared.
+- [x] Exact four-instruction LDI/ADD ROM run: 12 edges, R3=08; race-free real-top loop: 48 edges and two taken branches.
+- [x] Every-edge ledger and combined CPU/timer/PWM capture prove autonomous 16/24-clock PWM periods and 1/2-clock dead-time during timer software execution.
+- [x] Public HAQ flags bench reviewed and run unchanged: five directed checks + 3000 random cycles PASS, separately archived with exact source provenance.
+- [x] Nine requested groups inspected; pinned engineering comparison and current instructor-branch publication gap documented.
+- [x] Four generic Yosys synthesis targets, real primitive/flip-flop counts, zero latch cells, retained diagnostics and netlist-derived hierarchy diagrams.
+- [x] ROM synthesis initialization fixed and verified through 40 synthesized-CPU traces plus five netlist benches, including the 225-clock extended-system smoke run.
+
+## Must be completed or confirmed by the team
+
+- [ ] Each student confirms their own responsibilities and signs a first-person contribution/reflection statement. Git history does not prove complete individual ownership.
+- [ ] Record and review the 5–10-minute demonstration video; add a real, tested viewing URL only after publication.
+- [ ] Conduct a reciprocal partner-team design review and answer findings in writing. The completed public HAQ module-bench run is not that review.
+- [ ] Confirm the instructor's private grading suite independently; the 40 local programs are not that suite.
+- [ ] Select a specific FPGA board/part, add pin and clock constraints, synthesize, check timing/resources and capture real board outputs if hardware validation is required.
+- [ ] Do not claim automatic CPU interrupt entry, UART support, the standard 0x30–0x31 timer, scanned display, PCB implementation or analog PWM voltage.
+- [ ] Publish the report through GitHub Pages and confirm the URL. The tested URL `https://abdul-wasia.github.io/dsd8-TriSync-DSD/` returned HTTP 404 on 2026-12-01; public hosting is not confirmed.
+- [ ] Supply missing professor audio/e-learning announcement and authenticate additional requirements.
+- [x] Publish the full final engineering branch and open [instructor PR #2](https://github.com/iraslav/dsd8-TriSync-DSD/pull/2), preserving the four requested commits and instructor-main history; see [publication status](PUBLICATION.md).
+- [ ] Instructor reviews and merges PR #2 into `main`, then verifies the merged source/evidence.
+
+The [final human handoff](FINAL_HANDOFF.md) provides a named checklist for each student and the recording-ready 7:30 demonstration plan. The website is committed and works offline; live Pages hosting remains separate.
+
+## Reproduce the local checks
+
+```powershell
+python scripts/run_all.py
+python scripts/run_all.py --lint-only
+python scripts/build_clock_evidence.py --check
+python scripts/run_partner.py tests/partner/haq_flags.v --top tb_flags_reg
+python scripts/validate_report.py
+```
+
+The deck is at [TriSync_DSD8_Final_Viva.pptx](assets/presentation/TriSync_DSD8_Final_Viva.pptx), and the accompanying notes are in [FINAL_PRESENTATION_NOTES.md](FINAL_PRESENTATION_NOTES.md).

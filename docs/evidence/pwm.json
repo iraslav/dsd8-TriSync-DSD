@@ -1,0 +1,58 @@
+{
+  "tb_dsd8_interrupt_top": [
+    {
+      "channel": "A",
+      "period": 16,
+      "duty": 6,
+      "deadtime": 1,
+      "start_ns": 795.0,
+      "end_ns": 955.0,
+      "clock_ns": 10.0,
+      "high": 5,
+      "low": 9,
+      "blank": 2,
+      "frequency_MHz": 6.25
+    },
+    {
+      "channel": "B",
+      "period": 24,
+      "duty": 9,
+      "deadtime": 2,
+      "start_ns": 885.0,
+      "end_ns": 1125.0,
+      "clock_ns": 10.0,
+      "high": 7,
+      "low": 13,
+      "blank": 4,
+      "frequency_MHz": 4.166667
+    }
+  ],
+  "tb_pwm_demo": [
+    {
+      "channel": "A",
+      "period": 8,
+      "duty": 3,
+      "deadtime": 0,
+      "start_ns": 225.0,
+      "end_ns": 305.0,
+      "clock_ns": 10.0,
+      "high": 3,
+      "low": 5,
+      "blank": 0,
+      "frequency_MHz": 12.5
+    },
+    {
+      "channel": "B",
+      "period": 12,
+      "duty": 5,
+      "deadtime": 2,
+      "start_ns": 285.0,
+      "end_ns": 405.0,
+      "clock_ns": 10.0,
+      "high": 3,
+      "low": 5,
+      "blank": 4,
+      "frequency_MHz": 8.333333
+    }
+  ]
+}
