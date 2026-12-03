@@ -11,7 +11,7 @@ Read-only `git fetch origin`, `git ls-remote`, tree and history inspection estab
 | Instructor default `main` | `20a91e0d3ea9ef82cda9619394ea683f91b6610e` | Earlier source snapshot plus a newer faculty README pointing to the team fork |
 | [Instructor-hosted full-project branch](https://github.com/iraslav/dsd8-TriSync-DSD/tree/docs/organize-reference-files-2026-12-03) | `4b5d63ee01be392f6a0b668838e81f36d06bba2b` | The full prior engineering source, tests, website and presentation are available on this branch |
 | Team fork `main` | `7f183bc03e4f63f1d5b8e533e38caa760ec7d763` | Remote tip verified with `git ls-remote`; not silently used as the instructor's default checkout |
-| New local improvement branch | `improvement/final-engineering-2026-12-03` | New clock evidence, scoped external test, comparison and delivery audit; publication is pending |
+| New local improvement branch | `improvement/final-engineering-2026-12-03` | Clock evidence, external module test, comparison, corrected synthesis-ready ROM, actual generic netlists/resource reports and final audit; publication is pending |
 
 **The complete latest submission is not yet on the instructor's default main.** At the audit starting point, `git rev-list --left-right --count origin/main...HEAD` returned `2 13`: two instructor-main commits and thirteen local-side commits are not shared. The two instructor-main commits are the faculty README update `76df730` and its PR merge `20a91e0`; their diff is README-only. They are real repository work and must be reconciled, not force-overwritten.
 

@@ -15,6 +15,8 @@
 - [x] Every-edge ledger and combined CPU/timer/PWM capture prove autonomous 16/24-clock PWM periods and 1/2-clock dead-time during timer software execution.
 - [x] Public HAQ flags bench reviewed and run unchanged: five directed checks + 3000 random cycles PASS, separately archived with exact source provenance.
 - [x] Nine requested groups inspected; pinned engineering comparison and current instructor-branch publication gap documented.
+- [x] Four generic Yosys synthesis targets, real primitive/flip-flop counts, zero latch cells, retained diagnostics and netlist-derived hierarchy diagrams.
+- [x] ROM synthesis initialization fixed and verified through 40 synthesized-CPU traces plus five netlist benches, including the 225-clock extended-system smoke run.
 
 ## Must be completed or confirmed by the team
 

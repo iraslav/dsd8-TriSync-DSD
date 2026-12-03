@@ -26,6 +26,7 @@ An 8-bit Harvard CPU executes a frozen 16-opcode ISA and configures two compleme
 | Exact standalone LDI/ADD | `1205 1403 4650 F000`: 12 clocks / 4 retirements; R3=08 and ZNCV=0000 at 115 ns. [Real waveform](docs/assets/waveforms/viva-add.svg) · [every-edge data](docs/evidence/clock-level.json). |
 | Autonomous PWM during timer software | One integrated capture: 52 edges, 17 retirements, no PWM writes; A/B periods 160/240 ns and dead-time 1/2 clocks. [Combined waveform](docs/assets/waveforms/concurrent-pwm.svg). |
 | Genuine external module bench | Public HAQ flags bench: five directed + 3000 random cycles PASS against our RTL, separately counted. [Pinned source and actual result](docs/evidence/partner-haq-flags.json). |
+| Generic synthesis | Four Yosys tops; core 5713 generic cells/2169 FF bits; full extended system 8561/2420; zero inferred latches. **45 separate netlist checks pass**. [Counts, actual netlists, diagrams, ROM fix and retained failures](docs/SYNTHESIS.md). |
 
 ### Architecture and limits
 
@@ -33,7 +34,7 @@ An 8-bit Harvard CPU executes a frozen 16-opcode ISA and configures two compleme
 
 * The baseline bus implements switches/buttons `00/01`, latched LEDs/display bits `02/10/11` and deterministic echo `40`. No serial UART, standard `30/31` timer or scanned hex driver is connected. Local T40 is **not** a scripted UART echo test. `sim/peripherals.v` is a separate simulation model.
 * The original professor’s [specification](DSD8-Processor-Project-Specification.pdf) and kickoff are retained. The repository’s 40 cases are not independent evidence of passing a private grading suite.
-* No target board, pin constraints, PCB implementation, synthesis utilization or timing closure has been demonstrated. [Physical proposal](docs/index.html#physical). No neural-network workload or accelerator is implemented.
+* Generic synthesis/netlist simulation is demonstrated, with actual generic primitive counts. No target-board mapping, pin constraints, FPGA utilization/timing closure or PCB build is demonstrated. [Synthesis evidence](docs/SYNTHESIS.md) · [Physical proposal](docs/index.html#physical). No neural-network workload or accelerator is implemented.
 
 ## Reproduce from the repository root
 
@@ -56,6 +57,8 @@ python scripts/build_clock_evidence.py # exact teaching runs, every-edge tables,
 python scripts/render_report.py       # rebuild the static data-driven report pages
 python scripts/validate_report.py     # validate links, renders, measurements and case ledger
 ```
+
+Optional generic synthesis uses Yosys/Icarus: `python scripts/run_synthesis.py --yosys yowasp-yosys`. The portable submission is checked offline with `python scripts/run_synthesis.py --check`; see [tool setup, exact flow and scope](docs/SYNTHESIS.md). The 45 netlist checks are separate executions, not 45 new independent RTL coverage cases.
 
 For optional **Windows GUI** recapture (interactive desktop + Pillow ≥11.2.1), run `python scripts/capture_gtkw.py fetch transfer configure timers pwm` after the build and before validation if source dumps have changed. The [manifest](docs/assets/waveforms/manifest.json) gives a single reproduction command per dump. [Partner bench testing](docs/CROSS_TEAM.md) is separate from the local regression; reproduce the pinned HAQ test with `python scripts/run_partner.py tests/partner/haq_flags.v --top tb_flags_reg`. A reciprocal partner design review remains pending.
 

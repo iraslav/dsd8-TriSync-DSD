@@ -1,0 +1,198 @@
+{
+   "creator": "Yosys 0.71 (git sha1 b4c586fd3, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)",
+   "invocation": "stat -json ",
+   "modules": {
+      "\\dsd8_cpu": {
+         "num_wires":         84,
+         "num_wire_bits":     325,
+         "num_pub_wires":     57,
+         "num_pub_wire_bits": 275,
+         "num_ports":         21,
+         "num_port_bits":     114,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         135,
+         "num_submodules":       7,
+         "num_cells_by_type": {
+            "$_AND_": 4,
+            "$_MUX_": 75,
+            "$_NOT_": 10,
+            "$_OR_": 12,
+            "$_SDFFE_PN0P_": 33,
+            "$_SDFF_PN1_": 1,
+            "alu": 1,
+            "control_unit": 1,
+            "data_memory": 1,
+            "flags_reg": 1,
+            "instr_decoder": 1,
+            "prog_counter": 1,
+            "register_file": 1
+         }
+      },
+      "\\prog_counter": {
+         "num_wires":         14,
+         "num_wire_bits":     62,
+         "num_pub_wires":     6,
+         "num_pub_wire_bits": 22,
+         "num_ports":         6,
+         "num_port_bits":     22,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         38,
+         "num_submodules":       0,
+         "num_cells_by_type": {
+            "$_AND_": 11,
+            "$_MUX_": 9,
+            "$_NOT_": 1,
+            "$_SDFFE_PN0P_": 9,
+            "$_XOR_": 8
+         }
+      },
+      "\\instr_decoder": {
+         "num_wires":         10,
+         "num_wire_bits":     58,
+         "num_pub_wires":     10,
+         "num_pub_wire_bits": 58,
+         "num_ports":         10,
+         "num_port_bits":     58,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         0,
+         "num_submodules":       0,
+         "num_cells_by_type": {
+
+         }
+      },
+      "\\register_file": {
+         "num_wires":         63,
+         "num_wire_bits":     276,
+         "num_pub_wires":     18,
+         "num_pub_wire_bits": 132,
+         "num_ports":         9,
+         "num_port_bits":     36,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         209,
+         "num_submodules":       0,
+         "num_cells_by_type": {
+            "$_AND_": 21,
+            "$_MUX_": 112,
+            "$_NOT_": 4,
+            "$_OR_": 8,
+            "$_SDFFCE_PN0P_": 64
+         }
+      },
+      "\\alu": {
+         "num_wires":         151,
+         "num_wire_bits":     276,
+         "num_pub_wires":     14,
+         "num_pub_wire_bits": 60,
+         "num_ports":         8,
+         "num_port_bits":     32,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         238,
+         "num_submodules":       0,
+         "num_cells_by_type": {
+            "$_AND_": 83,
+            "$_MUX_": 18,
+            "$_NOT_": 22,
+            "$_OR_": 90,
+            "$_XOR_": 25
+         }
+      },
+      "\\flags_reg": {
+         "num_wires":         5,
+         "num_wire_bits":     11,
+         "num_pub_wires":     5,
+         "num_pub_wire_bits": 11,
+         "num_ports":         5,
+         "num_port_bits":     11,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         4,
+         "num_submodules":       0,
+         "num_cells_by_type": {
+            "$_SDFFE_PN0P_": 4
+         }
+      },
+      "\\data_memory": {
+         "num_wires":         1343,
+         "num_wire_bits":     5228,
+         "num_pub_wires":     263,
+         "num_pub_wire_bits": 2107,
+         "num_ports":         6,
+         "num_port_bits":     27,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         4914,
+         "num_submodules":       0,
+         "num_cells_by_type": {
+            "$_AND_": 561,
+            "$_MUX_": 2040,
+            "$_NOT_": 9,
+            "$_OR_": 256,
+            "$_SDFFCE_PN0P_": 2048
+         }
+      },
+      "\\control_unit": {
+         "num_wires":         146,
+         "num_wire_bits":     205,
+         "num_pub_wires":     20,
+         "num_pub_wire_bits": 36,
+         "num_ports":         16,
+         "num_port_bits":     25,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         175,
+         "num_submodules":       0,
+         "num_cells_by_type": {
+            "$_AND_": 22,
+            "$_MUX_": 7,
+            "$_NOT_": 44,
+            "$_OR_": 92,
+            "$_SDFFE_PN0P_": 7,
+            "$_SDFF_PN0_": 3
+         }
+      }
+   },
+      "design": {
+         "num_wires":         1816,
+         "num_wire_bits":     6441,
+         "num_pub_wires":     393,
+         "num_pub_wire_bits": 2701,
+         "num_ports":         81,
+         "num_port_bits":     325,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         5713,
+         "num_submodules":       7,
+         "num_cells_by_type": {
+            "$_AND_": 702,
+            "$_MUX_": 2261,
+            "$_NOT_": 90,
+            "$_OR_": 458,
+            "$_SDFFCE_PN0P_": 2112,
+            "$_SDFFE_PN0P_": 53,
+            "$_SDFF_PN0_": 3,
+            "$_SDFF_PN1_": 1,
+            "$_XOR_": 33,
+            "alu": 1,
+            "control_unit": 1,
+            "data_memory": 1,
+            "flags_reg": 1,
+            "instr_decoder": 1,
+            "prog_counter": 1,
+            "register_file": 1
+         }
+      }
+}

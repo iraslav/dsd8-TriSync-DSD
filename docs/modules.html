@@ -11,13 +11,19 @@ end else if (pc_en) begin
     else
         pc &lt;= pc + 9&#x27;b1;</code></pre><p><b>Bench:</b> <code>tb_prog_counter</code>. <b>Expected:</b> Incrementing 1FF must wrap, not saturate. <b>Observed:</b> <code>pc = 0x0</code> at 95 ns (settled VCD).</p>
 <figure><a href="assets/waveforms/pc.svg"><img loading="lazy" src="assets/waveforms/pc.svg" alt="PC · enable, branch load and wrap"></a><figcaption> <a href="assets/waveforms/tb_prog_counter.vcd.gz">Original VCD (.gz)</a></figcaption></figure><p class="note"><b>Boundary.</b> Word addressing only; no return stack or trap address.</p></section><section class="module" id="instr_memory"><p class="eyebrow">RTL / 02 &nbsp; · &nbsp; <a href="../rtl/instr_memory.v">rtl/instr_memory.v</a></p><h2>instr_memory</h2><p class="lead">Provide the 16-bit instruction at a 9-bit word address.</p>
-<div class="pair"><div><h3>State &amp; timing</h3><p>mem[0:511] is zero-filled once, then $readmemh loads IMAGE if it opens. clk is a compatibility input; no reset or read latency.</p><h3>Connections</h3><p>Both system tops instantiate this ROM. Address changes propagate to the CPU without an edge. The legacy trace harness substitutes an array; the ROM-edge and baseline-top benches exercise the real module.</p></div><div class="panel"><h3>Inputs</h3><p><code>clk</code> · <code>addr[8:0]</code></p><h3>Outputs</h3><p><code>data[15:0]</code></p></div></div>
-<pre><code>fd = $fopen(IMAGE, &quot;r&quot;);
-if (fd != 0) begin
-    $fclose(fd);
-    $readmemh(IMAGE, mem);
-end</code></pre><p><b>Bench:</b> <code>tb_instr_memory</code>. <b>Expected:</b> The sparse fixture places HLT at address 1FF; clk stays low. <b>Observed:</b> <code>data = 0xF000</code> at 10 ns (settled VCD).</p>
-<figure><a href="assets/waveforms/rom.svg"><img loading="lazy" src="assets/waveforms/rom.svg" alt="ROM · addresses change without a clock edge"></a><figcaption> <a href="assets/waveforms/tb_instr_memory.vcd.gz">Original VCD (.gz)</a></figcaption></figure><p class="note"><b>Boundary.</b> A missing file silently leaves NOPs. FPGA ROM initialization and block-RAM inference need device-specific review.</p></section><section class="module" id="instr_decoder"><p class="eyebrow">RTL / 03 &nbsp; · &nbsp; <a href="../rtl/instr_decoder.v">rtl/instr_decoder.v</a></p><h2>instr_decoder</h2><p class="lead">Extract all overlapping fields in parallel.</p>
+<div class="pair"><div><h3>State &amp; timing</h3><p>In simulation mem[0:511] is zero-filled once, then $readmemh loads IMAGE if it opens. Under SYNTHESIS, only the fixed padded image is loaded; file probing and procedural zero-fill are simulation-only. clk is a compatibility input; no reset or read latency.</p><h3>Connections</h3><p>Both system tops instantiate this ROM. Address changes propagate to the CPU without an edge. The legacy trace harness substitutes an array; the ROM-edge and baseline-top benches exercise the real module.</p></div><div class="panel"><h3>Inputs</h3><p><code>clk</code> · <code>addr[8:0]</code></p><h3>Outputs</h3><p><code>data[15:0]</code></p></div></div>
+<pre><code>    initial begin
+`ifdef SYNTHESIS
+        // FPGA/generic synthesis consumes a fixed image at elaboration.
+        // Use a padded 512-word image: procedural zero-fill can override
+        // readmemh initialization during memory lowering in synthesis.
+        $readmemh(IMAGE, mem);
+`else
+        for (i = 0; i &lt; 512; i = i + 1)
+            mem[i] = 16&#x27;h0000;
+        fd = $fopen(IMAGE, &quot;r&quot;);
+        if (fd != 0) begin</code></pre><p><b>Bench:</b> <code>tb_instr_memory</code>. <b>Expected:</b> The sparse fixture places HLT at address 1FF; clk stays low. <b>Observed:</b> <code>data = 0xF000</code> at 10 ns (settled VCD).</p>
+<figure><a href="assets/waveforms/rom.svg"><img loading="lazy" src="assets/waveforms/rom.svg" alt="ROM · addresses change without a clock edge"></a><figcaption> <a href="assets/waveforms/tb_instr_memory.vcd.gz">Original VCD (.gz)</a></figcaption></figure><p class="note"><b>Boundary.</b> A missing simulation file leaves NOPs; a missing synthesis image fails elaboration. Generic full-system netlist execution is verified; FPGA ROM/BRAM mapping still needs device-specific review.</p></section><section class="module" id="instr_decoder"><p class="eyebrow">RTL / 03 &nbsp; · &nbsp; <a href="../rtl/instr_decoder.v">rtl/instr_decoder.v</a></p><h2>instr_decoder</h2><p class="lead">Extract all overlapping fields in parallel.</p>
 <div class="pair"><div><h3>State &amp; timing</h3><p>Continuous assignments; no register, clock or reset.</p><h3>Connections</h3><p>IR[11:9] feeds rd and cond; IR[7:0] feeds immediate and port. The opcode determines which interpretation the CPU uses. For OUT, bit 8 selects write.</p></div><div class="panel"><h3>Inputs</h3><p><code>instr[15:0]</code></p><h3>Outputs</h3><p><code>opcode[3:0]</code> · <code>rd[2:0]</code> · <code>rs1[2:0]</code> · <code>rs2[2:0]</code> · <code>imm8[7:0]</code> · <code>addr9[8:0]</code> · <code>cond[2:0]</code> · <code>port[7:0]</code> · <code>io_dir</code></p></div></div>
 <pre><code>assign opcode = instr[15:12];
 assign rd     = instr[11:9];

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 754" role="img">
+<title>dsd8_cpu: hierarchy from actual Yosys synthesized netlist</title>
+<style>text{font:14px monospace;fill:#e7f6f2}.small{font-size:11px;fill:#9fc5cc}</style>
+<rect width="1200" height="754" rx="12" fill="#102732"/>
+<text x="24" y="30">dsd8_cpu / actual generic netlist hierarchy</text>
+<text x="24" y="54" class="small">Edges mean module containment, not signal routing. Counts include each instantiated child.</text>
+<path d="M369 376.0H391V130H414" fill="none" stroke="#5cbfa7"/>
+<path d="M369 376.0H391V212H414" fill="none" stroke="#5cbfa7"/>
+<path d="M369 376.0H391V294H414" fill="none" stroke="#5cbfa7"/>
+<path d="M369 376.0H391V376H414" fill="none" stroke="#5cbfa7"/>
+<path d="M369 376.0H391V458H414" fill="none" stroke="#5cbfa7"/>
+<path d="M369 376.0H391V540H414" fill="none" stroke="#5cbfa7"/>
+<path d="M369 376.0H391V622H414" fill="none" stroke="#5cbfa7"/>
+<rect x="24" y="344.0" width="345" height="64" rx="6" fill="#193c49" stroke="#5cbfa7"/>
+<text x="34" y="364.0">dsd8_cpu</text>
+<text x="34" y="383.0" class="small">dsd8_cpu</text>
+<text x="34" y="400.0" class="small">5713 cells; 2169 FF bits; 0 latches</text>
+<rect x="414" y="98" width="345" height="64" rx="6" fill="#193c49" stroke="#5cbfa7"/>
+<text x="424" y="118">u_alu</text>
+<text x="424" y="137" class="small">alu</text>
+<text x="424" y="154" class="small">238 cells; 0 FF bits; 0 latches</text>
+<rect x="414" y="180" width="345" height="64" rx="6" fill="#193c49" stroke="#5cbfa7"/>
+<text x="424" y="200">u_ctrl</text>
+<text x="424" y="219" class="small">control_unit</text>
+<text x="424" y="236" class="small">175 cells; 10 FF bits; 0 latches</text>
+<rect x="414" y="262" width="345" height="64" rx="6" fill="#193c49" stroke="#5cbfa7"/>
+<text x="424" y="282">u_decoder</text>
+<text x="424" y="301" class="small">instr_decoder</text>
+<text x="424" y="318" class="small">0 cells; 0 FF bits; 0 latches</text>
+<rect x="414" y="344" width="345" height="64" rx="6" fill="#193c49" stroke="#5cbfa7"/>
+<text x="424" y="364">u_dmem</text>
+<text x="424" y="383" class="small">data_memory</text>
+<text x="424" y="400" class="small">4914 cells; 2048 FF bits; 0 latches</text>
+<rect x="414" y="426" width="345" height="64" rx="6" fill="#193c49" stroke="#5cbfa7"/>
+<text x="424" y="446">u_flags</text>
+<text x="424" y="465" class="small">flags_reg</text>
+<text x="424" y="482" class="small">4 cells; 4 FF bits; 0 latches</text>
+<rect x="414" y="508" width="345" height="64" rx="6" fill="#193c49" stroke="#5cbfa7"/>
+<text x="424" y="528">u_pc</text>
+<text x="424" y="547" class="small">prog_counter</text>
+<text x="424" y="564" class="small">38 cells; 9 FF bits; 0 latches</text>
+<rect x="414" y="590" width="345" height="64" rx="6" fill="#193c49" stroke="#5cbfa7"/>
+<text x="424" y="610">u_regfile</text>
+<text x="424" y="629" class="small">register_file</text>
+<text x="424" y="646" class="small">209 cells; 64 FF bits; 0 latches</text>
+<text x="24" y="729" class="small">Yosys synth -noabc: generic bit cells, not FPGA LUT/BRAM/timing utilization.</text>
+</svg>

@@ -18,6 +18,7 @@ from render_report import DOC, pages
 from vcd import VCD
 from wave_views import CURATED, VIEWS, layout, render, scope
 from build_clock_evidence import check as check_clock_evidence
+from run_synthesis import check as check_synthesis
 
 
 class Links(HTMLParser):
@@ -147,7 +148,7 @@ def check_submission():
     # New/updated handoff links, including actual RTL source links, must resolve.
     files=['README.md',*['docs/'+n for n in ('PROFESSOR_AUDIO_REQUIREMENTS.md','CLOCK_LEVEL_ENGINEERING.md',
         'GROUP_COMPARISON.md','FINAL_PROJECT_AUDIT.md','PUBLICATION.md','PULL_REQUEST_BODY.md',
-        'CROSS_TEAM.md','FINAL_SUBMISSION_CHECKLIST.md')]]
+        'CROSS_TEAM.md','FINAL_SUBMISSION_CHECKLIST.md','SYNTHESIS.md')]]
     count=0
     for name in files:
         path=ROOT/name
@@ -167,4 +168,4 @@ def check_submission():
 
 if __name__=='__main__':
     ap=argparse.ArgumentParser(description=__doc__); ap.add_argument('--external',action='store_true'); a=ap.parse_args()
-    check_results(); check_waves(); check_clock_evidence(); check_submission(); check_site(a.external)
+    check_results(); check_waves(); check_clock_evidence(); check_synthesis(); check_submission(); check_site(a.external)

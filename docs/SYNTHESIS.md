@@ -1,0 +1,77 @@
+# Generic synthesis and post-synthesis verification
+
+**Tool:** Yosys 0.71, git `b4c586fd3`, provided by optional `yowasp-yosys==0.71.0.0.post1285`. The package and dependencies were installed in an isolated Windows temporary virtual environment, outside the project. Tool distributions are not submission artifacts.
+
+**Result:** four real generic netlists, zero inferred latch cells, successful structural checks, and **45 separately reported post-synthesis checks**. These are unplaced generic bit cells from `synth -noabc`, not FPGA LUTs, BRAM blocks, maximum clock frequency, timing closure, ASIC area or measured power.
+
+## Measured resources
+
+| Synthesized top | Generic primitive cells | Flip-flop bits | Combinational cells | Latch cells | Logged Yosys warnings |
+|---|---:|---:|---:|---:|---:|
+| `dsd8_cpu` | 5713 | 2169 | 3544 | 0 | 0 |
+| `pwm_controller` | 1426 | 140 | 1286 | 0 | 0 |
+| `interrupt_controller` | 980 | 80 | 900 | 0 | 0 |
+| `dsd8_interrupt_top` | 8561 | 2420 | 6141 | 0 | 0 |
+
+The script recursively counts **instances**, including both PWM channel instances, from actual Yosys JSON and checks every primitive-type count against `stat -json`. It rejects residual unmapped cells and inferred latches. The generic memory-mapping pass turns the CPU's 256×8 RAM into 2048 flip-flop bits plus access logic; the RF adds 64 bits. This explains much of the CPU's total. It is not a vendor BRAM utilization report.
+
+The extended top is synthesized with `IMAGE="sim/interrupt_smoke.hex"`, a padded 512-word program. Its fixed ROM is optimized into combinational logic; image changes can alter resource counts and require resynthesis. The core-only top accepts an external instruction input and can run the 40 programs without resynthesis. Hierarchy is preserved rather than flattened, so unused child output logic may remain. ABC optimization is deliberately not part of these measured runs.
+
+## Real synthesized block hierarchies
+
+![Synthesized CPU hierarchy, generated from actual netlist module instances](assets/synthesis/dsd8_cpu.svg)
+
+![Synthesized extended-system hierarchy](assets/synthesis/dsd8_interrupt_top.svg)
+
+[PWM hierarchy](assets/synthesis/pwm_controller.svg) · [Timer hierarchy](assets/synthesis/interrupt_controller.svg). Edges in these diagrams denote **module containment**, not pin-level signal routing. Full signal connections and mapped primitives are retained in the [netlist JSON/Verilog artifacts](evidence/synthesis/summary.json). The existing [source-level datapath](assets/datapath.svg) remains the signal-flow explanation.
+
+## Real defect found and fixed
+
+1. **Original source failed elaboration:** Yosys reported `Can't resolve function name $fopen` at `rtl/instr_memory.v:23`. The ROM used a simulator file-handle probe inside initialization. [Original diagnostic](evidence/synthesis/rom-before.log) and [original source revision/hash](evidence/synthesis/rom-before.json) are retained.
+2. **A first correction was insufficient:** guarding `$fopen` but leaving procedural zero-fill before `$readmemh` produced an all-zero synthesized ROM in this lowering flow. The system executed NOPs, reached PC=100 rather than halting, and failed with `cycles=300 LED=00`. [Actual failed netlist smoke output](evidence/synthesis/rom-zero-init.log) is retained. A clean structural report alone would have missed the functional failure.
+3. **Final correction:** under `SYNTHESIS`, ROM initialization uses only `$readmemh` with the padded image. Under ordinary simulation, the existing zero-fill and optional-file probe remain together. The script requires 512 words for the bound image. A missing synthesis image fails rather than silently producing a zero ROM. There is no ISA or CPU instruction-timing change.
+4. **Verification:** all four corrected tops synthesize, and the image-bound full-system generic netlist now completes in **225 active clocks**, drives LED=`A5`, exercises both complementary PWM pairs without observed overlap, disables PWM before HLT and holds the final outputs.
+
+## Post-synthesis simulation
+
+| Netlist check | Observed result | Scope |
+|---|---|---|
+| CPU T01–T40 | **40/40 trace matches** | Every retirement field compared against the repository golden traces; original trace harness used for functional comparison, not CPI |
+| CPU volatile-input handshake | PASS | Accepted A6 survives later idle-bus DE; read/write stalls and retirement counts |
+| Two-channel PWM demo | PASS | Actual phase/output sequence, dead-time and non-overlap |
+| Period-255 PWM sweep | PASS | All five duty settings, zero dead-time |
+| Timer/event bench | PASS | Threshold, countdown, event flags, masking, priority and clearing |
+| Image-bound extended system | PASS | 225 active clocks, LED=A5, both PWM sides observed, no output overlap and final disabled outputs |
+
+The 40 trace checks plus five benches are **45 executions on a synthesized implementation**, separate from the **58-case RTL regression** and the public HAQ flags-register result. They do not add 45 new independent coverage cases or establish a private-grader score. No SDF delays, routed parasitics, setup/hold timing or hardware behavior were modeled.
+
+![VCD-derived generic-netlist system outputs](assets/synthesis/system-gate.svg)
+
+This waveform comes from the actual generic-netlist simulation. The [retained VCD](evidence/synthesis/system-gate.vcd.gz) is rechecked for the 225 active clocks, LED/halt result, and non-overlap at every output-change timestamp after reset. [Actual CPU netlist traces](evidence/synthesis/gate-traces.zip) are also retained and independently compared during offline validation.
+
+## Artifacts and reproduction
+
+- [Complete source/artifact hashes, primitive counts, exact synthesis scripts and simulator logs](evidence/synthesis/summary.json)
+- Statistics: [CPU](evidence/synthesis/dsd8_cpu-stat.json), [PWM](evidence/synthesis/pwm_controller-stat.json), [timer](evidence/synthesis/interrupt_controller-stat.json), [extended system](evidence/synthesis/dsd8_interrupt_top-stat.json)
+- Complete compressed logs: [CPU](evidence/synthesis/dsd8_cpu.log.gz), [PWM](evidence/synthesis/pwm_controller.log.gz), [timer](evidence/synthesis/interrupt_controller.log.gz), [extended system](evidence/synthesis/dsd8_interrupt_top.log.gz)
+- Mapped Verilog: [CPU](evidence/synthesis/dsd8_cpu.v.gz), [PWM](evidence/synthesis/pwm_controller.v.gz), [timer](evidence/synthesis/interrupt_controller.v.gz), [extended system](evidence/synthesis/dsd8_interrupt_top.v.gz)
+
+Optional installation in a dedicated environment:
+
+```powershell
+python -m pip install --index-url https://pypi.org/simple yowasp-yosys==0.71.0.0.post1285
+python scripts/run_synthesis.py --yosys yowasp-yosys
+```
+
+Alternatively provide a full path to native `yosys`/`yowasp-yosys`, or set `YOSYS`. Generation requires Yosys, Icarus and Python. The official PyPI index was used after the default package source stalled during download. Executables and caches stayed outside Git.
+
+The core flow for each top is `read_verilog -sv -defer` → optional image binding → `hierarchy -check` → `proc` → `opt` → `check -assert` → `synth -noabc` → `check -assert` → statistics/JSON/Verilog. The exact executed script for every top is in the manifest and local `build/synthesis/<top>/run.ys`.
+
+Offline validation needs only the standard-library Python tools:
+
+```powershell
+python scripts/run_synthesis.py --check
+python scripts/validate_report.py
+```
+
+Target-board selection, pin/clock constraints, FPGA technology mapping, place/route, timing analysis and a real board demonstration remain separate work. The missing audio/e-learning announcement still prevents confirming whether the instructor additionally requires physical implementation.

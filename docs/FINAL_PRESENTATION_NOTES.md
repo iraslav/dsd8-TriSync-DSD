@@ -224,9 +224,9 @@ Each slide contains editable PowerPoint speaker notes. The notes below give a pl
 
 **Simple explanation:** We can defend the simulation evidence, not claim unperformed hardware work.
 
-**Speaker notes:** Close by stating the limitations directly. Invite questions about the RTL, the trace method and the test coverage. Do not claim that a private grading suite, a board, physical outputs or the final recording exists.
+**Speaker notes:** Close by stating the limitations directly. Generic Yosys synthesis and 45 separate netlist checks are now demonstrated, including actual primitive counts and zero inferred latch cells. They do not establish a target FPGA mapping, timing closure or physical outputs. Invite questions about RTL, traces and the synthesis ROM correction. Do not claim a private grading suite, a board or the final recording exists.
 
-**Evidence:** `docs/IMPLEMENTATION_AUDIT.md · docs/FINAL_SUBMISSION_CHECKLIST.md`
+**Evidence:** `docs/IMPLEMENTATION_AUDIT.md · docs/FINAL_SUBMISSION_CHECKLIST.md · docs/SYNTHESIS.md`
 
 ## Slide 29 — Walkthrough HEX at the important edges
 
@@ -244,10 +244,10 @@ Each slide contains editable PowerPoint speaker notes. The notes below give a pl
 
 **Evidence:** `docs/evidence/pwm-duty-sweep.json · docs/evidence/pwm.json`
 
-## Slide 31 — Commands to reproduce before recording
+## Slide 31 — Real netlists and measured generic resources
 
-**Simple explanation:** Run the exact checked-in commands, then present the captured output.
+**Simple explanation:** Synthesis builds a real generic circuit, and netlist simulation checks its behavior.
 
-**Speaker notes:** Before recording, start from a clean clone with Python and Icarus installed. Run the tests and validator; do not rely on an old terminal capture. Use the existing checked-in waveforms if live GTKWave is unavailable, and label archived evidence clearly.
+**Speaker notes:** These measured counts come from Yosys 0.71 synth -noabc and are inserted directly from the checked source-hashed manifest. Count module instances, including both PWM engines. Generic RAM mapping contributes 2048 FF bits to the CPU. The image-bound full system passes in 225 active clocks with LED A5. The first synthesis attempt failed on fopen; a first correction loaded zeros and failed at 300 clocks. Separate synthesis-only padded-image loading fixes both issues. Retained logs show the failures and the passing netlist. No vendor mapping, place/route, SDF, physical frequency or timing closure is claimed. Reproduce with python scripts/run_synthesis.py --yosys yowasp-yosys; verify archived evidence with --check.
 
-**Evidence:** `README.md · docs/VIDEO.md · scripts/run_wave.py`
+**Evidence:** `docs/SYNTHESIS.md · docs/evidence/synthesis/summary.json · scripts/run_synthesis.py`

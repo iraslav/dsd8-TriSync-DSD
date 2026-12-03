@@ -617,14 +617,14 @@ SLIDES = [
     dict(section='27 · Limits and conclusion', title='What is proven—and what remains open',
          bullets=['Verified here: RTL simulation for included tests and measured examples',
                     'Open: private grader, partner system test / signed review, formal proof',
-                   'No target FPGA, constraints, synthesis, timing closure or PCB',
+                    'Generic synthesis complete; FPGA mapping/timing/PCB remain open',
                    'Video recording and member contribution sign-off are still pending'],
          callouts=['No UART / standard 0x30–0x31 timer / scanned display',
                    'Timer software-polls; it does not vector the CPU',
                    'Digital PWM only; no analog output claim'],
          simple='We can defend the simulation evidence, not claim unperformed hardware work.',
-         notes='Close by stating the limitations directly. Invite questions about the RTL, the trace method and the test coverage. Do not claim that a private grading suite, a board, physical outputs or the final recording exists.',
-         source='docs/IMPLEMENTATION_AUDIT.md · docs/FINAL_SUBMISSION_CHECKLIST.md'),
+          notes='Close by stating the limitations directly. Generic Yosys synthesis and 45 separate netlist checks are now demonstrated, including actual primitive counts and zero inferred latch cells. They do not establish a target FPGA mapping, timing closure or physical outputs. Invite questions about RTL, traces and the synthesis ROM correction. Do not claim a private grading suite, a board or the final recording exists.',
+          source='docs/IMPLEMENTATION_AUDIT.md · docs/FINAL_SUBMISSION_CHECKLIST.md · docs/SYNTHESIS.md'),
     dict(section='Backup A · Trace', title='Walkthrough HEX at the important edges',
          kind='backup-table',
          bullets=['LDI R1,5 commits 05 at 85 ns',
@@ -643,17 +643,14 @@ SLIDES = [
          simple='Programmed duty and measured pin-high time differ when dead-time is enabled.',
          notes='Use the exact measured table. The period-255 sweep has zero dead-time, so nonzero duty counts match the high pin counts. Other experiments show dead-time reduces active high and low durations. No analog voltage measurement exists.',
          source='docs/evidence/pwm-duty-sweep.json · docs/evidence/pwm.json'),
-    dict(section='Backup C · Reproduction', title='Commands to reproduce before recording',
-         bullets=['python scripts/run_all.py',
-                   'python scripts/run_all.py --lint-only',
-                   'python scripts/validate_report.py',
-                   'python scripts/run_wave.py tb_dsd8 --asm compare_loop --no-view'],
-         callouts=['For live GUI, omit --no-view',
-                   'Keep VCDs, logs and GTKWave windows visible during recording',
-                   'Only publish a video after team review'],
-         simple='Run the exact checked-in commands, then present the captured output.',
-         notes='Before recording, start from a clean clone with Python and Icarus installed. Run the tests and validator; do not rely on an old terminal capture. Use the existing checked-in waveforms if live GTKWave is unavailable, and label archived evidence clearly.',
-         source='README.md · docs/VIDEO.md · scripts/run_wave.py'),
+    dict(section='Backup C · Generic synthesis', title='Real netlists and measured generic resources',
+          bullets=[],
+          callouts=['Four tops: zero latch cells and zero Yosys warnings',
+                    '40 CPU trace matches + five netlist benches PASS',
+                    'Generic bit cells, not FPGA LUTs or timing closure'],
+          simple='Synthesis builds a real generic circuit, and netlist simulation checks its behavior.',
+          notes='These measured counts come from Yosys 0.71 synth -noabc and are inserted directly from the checked source-hashed manifest. Count module instances, including both PWM engines. Generic RAM mapping contributes 2048 FF bits to the CPU. The image-bound full system passes in 225 active clocks with LED A5. The first synthesis attempt failed on fopen; a first correction loaded zeros and failed at 300 clocks. Separate synthesis-only padded-image loading fixes both issues. Retained logs show the failures and the passing netlist. No vendor mapping, place/route, SDF, physical frequency or timing closure is claimed. Reproduce with python scripts/run_synthesis.py --yosys yowasp-yosys; verify archived evidence with --check.',
+          source='docs/SYNTHESIS.md · docs/evidence/synthesis/summary.json · scripts/run_synthesis.py'),
 ]
 
 
@@ -861,6 +858,9 @@ def write_notes():
 
 
 def main():
+    synthesis=json.loads((DOCS/'evidence/synthesis/summary.json').read_text(encoding='utf-8'))
+    SLIDES[-1]['bullets']=[f"{name}: {r['counts']['total_cells']} cells / {r['counts']['flip_flop_bits']} FF bits"
+                         for name,r in synthesis['tops'].items()]
     RASTER.mkdir(parents=True, exist_ok=True)
     raster = {
         'concurrent': draw_vcd_cut('tb_dsd8_interrupt_top', 1500, 2020,
