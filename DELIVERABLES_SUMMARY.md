@@ -60,10 +60,10 @@ confirmed in this session.
   standards/design references.
 - [doc/interrupt_addon.md](./doc/interrupt_addon.md) — Timer/Counter and PWM
   register and integration reference.
-- [PWM_TECHNICAL_DEFENCE_GUIDE.md](./PWM_TECHNICAL_DEFENCE_GUIDE.md) — module
+- [PWM_TECHNICAL_DEFENCE_GUIDE.md](./docs/reference/PWM_TECHNICAL_DEFENCE_GUIDE.md) — module
   and signal walkthrough, Verilog concepts, timing, viva questions, and
   research references.
-- [DSD8_TECHNICAL_VIVA_GUIDE.md](./DSD8_TECHNICAL_VIVA_GUIDE.md) — complete
+- [DSD8_TECHNICAL_VIVA_GUIDE.md](./docs/reference/DSD8_TECHNICAL_VIVA_GUIDE.md) — complete
   processor, Timer/Counter, PWM, standards, testing, and demonstration viva
   reference.
 - [TESTING_REPORT.md](./TESTING_REPORT.md) — actual final test results and

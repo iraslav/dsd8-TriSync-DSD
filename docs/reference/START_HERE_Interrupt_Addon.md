@@ -7,7 +7,7 @@
 > `dsd8_interrupt_top`, and does not provide automatic CPU interrupt entry or
 > vectoring. Port `0x5A` is read/write storage; its vector-base nibble is not
 > used by the CPU. For current instructions, use
-> [doc/interrupt_addon.md](doc/interrupt_addon.md).
+> [doc/interrupt_addon.md](../../doc/interrupt_addon.md).
 
 ---
 

@@ -743,15 +743,15 @@ or physical board testing.
   start.
 - `DSD8-Processor-Project-Specification.pdf` — frozen baseline requirements
   and architecture specification.
-- `Timer_Counter_Interrupt_Specification.md` — historical add-on proposal;
+- `docs/reference/Timer_Counter_Interrupt_Specification.md` — historical add-on proposal;
   not an as-built RTL specification.
-- `Interrupt_Quick_Reference.md` — current register map at the top, followed
+- `docs/reference/Interrupt_Quick_Reference.md` — current register map at the top, followed
   by preserved historical planning notes.
-- `Interrupt_Implementation_Roadmap.md` — archived proposed implementation
+- `docs/reference/Interrupt_Implementation_Roadmap.md` — archived proposed implementation
   plan, not an implementation record.
 - `rtl/` — baseline and add-on Verilog source.
 - `tb/` and `sim/` — testbenches and example programs.
-- `PWM_TECHNICAL_DEFENCE_GUIDE.md` — PWM module walkthrough, signal/register
+- `docs/reference/PWM_TECHNICAL_DEFENCE_GUIDE.md` — PWM module walkthrough, signal/register
   glossary, timing examples, and viva questions.
 
 ## 15. HDL standards and technical references

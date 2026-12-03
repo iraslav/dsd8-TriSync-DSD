@@ -6,7 +6,7 @@
 > `dsd8_interrupt_top`, and never causes automatic CPU handler entry. Port
 > `0x5A` is read/write; the vector-base nibble is stored/read back only. The
 > current authoritative register reference is
-> [doc/interrupt_addon.md](doc/interrupt_addon.md).
+> [doc/interrupt_addon.md](../../doc/interrupt_addon.md).
 
 ## Implemented register map
 

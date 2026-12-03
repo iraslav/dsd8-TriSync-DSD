@@ -8,8 +8,8 @@
 > entry, and `0x5A` is read/write storage for source enables and the vector-base
 > nibble. The implemented wrapper is `rtl/dsd8_interrupt_top.v`, not
 > `dsd8_top.v`. For authoritative register behavior, see
-> [doc/interrupt_addon.md](doc/interrupt_addon.md) and
-> [rtl/interrupt_controller.v](rtl/interrupt_controller.v).
+> [doc/interrupt_addon.md](../../doc/interrupt_addon.md) and
+> [rtl/interrupt_controller.v](../../rtl/interrupt_controller.v).
 
 ---
 

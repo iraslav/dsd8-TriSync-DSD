@@ -7,7 +7,7 @@
 > `rtl/interrupt_controller.v`, integrated through
 > `rtl/dsd8_interrupt_top.v`. The CPU does not receive an interrupt signal or
 > automatically vector; `0x5A` stores/readbacks enables and the vector-base
-> nibble. Use [doc/interrupt_addon.md](doc/interrupt_addon.md) for the actual
+> nibble. Use [doc/interrupt_addon.md](../../doc/interrupt_addon.md) for the actual
 > register map and behavior.
 
 ## Overview

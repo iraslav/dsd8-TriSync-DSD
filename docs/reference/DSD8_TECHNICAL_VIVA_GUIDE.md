@@ -383,7 +383,7 @@ interfaces. No DOI, safety certification, or custom standard is claimed.
 
 ## 8. Verification evidence and what it proves
 
-Historical PWM milestone run (2026-11-19). For the current results, added benches, handshake correction and actual GUI captures use the [engineering report](docs/index.html) and [current verification ledger](docs/results.html):
+Historical PWM milestone run (2026-11-19). For the current results, added benches, handshake correction and actual GUI captures use the [engineering report](../index.html) and [current verification ledger](../results.html):
 
 | Category | Result |
 |---|---:|
@@ -422,7 +422,7 @@ visually inspected in the reported run. No synthesis, formal property proof,
 static timing analysis, FPGA deployment, or physical board/power-stage testing
 was performed.
 
-See [TESTING_REPORT.md](./TESTING_REPORT.md) for the detailed test record and
+See [TESTING_REPORT.md](../../TESTING_REPORT.md) for the detailed test record and
 [PWM_TECHNICAL_DEFENCE_GUIDE.md](./PWM_TECHNICAL_DEFENCE_GUIDE.md) for a
 PWM-specific module and viva guide.
 
@@ -576,10 +576,10 @@ safety and implementation are not established.
 
 ## 11. Related documentation
 
-- [README.md](./README.md) — project quick start and overview.
-- [final.md](./final.md) — architecture and programmer-visible ISA details.
-- [doc/interrupt_addon.md](./doc/interrupt_addon.md) — add-on register
+- [README.md](../../README.md) — project quick start and overview.
+- [final.md](../../final.md) — architecture and programmer-visible ISA details.
+- [doc/interrupt_addon.md](../../doc/interrupt_addon.md) — add-on register
   reference.
-- [TESTING_REPORT.md](./TESTING_REPORT.md) — detailed test results.
+- [TESTING_REPORT.md](../../TESTING_REPORT.md) — detailed test results.
 - [PWM_TECHNICAL_DEFENCE_GUIDE.md](./PWM_TECHNICAL_DEFENCE_GUIDE.md) — PWM
   signal/register walkthrough and focused viva questions.

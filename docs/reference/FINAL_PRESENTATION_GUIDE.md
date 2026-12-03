@@ -109,7 +109,7 @@ checked before taking presentation screenshots.
 - **Main points:** Existing VCD evidence for ALU, CPU execution, timer
   behavior, and CPU/add-on integration; curated GTKWave save files select
   useful signals.
-- **Suggested visual:** Use the [captured T36, timer and CPU/PWM views](docs/index.html#waveforms) with the linked VCD-derived diagrams.
+- **Suggested visual:** Use the [captured T36, timer and CPU/PWM views](../index.html#waveforms) with the linked VCD-derived diagrams.
 - **Simple explanation:** “Waveforms show how signals change over simulation
   time, including the timer flag and the CPU’s I/O requests.”
 - **Speaker notes:** “Five GTKWave captures and the source VCDs are archived. Read the accepting edge and the writeback edge separately.”
@@ -162,7 +162,7 @@ checked before taking presentation screenshots.
 
 ## Recommended waveform launch commands
 
-Run these from the project root in PowerShell for a live view. The [published captures](docs/index.html#waveforms) are also available offline.
+Run these from the project root in PowerShell for a live view. The [published captures](../index.html#waveforms) are also available offline.
 
 ```powershell
 python scripts/run_wave.py tb_alu
@@ -171,5 +171,5 @@ python scripts/run_wave.py tb_interrupt_controller
 python scripts/run_wave.py tb_dsd8_interrupt_top
 ```
 
-See [TESTING_REPORT.md](./TESTING_REPORT.md) for the full execution record and
+See [TESTING_REPORT.md](../../TESTING_REPORT.md) for the full execution record and
 manual waveform-review checklist.

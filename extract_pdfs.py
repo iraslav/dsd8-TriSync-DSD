@@ -1,8 +1,9 @@
 from pypdf import PdfReader
 import os
 
-base = r"c:\Users\Asian Computers\Downloads\Project DSD"
-out = r"c:\Users\Asian Computers\Downloads\Project DSD"
+base = os.path.dirname(os.path.abspath(__file__))
+out = os.path.join(base, "docs", "reference")
+os.makedirs(out, exist_ok=True)
 
 # Extract specification
 path = os.path.join(base, "DSD8-Processor-Project-Specification.pdf")
