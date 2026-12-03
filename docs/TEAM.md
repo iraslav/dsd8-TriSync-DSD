@@ -28,3 +28,5 @@ The [Gantt](index.html#team) separates actual dated deliveries from the proposal
 * **Abdul Wasia — to confirm:** Pick one recorded contribution above. Explain the design trade-off in your own words, what you learned from the duplicate counts or PWM timing, and which uncertainty remains.
 
 Each member should replace their prompt with a signed first-person account. Presentation speaking order can be decided separately from module ownership.
+
+The [final handoff](FINAL_HANDOFF.md) provides a separate confirmation checklist for each named student and the proposed 7:30 recording allocation. All individual sign-offs remain pending.

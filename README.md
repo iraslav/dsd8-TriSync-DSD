@@ -1,12 +1,31 @@
 # TrySync DSD-8 · processor engineering lab
 
+**Digital System Design · Sukkur IBA University**
 **Muhammad Zuhaib · Farooq Ahmed · Abdul Wasia**
 
 An 8-bit Harvard CPU executes a frozen 16-opcode ISA and configures two complementary PWM channels through ordinary `IN` and `OUT`. In the extended system a program also polls a timer, reports the event on the LEDs and clears it. The verification interface exposes each retired instruction, its writes and its flags.
 
-**Start with the [engineering report](docs/index.html)** (open the file locally for the rendered site). It works offline, including the diagrams and measurements. The [audit and delivery matrix](docs/IMPLEMENTATION_AUDIT.md), [test report](TESTING_REPORT.md), [team record](docs/TEAM.md) and [video storyboard](docs/VIDEO.md) are readable directly on GitHub. A recorded video is pending.
+**Start with the [engineering report](docs/index.html)** (download/clone and open locally for the rendered site). It works offline, including diagrams and measurements. The [audit and delivery matrix](docs/IMPLEMENTATION_AUDIT.md), [test report](TESTING_REPORT.md), [team record](docs/TEAM.md) and [7:30 video storyboard](docs/VIDEO.md) are readable directly on GitHub. A recorded video is pending.
 
-**Final audit · 3 December:** [requirement/status/evidence matrix](docs/FINAL_PROJECT_AUDIT.md) · [every-clock engineering notebook](docs/cycles.html) · [architecture and worked examples](docs/CLOCK_LEVEL_ENGINEERING.md) · [nine-group comparison](docs/GROUP_COMPARISON.md). The requested audio is absent from this checkout; [no transcript is claimed](docs/PROFESSOR_AUDIO_REQUIREMENTS.md). The instructor's default `main` still lacks key source/evidence additions: [full-project publication status](docs/PUBLICATION.md).
+**Final submission · 3 December:** [publication and instructor review](docs/PUBLICATION.md) · [student sign-off and recording handoff](docs/FINAL_HANDOFF.md) · [requirement/status/evidence matrix](docs/FINAL_PROJECT_AUDIT.md) · [every-clock engineering notebook](docs/cycles.html) · [nine-group comparison](docs/GROUP_COMPARISON.md). The requested audio is absent; [no transcript is claimed](docs/PROFESSOR_AUDIO_REQUIREMENTS.md).
+
+The final submission reconciles the instructor's faculty README commits with the full engineering branch through a normal merge. The [faculty README is retained in full as a historical reference](docs/reference/FACULTY_README_2026-12-03.md). Current source and evidence links below resolve inside this checkout.
+
+## Instructor inspection map
+
+| Required item | Actual committed source/evidence |
+|---|---|
+| PWM RTL | [Controller and channel implementation](rtl/pwm_controller.v), [extended top](rtl/dsd8_interrupt_top.v), [self-checking bench](tb/tb_pwm_controller.v) |
+| CPU architecture and schematics | [CPU RTL](rtl/dsd8_cpu.v), [datapath](docs/assets/datapath.svg), [FSM](docs/assets/fsm.svg), [peripheral schematic](docs/assets/peripherals.svg), [module atlas](docs/modules.html) |
+| Real instruction waveforms | [Execution notebook](docs/execution.html), [exact LDI/ADD](docs/assets/waveforms/viva-add.svg), [CMP/BNE](docs/assets/waveforms/branch_loop.svg), [every-clock ledger](docs/evidence/clock-cycles.md) |
+| GTKWave captures and original dumps | [Five screenshot records](docs/assets/waveforms/screenshots.json), [PWM capture](docs/assets/waveforms/pwm-gtkw.png), [compressed VCD](docs/assets/waveforms/tb_pwm_demo.vcd.gz), [capture manifest](docs/assets/waveforms/manifest.json) |
+| Generic synthesis diagrams/reports | [Synthesis report](docs/SYNTHESIS.md), [CPU hierarchy](docs/assets/synthesis/dsd8_cpu.svg), [extended hierarchy](docs/assets/synthesis/dsd8_interrupt_top.svg), [actual netlist/stat/log manifest](docs/evidence/synthesis/summary.json) |
+| Post-synthesis verification | [40 netlist traces](docs/evidence/synthesis/gate-traces.zip), [system-netlist VCD](docs/evidence/synthesis/system-gate.vcd.gz), [measured outputs](docs/assets/synthesis/system-gate.svg); 45 checks in the synthesis manifest |
+| Testbench results | [58-case results](docs/evidence/results.json), [console log](docs/evidence/regression.log), [test report](TESTING_REPORT.md), [benches](tb/README.md) |
+| CPI tables | [Six-program data](docs/evidence/performance.json), [results dashboard](docs/results.html), table below |
+| Engineering website | [Offline site](docs/index.html), [execution](docs/execution.html), [clock tables](docs/cycles.html), [handoff](docs/handoff.html); all assets retained locally |
+| Final PowerPoint | [Editable 31-slide deck](docs/assets/presentation/TriSync_DSD8_Final_Viva.pptx), [speaking notes](docs/FINAL_PRESENTATION_NOTES.md) |
+| Complete README and human requirements | This README, [member record](docs/TEAM.md), [final checklist](docs/FINAL_SUBMISSION_CHECKLIST.md), [recording script](docs/VIDEO.md) |
 
 ![Actual RTL timing: two PWM channels driven by independent periods and blanking counters](docs/assets/waveforms/pwm.svg)
 
@@ -18,61 +37,110 @@ An 8-bit Harvard CPU executes a frozen 16-opcode ISA and configures two compleme
 |---|---|
 | Regression and syntax | **58/58**: 18 self-checking benches + 40 repository golden traces; two extra sample pipelines duplicate T36/T37; Icarus syntax PASS. [Machine results](docs/evidence/results.json) · [console](docs/evidence/regression.log) |
 | CPU execution | [ASM → HEX → fetch → writeback](docs/execution.html); 14 retirements, 47 execution clocks, 5 stall clocks in the walkthrough. The stored `05` is read back from RAM and the echo port and displayed on LEDs. |
-| Profile comparison | Multiply: 153 clocks / 51 instructions = 3.00 CPI. Delayed echo T34: 14 / 4 = 3.50. [Six-program dataset](docs/evidence/performance.json), including image words and distinct RAM addresses touched. |
 | Timer/event integration | A/B 16-bit timers, gated sticky events and fixed-priority source selection at `50–5F`. The smoke program polls `58`: `00` at 1845 ns, `11` at 1965 ns; LEDs become `A5`. No CPU IRQ or automatic vector entry. |
 | CPU-programmed PWM | Ports `60–6A`, two independent 16-bit periods/duties and 8-bit dead-times. [Actual writes and readbacks](docs/evidence/smoke-io.tsv); [programmed vs actual width](docs/evidence/pwm.json). Logic signals only. |
 | Period-255 PWM sweep | Duties 0/64/128/191/255 are measured over full RTL periods with zero dead-time. The zero-duty case holds both pins low. [Counts and VCD-derived views](docs/evidence/pwm-duty-sweep.json). |
-| CMP/BNE loop example | Supplementary eight-word program retires 16 instructions and matches the course reference trace. Final state: R1=00, R2=03. It is not counted as an extra baseline case. [Source](sim/compare_loop.asm) · [RTL trace](docs/evidence/compare_loop.trace). |
+| CMP/BNE loop example | Supplementary eight-word program retires 16 instructions and matches the course reference trace. Final state: R1=00, R2=03. [Source](sim/compare_loop.asm) · [RTL trace](docs/evidence/compare_loop.trace). |
 | Exact standalone LDI/ADD | `1205 1403 4650 F000`: 12 clocks / 4 retirements; R3=08 and ZNCV=0000 at 115 ns. [Real waveform](docs/assets/waveforms/viva-add.svg) · [every-edge data](docs/evidence/clock-level.json). |
 | Autonomous PWM during timer software | One integrated capture: 52 edges, 17 retirements, no PWM writes; A/B periods 160/240 ns and dead-time 1/2 clocks. [Combined waveform](docs/assets/waveforms/concurrent-pwm.svg). |
 | Genuine external module bench | Public HAQ flags bench: five directed + 3000 random cycles PASS against our RTL, separately counted. [Pinned source and actual result](docs/evidence/partner-haq-flags.json). |
 | Generic synthesis | Four Yosys tops; core 5713 generic cells/2169 FF bits; full extended system 8561/2420; zero inferred latches. **45 separate netlist checks pass**. [Counts, actual netlists, diagrams, ROM fix and retained failures](docs/SYNTHESIS.md). |
 
-### Architecture and limits
+### Architecture and logical schematics
 
-`dsd8_top` = ROM + CPU (PC, IR/decoder, FSM, RF, ALU, flags, RAM) + standard I/O. `dsd8_interrupt_top` adds timer/event and PWM to that system. [Module atlas](docs/modules.html) covers all fourteen RTL files and separately details the fifteenth module definition, `pwm_channel`. The 9-bit PC addresses 512 × 16 words; data memory is 256 × 8 bytes. Instructions commit in order. HLT retires once. I/O requests may wait; IN is sampled on the accepting edge, not the following writeback cycle.
+![Source-derived CPU datapath](docs/assets/datapath.svg)
 
-* The baseline bus implements switches/buttons `00/01`, latched LEDs/display bits `02/10/11` and deterministic echo `40`. No serial UART, standard `30/31` timer or scanned hex driver is connected. Local T40 is **not** a scripted UART echo test. `sim/peripherals.v` is a separate simulation model.
-* The original professor’s [specification](DSD8-Processor-Project-Specification.pdf) and kickoff are retained. The repository’s 40 cases are not independent evidence of passing a private grading suite.
-* Generic synthesis/netlist simulation is demonstrated, with actual generic primitive counts. No target-board mapping, pin constraints, FPGA utilization/timing closure or PCB build is demonstrated. [Synthesis evidence](docs/SYNTHESIS.md) · [Physical proposal](docs/index.html#physical). No neural-network workload or accelerator is implemented.
+`dsd8_top` = ROM + CPU (PC, IR/decoder, FSM, RF, ALU, flags, RAM) + standard I/O. `dsd8_interrupt_top` adds timer/event and PWM. The [module atlas](docs/modules.html) covers all fourteen RTL files and separately details the fifteenth module definition, `pwm_channel`.
+
+| Property | Implemented value |
+|---|---|
+| Program/data widths | 16-bit instruction, 8-bit datapath |
+| Program counter / ROM | 9 bits / 512 × 16 words |
+| Register file / RAM | Eight writable byte registers / 256 × 8 bytes |
+| Flags / controller | Z/N/C/V; FETCH → EXECUTE → WRITEBACK, IO_WAIT, HALTED |
+| I/O | 8-bit port address and data; ready handshake; IN sampled on the accepting edge |
+| Reset / commit | Active-low synchronous reset; in-order commit; HLT retires once |
+
+The PC selects ROM, FETCH captures IR, the decoder selects operands, the ALU/RAM/I/O supplies the result, and WRITEBACK commits architectural state. [FSM schematic](docs/assets/fsm.svg) · [extended peripheral schematic](docs/assets/peripherals.svg) · [worked clock-level examples](docs/CLOCK_LEVEL_ENGINEERING.md).
+
+The baseline bus implements switches/buttons `00/01`, latched LEDs/display bits `02/10/11` and deterministic echo `40`. No serial UART, standard `30/31` timer or scanned hex driver is connected. Local T40 is not a scripted UART echo test. `sim/peripherals.v` is a separate simulation model.
+
+### PWM programming and timing
+
+PWM uses ordinary `OUT`: `1010` loads R0 with 16, `E161` writes A's period low byte; `1C03` loads R6 with 3 and `ED60` enables both channels. The [smoke program](sim/interrupt_smoke.asm) configures A P16/D6/T1 and B P24/D9/T2 and reads the settings back into RAM `F0–FA`.
+
+| Ports | Register |
+|---|---|
+| `60` | A/B enables in bits 0/1 |
+| `61–62`, `63–64`, `65` | A period, duty, dead-time |
+| `66–67`, `68–69`, `6A` | B period, duty, dead-time |
+
+For period P > 0, frequency is `f_CLK/P`. With zero dead-time and `0<D<P`, high fraction is `D/P`. For steady state `T<min(D,P−D)`, high width is `D−T`, low width is `P−D−T`, and total both-off time is `2T`. D=0 holds both outputs low. The period-255 sweep measures high counts **0, 64, 128, 191, 255**, respectively. The separate timer occupies `50–5F`; software polls `58` and clears flags through `59`. [Register reference](doc/interrupt_addon.md).
+
+### Performance and CPI
+
+**CPI = active execution clocks / retired instructions.** Reset/drain edges are excluded, stalls and retiring HLT included. These are RTL measurements.
+
+| Program | Instructions | Clocks | Stalls | CPI |
+|---|---:|---:|---:|---:|
+| Multiply | 51 | 153 | 0 | 3.000 |
+| Popcount | 44 | 132 | 0 | 3.000 |
+| Bubble sort | 478 | 1434 | 0 | 3.000 |
+| Walkthrough | 14 | 47 | 5 | 3.357 |
+| Delayed echo T34 | 4 | 14 | 2 | 3.500 |
+| PWM/timer smoke | 75 | 225 | 0 | 3.000 |
+
+[Six-program dataset](docs/evidence/performance.json) includes image words and distinct RAM addresses touched. Multi-cycle throughput, delayed I/O and software polling are current bottlenecks. Pipelining, buffered PWM updates and hardware IRQ are future proposals.
 
 ## Reproduce from the repository root
 
-Python **3.10+**, Icarus Verilog (`iverilog` and `vvp`); optional GTKWave for live inspection and Make for aliases. Fresh clones do **not** include the Windows executables. Install Icarus on PATH or use a local Windows distribution at `tools/iverilog/app/bin/`. In the verified Windows workspace the runner uses a temporary drive alias for paths containing spaces. No Python packages are needed for the regression, VCD parser or static site build.
+Python **3.10+**, Icarus Verilog (`iverilog` and `vvp`); optional GTKWave for live inspection and Make for aliases. Install Icarus on PATH or use a local Windows distribution at `tools/iverilog/app/bin/`. In the verified Windows workspace the runner uses a temporary drive alias for paths containing spaces. No Python packages are needed for regression, VCD parsing or the static site build. Tool executables are not tracked.
 
 ```powershell
 python scripts/run_all.py
 python scripts/run_all.py --lint-only
+python scripts/run_partner.py tests/partner/haq_flags.v --top tb_flags_reg
+python scripts/validate_report.py
+python scripts/run_synthesis.py --check
 python scripts/run_wave.py tb_pwm_demo --no-view
 python scripts/run_wave.py tb_pwm_duty_sweep --no-view
 python scripts/run_wave.py tb_dsd8_interrupt_top --no-view
 python scripts/run_wave.py tb_dsd8 --test T36 --no-view
 ```
 
-`make all`, `make test`, `make conformance`, `make lint` and `make wave TB=tb_alu` remain available. Omit `--no-view` to launch GTKWave. Raw local dumps and matched signal layouts appear under `sim/waves/`; the portable submission keeps losslessly compressed originals and screenshots in `docs/assets/waveforms/`.
+`make all`, `make test`, `make conformance`, `make lint` and `make wave TB=tb_alu` remain available. Omit `--no-view` to launch GTKWave. Local dumps and signal layouts appear under `sim/waves/`; the submission retains losslessly compressed originals and screenshots under `docs/assets/waveforms/`.
+
+Existing generation commands, if recapture is needed:
 
 ```powershell
-python scripts/build_evidence.py      # fresh regression, course-model diff, capture and measure
-python scripts/build_clock_evidence.py # exact teaching runs, every-edge tables, concurrent PWM proof
-python scripts/render_report.py       # rebuild the static data-driven report pages
-python scripts/validate_report.py     # validate links, renders, measurements and case ledger
+python scripts/build_evidence.py
+python scripts/build_clock_evidence.py
+python scripts/render_report.py
 ```
 
-Optional generic synthesis uses Yosys/Icarus: `python scripts/run_synthesis.py --yosys yowasp-yosys`. The portable submission is checked offline with `python scripts/run_synthesis.py --check`; see [tool setup, exact flow and scope](docs/SYNTHESIS.md). The 45 netlist checks are separate executions, not 45 new independent RTL coverage cases.
+Optional synthesis: `python scripts/run_synthesis.py --yosys yowasp-yosys`; [tool setup and exact flow](docs/SYNTHESIS.md). The 45 netlist checks are separate executions, not additional independent RTL cases. Optional Windows GUI recapture requires an interactive desktop and Pillow ≥11.2.1: `python scripts/capture_gtkw.py fetch transfer configure timers pwm`. The [manifest](docs/assets/waveforms/manifest.json) supplies reproduction commands.
 
-For optional **Windows GUI** recapture (interactive desktop + Pillow ≥11.2.1), run `python scripts/capture_gtkw.py fetch transfer configure timers pwm` after the build and before validation if source dumps have changed. The [manifest](docs/assets/waveforms/manifest.json) gives a single reproduction command per dump. [Partner bench testing](docs/CROSS_TEAM.md) is separate from the local regression; reproduce the pinned HAQ test with `python scripts/run_partner.py tests/partner/haq_flags.v --top tb_flags_reg`. A reciprocal partner design review remains pending.
+## Team, process and lessons
 
-## Final viva materials
+[Team record](docs/TEAM.md) retains dated Git milestones and each member's pending contribution/reflection statement. Speaking order is separate from design ownership. The [report timeline](docs/index.html#team) distinguishes actual deliveries from proposed scheduling.
 
-- [Editable 16:9 presentation](docs/assets/presentation/TriSync_DSD8_Final_Viva.pptx) — 28 main slides plus 3 technical backup slides, with speaker notes embedded on every slide.
-- [Slide-by-slide speaking notes](docs/FINAL_PRESENTATION_NOTES.md) and [final assessment checklist](docs/FINAL_SUBMISSION_CHECKLIST.md).
-- Rebuild the deck with `python scripts/build_viva_presentation.py`; deck generation requires `python-pptx` and Pillow. These optional packages are not needed for the RTL regression.
-- The video is **prepared but not recorded**. The report's tested GitHub Pages URL currently returns HTTP 404; the local static site is not claimed to be live.
+Implementation progressed from fixed ISA/interfaces through module benches, CPU trace comparison, I/O handshake corrections, timer/PWM integration, measured evidence and generic synthesis. The [bug history](docs/BUG_HISTORY.md) records accepted-read timing, idle-ready qualification, random-stimulus coverage and duplicate-count fixes. [Synthesis](docs/SYNTHESIS.md) retains both ROM failures and the corrected passing netlist run. [Cross-team evidence](docs/CROSS_TEAM.md) and the [nine-group comparison](docs/GROUP_COMPARISON.md) are included.
 
-## Repository map
+The key lessons are to inspect accepting/committing clock edges, measure peripheral control and output together, check random coverage bins, avoid counting duplicate cases, and compare synthesized behavior with RTL. The 40 local traces do not establish a private-grader score. Generic resources/netlist simulation do not establish FPGA timing or physical operation. No target-board mapping, pin constraints, FPGA utilization/timing closure, PCB build, analog PWM measurement or neural-network accelerator is claimed.
 
-* `rtl/`, `tb/` — hardware and benches. `tb_dsd8` is the existing golden-trace harness; `tb_dsd8_top` tests the real baseline ROM/wrapper and counts only active execution edges.
-* `sim/` — multiply, popcount, bubblesort, walkthrough, compare_loop and interrupt_smoke; `sim/tests/` holds the forty stored ASM/HEX/trace sets. `tests/conformance/` holds the two public samples.
-* `tools/dsd8asm.py`, `tools/dsd8sim.py` — starter assembler and instruction-level reference. Root scripts are project variants; `python dsd8asm.py sim/walkthrough.asm -o build/walkthrough.hex -v` emits a padded image and listing after the build directory exists.
-* `docs/` — current engineering report, data, diagrams and captures. `doc/interrupt_addon.md` — register reference. [Bug history](docs/BUG_HISTORY.md) ties failures to fixes and tests.
-* [Standalone browser simulator](DSD8_Interactive_Processor_Simulator.html) and `web/` — interactive teaching models. Use Icarus for measured waveforms and CPI.
+## Final viva materials and remaining delivery
+
+- [Editable 16:9 presentation](docs/assets/presentation/TriSync_DSD8_Final_Viva.pptx): 28 main slides + 3 technical backup slides, notes on every slide.
+- [Slide-by-slide notes](docs/FINAL_PRESENTATION_NOTES.md), [final assessment checklist](docs/FINAL_SUBMISSION_CHECKLIST.md), [member/recording handoff](docs/FINAL_HANDOFF.md).
+- [7:30 demonstration](docs/VIDEO.md): prepared, not recorded. Members must confirm their contributions, record/review/upload the video and test viewing permissions.
+- Reciprocal partner review and instructor private-grader confirmation remain open. Supply the missing audio/e-learning announcement and confirm any physical-board requirement.
+- The static engineering website is included in Git. Live GitHub Pages hosting is not confirmed; repository review and offline rendering remain available. See the [publication record](docs/PUBLICATION.md) for branch/PR status.
+
+## Repository map and references
+
+* `rtl/`, `tb/`: hardware and benches. `tb_dsd8` is the golden-trace harness; `tb_dsd8_top` tests the real baseline ROM/wrapper.
+* `sim/`: multiply, popcount, bubblesort, walkthrough, compare_loop and interrupt_smoke; `sim/tests/`: forty ASM/HEX/trace sets. `tests/conformance/`: two public samples.
+* `tools/dsd8asm.py`, `tools/dsd8sim.py`: starter assembler/reference. Root scripts are project variants; `python dsd8asm.py sim/walkthrough.asm -o build/walkthrough.hex -v` emits a padded image/listing after `build/` exists.
+* `docs/`: engineering website, data, schematics, captures and presentation. `doc/interrupt_addon.md`: timer register reference.
+* [Standalone browser simulator](DSD8_Interactive_Processor_Simulator.html) and `web/`: interactive teaching models; Icarus supplies measured waveforms/CPI.
+* [Original course specification](DSD8-Processor-Project-Specification.pdf), [kickoff](DSD-8%20Processor%20Project%20Kickoff.pdf), [detailed ISA reference](final.md), [PWM defence guide](docs/reference/PWM_TECHNICAL_DEFENCE_GUIDE.md).

@@ -2,6 +2,8 @@
 
 **Status: prepared, not recorded.** Speakers and recording date to be agreed by Muhammad Zuhaib, Farooq Ahmed and Abdul Wasia. Suggested division, subject to team confirmation: speaker 1 introduces the specification and architecture; speaker 2 traces instruction execution and verification; speaker 3 demonstrates PWM, explains limitations and closes with the handoff. Screen-share the local checkout. The narration leaves time in each shot to point at the named signal or run the command.
 
+The [recording-ready final handoff](FINAL_HANDOFF.md) maps this existing storyboard to proposed named speakers, preflight commands, individual sign-offs and upload/playback checks. Use the actual final PR/publication status when recording the closing shot.
+
 | Time | Picture / action | Narration |
 |---|---|---|
 | 0:00–0:35 | Report home, team line, highlight ED60 readout | “We are Muhammad Zuhaib, Farooq Ahmed and Abdul Wasia. Our objective is to build the same defined processor as the rest of the class and show what actually executes. This word enables two independent PWM channels. We will follow its path and inspect the resulting outputs.” |
