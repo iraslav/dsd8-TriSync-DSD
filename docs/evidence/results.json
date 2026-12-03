@@ -431,7 +431,7 @@
   "lint": "PASS",
   "lint_command": "iverilog -g2012 -t null rtl/*.v",
   "date": "2026-12-03",
-  "rtl_revision": "63281132349090618cba427e0623dca01f587d2b",
+  "rtl_revision": "5978aad90a7e2233753f9c974f46c483a994fa2d",
   "python": "3.14.7",
   "system": "Windows",
   "compiler": "Icarus Verilog version 12.0 (devel) (s20150603-1539-g2693dd32b)"
