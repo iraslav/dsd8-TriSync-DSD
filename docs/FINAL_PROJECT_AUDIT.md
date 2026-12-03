@@ -36,7 +36,7 @@ COMPLETE means the stated local engineering deliverable is present and verified 
 | Presentation and speaker notes | COMPLETE | Existing 31 slides reviewed; all have notes; concurrent-PWM slide updated | [Editable deck](assets/presentation/TriSync_DSD8_Final_Viva.pptx), [notes](FINAL_PRESENTATION_NOTES.md) | Team approval and practice |
 | Recorded 5–10-minute video | PARTIAL | Script exists; recording absent | [7:30 script](VIDEO.md) | Record, review and publish with viewer permissions |
 | Team contributions and original dated Gantt | PARTIAL | Names and dated Git milestones exist | [Team record](TEAM.md), [timeline](index.html#team) | Individual sign-off, personal reflections and original schedule confirmation |
-| Full project visible to instructor | PARTIAL | Full prior project is on instructor-hosted `docs/organize-reference-files-2026-12-03`; default main lacks key engineering additions | [Publication record](PUBLICATION.md) | Publish new commits and merge full branch into instructor main |
+| Full project visible to instructor | COMPLETE for review; main merge pending | Full final source/evidence pushed to instructor-hosted `submission/final-trysync-dsd8-2026-12-03`; all four requested commits and instructor-main history preserved | [PR #2](https://github.com/iraslav/dsd8-TriSync-DSD/pull/2), [publication record](PUBLICATION.md) | Instructor reviews checks/source and merges PR into main |
 
 ## E-learning checklist supplied in the request
 
@@ -79,4 +79,4 @@ The original specification §9.3 requires a demonstration of at least two integr
 
 ## Human completion and publication
 
-Supply the audio/e-learning announcement; confirm contributions and schedule; conduct/answer the partner design review; record the video; confirm board expectations and private grading. [Safe publication instructions](PUBLICATION.md) preserve history and include the full branch, not just a README. New local commits and publication status are summarized in the final agent handoff; an unpushed commit is not available to the instructor remotely.
+Supply the audio/e-learning announcement; confirm contributions and schedule; conduct/answer the partner design review; record the video; confirm board expectations and private grading. The [full submission is published in instructor PR #2](PUBLICATION.md) with both histories preserved. The instructor-main merge remains pending. [Individual sign-off checklists and recording-ready plan](FINAL_HANDOFF.md) identify the remaining human work.

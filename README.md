@@ -11,6 +11,8 @@ An 8-bit Harvard CPU executes a frozen 16-opcode ISA and configures two compleme
 
 The final submission reconciles the instructor's faculty README commits with the full engineering branch through a normal merge. The [faculty README is retained in full as a historical reference](docs/reference/FACULTY_README_2026-12-03.md). Current source and evidence links below resolve inside this checkout.
 
+**Published for review:** [Instructor PR #2](https://github.com/iraslav/dsd8-TriSync-DSD/pull/2), from `submission/final-trysync-dsd8-2026-12-03` into `main`. The complete submission is on the instructor-hosted branch; merge approval remains with the instructor.
+
 ## Instructor inspection map
 
 | Required item | Actual committed source/evidence |

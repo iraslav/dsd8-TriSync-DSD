@@ -28,7 +28,10 @@
 - [ ] Do not claim automatic CPU interrupt entry, UART support, the standard 0x30–0x31 timer, scanned display, PCB implementation or analog PWM voltage.
 - [ ] Publish the report through GitHub Pages and confirm the URL. The tested URL `https://abdul-wasia.github.io/dsd8-TriSync-DSD/` returned HTTP 404 on 2026-12-01; public hosting is not confirmed.
 - [ ] Supply missing professor audio/e-learning announcement and authenticate additional requirements.
-- [ ] Publish the full engineering branch and merge it into instructor `main`; see [publication status](PUBLICATION.md).
+- [x] Publish the full final engineering branch and open [instructor PR #2](https://github.com/iraslav/dsd8-TriSync-DSD/pull/2), preserving the four requested commits and instructor-main history; see [publication status](PUBLICATION.md).
+- [ ] Instructor reviews and merges PR #2 into `main`, then verifies the merged source/evidence.
+
+The [final human handoff](FINAL_HANDOFF.md) provides a named checklist for each student and the recording-ready 7:30 demonstration plan. The website is committed and works offline; live Pages hosting remains separate.
 
 ## Reproduce the local checks
 
