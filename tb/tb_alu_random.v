@@ -206,7 +206,7 @@ module tb_alu_random;
             cov_b_7F > 0 && cov_b_80 > 0 && cov_b_FF > 0) begin
             $display("STATUS: PASS (All 12,200 vectors verified, 100%% corner coverage achieved)");
         end else begin
-            $display("STATUS: FAIL");
+            $fatal(1,"STATUS: FAIL");
         end
 
         $finish;

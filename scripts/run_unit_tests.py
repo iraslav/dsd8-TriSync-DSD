@@ -33,7 +33,10 @@ def find_tool(name):
 
 
 def run(cmd):
-    return subprocess.run(cmd, capture_output=True, text=True, cwd=REPO_ROOT)
+    try:
+        return subprocess.run(cmd, capture_output=True, text=True, cwd=REPO_ROOT, timeout=60)
+    except subprocess.TimeoutExpired:
+        return subprocess.CompletedProcess(cmd, 1, '', 'FAIL: simulation/compile timeout after 60 seconds')
 
 
 def classify_output(output, test_name, returncode):
