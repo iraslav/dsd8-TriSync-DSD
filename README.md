@@ -1,7 +1,14 @@
 # TrySync DSD-8 · processor engineering lab
 
-**Digital System Design · Sukkur IBA University**
-**Muhammad Zuhaib · Farooq Ahmed · Abdul Wasia**
+**Digital System Design**
+
+**Sukkur IBA University**
+
+**Group members:**
+
+- Muhammad Zuhaib
+- Farooq Ahmed
+- Abdul Wasia
 
 An 8-bit Harvard CPU executes a frozen 16-opcode ISA and configures two complementary PWM channels through ordinary `IN` and `OUT`. In the extended system a program also polls a timer, reports the event on the LEDs and clears it. The verification interface exposes each retired instruction, its writes and its flags.
 
@@ -9,25 +16,25 @@ An 8-bit Harvard CPU executes a frozen 16-opcode ISA and configures two compleme
 
 **Final submission · 3 December:** [publication and instructor review](docs/PUBLICATION.md) · [student sign-off and recording handoff](docs/FINAL_HANDOFF.md) · [requirement/status/evidence matrix](docs/FINAL_PROJECT_AUDIT.md) · [every-clock engineering notebook](docs/cycles.html) · [nine-group comparison](docs/GROUP_COMPARISON.md). The requested audio is absent; [no transcript is claimed](docs/PROFESSOR_AUDIO_REQUIREMENTS.md).
 
-The final submission reconciles the instructor's faculty README commits with the full engineering branch through a normal merge. The [faculty README is retained in full as a historical reference](docs/reference/FACULTY_README_2026-12-03.md). Current source and evidence links below resolve inside this checkout.
+The final submission reconciled the instructor's faculty README commits with the full engineering branch through a normal merge. The [faculty README is retained in full as a historical reference](docs/reference/FACULTY_README_2026-12-03.md). Current source and evidence links below resolve inside this checkout.
 
-**Published for review:** [Instructor PR #2](https://github.com/iraslav/dsd8-TriSync-DSD/pull/2), from `submission/final-trysync-dsd8-2026-12-03` into `main`. The complete submission is on the instructor-hosted branch; merge approval remains with the instructor.
+**Merged into `main`:** [Instructor PR #2](https://github.com/iraslav/dsd8-TriSync-DSD/pull/2) merged the complete submission from `submission/final-trysync-dsd8-2026-12-03` on 3 December 2026 (merge commit `a1e7fb9`).
 
 ## Instructor inspection map
 
 | Required item | Actual committed source/evidence |
-|---|---|
-| PWM RTL | [Controller and channel implementation](rtl/pwm_controller.v), [extended top](rtl/dsd8_interrupt_top.v), [self-checking bench](tb/tb_pwm_controller.v) |
-| CPU architecture and schematics | [CPU RTL](rtl/dsd8_cpu.v), [datapath](docs/assets/datapath.svg), [FSM](docs/assets/fsm.svg), [peripheral schematic](docs/assets/peripherals.svg), [module atlas](docs/modules.html) |
-| Real instruction waveforms | [Execution notebook](docs/execution.html), [exact LDI/ADD](docs/assets/waveforms/viva-add.svg), [CMP/BNE](docs/assets/waveforms/branch_loop.svg), [every-clock ledger](docs/evidence/clock-cycles.md) |
-| GTKWave captures and original dumps | [Five screenshot records](docs/assets/waveforms/screenshots.json), [PWM capture](docs/assets/waveforms/pwm-gtkw.png), [compressed VCD](docs/assets/waveforms/tb_pwm_demo.vcd.gz), [capture manifest](docs/assets/waveforms/manifest.json) |
-| Generic synthesis diagrams/reports | [Synthesis report](docs/SYNTHESIS.md), [CPU hierarchy](docs/assets/synthesis/dsd8_cpu.svg), [extended hierarchy](docs/assets/synthesis/dsd8_interrupt_top.svg), [actual netlist/stat/log manifest](docs/evidence/synthesis/summary.json) |
-| Post-synthesis verification | [40 netlist traces](docs/evidence/synthesis/gate-traces.zip), [system-netlist VCD](docs/evidence/synthesis/system-gate.vcd.gz), [measured outputs](docs/assets/synthesis/system-gate.svg); 45 checks in the synthesis manifest |
-| Testbench results | [58-case results](docs/evidence/results.json), [console log](docs/evidence/regression.log), [test report](TESTING_REPORT.md), [benches](tb/README.md) |
-| CPI tables | [Six-program data](docs/evidence/performance.json), [results dashboard](docs/results.html), table below |
-| Engineering website | [Offline site](docs/index.html), [execution](docs/execution.html), [clock tables](docs/cycles.html), [handoff](docs/handoff.html); all assets retained locally |
-| Final PowerPoint | [Editable 31-slide deck](docs/assets/presentation/TriSync_DSD8_Final_Viva.pptx), [speaking notes](docs/FINAL_PRESENTATION_NOTES.md) |
-| Complete README and human requirements | This README, [member record](docs/TEAM.md), [final checklist](docs/FINAL_SUBMISSION_CHECKLIST.md), [recording script](docs/VIDEO.md) |
+| --- | --- |
+| PWM RTL | [Controller and channel implementation](rtl/pwm_controller.v)<br>[extended top](rtl/dsd8_interrupt_top.v)<br>[self-checking bench](tb/tb_pwm_controller.v) |
+| CPU architecture and schematics | [CPU RTL](rtl/dsd8_cpu.v)<br>[datapath](docs/assets/datapath.svg)<br>[FSM](docs/assets/fsm.svg)<br>[peripheral schematic](docs/assets/peripherals.svg)<br>[module atlas](docs/modules.html) |
+| Real instruction waveforms | [Execution notebook](docs/execution.html)<br>[exact LDI/ADD](docs/assets/waveforms/viva-add.svg)<br>[CMP/BNE](docs/assets/waveforms/branch_loop.svg)<br>[every-clock ledger](docs/evidence/clock-cycles.md) |
+| GTKWave captures and original dumps | [Five screenshot records](docs/assets/waveforms/screenshots.json)<br>[PWM capture](docs/assets/waveforms/pwm-gtkw.png)<br>[compressed VCD](docs/assets/waveforms/tb_pwm_demo.vcd.gz)<br>[capture manifest](docs/assets/waveforms/manifest.json) |
+| Generic synthesis diagrams/reports | [Synthesis report](docs/SYNTHESIS.md)<br>[CPU hierarchy](docs/assets/synthesis/dsd8_cpu.svg)<br>[extended hierarchy](docs/assets/synthesis/dsd8_interrupt_top.svg)<br>[actual netlist/stat/log manifest](docs/evidence/synthesis/summary.json) |
+| Post-synthesis verification | [40 netlist traces](docs/evidence/synthesis/gate-traces.zip)<br>[system-netlist VCD](docs/evidence/synthesis/system-gate.vcd.gz)<br>[measured outputs](docs/assets/synthesis/system-gate.svg)<br>45 checks in the synthesis manifest |
+| Testbench results | [58-case results](docs/evidence/results.json)<br>[console log](docs/evidence/regression.log)<br>[test report](TESTING_REPORT.md)<br>[benches](tb/README.md) |
+| CPI tables | [Six-program data](docs/evidence/performance.json)<br>[results dashboard](docs/results.html)<br>table below |
+| Engineering website | [Offline site](docs/index.html)<br>[execution](docs/execution.html)<br>[clock tables](docs/cycles.html)<br>[handoff](docs/handoff.html)<br>all assets retained locally |
+| Final PowerPoint | [Editable 31-slide deck](docs/assets/presentation/TriSync_DSD8_Final_Viva.pptx)<br>[speaking notes](docs/FINAL_PRESENTATION_NOTES.md) |
+| Complete README and human requirements | This README<br>[member record](docs/TEAM.md)<br>[final checklist](docs/FINAL_SUBMISSION_CHECKLIST.md)<br>[recording script](docs/VIDEO.md) |
 
 ![Actual RTL timing: two PWM channels driven by independent periods and blanking counters](docs/assets/waveforms/pwm.svg)
 
@@ -36,26 +43,26 @@ The final submission reconciles the instructor's faculty README commits with the
 ## What is measured
 
 | Evidence | Result |
-|---|---|
-| Regression and syntax | **58/58**: 18 self-checking benches + 40 repository golden traces; two extra sample pipelines duplicate T36/T37; Icarus syntax PASS. [Machine results](docs/evidence/results.json) · [console](docs/evidence/regression.log) |
-| CPU execution | [ASM → HEX → fetch → writeback](docs/execution.html); 14 retirements, 47 execution clocks, 5 stall clocks in the walkthrough. The stored `05` is read back from RAM and the echo port and displayed on LEDs. |
-| Timer/event integration | A/B 16-bit timers, gated sticky events and fixed-priority source selection at `50–5F`. The smoke program polls `58`: `00` at 1845 ns, `11` at 1965 ns; LEDs become `A5`. No CPU IRQ or automatic vector entry. |
-| CPU-programmed PWM | Ports `60–6A`, two independent 16-bit periods/duties and 8-bit dead-times. [Actual writes and readbacks](docs/evidence/smoke-io.tsv); [programmed vs actual width](docs/evidence/pwm.json). Logic signals only. |
-| Period-255 PWM sweep | Duties 0/64/128/191/255 are measured over full RTL periods with zero dead-time. The zero-duty case holds both pins low. [Counts and VCD-derived views](docs/evidence/pwm-duty-sweep.json). |
-| CMP/BNE loop example | Supplementary eight-word program retires 16 instructions and matches the course reference trace. Final state: R1=00, R2=03. [Source](sim/compare_loop.asm) · [RTL trace](docs/evidence/compare_loop.trace). |
-| Exact standalone LDI/ADD | `1205 1403 4650 F000`: 12 clocks / 4 retirements; R3=08 and ZNCV=0000 at 115 ns. [Real waveform](docs/assets/waveforms/viva-add.svg) · [every-edge data](docs/evidence/clock-level.json). |
-| Autonomous PWM during timer software | One integrated capture: 52 edges, 17 retirements, no PWM writes; A/B periods 160/240 ns and dead-time 1/2 clocks. [Combined waveform](docs/assets/waveforms/concurrent-pwm.svg). |
-| Genuine external module bench | Public HAQ flags bench: five directed + 3000 random cycles PASS against our RTL, separately counted. [Pinned source and actual result](docs/evidence/partner-haq-flags.json). |
-| Generic synthesis | Four Yosys tops; core 5713 generic cells/2169 FF bits; full extended system 8561/2420; zero inferred latches. **45 separate netlist checks pass**. [Counts, actual netlists, diagrams, ROM fix and retained failures](docs/SYNTHESIS.md). |
+| --- | --- |
+| Regression and syntax | **58/58**: 18 self-checking benches + 40 repository golden traces; two extra sample pipelines duplicate T36/T37; Icarus syntax PASS.<br>[Machine results](docs/evidence/results.json) · [console](docs/evidence/regression.log) |
+| CPU execution | [ASM → HEX → fetch → writeback](docs/execution.html)<br>14 retirements, 47 execution clocks, 5 stall clocks in the walkthrough. The stored `05` is read back from RAM and the echo port and displayed on LEDs. |
+| Timer/event integration | A/B 16-bit timers, gated sticky events and fixed-priority source selection at `50–5F`.<br>The smoke program polls `58`: `00` at 1845 ns, `11` at 1965 ns; LEDs become `A5`.<br>No CPU IRQ or automatic vector entry. |
+| CPU-programmed PWM | Ports `60–6A`, two independent 16-bit periods/duties and 8-bit dead-times. Logic signals only.<br>[Actual writes and readbacks](docs/evidence/smoke-io.tsv) · [programmed vs actual width](docs/evidence/pwm.json) |
+| Period-255 PWM sweep | Duties 0/64/128/191/255 are measured over full RTL periods with zero dead-time. The zero-duty case holds both pins low.<br>[Counts and VCD-derived views](docs/evidence/pwm-duty-sweep.json) |
+| CMP/BNE loop example | Supplementary eight-word program retires 16 instructions and matches the course reference trace. Final state: R1=00, R2=03.<br>[Source](sim/compare_loop.asm) · [RTL trace](docs/evidence/compare_loop.trace) |
+| Exact standalone LDI/ADD | `1205 1403 4650 F000`: 12 clocks / 4 retirements; R3=08 and ZNCV=0000 at 115 ns.<br>[Real waveform](docs/assets/waveforms/viva-add.svg) · [every-edge data](docs/evidence/clock-level.json) |
+| Autonomous PWM during timer software | One integrated capture: 52 edges, 17 retirements, no PWM writes; A/B periods 160/240 ns and dead-time 1/2 clocks.<br>[Combined waveform](docs/assets/waveforms/concurrent-pwm.svg) |
+| Genuine external module bench | Public HAQ flags bench: five directed + 3000 random cycles PASS against our RTL, separately counted.<br>[Pinned source and actual result](docs/evidence/partner-haq-flags.json) |
+| Generic synthesis | Four Yosys tops; core 5713 generic cells/2169 FF bits; full extended system 8561/2420; zero inferred latches.<br>**45 separate netlist checks pass**.<br>[Counts, actual netlists, diagrams, ROM fix and retained failures](docs/SYNTHESIS.md) |
 
-### Architecture and logical schematics
+## Architecture and logical schematics
 
 ![Source-derived CPU datapath](docs/assets/datapath.svg)
 
 `dsd8_top` = ROM + CPU (PC, IR/decoder, FSM, RF, ALU, flags, RAM) + standard I/O. `dsd8_interrupt_top` adds timer/event and PWM. The [module atlas](docs/modules.html) covers all fourteen RTL files and separately details the fifteenth module definition, `pwm_channel`.
 
 | Property | Implemented value |
-|---|---|
+| --- | --- |
 | Program/data widths | 16-bit instruction, 8-bit datapath |
 | Program counter / ROM | 9 bits / 512 × 16 words |
 | Register file / RAM | Eight writable byte registers / 256 × 8 bytes |
@@ -67,24 +74,24 @@ The PC selects ROM, FETCH captures IR, the decoder selects operands, the ALU/RAM
 
 The baseline bus implements switches/buttons `00/01`, latched LEDs/display bits `02/10/11` and deterministic echo `40`. No serial UART, standard `30/31` timer or scanned hex driver is connected. Local T40 is not a scripted UART echo test. `sim/peripherals.v` is a separate simulation model.
 
-### PWM programming and timing
+## PWM programming and timing
 
 PWM uses ordinary `OUT`: `1010` loads R0 with 16, `E161` writes A's period low byte; `1C03` loads R6 with 3 and `ED60` enables both channels. The [smoke program](sim/interrupt_smoke.asm) configures A P16/D6/T1 and B P24/D9/T2 and reads the settings back into RAM `F0–FA`.
 
 | Ports | Register |
-|---|---|
+| --- | --- |
 | `60` | A/B enables in bits 0/1 |
 | `61–62`, `63–64`, `65` | A period, duty, dead-time |
 | `66–67`, `68–69`, `6A` | B period, duty, dead-time |
 
 For period P > 0, frequency is `f_CLK/P`. With zero dead-time and `0<D<P`, high fraction is `D/P`. For steady state `T<min(D,P−D)`, high width is `D−T`, low width is `P−D−T`, and total both-off time is `2T`. D=0 holds both outputs low. The period-255 sweep measures high counts **0, 64, 128, 191, 255**, respectively. The separate timer occupies `50–5F`; software polls `58` and clears flags through `59`. [Register reference](doc/interrupt_addon.md).
 
-### Performance and CPI
+## Performance and CPI
 
 **CPI = active execution clocks / retired instructions.** Reset/drain edges are excluded, stalls and retiring HLT included. These are RTL measurements.
 
 | Program | Instructions | Clocks | Stalls | CPI |
-|---|---:|---:|---:|---:|
+| --- | ---: | ---: | ---: | ---: |
 | Multiply | 51 | 153 | 0 | 3.000 |
 | Popcount | 44 | 132 | 0 | 3.000 |
 | Bubble sort | 478 | 1434 | 0 | 3.000 |
@@ -136,7 +143,7 @@ The key lessons are to inspect accepting/committing clock edges, measure periphe
 - [Slide-by-slide notes](docs/FINAL_PRESENTATION_NOTES.md), [final assessment checklist](docs/FINAL_SUBMISSION_CHECKLIST.md), [member/recording handoff](docs/FINAL_HANDOFF.md).
 - [7:30 demonstration](docs/VIDEO.md): prepared, not recorded. Members must confirm their contributions, record/review/upload the video and test viewing permissions.
 - Reciprocal partner review and instructor private-grader confirmation remain open. Supply the missing audio/e-learning announcement and confirm any physical-board requirement.
-- The static engineering website is included in Git. Live GitHub Pages hosting is not confirmed; repository review and offline rendering remain available. See the [publication record](docs/PUBLICATION.md) for branch/PR status.
+- The static engineering website is included in Git. Live GitHub Pages hosting is not confirmed; repository review and offline rendering remain available. See the [publication record](docs/PUBLICATION.md) for the submission's publication history; the completed PR #2 merge is recorded above.
 
 ## Repository map and references
 
