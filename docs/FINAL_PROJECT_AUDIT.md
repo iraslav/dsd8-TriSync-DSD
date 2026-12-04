@@ -1,5 +1,7 @@
 # Final project audit · 2026-12-03
 
+> **Historical 3-Dec audit.** PRs #2 and #3 have since merged. Standard-I/O implementation, current62-case baseline, seven synthesis targets,46netlist checks and required8/5-page reports are covered by the [4-Dec original-spec compliance matrix](FINAL_SPEC_COMPLIANCE_MATRIX.md) and [current evidence](compliance.html). Pending merge/absent-I/O claims below retain their historical scope.
+
 **TrySync DSD-8 · Sukkur IBA University, Pakistan · Digital System Design**
 
 **Muhammad Zuhaib · Farooq Ahmed · Abdul Wasia**

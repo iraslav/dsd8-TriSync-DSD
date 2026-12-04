@@ -1,6 +1,12 @@
 # Instructor publication and safe synchronization · 2026-12-03
 
-## Published for instructor review
+## Current verified baseline · 4 December 2026
+
+[PR #2](https://github.com/iraslav/dsd8-TriSync-DSD/pull/2) and [PR #3](https://github.com/iraslav/dsd8-TriSync-DSD/pull/3) are merged. Instructor `main` was fetched at `1338f029` before the current compliance branch. The new branch is `fix/final-spec-compliance-2026-12-04`; its first engineering commit is `f17de7a`. Its actual new PR/check/merge status will be recorded after publication. The [current original-spec matrix](FINAL_SPEC_COMPLIANCE_MATRIX.md), [reports and measurements](compliance.html) supersede the old open-merge and partial-I/O status below.
+
+## Historical publication record · 3 December 2026
+
+The remainder of this section is a preserved record of the initial PR #2 publication. Its open-PR/merge instructions and58-case/four-target quantities were true at that time, not current merge or compliance status.
 
 **The full engineering submission has been pushed to the instructor repository and [pull request #2 is open](https://github.com/iraslav/dsd8-TriSync-DSD/pull/2).** Instructor `main` has not been merged by this publication task. The actual video and individual contribution sign-offs remain pending.
 

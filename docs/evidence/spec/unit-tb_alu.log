@@ -1,0 +1,2 @@
+PASS: tb_alu passed all unit checks!
+Z:\tb\tb_alu.v:99: $finish called at 14000 (1ps)

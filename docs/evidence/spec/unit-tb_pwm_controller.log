@@ -1,0 +1,2 @@
+PASS: tb_pwm_controller
+Z:\tb\tb_pwm_controller.v:496: $finish called at 660283000 (1ps)

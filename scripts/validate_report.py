@@ -62,7 +62,9 @@ def load(file): return json.loads(file.read_text(encoding='utf-8'))
 
 def check_results():
     j=load(DATA/'results.json'); log=(DATA/'regression.log').read_text(); base=j['baseline']; unit=j['unit']
-    require({r['name'] for r in unit}=={f.name for f in (ROOT/'tb').glob('tb_*.v') if f.name!='tb_dsd8.v'},'bench discovery')
+    # This is the preserved 3-Dec capture ledger, not current bench discovery.
+    # Current complete discovery/source hashes are checked by validate_spec.
+    require({r['name'] for r in unit}<={f.name for f in (ROOT/'tb').glob('tb_*.v') if f.name!='tb_dsd8.v'},'archived bench discovery')
     require({r['name'] for r in base}=={f.stem for f in (ROOT/'sim/tests').glob('T*.hex')},'baseline discovery')
     for r in unit+base+j['pipelines']:
         require(r['status']=='PASS' and re.search(r'^'+re.escape(r['name'])+r'\s+PASS\b',log,re.M),str(r))
@@ -169,3 +171,5 @@ def check_submission():
 if __name__=='__main__':
     ap=argparse.ArgumentParser(description=__doc__); ap.add_argument('--external',action='store_true'); a=ap.parse_args()
     check_results(); check_waves(); check_clock_evidence(); check_synthesis(); check_submission(); check_site(a.external)
+    from validate_spec import check as check_spec
+    check_spec()

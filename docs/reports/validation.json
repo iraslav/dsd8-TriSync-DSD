@@ -1,0 +1,85 @@
+[
+  {
+    "pdf": "docs/reports/TrySync_Design_Report.pdf",
+    "editable_source": "doc/DESIGN_REPORT.md",
+    "source_sha256": "4d645b07847352274e13c5e2b9f6b9fb77ae11974eaf4a9f6e7563287322e1b2",
+    "pdf_sha256": "0b0def201c0fababca47993d6dfcd6ffbb7605bda5785cbd2253eebf263a3753",
+    "pages": 8,
+    "page_records": [
+      {
+        "page": 1,
+        "text_characters": 2469,
+        "preview": "build\\report-preview\\TrySync_Design_Report-1.png"
+      },
+      {
+        "page": 2,
+        "text_characters": 2070,
+        "preview": "build\\report-preview\\TrySync_Design_Report-2.png"
+      },
+      {
+        "page": 3,
+        "text_characters": 2060,
+        "preview": "build\\report-preview\\TrySync_Design_Report-3.png"
+      },
+      {
+        "page": 4,
+        "text_characters": 1753,
+        "preview": "build\\report-preview\\TrySync_Design_Report-4.png"
+      },
+      {
+        "page": 5,
+        "text_characters": 2436,
+        "preview": "build\\report-preview\\TrySync_Design_Report-5.png"
+      },
+      {
+        "page": 6,
+        "text_characters": 2072,
+        "preview": "build\\report-preview\\TrySync_Design_Report-6.png"
+      },
+      {
+        "page": 7,
+        "text_characters": 2288,
+        "preview": "build\\report-preview\\TrySync_Design_Report-7.png"
+      },
+      {
+        "page": 8,
+        "text_characters": 2788,
+        "preview": "build\\report-preview\\TrySync_Design_Report-8.png"
+      }
+    ]
+  },
+  {
+    "pdf": "docs/reports/TrySync_Verification_Report.pdf",
+    "editable_source": "doc/VERIFICATION_REPORT.md",
+    "source_sha256": "493737a51c55ed6b4f6332f7442f0b88584740a0b4f35248085ab0478bce48f1",
+    "pdf_sha256": "41f01369e5b57ea7b5a123a64d15db7825e405cf4245c75e757041d0fc70f09a",
+    "pages": 5,
+    "page_records": [
+      {
+        "page": 1,
+        "text_characters": 2665,
+        "preview": "build\\report-preview\\TrySync_Verification_Report-1.png"
+      },
+      {
+        "page": 2,
+        "text_characters": 2468,
+        "preview": "build\\report-preview\\TrySync_Verification_Report-2.png"
+      },
+      {
+        "page": 3,
+        "text_characters": 2272,
+        "preview": "build\\report-preview\\TrySync_Verification_Report-3.png"
+      },
+      {
+        "page": 4,
+        "text_characters": 2443,
+        "preview": "build\\report-preview\\TrySync_Verification_Report-4.png"
+      },
+      {
+        "page": 5,
+        "text_characters": 3468,
+        "preview": "build\\report-preview\\TrySync_Verification_Report-5.png"
+      }
+    ]
+  }
+]

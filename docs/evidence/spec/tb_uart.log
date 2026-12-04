@@ -1,0 +1,4 @@
+VCD info: dumpfile sim/waves/tb_uart.vcd opened for output.
+VCD warning: $dumpvars: Package ($unit) is not dumpable with VCD.
+PASS: tb_uart all 256 bytes, independently decoded 8N1 frames and real RX loopback
+tb\tb_uart.v:33: $finish called at 212510000 (1ps)

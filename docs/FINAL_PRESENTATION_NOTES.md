@@ -124,13 +124,13 @@ Each slide contains editable PowerPoint speaker notes. The notes below give a pl
 
 **Evidence:** `rtl/alu.v · rtl/flags_reg.v · docs/assets/waveforms/flags.svg`
 
-## Slide 16 — LD/ST memory is not the port bus
+## Slide 16 — Real UART echo, timer and hexadecimal display
 
-**Simple explanation:** Memory instructions and peripheral instructions use different paths.
+**Simple explanation:** Complete synthesizable standard I/O is checked beyond the CPU trace.
 
-**Speaker notes:** Point at the held EC40 read request, ready-low wait, accepting edge and sampled input byte. This waveform led to the fix that captures volatile I/O data at the accepting edge, rather than reading a changed bus value later in WRITEBACK.
+**Speaker notes:** Use dsd8_uart_top for real serial pins; the frozen original top has no UART pins and holds RX idle. The displayed view is a fresh RTL capture, not the historical GTKWave transfer image. Show RX-valid polling at22, read21 clearing valid, captured input and OUT20 starting TX. The independent bench decodes Hi! and verifies unchanged RAM and I/O flags. The standard byte counter and hexadecimal scanner are implemented in io_bus; optional events/PWM retain their own disjoint ports. The current echo waits before acknowledgment,0–7edges,without blocking other ports.
 
-**Evidence:** `docs/assets/waveforms/transfer-gtkw.png · docs/BUG_HISTORY.md`
+**Evidence:** `docs/STANDARD_IO.md · docs/evidence/spec/uart-echo.svg · tb/tb_uart_echo.v`
 
 ## Slide 17 — PWM goals and honest scope
 
@@ -196,21 +196,21 @@ Each slide contains editable PowerPoint speaker notes. The notes below give a pl
 
 **Evidence:** `scripts/run_all.py · scripts/build_evidence.py · scripts/validate_report.py`
 
-## Slide 25 — 58 unique checks passed
+## Slide 25 — 62 local baseline cases passed
 
-**Simple explanation:** Fifty-eight local checks pass; the external module result is reported separately.
+**Simple explanation:** Sixty-two baseline cases pass; public contracts and peer stimulus are separate.
 
-**Speaker notes:** Eighteen local benches plus forty trace cases produce 58 unique PASS. Two sample pipelines duplicate T36/T37. A reviewed unchanged public HAQ flags-register bench also passes five directed checks and 3000 random cycles against our RTL. Its source commit and exact upstream/local hash are retained. This is a module result, not a peer CPU result, reciprocal design review or private grader certification. The extra teaching captures do not inflate the regression total.
+**Speaker notes:** Twenty-two benches plus forty unchanged legacy traces produce62local baseline PASS. Forty public C01–C40 contract executions pass their bounded checks and strengthen missing coverage; they overlap legacy cases and are not added as40independent cases. C26 self-loop escape remains an interpretation caveat; private stimulus remains unavailable. Two samples duplicate T36/T37. The unchanged public HAQ flags bench also passes five directed plus3000random cycles; this is not signed reciprocal review or a private grade.
 
-**Evidence:** `docs/evidence/results.json · docs/evidence/partner-haq-flags.json · docs/CROSS_TEAM.md`
+**Evidence:** `docs/evidence/spec/current.json · docs/CONFORMANCE_REPORT.md · docs/CROSS_TEAM.md`
 
 ## Slide 26 — CPI is measured, not guessed
 
 **Simple explanation:** Programs with stalls or different instruction mixes have different CPI.
 
-**Speaker notes:** Read two examples: multiply is 153 execution edges divided by 51 retirements = 3.00 CPI; T34 echo is 14 divided by 4 = 3.50 CPI with two stalled edges. The chart displays measured CPI, not host runtime. Six profiles are recorded.
+**Speaker notes:** Multiply is153/51=3.00CPI. Corrected pre-ack echo T34 is15/4=3.750 with3stalls; walkthrough45/14=3.214286 with3stalls. Six profiles are freshly recounted; the older47/14 and14/4figures are historical. Reset and drain are excluded,retiringHLT included. Current values come from source-hashed VCDs.
 
-**Evidence:** `docs/evidence/performance.json · docs/results.html#performance`
+**Evidence:** `docs/evidence/spec/current.json · docs/compliance.html#performance`
 
 ## Slide 27 — Bugs found because edges were measured
 
@@ -224,13 +224,13 @@ Each slide contains editable PowerPoint speaker notes. The notes below give a pl
 
 **Simple explanation:** We can defend the simulation evidence, not claim unperformed hardware work.
 
-**Speaker notes:** Close by stating the limitations directly. Generic Yosys synthesis and 45 separate netlist checks are now demonstrated, including actual primitive counts and zero inferred latch cells. They do not establish a target FPGA mapping, timing closure or physical outputs. Invite questions about RTL, traces and the synthesis ROM correction. Do not claim a private grading suite, a board or the final recording exists.
+**Speaker notes:** Seven generic Yosys targets and46netlist executions pass, including serialHi!. Formal report PDFs are8design/5verificationpages. Instructor PRs2and3merged before this work; the new compliance PR remains subject to actual review/merge status. Human ownership,reciprocal review,recording and10minuteindividual no-notes defence remain open. R12RAMreset,R21serialpininterpretation,T26self-loopescape and privategrading are explicitly qualified. No FPGA timing/board claim is made.
 
 **Evidence:** `docs/IMPLEMENTATION_AUDIT.md · docs/FINAL_SUBMISSION_CHECKLIST.md · docs/SYNTHESIS.md`
 
 ## Slide 29 — Walkthrough HEX at the important edges
 
-**Simple explanation:** These values come from the archived walkthrough VCD and trace.
+**Simple explanation:** This backup retains the historical 3-Dec walkthrough timing; current echo differs.
 
 **Speaker notes:** Use this slide if an examiner asks for exact instruction words, flags or times. The fetch/retire times are listed in docs/evidence/execution.json; the full instruction-by-instruction ledger is docs/execution.html.
 

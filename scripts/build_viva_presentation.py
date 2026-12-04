@@ -66,8 +66,8 @@ def scope_for(capture):
     return 'tb_dsd8' if capture.startswith('tb_dsd8_T') or capture == 'tb_dsd8_compare_loop' else capture
 
 
-def draw_vcd_cut(capture, start_ns, end_ns, signal_names, title, output):
-    vcd = VCD(WAVES / (capture + '.vcd.gz'))
+def draw_vcd_cut(capture, start_ns, end_ns, signal_names, title, output, source_dir=None):
+    vcd = VCD((source_dir or WAVES) / (capture + '.vcd.gz'))
     width, row_height, top = 1700, 48, 132
     height = top + row_height * len(signal_names) + 52
     image = Image.new('RGB', (width, height), '#' + NAVY)
@@ -414,7 +414,7 @@ SLIDES = [
                    'Python — assembler, reference model, regression and VCD evidence pipeline',
                    'GTKWave — inspect original VCD captures and signal timing',
                    'Git/GitHub — review source changes and preserve traceable results'],
-         callouts=['No synthesis or timing-closure tool run',
+          callouts=['Seven generic Yosys targets; no FPGA timing closure',
                    'No extra Python package is needed for the RTL regression'],
          simple='Each tool has a specific job in the verification workflow.',
          notes='Explain that Icarus provides simulation and syntax/elaboration checking; it does not prove synthesis or FPGA timing. Python compares all retirement fields. GTKWave screenshots are genuine captures, while the SVGs are generated directly from VCD values.',
@@ -499,16 +499,15 @@ SLIDES = [
          simple='The flags connect ALU results to later conditional branches.',
          notes='Use the T26 compare loop to connect Z to BNE, and contrast with the walkthrough CMP/BEQ. Remind the examiner that MOV and NOT are assembler conveniences rather than ISA opcodes.',
          source='rtl/alu.v · rtl/flags_reg.v · docs/assets/waveforms/flags.svg'),
-    dict(section='15 · Memory and I/O', title='LD/ST memory is not the port bus',
-         kind='image',
-         image='transfer-gtkw.png',
-         bullets=['LD/ST use the separate 256-byte data RAM',
-                   'IN/OUT use the 8-bit port address space',
-                   'Requests remain stable until ready at a rising edge',
-                   'IN captures data on the accepting edge; delayed echo takes extra time'],
-         simple='Memory instructions and peripheral instructions use different paths.',
-         notes='Point at the held EC40 read request, ready-low wait, accepting edge and sampled input byte. This waveform led to the fix that captures volatile I/O data at the accepting edge, rather than reading a changed bus value later in WRITEBACK.',
-         source='docs/assets/waveforms/transfer-gtkw.png · docs/BUG_HISTORY.md'),
+    dict(section='15 · Standard I/O', title='Real UART echo, timer and hexadecimal display',
+          kind='wave', image='uart-current',
+          bullets=['UART 20/21/22: TX busy, RX read-to-clear, status polling',
+                    'Actual RX stimulus H, i, !; independent TX decode verifies Hi!',
+                    'Standard timer 30/31 is separate from optional 50–5F',
+                    'Hex display 10/11; all glyphs, masks and echo waits tested'],
+          simple='Complete synthesizable standard I/O is checked beyond the CPU trace.',
+          notes='Use dsd8_uart_top for real serial pins; the frozen original top has no UART pins and holds RX idle. The displayed view is a fresh RTL capture, not the historical GTKWave transfer image. Show RX-valid polling at22, read21 clearing valid, captured input and OUT20 starting TX. The independent bench decodes Hi! and verifies unchanged RAM and I/O flags. The standard byte counter and hexadecimal scanner are implemented in io_bus; optional events/PWM retain their own disjoint ports. The current echo waits before acknowledgment,0–7edges,without blocking other ports.',
+          source='docs/STANDARD_IO.md · docs/evidence/spec/uart-echo.svg · tb/tb_uart_echo.v'),
     dict(section='16 · PWM contribution', title='PWM goals and honest scope',
          bullets=['Two independently programmed complementary channels',
                    '16-bit period and duty; 8-bit dead-time per channel',
@@ -587,15 +586,15 @@ SLIDES = [
          simple='The verification flow checks both components and complete programs.',
          notes='Explain that the reported unit total and baseline total are distinct. The sample pipelines are not counted as unique cases. Report links, source hashes and measured edge data are validated by the report checker.',
          source='scripts/run_all.py · scripts/build_evidence.py · scripts/validate_report.py'),
-    dict(section='24 · Results', title='58 unique checks passed',
+    dict(section='24 · Results', title='62 local baseline cases passed',
          kind='results',
-         bullets=['18 self-checking benches + 40 repository golden traces = 58',
+          bullets=['22 self-checking benches + 40 repository golden traces = 62',
                    'Two additional sample pipelines passed, but duplicate T36/T37',
                    'Zero failed or blocked; Icarus syntax/elaboration PASS',
                     'Separately: public HAQ flags bench PASS, 3000 random cycles'],
-          simple='Fifty-eight local checks pass; the external module result is reported separately.',
-          notes='Eighteen local benches plus forty trace cases produce 58 unique PASS. Two sample pipelines duplicate T36/T37. A reviewed unchanged public HAQ flags-register bench also passes five directed checks and 3000 random cycles against our RTL. Its source commit and exact upstream/local hash are retained. This is a module result, not a peer CPU result, reciprocal design review or private grader certification. The extra teaching captures do not inflate the regression total.',
-          source='docs/evidence/results.json · docs/evidence/partner-haq-flags.json · docs/CROSS_TEAM.md'),
+           simple='Sixty-two baseline cases pass; public contracts and peer stimulus are separate.',
+           notes='Twenty-two benches plus forty unchanged legacy traces produce62local baseline PASS. Forty public C01–C40 contract executions pass their bounded checks and strengthen missing coverage; they overlap legacy cases and are not added as40independent cases. C26 self-loop escape remains an interpretation caveat; private stimulus remains unavailable. Two samples duplicate T36/T37. The unchanged public HAQ flags bench also passes five directed plus3000random cycles; this is not signed reciprocal review or a private grade.',
+           source='docs/evidence/spec/current.json · docs/CONFORMANCE_REPORT.md · docs/CROSS_TEAM.md'),
     dict(section='25 · Performance', title='CPI is measured, not guessed',
          kind='performance',
          bullets=['CPI = active rising edges / retired instructions',
@@ -603,8 +602,8 @@ SLIDES = [
                    'Five baseline profiles compare with the course model',
                    'The extended smoke is measured against its integration scoreboard'],
          simple='Programs with stalls or different instruction mixes have different CPI.',
-         notes='Read two examples: multiply is 153 execution edges divided by 51 retirements = 3.00 CPI; T34 echo is 14 divided by 4 = 3.50 CPI with two stalled edges. The chart displays measured CPI, not host runtime. Six profiles are recorded.',
-         source='docs/evidence/performance.json · docs/results.html#performance'),
+          notes='Multiply is153/51=3.00CPI. Corrected pre-ack echo T34 is15/4=3.750 with3stalls; walkthrough45/14=3.214286 with3stalls. Six profiles are freshly recounted; the older47/14 and14/4figures are historical. Reset and drain are excluded,retiringHLT included. Current values come from source-hashed VCDs.',
+          source='docs/evidence/spec/current.json · docs/compliance.html#performance'),
     dict(section='26 · Engineering lessons', title='Bugs found because edges were measured',
          kind='bugs',
          bullets=['IN accepted A6 but WB wrote DE: capture data on rd && ready',
@@ -619,11 +618,11 @@ SLIDES = [
                     'Open: private grader, partner system test / signed review, formal proof',
                     'Generic synthesis complete; FPGA mapping/timing/PCB remain open',
                    'Video recording and member contribution sign-off are still pending'],
-         callouts=['No UART / standard 0x30–0x31 timer / scanned display',
+          callouts=['Design PDF 8 pages; Verification PDF 5 pages',
                    'Timer software-polls; it does not vector the CPU',
                    'Digital PWM only; no analog output claim'],
          simple='We can defend the simulation evidence, not claim unperformed hardware work.',
-          notes='Close by stating the limitations directly. Generic Yosys synthesis and 45 separate netlist checks are now demonstrated, including actual primitive counts and zero inferred latch cells. They do not establish a target FPGA mapping, timing closure or physical outputs. Invite questions about RTL, traces and the synthesis ROM correction. Do not claim a private grading suite, a board or the final recording exists.',
+           notes='Seven generic Yosys targets and46netlist executions pass, including serialHi!. Formal report PDFs are8design/5verificationpages. Instructor PRs2and3merged before this work; the new compliance PR remains subject to actual review/merge status. Human ownership,reciprocal review,recording and10minuteindividual no-notes defence remain open. R12RAMreset,R21serialpininterpretation,T26self-loopescape and privategrading are explicitly qualified. No FPGA timing/board claim is made.',
           source='docs/IMPLEMENTATION_AUDIT.md · docs/FINAL_SUBMISSION_CHECKLIST.md · docs/SYNTHESIS.md'),
     dict(section='Backup A · Trace', title='Walkthrough HEX at the important edges',
          kind='backup-table',
@@ -631,7 +630,7 @@ SLIDES = [
                    'ADD R3,R1,R2 commits 08 at 145 ns',
                    'CMP R5,R1 sets Z; BEQ at PC 008 loads PC 00A',
                    'The walkthrough later stalls on port 0x40'],
-         simple='These values come from the archived walkthrough VCD and trace.',
+          simple='This backup retains the historical 3-Dec walkthrough timing; current echo differs.',
          notes='Use this slide if an examiner asks for exact instruction words, flags or times. The fetch/retire times are listed in docs/evidence/execution.json; the full instruction-by-instruction ledger is docs/execution.html.',
          source='docs/evidence/execution.json · docs/evidence/walkthrough.trace'),
     dict(section='Backup B · PWM data', title='Measured PWM cases and edge behavior',
@@ -645,8 +644,8 @@ SLIDES = [
          source='docs/evidence/pwm-duty-sweep.json · docs/evidence/pwm.json'),
     dict(section='Backup C · Generic synthesis', title='Real netlists and measured generic resources',
           bullets=[],
-          callouts=['Four tops: zero latch cells and zero Yosys warnings',
-                    '40 CPU trace matches + five netlist benches PASS',
+           callouts=['Seven tops: zero inferred latch cells',
+                     '40 CPU traces + six netlist benches PASS',
                     'Generic bit cells, not FPGA LUTs or timing closure'],
           simple='Synthesis builds a real generic circuit, and netlist simulation checks its behavior.',
           notes='These measured counts come from Yosys 0.71 synth -noabc and are inserted directly from the checked source-hashed manifest. Count module instances, including both PWM engines. Generic RAM mapping contributes 2048 FF bits to the CPU. The image-bound full system passes in 225 active clocks with LED A5. The first synthesis attempt failed on fopen; a first correction loaded zeros and failed at 300 clocks. Separate synthesis-only padded-image loading fixes both issues. Retained logs show the failures and the passing netlist. No vendor mapping, place/route, SDF, physical frequency or timing closure is claimed. Reproduce with python scripts/run_synthesis.py --yosys yowasp-yosys; verify archived evidence with --check.',
@@ -676,12 +675,12 @@ def side_callouts(slide, spec):
 
 
 def draw_bars(slide):
-    profiles = json.loads((DOCS/'evidence'/'performance.json').read_text(encoding='utf-8'))
+    profiles = json.loads((DOCS/'evidence/spec/current.json').read_text(encoding='utf-8'))['performance']
     add_bars(slide, profiles)
 
 
 def draw_result_badges(slide):
-    badges = [('58', 'unique checks'), ('18', 'self-checking benches'),
+    badges = [('62', 'baseline cases'), ('22', 'self-checking benches'),
               ('40', 'baseline traces'), ('2', 'duplicate pipelines')]
     for i, (value, label) in enumerate(badges):
         x = 6.85 + (i % 2) * 2.95
@@ -692,7 +691,7 @@ def draw_result_badges(slide):
         textbox(slide, x+.12, y+.68, 2.3, .3, label, 12, MUTED, False,
                 align=PP_ALIGN.CENTER)
     textbox(slide, 6.95, 5.45, 5.0, .45,
-            'All 58 passed; 0 failed and 0 blocked. Icarus lint PASS.',
+            '62 baseline PASS; public contracts counted separately.',
             14, TEAL, True)
 
 
@@ -820,7 +819,8 @@ def render(slide, spec, number, raster):
                         size=15, gap=.72)
             add_picture(slide, raster['pwm-duty-sweep'], 6.35, 1.65, 6.0, 4.95)
         else:
-            bullet_list(slide, spec.get('bullets', []), w=5.6, size=17, gap=.78)
+            many=len(spec.get('bullets', []))>4
+            bullet_list(slide, spec.get('bullets', []), w=5.9, size=13 if many else 17, gap=.52 if many else .78)
             if spec.get('code'):
                 card(slide, 6.8, 1.85, 5.4, 2.5)
                 textbox(slide, 7.05, 2.08, 4.9, 2.05, spec['code'], 14, TEAL,
@@ -863,6 +863,11 @@ def main():
                          for name,r in synthesis['tops'].items()]
     RASTER.mkdir(parents=True, exist_ok=True)
     raster = {
+        'uart-current': draw_vcd_cut('tb_uart_echo',400,2300,
+            ['rx','tx','dut.imem_addr','dut.io_port','dut.io_rd','dut.io_wr',
+             'dut.u_io.rx_valid','dut.u_io.tx_busy','dut.u_cpu.retire'],
+            'Actual serial H receive and echo; CPU status polling',RASTER/'uart-current.png',
+            source_dir=DOCS/'evidence/spec'),
         'concurrent': draw_vcd_cut('tb_dsd8_interrupt_top', 1500, 2020,
             ['dut.imem_addr', 'dut.u_cpu.instr_reg', 'dut.u_cpu.retire',
              'dut.io_rd', 'dut.io_port', 'dut.u_interrupt_controller.timer_a_count',

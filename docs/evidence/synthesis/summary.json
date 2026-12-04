@@ -1,31 +1,46 @@
 {
   "artifacts": {
     "docs/assets/synthesis/dsd8_cpu.svg": "0b5ca0984b77b844676c9fbb68219336ab35d420bdfd56b567674fd79c1cfb56",
-    "docs/assets/synthesis/dsd8_interrupt_top.svg": "771bc5eb54b843b71d605ba840f16076e11556d35ad4ba5d55c1bd94c4286601",
+    "docs/assets/synthesis/dsd8_interrupt_top.svg": "c05439a269fc9bbb0db3bf9af61a2e6ee0b79b1b84b7fc3fd3dcd229052e4cf3",
+    "docs/assets/synthesis/dsd8_uart_top.svg": "424de673b2ad3cb7c67d2ad2330d73696baad004232b7e9010b5efa557cb86b9",
     "docs/assets/synthesis/interrupt_controller.svg": "23f3d75889188ff64868d0b9a832a03a36ad6d4f4f40afd4380c68aa4ecdb3f5",
+    "docs/assets/synthesis/io_bus.svg": "dd7bc89c94e397799ecdc74bf67a4d2984356b812b035f174f1a816d041efbc9",
     "docs/assets/synthesis/pwm_controller.svg": "beed4b111f88830544f77d868aae83ea4644e2f94e356849bb138def0cd80674",
     "docs/assets/synthesis/system-gate.svg": "53143c0e826b33ba9c33ef7e13edf241059e1b8e704d2970903bb544a31fbd8d",
-    "docs/evidence/synthesis/dsd8_cpu-stat.json": "e704aec55394c4d2781ee4ee935d85a10ca0bf478c6dd9422f737081b1f6e294",
-    "docs/evidence/synthesis/dsd8_cpu.json.gz": "51f5d42ae305c039803c11a9068b56f15f730a6232c72a106e208f03ba00a08e",
-    "docs/evidence/synthesis/dsd8_cpu.log.gz": "772c80a0e8fcb4f4c072283382cf44e66da0dd20e04401a0179d1a0e6db382a3",
-    "docs/evidence/synthesis/dsd8_cpu.v.gz": "7919136aee4835d92a2d636770d39f77ba4791289498a16336aa189e7c312eb6",
-    "docs/evidence/synthesis/dsd8_interrupt_top-stat.json": "baba204aaa64400e9769519e86c0f7794481eb2086da0e3b654c32f780ceadd1",
-    "docs/evidence/synthesis/dsd8_interrupt_top.json.gz": "356dfa9206df0eb6fe445eee3480af8416563de96273000b3b025b59dd403981",
-    "docs/evidence/synthesis/dsd8_interrupt_top.log.gz": "667df432b1a77e65e5a92866bfcd7965b480ec86a46ed9b66525a8393e06d435",
-    "docs/evidence/synthesis/dsd8_interrupt_top.v.gz": "0c732dfb422eb821d5329d0dac524e90384cfeec4930d39f17062973ed633bb6",
-    "docs/evidence/synthesis/gate-traces.zip": "4377f74070693e7229aec95b64830f9160f7bfc1b67f970fe529c101742458c3",
+    "docs/assets/synthesis/uart.svg": "9f1bdbf949cca2dd0b60d654aee208f1aeb2df9d849d9595d656415e1ad6bc9b",
+    "docs/evidence/synthesis/dsd8_cpu-stat.json": "fddc5cfea92e8d96a3a1b67a9ba2cdcf54b910d3b64c389c077e41679487c273",
+    "docs/evidence/synthesis/dsd8_cpu.json.gz": "c2911429f192cfec19e1f5df1011f763f9606c556d4011effe92825d40223cae",
+    "docs/evidence/synthesis/dsd8_cpu.log.gz": "8be40a60cdf5ebb561b108642b27b1a2c190e7f7109c76f9f27a8029de4f324e",
+    "docs/evidence/synthesis/dsd8_cpu.v.gz": "1f083f8aa27bc66ed7f42de4f91f61750226283ddf77299d77e4f2602451813c",
+    "docs/evidence/synthesis/dsd8_interrupt_top-stat.json": "29658e6e0946493a573382efb31b34da2f7d5bb44315450f7996736074c9e242",
+    "docs/evidence/synthesis/dsd8_interrupt_top.json.gz": "24030850cbd8e391c9c7d179f2bf37fd6a73a4c48d89b28db8441b5dd6a687c1",
+    "docs/evidence/synthesis/dsd8_interrupt_top.log.gz": "ffaeed18e248bd54a5efeea58cb6ab86f1a24ed71184bf7d9070c31331049b68",
+    "docs/evidence/synthesis/dsd8_interrupt_top.v.gz": "e0ffd45daa96c64180275e47ef33fc588e85538cd0e6e5d139b95abebdbf97dd",
+    "docs/evidence/synthesis/dsd8_uart_top-stat.json": "db75d9fb771a13c992c2a2c0fe61483e8ce27462564a68b1826fd36c3e694fcd",
+    "docs/evidence/synthesis/dsd8_uart_top.json.gz": "10bca7d0ed7130e0cf3350156b45969f98fd7c0b3fe066014827d4cc3a9b3dec",
+    "docs/evidence/synthesis/dsd8_uart_top.log.gz": "b4ed73d5fcb91d808380f672493a53a5ce32fd7904aa5abfdb6f9fc6cb577db6",
+    "docs/evidence/synthesis/dsd8_uart_top.v.gz": "af85feb171defddc5cc5912b86b9a148517cfea58eca47a5cb7b9e7814baa633",
+    "docs/evidence/synthesis/gate-traces.zip": "badd9374eb8529762a6a03695c82aa21cbf68801f88da20db51f66f4860cd7e0",
     "docs/evidence/synthesis/interrupt_controller-stat.json": "16ff75bf7f82faa1e0f45db148708209f3a4086467d0339d5cb473c0e6554ef3",
-    "docs/evidence/synthesis/interrupt_controller.json.gz": "4ca046df3dca6681cb75d8db51f7c1115882b606f1bffb3bdda4ad89171989c1",
-    "docs/evidence/synthesis/interrupt_controller.log.gz": "76ffaf7889d05535a1c2ff50a9b07412a59ae0d54fdbeede62b7ab6ef1793e1d",
-    "docs/evidence/synthesis/interrupt_controller.v.gz": "3180c84eb13adb9037b6f0883e8b58634aed0cb59fad34c0f217227012a7c6c2",
+    "docs/evidence/synthesis/interrupt_controller.json.gz": "84b8699147d904a4bebe169947f3df69e99ab6bb8bf2c95363cd18a9ede7e25f",
+    "docs/evidence/synthesis/interrupt_controller.log.gz": "f48d718453739e7bbc28c3053270fc6ed6a2957460438c11122410dd40ce7a87",
+    "docs/evidence/synthesis/interrupt_controller.v.gz": "b4d079fb86bcb77b91cd210ce3e878bd393ecca41c8e22dd54f241fd97afa7d4",
+    "docs/evidence/synthesis/io_bus-stat.json": "3598784ad98c0e20b0167393108bf1f363c9128ea5d7ed64a04d4be28f1a8e48",
+    "docs/evidence/synthesis/io_bus.json.gz": "cf29f9cd1c2c7d8416b5079eefeb68f3f4ae9dabfa5cfb0fe0d93c275edbcb6e",
+    "docs/evidence/synthesis/io_bus.log.gz": "c21892f8a5eacd05b8d05bf6923028f81b0090fee089c05771720ff513db5e71",
+    "docs/evidence/synthesis/io_bus.v.gz": "b5eb25d03e2e3a13b81f08b264f5063ba3c155cb4c137cfb98c897f8081fd127",
     "docs/evidence/synthesis/pwm_controller-stat.json": "eed776827010dae85bdd75a5dca10be7df0763cda2d6636d144cbf2ddec64b63",
-    "docs/evidence/synthesis/pwm_controller.json.gz": "2b1d2b76f9d22719110f71bd58132b50ec02c16c2f69ee49bb59502db715355d",
-    "docs/evidence/synthesis/pwm_controller.log.gz": "8b46377dd267fc6ab38fc79e657ac0c472006393437eddeba335b22242c5d609",
-    "docs/evidence/synthesis/pwm_controller.v.gz": "bcd57c6b68e165d6ed2b908e80338e7964b2f417f94689174204fd7b5f2a481e",
+    "docs/evidence/synthesis/pwm_controller.json.gz": "bf7f6531be42fb99751dc789957034657752b276fc712ef6eb8a463c0cbed879",
+    "docs/evidence/synthesis/pwm_controller.log.gz": "d0852b1b7891f65db5b65b7ea21477f1d7e49575844e85fc964c5c8fa95aeefa",
+    "docs/evidence/synthesis/pwm_controller.v.gz": "1340d46f8492f3bb2ee5f5ad6428b8b3870860b1324928c204dadc5605b3359e",
     "docs/evidence/synthesis/rom-before.json": "914ce0bef6f95a699706b4614a1cc1a493502db11c439414a1dc57298d04454c",
     "docs/evidence/synthesis/rom-before.log": "274784821cdbf8bc3f545c8bc9583c49fb6b9f9d2a2af1831772dde9ad9c29e9",
     "docs/evidence/synthesis/rom-zero-init.log": "6963fd459c819728404fb451ddcb5eee56ce0f907c31940e3ca029046f385d30",
-    "docs/evidence/synthesis/system-gate.vcd.gz": "52b1e56e5b45a15f0d5523ef697b69bb5a2098903a824114d961afd806df0256"
+    "docs/evidence/synthesis/system-gate.vcd.gz": "1386dd412b76ac77db034dfe8ad162542fea94eeaa05e13c32a9a62226ae5cfa",
+    "docs/evidence/synthesis/uart-stat.json": "93423351fa5e4666a8d2dc2646fc8b04e26ebaf3a0b6afbf719d3b82da13c282",
+    "docs/evidence/synthesis/uart.json.gz": "5b245a98950b327b585b5de4f509c20a539c9dfe36da8b53c5290d2e061ce7d3",
+    "docs/evidence/synthesis/uart.log.gz": "9fbcf7bd2e29d10ba571e50efea96f93fad8dd46eb9669d1fd07495435697e89",
+    "docs/evidence/synthesis/uart.v.gz": "8aa8b76e98263b21f4c0b070a9bc91119e648b7386bebf4a004819581e00bba9"
   },
   "flow": "synth -noabc; generic bit cells; no target mapping or timing",
   "gate_tests": [
@@ -261,7 +276,7 @@
       "trace_sha256": "7d474643844a0a6f8bffa880ee86390d4c1f108aa894a0cb9cc5868fbc5eeafd"
     },
     {
-      "log": "Simulation completed. Halted=1, Cycles=15, Instructions=4\ntb/tb_dsd8.v:148: $finish called at 205000 (1ps)\n",
+      "log": "Simulation completed. Halted=1, Cycles=16, Instructions=4\ntb/tb_dsd8.v:148: $finish called at 215000 (1ps)\n",
       "name": "T34",
       "retired": 4,
       "status": "PASS",
@@ -338,6 +353,12 @@
       "log": "VCD info: dumpfile build/synthesis/system-gate.vcd opened for output.\nVCD warning: $dumpvars: Package ($unit) is not dumpable with VCD.\nPASS: tb_synth_system (225 active clocks, LED=A5)\nsim/tb_synth_system.v:39: $finish called at 2310000 (1ps)\n",
       "name": "tb_synth_system",
       "status": "PASS"
+    },
+    {
+      "compile_log": "",
+      "log": "PASS: tb_uart_gate independently decoded Hi! on synthesized serial pins\nsim/tb_uart_gate.v:25: $finish called at 11530000 (1ps)\n",
+      "name": "tb_uart_gate",
+      "status": "PASS"
     }
   ],
   "image": "sim/interrupt_smoke.hex",
@@ -346,19 +367,23 @@
     "rtl/control_unit.v": "c9e08451bd3e0a92e63777b7abddb255ded9c31e1157bc28854f51f343fea6c1",
     "rtl/data_memory.v": "33bfe97b9621d125c95c99df84457fd274673686203be4353ce4529796219178",
     "rtl/dsd8_cpu.v": "2b87170ad00adc91318b0ca34acfbcb860d4388d6fb3deb8916db52283fc16ae",
-    "rtl/dsd8_interrupt_top.v": "b4abbad4c6d8ad3ce53ce851814f7d8a785175425308152920115151f28ed56a",
-    "rtl/dsd8_top.v": "e78269fd57c20744da96209cf22d9a85e48df9d2a1693dcaa047c93ea5d55669",
+    "rtl/dsd8_interrupt_top.v": "a96375278c5ed6defc14587fef86f1eefb4f19b2cd5d18ca8b885250724258e7",
+    "rtl/dsd8_top.v": "624786d36d70c12861e90d840db31f20e59106b8dc230fa048fe969157b1e980",
+    "rtl/dsd8_uart_top.v": "5d3c0053d3cf29d9440d62fee93ffbb26c42e20db09d6525cf92e4fb3f13bd28",
     "rtl/flags_reg.v": "4f5bd7168c44b23f28f17e55381ca20e9801511c9b0e1f023991c04d82404801",
     "rtl/instr_decoder.v": "6d2d6390846b2bf7f019455f1fb8d0becd50207ee97e6b6e2d07955ed5299590",
     "rtl/instr_memory.v": "21f4f65cccd7e4ace257d08b8de8ebcef357c3ca077da21217cb4fe00881ffb5",
     "rtl/interrupt_controller.v": "42c8383d2353afa99dd243c2f941bbf70ce72c9bedc435179d9a48c4016fd630",
-    "rtl/io_bus.v": "ca32b3d6f8f2e0532cd9a128ced50d0304d96045a30e196a31106840a6b93d3a",
+    "rtl/io_bus.v": "7310865d9e9768db362c8d99dbb86130dc6fc8c1a14ec837424a5cd80c7c7e91",
     "rtl/prog_counter.v": "5e5056645e5a17f543cf2916bbfeea4fdc7104d4fa270d246295661b97adee34",
     "rtl/pwm_controller.v": "c43619a9518fb0b3757fe556c5b39edd014ff81efb2e5e255bc970f208ff04fa",
     "rtl/register_file.v": "377cf843db4a7d85c500f406f5d82001e3fcf5a05f10346382ea42d3f0feaf45",
-    "scripts/run_synthesis.py": "001589e64e396c95ef159ba4ea58cf40974af899aa74860616532ea7a19f16a9",
+    "rtl/uart.v": "87e756cbf649b741f33a798516f258356a72ea81fdec31b270eb76adfa1eb42f",
+    "scripts/run_synthesis.py": "d68e9ca8c44440169acb69998808e4627324d85b396f783eb78a75320986577d",
     "sim/interrupt_smoke.hex": "bb02b4c540853bde354a4858a86c55d068e422fb6655ba34eb5864a439b63458",
     "sim/tb_synth_system.v": "c0c451a10d2e1a5c096bb4e2182bdf6109653f9c8f7ffd4962d1cc542ebac1d5",
+    "sim/tb_uart_gate.v": "d25208916f20f2615d7b25280b26ee55cd6b54e5731cfefed87957e5caf6f6a0",
+    "sim/uart_echo.hex": "a7a87c19123eb7d1a7e7ff9c5ee95d147dd19edfb75d8066cd2609f109221649",
     "tb/tb_cpu_handshake.v": "49cc69c834158508ac7cbce8c56c2e141cac9f442287f8e692aa071598cdd335",
     "tb/tb_dsd8.v": "113a59c09c77e3b7f2168b9832098b2dfd04e4698c657d608e8705a20d5010c5",
     "tb/tb_interrupt_controller.v": "6a5e66eadd7c9ad4c0489c048be2576d9f547afcd26983a28956b7a4af387039",
@@ -392,25 +417,50 @@
     "dsd8_interrupt_top": {
       "counts": {
         "cells": {
-          "$_AND_": 1518,
-          "$_MUX_": 2844,
-          "$_NOT_": 334,
-          "$_OR_": 1144,
+          "$_AND_": 1623,
+          "$_MUX_": 3005,
+          "$_NOT_": 395,
+          "$_OR_": 1239,
           "$_SDFFCE_PN0P_": 2112,
-          "$_SDFFE_PN0P_": 210,
+          "$_SDFFE_PN0P_": 255,
+          "$_SDFFE_PN1P_": 10,
           "$_SDFFE_PP0P_": 22,
-          "$_SDFF_PN0_": 43,
-          "$_SDFF_PN1_": 1,
-          "$_SDFF_PP0_": 32,
-          "$_XOR_": 301
+          "$_SDFF_PN0_": 64,
+          "$_SDFF_PN1_": 3,
+          "$_SDFF_PP0_": 33,
+          "$_XOR_": 340
         },
-        "combinational_cells": 6141,
-        "flip_flop_bits": 2420,
+        "combinational_cells": 6602,
+        "flip_flop_bits": 2499,
         "latch_cells": 0,
-        "module_definitions": 14,
-        "total_cells": 8561
+        "module_definitions": 15,
+        "total_cells": 9101
       },
       "script": "read_verilog -sv -defer rtl/*.v; chparam -set IMAGE \"sim/interrupt_smoke.hex\" dsd8_interrupt_top; hierarchy -check -top dsd8_interrupt_top; proc; opt; check -assert; synth -top dsd8_interrupt_top -noabc; check -assert; tee -o build/synthesis/dsd8_interrupt_top/stat.json stat -json; write_json build/synthesis/dsd8_interrupt_top/mapped.json; write_verilog -noattr build/synthesis/dsd8_interrupt_top/mapped.v",
+      "warnings": []
+    },
+    "dsd8_uart_top": {
+      "counts": {
+        "cells": {
+          "$_AND_": 838,
+          "$_MUX_": 2539,
+          "$_NOT_": 167,
+          "$_OR_": 596,
+          "$_SDFFCE_PN0P_": 2112,
+          "$_SDFFE_PN0P_": 125,
+          "$_SDFFE_PN1P_": 10,
+          "$_SDFF_PN0_": 28,
+          "$_SDFF_PN1_": 3,
+          "$_SDFF_PP0_": 1,
+          "$_XOR_": 74
+        },
+        "combinational_cells": 4214,
+        "flip_flop_bits": 2279,
+        "latch_cells": 0,
+        "module_definitions": 12,
+        "total_cells": 6493
+      },
+      "script": "read_verilog -sv -defer rtl/*.v; chparam -set IMAGE \"sim/uart_echo.hex\" dsd8_uart_top; hierarchy -check -top dsd8_uart_top; proc; opt; check -assert; synth -top dsd8_uart_top -noabc; check -assert; tee -o build/synthesis/dsd8_uart_top/stat.json stat -json; write_json build/synthesis/dsd8_uart_top/mapped.json; write_verilog -noattr build/synthesis/dsd8_uart_top/mapped.v",
       "warnings": []
     },
     "interrupt_controller": {
@@ -433,6 +483,29 @@
       "script": "read_verilog -sv -defer rtl/*.v; hierarchy -check -top interrupt_controller; proc; opt; check -assert; synth -top interrupt_controller -noabc; check -assert; tee -o build/synthesis/interrupt_controller/stat.json stat -json; write_json build/synthesis/interrupt_controller/mapped.json; write_verilog -noattr build/synthesis/interrupt_controller/mapped.v",
       "warnings": []
     },
+    "io_bus": {
+      "counts": {
+        "cells": {
+          "$_AND_": 136,
+          "$_MUX_": 187,
+          "$_NOT_": 75,
+          "$_OR_": 138,
+          "$_SDFFE_PN0P_": 72,
+          "$_SDFFE_PN1P_": 10,
+          "$_SDFF_PN0_": 25,
+          "$_SDFF_PN1_": 2,
+          "$_SDFF_PP0_": 1,
+          "$_XOR_": 41
+        },
+        "combinational_cells": 577,
+        "flip_flop_bits": 110,
+        "latch_cells": 0,
+        "module_definitions": 2,
+        "total_cells": 687
+      },
+      "script": "read_verilog -sv -defer rtl/*.v; chparam -set UART_PINS 1 io_bus; hierarchy -check -top io_bus; proc; opt; check -assert; synth -top io_bus -noabc; check -assert; tee -o build/synthesis/io_bus/stat.json stat -json; write_json build/synthesis/io_bus/mapped.json; write_verilog -noattr build/synthesis/io_bus/mapped.v",
+      "warnings": []
+    },
     "pwm_controller": {
       "counts": {
         "cells": {
@@ -452,6 +525,28 @@
         "total_cells": 1426
       },
       "script": "read_verilog -sv -defer rtl/*.v; hierarchy -check -top pwm_controller; proc; opt; check -assert; synth -top pwm_controller -noabc; check -assert; tee -o build/synthesis/pwm_controller/stat.json stat -json; write_json build/synthesis/pwm_controller/mapped.json; write_verilog -noattr build/synthesis/pwm_controller/mapped.v",
+      "warnings": []
+    },
+    "uart": {
+      "counts": {
+        "cells": {
+          "$_AND_": 43,
+          "$_MUX_": 72,
+          "$_NOT_": 37,
+          "$_OR_": 56,
+          "$_SDFFE_PN0P_": 33,
+          "$_SDFFE_PN1P_": 9,
+          "$_SDFF_PN0_": 1,
+          "$_SDFF_PN1_": 2,
+          "$_XOR_": 13
+        },
+        "combinational_cells": 221,
+        "flip_flop_bits": 45,
+        "latch_cells": 0,
+        "module_definitions": 1,
+        "total_cells": 266
+      },
+      "script": "read_verilog -sv -defer rtl/*.v; hierarchy -check -top uart; proc; opt; check -assert; synth -top uart -noabc; check -assert; tee -o build/synthesis/uart/stat.json stat -json; write_json build/synthesis/uart/mapped.json; write_verilog -noattr build/synthesis/uart/mapped.v",
       "warnings": []
     }
   }

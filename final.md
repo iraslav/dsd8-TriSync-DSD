@@ -1,5 +1,7 @@
 # DSD-8 Microprocessor: Complete Architecture and User Guide
 
+> **4-Dec as-built update:** the CPU architecture and add-on explanations remain valid. The old baseline-I/O subset/raw-display descriptions in §7 and no-synthesis statement in §12 are superseded by [complete standard I/O](docs/STANDARD_IO.md), [current compliance](docs/FINAL_SPEC_COMPLIANCE_MATRIX.md), [fresh results](docs/compliance.html) and [generic synthesis](docs/SYNTHESIS.md). The original top pins are preserved; a separate serial shell supplies real UART pins. Older sections retain the original implementation narrative, not current absence claims.
+
 ## 1. What this document covers
 
 This guide explains the DSD-8 microprocessor from two perspectives:

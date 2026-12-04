@@ -1,0 +1,2 @@
+PASS: tb_instr_memory
+Z:\tb\tb_instr_memory.v:14: $finish called at 20000 (1ps)

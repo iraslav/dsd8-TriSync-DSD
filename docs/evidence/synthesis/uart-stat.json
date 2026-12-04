@@ -1,0 +1,54 @@
+{
+   "creator": "Yosys 0.71 (git sha1 b4c586fd3, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)",
+   "invocation": "stat -json ",
+   "modules": {
+      "\\uart": {
+         "num_wires":         134,
+         "num_wire_bits":     367,
+         "num_pub_wires":     19,
+         "num_pub_wire_bits": 61,
+         "num_ports":         10,
+         "num_port_bits":     24,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         266,
+         "num_submodules":       0,
+         "num_cells_by_type": {
+            "$_AND_": 43,
+            "$_MUX_": 72,
+            "$_NOT_": 37,
+            "$_OR_": 56,
+            "$_SDFFE_PN0P_": 33,
+            "$_SDFFE_PN1P_": 9,
+            "$_SDFF_PN0_": 1,
+            "$_SDFF_PN1_": 2,
+            "$_XOR_": 13
+         }
+      }
+   },
+      "design": {
+         "num_wires":         134,
+         "num_wire_bits":     367,
+         "num_pub_wires":     19,
+         "num_pub_wire_bits": 61,
+         "num_ports":         10,
+         "num_port_bits":     24,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         266,
+         "num_submodules":       0,
+         "num_cells_by_type": {
+            "$_AND_": 43,
+            "$_MUX_": 72,
+            "$_NOT_": 37,
+            "$_OR_": 56,
+            "$_SDFFE_PN0P_": 33,
+            "$_SDFFE_PN1P_": 9,
+            "$_SDFF_PN0_": 1,
+            "$_SDFF_PN1_": 2,
+            "$_XOR_": 13
+         }
+      }
+}

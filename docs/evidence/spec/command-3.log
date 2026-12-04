@@ -1,0 +1,51 @@
+
+TEST CASE                        RESULT
+------------------------------------------------
+T01                              PASS
+T02                              PASS
+T03                              PASS
+T04                              PASS
+T05                              PASS
+T06                              PASS
+T07                              PASS
+T08                              PASS
+T09                              PASS
+T10                              PASS
+T11                              PASS
+T12                              PASS
+T13                              PASS
+T14                              PASS
+T15                              PASS
+T16                              PASS
+T17                              PASS
+T18                              PASS
+T19                              PASS
+T20                              PASS
+T21                              PASS
+T22                              PASS
+T23                              PASS
+T24                              PASS
+T25                              PASS
+T26                              PASS
+T27                              PASS
+T28                              PASS
+T29                              PASS
+T30                              PASS
+T31                              PASS
+T32                              PASS
+T33                              PASS
+T34                              PASS
+T35                              PASS
+T36                              PASS
+T37                              PASS
+T38                              PASS
+T39                              PASS
+T40                              PASS
+
+ADDITIONAL SAMPLE PIPELINE CHECKS (not extra unique test cases)
+sample01_multiply                PASS (same image/trace as T36)
+sample02_popcount                PASS (same image/trace as T37)
+------------------------------------------------
+Passed: 40  Failed: 0  Blocked: 0  Total: 40
+SUMMARY: PASS=40 FAIL=0 BLOCKED=0 TOTAL=40
+PIPELINE SUMMARY: PASS=2 FAIL=0 BLOCKED=0 TOTAL=2 DUPLICATES=2

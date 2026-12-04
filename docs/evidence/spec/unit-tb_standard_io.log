@@ -1,0 +1,10 @@
+ECHO wait=0 hits=62
+ECHO wait=1 hits=65
+ECHO wait=2 hits=65
+ECHO wait=3 hits=64
+ECHO wait=4 hits=64
+ECHO wait=5 hits=64
+ECHO wait=6 hits=64
+ECHO wait=7 hits=64
+PASS: tb_standard_io transfers=1085, all standard ports, 16 glyphs, 16 masks, delays 0..7
+Z:\tb\tb_standard_io.v:112: $finish called at 48680000 (1ps)
