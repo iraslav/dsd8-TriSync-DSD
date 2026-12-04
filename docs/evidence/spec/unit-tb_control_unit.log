@@ -1,0 +1,2 @@
+PASS: tb_control_unit passed all checks!
+Z:\tb\tb_control_unit.v:144: $finish called at 4035000 (1ps)

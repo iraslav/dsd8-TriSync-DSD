@@ -22,7 +22,8 @@ from vcd import VCD
 from wave_views import view, render
 
 DEST = ROOT/'docs/evidence/synthesis'
-TOPS = ('dsd8_cpu', 'pwm_controller', 'interrupt_controller', 'dsd8_interrupt_top')
+TOPS = ('dsd8_cpu', 'pwm_controller', 'interrupt_controller', 'dsd8_interrupt_top',
+        'io_bus', 'uart', 'dsd8_uart_top')
 GATE_VIEW = view('tb_synth_system','Generic netlist simulation: CPU PC and complementary PWM',1750,2280,
                  'clk rst_n dut.imem_addr leds halted pwm_a_high pwm_a_low pwm_b_high pwm_b_low')
 GATE_VIEW['display_source'] = 'system-gate.vcd'
@@ -124,7 +125,7 @@ def gate_tests(root):
     work=root/'build/synthesis'; cases=[]
     binary=work/'cpu-gate.vvp'
     invoke([tool(root,'iverilog'),'-g2012','-s','tb_dsd8','-o',binary,
-            'tb/tb_dsd8.v','rtl/io_bus.v','build/synthesis/dsd8_cpu/mapped.v'],root,work/'cpu-compile.log')
+            'tb/tb_dsd8.v','rtl/io_bus.v','rtl/uart.v','build/synthesis/dsd8_cpu/mapped.v'],root,work/'cpu-compile.log')
     for image in sorted((root/'sim/tests').glob('T*.hex')):
         trace=work/(image.stem+'.trace')
         log=invoke([tool(root,'vvp'),binary,'+IMAGE=sim/tests/'+image.name,'+TRACE='+trace.relative_to(root).as_posix()],root)
@@ -137,8 +138,8 @@ def gate_tests(root):
             archive.write(work/(case['name']+'.trace'),case['name']+'.trace')
     for bench,top in [('tb_cpu_handshake','dsd8_cpu'),('tb_pwm_demo','pwm_controller'),
                       ('tb_pwm_duty_sweep','pwm_controller'),('tb_interrupt_controller','interrupt_controller'),
-                      ('tb_synth_system','dsd8_interrupt_top')]:
-        source=('sim/' if bench=='tb_synth_system' else 'tb/')+bench+'.v'
+                       ('tb_synth_system','dsd8_interrupt_top'),('tb_uart_gate','dsd8_uart_top')]:
+        source=('sim/' if bench in ('tb_synth_system','tb_uart_gate') else 'tb/')+bench+'.v'
         binary=work/(bench+'.vvp'); compile_log=work/(bench+'-compile.log')
         invoke([tool(root,'iverilog'),'-g2012','-s',bench,'-o',binary,source,
                 f'build/synthesis/{top}/mapped.v'],root,compile_log)
@@ -167,7 +168,7 @@ def check():
         require(primitive_stats==expected['counts']['cells'],top+' Yosys cell-type disagreement')
         require(hierarchy_svg(net,top)==(ROOT/f'docs/assets/synthesis/{top}.svg').read_text(encoding='utf-8'),'stale synthesized hierarchy')
     tests=manifest['gate_tests']
-    require(len(tests)==45 and all(t['status']=='PASS' for t in tests),'gate-level case ledger')
+    require(len(tests)==46 and all(t['status']=='PASS' for t in tests),'gate-level case ledger')
     with zipfile.ZipFile(DEST/'gate-traces.zip') as archive:
         for case in tests[:40]:
             raw=archive.read(case['name']+'.trace')
@@ -186,7 +187,7 @@ def check():
         changes=set(v.events(hi)[0])|set(v.events(lo)[0])
         require(all(v.number(hi,t)+v.number(lo,t)<=1 for t in changes if t>=v.rises(top+'clk')[0]),
                 'synthesized system overlap after reset')
-    print('Generic synthesis: four tops, netlist/stat recount, zero latches, 40 trace matches + five netlist benches.')
+    print('Generic synthesis: seven tops, netlist/stat recount, zero latches, 40 trace matches + six netlist benches including serial Hi!.')
 
 
 def main():
@@ -214,7 +215,7 @@ def main():
         record=dict(tool=version,flow='synth -noabc; generic bit cells; no target mapping or timing',
                     image='sim/interrupt_smoke.hex',tops={},sources={},artifacts={})
         inputs=[*sorted((ROOT/'rtl').glob('*.v')),ROOT/'sim/interrupt_smoke.hex',
-                ROOT/'scripts/run_synthesis.py',ROOT/'sim/tb_synth_system.v',ROOT/'tb/tb_dsd8.v',
+                 ROOT/'scripts/run_synthesis.py',ROOT/'sim/tb_synth_system.v',ROOT/'sim/tb_uart_gate.v',ROOT/'sim/uart_echo.hex',ROOT/'tb/tb_dsd8.v',
                 *[ROOT/'tb'/(n+'.v') for n in ('tb_cpu_handshake','tb_pwm_demo','tb_pwm_duty_sweep','tb_interrupt_controller')]]
         require(len((ROOT/'sim/interrupt_smoke.hex').read_text().split())==512,'synthesis ROM requires 512 padded words')
         for file in inputs:
@@ -225,6 +226,10 @@ def main():
             commands=['read_verilog -sv -defer rtl/*.v']
             if top=='dsd8_interrupt_top':
                 commands+=['chparam -set IMAGE "sim/interrupt_smoke.hex" dsd8_interrupt_top']
+            if top=='dsd8_uart_top':
+                commands+=['chparam -set IMAGE "sim/uart_echo.hex" dsd8_uart_top']
+            if top=='io_bus':
+                commands+=['chparam -set UART_PINS 1 io_bus']
             commands += [f'hierarchy -check -top {top}','proc','opt','check -assert',
                          f'synth -top {top} -noabc','check -assert',
                          f'tee -o {prefix}/stat.json stat -json',f'write_json {prefix}/mapped.json',

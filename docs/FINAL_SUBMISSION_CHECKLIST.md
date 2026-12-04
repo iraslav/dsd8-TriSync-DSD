@@ -1,5 +1,17 @@
 # Final submission checklist · 2026-12-03
 
+## Current compliance additions · 4 December 2026
+
+- [x] [Original-specification matrix](FINAL_SPEC_COMPLIANCE_MATRIX.md), all R clauses, sections, milestones, deliverables and retained e-learning items.
+- [x] Synthesizable standard UART/timer/hex display and corrected pre-ack echo; real serial Hi! and all0–7delay bins verified.
+- [x]62current local baselinePASS (22benches+40unchanged traces); two sample duplicates separate;40overlapping public contract executions.
+- [x] Seven generic synthesis targets, zero inferred latches,46netlist executions including public-pin serial Hi!.
+- [x] [Design PDF8pages](reports/TrySync_Design_Report.pdf), [Verification PDF5pages](reports/TrySync_Verification_Report.pdf), editable Markdown sources and rendered-page validation.
+- [x] [Two T6 demonstrations](DEMONSTRATIONS.md), [individual viva guides](viva/SYSTEM_ANSWERS.md), [partner review packet](PARTNER_REVIEW_PACKET.md), explicit interface/private/human blockers.
+- [x] Instructor PRs #2 and #3 merged before this work; current base1338f029. New compliance PR status is recorded in [PUBLICATION.md](PUBLICATION.md).
+
+The3-Dec quantities below are preserved historical checks, not the current test/synthesis count.
+
 ## Prepared and locally verified
 
 - [x] Editable 16:9 viva deck with 28 main slides, 3 backup slides and notes on every slide.
@@ -25,11 +37,11 @@
 - [ ] Conduct a reciprocal partner-team design review and answer findings in writing. The completed public HAQ module-bench run is not that review.
 - [ ] Confirm the instructor's private grading suite independently; the 40 local programs are not that suite.
 - [ ] Select a specific FPGA board/part, add pin and clock constraints, synthesize, check timing/resources and capture real board outputs if hardware validation is required.
-- [ ] Do not claim automatic CPU interrupt entry, UART support, the standard 0x30–0x31 timer, scanned display, PCB implementation or analog PWM voltage.
+- [ ] Do not claim automatic CPU interrupt entry, physical FPGA/PCB or analog PWM measurements. UART/standardtimer/hexdisplay now have genuine digital RTL tests; original-top serial-pin interpretation remains qualified.
 - [ ] Publish the report through GitHub Pages and confirm the URL. The tested URL `https://abdul-wasia.github.io/dsd8-TriSync-DSD/` returned HTTP 404 on 2026-12-01; public hosting is not confirmed.
 - [ ] Supply missing professor audio/e-learning announcement and authenticate additional requirements.
 - [x] Publish the full final engineering branch and open [instructor PR #2](https://github.com/iraslav/dsd8-TriSync-DSD/pull/2), preserving the four requested commits and instructor-main history; see [publication status](PUBLICATION.md).
-- [ ] Instructor reviews and merges PR #2 into `main`, then verifies the merged source/evidence.
+- [x] PR #2 and PR #3 merged into instructor `main`; compliance work starts from the merged source/evidence.
 
 The [final human handoff](FINAL_HANDOFF.md) provides a named checklist for each student and the recording-ready 7:30 demonstration plan. The website is committed and works offline; live Pages hosting remains separate.
 

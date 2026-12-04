@@ -1,5 +1,7 @@
 # DSD-8 implementation audit · 2026-12-01
 
+> **Historical inspection record.** The confirmed UART/timer/hex/echo gaps below are addressed in `f17de7a`; see [current standard I/O](STANDARD_IO.md), [original-spec matrix](FINAL_SPEC_COMPLIANCE_MATRIX.md) and [fresh measurements/reports](compliance.html). The original screenshots and quantities remain dated evidence. Button debouncing is not an added requirement: the PDF defines already-debounced inputs.
+
 **2026-12-03 follow-up:** [current final audit](FINAL_PROJECT_AUDIT.md) adds the exact minimal ADD run, per-clock tables, combined autonomous-PWM proof, a genuine scoped [HAQ module-bench PASS](CROSS_TEAM.md), nine-group comparison and instructor-publication status. Historical findings below retain their original scope.
 
 **Generic synthesis follow-up:** [Yosys results](SYNTHESIS.md) now cover four tops, real netlists, resource counts, synthesized hierarchies and 45 netlist checks. A ROM initialization defect was found through actual synthesis and full-system netlist simulation and is corrected; original failure logs are retained.

@@ -1,0 +1,2 @@
+PASS: tb_io_bus passed all checks!
+Z:\tb\tb_io_bus.v:112: $finish called at 42000 (1ps)

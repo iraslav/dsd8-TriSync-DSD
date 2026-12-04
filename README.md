@@ -20,6 +20,10 @@ The final submission reconciled the instructor's faculty README commits with the
 
 **Merged into `main`:** [Instructor PR #2](https://github.com/iraslav/dsd8-TriSync-DSD/pull/2) merged the complete submission from `submission/final-trysync-dsd8-2026-12-03` on 3 December 2026 (merge commit `a1e7fb9`).
 
+**4 December compliance update:** [PR #3](https://github.com/iraslav/dsd8-TriSync-DSD/pull/3) is also merged. Start with the [original-specification compliance matrix](docs/FINAL_SPEC_COMPLIANCE_MATRIX.md) and [current engineering results](docs/compliance.html). The [8-page Design Report](docs/reports/TrySync_Design_Report.pdf) and [5-page Verification Report](docs/reports/TrySync_Verification_Report.pdf) have editable [design](doc/DESIGN_REPORT.md) and [verification](doc/VERIFICATION_REPORT.md) sources. [Standard I/O](docs/STANDARD_IO.md), [generated public conformance report](docs/CONFORMANCE_REPORT.md), [two T6 demonstrations](docs/DEMONSTRATIONS.md) and [individual viva preparation](docs/viva/SYSTEM_ANSWERS.md) complete the technical package; the matrix retains genuine interface ambiguities and human/private-grader blockers.
+
+**Compliance publication:** [PR #4](https://github.com/iraslav/dsd8-TriSync-DSD/pull/4) is open against instructor `main`; its initial branch and PR regression checks passed. See the [publication record](docs/PUBLICATION.md) for the actual review/merge status and remaining human tasks.
+
 ## Instructor inspection map
 
 | Required item | Actual committed source/evidence |
@@ -29,8 +33,8 @@ The final submission reconciled the instructor's faculty README commits with the
 | Real instruction waveforms | [Execution notebook](docs/execution.html)<br>[exact LDI/ADD](docs/assets/waveforms/viva-add.svg)<br>[CMP/BNE](docs/assets/waveforms/branch_loop.svg)<br>[every-clock ledger](docs/evidence/clock-cycles.md) |
 | GTKWave captures and original dumps | [Five screenshot records](docs/assets/waveforms/screenshots.json)<br>[PWM capture](docs/assets/waveforms/pwm-gtkw.png)<br>[compressed VCD](docs/assets/waveforms/tb_pwm_demo.vcd.gz)<br>[capture manifest](docs/assets/waveforms/manifest.json) |
 | Generic synthesis diagrams/reports | [Synthesis report](docs/SYNTHESIS.md)<br>[CPU hierarchy](docs/assets/synthesis/dsd8_cpu.svg)<br>[extended hierarchy](docs/assets/synthesis/dsd8_interrupt_top.svg)<br>[actual netlist/stat/log manifest](docs/evidence/synthesis/summary.json) |
-| Post-synthesis verification | [40 netlist traces](docs/evidence/synthesis/gate-traces.zip)<br>[system-netlist VCD](docs/evidence/synthesis/system-gate.vcd.gz)<br>[measured outputs](docs/assets/synthesis/system-gate.svg)<br>45 checks in the synthesis manifest |
-| Testbench results | [58-case results](docs/evidence/results.json)<br>[console log](docs/evidence/regression.log)<br>[test report](TESTING_REPORT.md)<br>[benches](tb/README.md) |
+| Post-synthesis verification | [40 netlist traces](docs/evidence/synthesis/gate-traces.zip)<br>[system-netlist VCD](docs/evidence/synthesis/system-gate.vcd.gz)<br>[measured outputs](docs/assets/synthesis/system-gate.svg)<br>46 checks in the synthesis manifest, including public-pin serial Hi! |
+| Testbench results | [Current 62-case results](docs/evidence/spec/current.json)<br>[current console](docs/evidence/spec/command-1.log)<br>[historical 58-case results](docs/evidence/results.json)<br>[historical console](docs/evidence/regression.log)<br>[test report](TESTING_REPORT.md)<br>[benches](tb/README.md) |
 | CPI tables | [Six-program data](docs/evidence/performance.json)<br>[results dashboard](docs/results.html)<br>table below |
 | Engineering website | [Offline site](docs/index.html)<br>[execution](docs/execution.html)<br>[clock tables](docs/cycles.html)<br>[handoff](docs/handoff.html)<br>all assets retained locally |
 | Final PowerPoint | [Editable 31-slide deck](docs/assets/presentation/TriSync_DSD8_Final_Viva.pptx)<br>[speaking notes](docs/FINAL_PRESENTATION_NOTES.md) |
@@ -44,8 +48,8 @@ The final submission reconciled the instructor's faculty README commits with the
 
 | Evidence | Result |
 | --- | --- |
-| Regression and syntax | **58/58**: 18 self-checking benches + 40 repository golden traces; two extra sample pipelines duplicate T36/T37; Icarus syntax PASS.<br>[Machine results](docs/evidence/results.json) · [console](docs/evidence/regression.log) |
-| CPU execution | [ASM → HEX → fetch → writeback](docs/execution.html)<br>14 retirements, 47 execution clocks, 5 stall clocks in the walkthrough. The stored `05` is read back from RAM and the echo port and displayed on LEDs. |
+| Regression and syntax | **62/62**: 22 self-checking benches + 40 unchanged repository golden traces; two extra sample pipelines duplicate T36/T37; Icarus syntax PASS. Forty additional public contract executions are reported separately and overlap baseline coverage.<br>[Current results](docs/evidence/spec/current.json) · [console](docs/evidence/spec/command-1.log) · [public contracts](docs/CONFORMANCE_REPORT.md) |
+| CPU execution | [ASM → HEX → fetch → writeback](docs/execution.html)<br>14 retirements, 45 execution clocks, 3 stall clocks in the current walkthrough. The stored `05` is read back from RAM and the echo port and displayed on LEDs. The earlier 47-clock/5-stall capture remains dated history. |
 | Timer/event integration | A/B 16-bit timers, gated sticky events and fixed-priority source selection at `50–5F`.<br>The smoke program polls `58`: `00` at 1845 ns, `11` at 1965 ns; LEDs become `A5`.<br>No CPU IRQ or automatic vector entry. |
 | CPU-programmed PWM | Ports `60–6A`, two independent 16-bit periods/duties and 8-bit dead-times. Logic signals only.<br>[Actual writes and readbacks](docs/evidence/smoke-io.tsv) · [programmed vs actual width](docs/evidence/pwm.json) |
 | Period-255 PWM sweep | Duties 0/64/128/191/255 are measured over full RTL periods with zero dead-time. The zero-duty case holds both pins low.<br>[Counts and VCD-derived views](docs/evidence/pwm-duty-sweep.json) |
@@ -53,13 +57,13 @@ The final submission reconciled the instructor's faculty README commits with the
 | Exact standalone LDI/ADD | `1205 1403 4650 F000`: 12 clocks / 4 retirements; R3=08 and ZNCV=0000 at 115 ns.<br>[Real waveform](docs/assets/waveforms/viva-add.svg) · [every-edge data](docs/evidence/clock-level.json) |
 | Autonomous PWM during timer software | One integrated capture: 52 edges, 17 retirements, no PWM writes; A/B periods 160/240 ns and dead-time 1/2 clocks.<br>[Combined waveform](docs/assets/waveforms/concurrent-pwm.svg) |
 | Genuine external module bench | Public HAQ flags bench: five directed + 3000 random cycles PASS against our RTL, separately counted.<br>[Pinned source and actual result](docs/evidence/partner-haq-flags.json) |
-| Generic synthesis | Four Yosys tops; core 5713 generic cells/2169 FF bits; full extended system 8561/2420; zero inferred latches.<br>**45 separate netlist checks pass**.<br>[Counts, actual netlists, diagrams, ROM fix and retained failures](docs/SYNTHESIS.md) |
+| Generic synthesis | Seven Yosys tops; core 5713 generic cells/2169 FF bits; full extended system now 9101/2499 (previously 8561/2420); zero inferred latches.<br>**46 separate netlist checks pass**.<br>[Counts, actual netlists, diagrams, ROM fix and retained failures](docs/SYNTHESIS.md) |
 
 ## Architecture and logical schematics
 
 ![Source-derived CPU datapath](docs/assets/datapath.svg)
 
-`dsd8_top` = ROM + CPU (PC, IR/decoder, FSM, RF, ALU, flags, RAM) + standard I/O. `dsd8_interrupt_top` adds timer/event and PWM. The [module atlas](docs/modules.html) covers all fourteen RTL files and separately details the fifteenth module definition, `pwm_channel`.
+`dsd8_top` = ROM + CPU (PC, IR/decoder, FSM, RF, ALU, flags, RAM) + standard I/O. `dsd8_interrupt_top` adds timer/event and PWM. The original [module atlas](docs/modules.html) details fourteen files plus `pwm_channel`; the compliance update adds `uart` and the serial-capable `dsd8_uart_top` (sixteen RTL files, seventeen module definitions).
 
 | Property | Implemented value |
 | --- | --- |
@@ -72,7 +76,7 @@ The final submission reconciled the instructor's faculty README commits with the
 
 The PC selects ROM, FETCH captures IR, the decoder selects operands, the ALU/RAM/I/O supplies the result, and WRITEBACK commits architectural state. [FSM schematic](docs/assets/fsm.svg) · [extended peripheral schematic](docs/assets/peripherals.svg) · [worked clock-level examples](docs/CLOCK_LEVEL_ENGINEERING.md).
 
-The baseline bus implements switches/buttons `00/01`, latched LEDs/display bits `02/10/11` and deterministic echo `40`. No serial UART, standard `30/31` timer or scanned hex driver is connected. Local T40 is not a scripted UART echo test. `sim/peripherals.v` is a separate simulation model.
+The baseline bus implements switches/buttons `00/01`, LEDs `02`, hexadecimal display `10/11`, UART registers `20–22`, standard timer `30/31` and variable pre-acknowledgment echo `40`. The frozen original top has no UART pins and holds RX idle; `dsd8_uart_top` supplies real serial pins and a verified `Hi!` echo. Legacy local T40 is still not a scripted UART test; the new public C40 and serial bench provide that evidence. `sim/peripherals.v` remains an unchanged simulation reference. See the [complete I/O contract and interface qualifications](docs/STANDARD_IO.md).
 
 ## PWM programming and timing
 
@@ -95,11 +99,11 @@ For period P > 0, frequency is `f_CLK/P`. With zero dead-time and `0<D<P`, high 
 | Multiply | 51 | 153 | 0 | 3.000 |
 | Popcount | 44 | 132 | 0 | 3.000 |
 | Bubble sort | 478 | 1434 | 0 | 3.000 |
-| Walkthrough | 14 | 47 | 5 | 3.357 |
-| Delayed echo T34 | 4 | 14 | 2 | 3.500 |
+| Walkthrough | 14 | 45 | 3 | 3.214 |
+| Delayed echo T34 | 4 | 15 | 3 | 3.750 |
 | PWM/timer smoke | 75 | 225 | 0 | 3.000 |
 
-[Six-program dataset](docs/evidence/performance.json) includes image words and distinct RAM addresses touched. Multi-cycle throughput, delayed I/O and software polling are current bottlenecks. Pipelining, buffered PWM updates and hardware IRQ are future proposals.
+[Current six-program dataset](docs/evidence/spec/current.json) includes image words and distinct RAM addresses touched. The [original dataset](docs/evidence/performance.json) preserves pre-correction echo measurements as history. Multi-cycle throughput, delayed I/O and software polling are current bottlenecks. Pipelining, buffered PWM updates and hardware IRQ are future proposals.
 
 ## Reproduce from the repository root
 
@@ -108,6 +112,8 @@ Python **3.10+**, Icarus Verilog (`iverilog` and `vvp`); optional GTKWave for li
 ```powershell
 python scripts/run_all.py
 python scripts/run_all.py --lint-only
+python scripts/run_conformance.py
+python scripts/run_spec_contracts.py --ci
 python scripts/run_partner.py tests/partner/haq_flags.v --top tb_flags_reg
 python scripts/validate_report.py
 python scripts/run_synthesis.py --check
@@ -119,15 +125,16 @@ python scripts/run_wave.py tb_dsd8 --test T36 --no-view
 
 `make all`, `make test`, `make conformance`, `make lint` and `make wave TB=tb_alu` remain available. Omit `--no-view` to launch GTKWave. Local dumps and signal layouts appear under `sim/waves/`; the submission retains losslessly compressed originals and screenshots under `docs/assets/waveforms/`.
 
-Existing generation commands, if recapture is needed:
+Current compliance recapture commands (the original 3-Dec notebook remains dated evidence):
 
 ```powershell
-python scripts/build_evidence.py
-python scripts/build_clock_evidence.py
+python scripts/build_spec_evidence.py
+python scripts/build_spec_evidence.py --check
+python scripts/render_compliance.py
 python scripts/render_report.py
 ```
 
-Optional synthesis: `python scripts/run_synthesis.py --yosys yowasp-yosys`; [tool setup and exact flow](docs/SYNTHESIS.md). The 45 netlist checks are separate executions, not additional independent RTL cases. Optional Windows GUI recapture requires an interactive desktop and Pillow ≥11.2.1: `python scripts/capture_gtkw.py fetch transfer configure timers pwm`. The [manifest](docs/assets/waveforms/manifest.json) supplies reproduction commands.
+Optional synthesis: `python scripts/run_synthesis.py --yosys yowasp-yosys`; [tool setup and exact flow](docs/SYNTHESIS.md). The 46 netlist checks are separate executions, not additional independent RTL cases. Optional report generation uses `python scripts/build_academic_reports.py` with ReportLab 4.4.9 and PyMuPDF 1.26.7. Original Windows GUI screenshots remain authentic dated captures; recapture requires an interactive desktop and Pillow ≥11.2.1: `python scripts/capture_gtkw.py fetch transfer configure timers pwm`. The [original manifest](docs/assets/waveforms/manifest.json) supplies historical reproduction commands.
 
 ## Team, process and lessons
 

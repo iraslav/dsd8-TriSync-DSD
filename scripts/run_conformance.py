@@ -21,7 +21,7 @@ BUILD_DIR = REPO_ROOT / "build" / "conformance"
 RTL_SOURCES = [
     "dsd8_cpu.v", "prog_counter.v", "instr_memory.v", "instr_decoder.v",
     "register_file.v", "alu.v", "flags_reg.v", "data_memory.v",
-    "control_unit.v", "io_bus.v",
+    "control_unit.v", "io_bus.v", "uart.v",
 ]
 
 
@@ -42,10 +42,12 @@ def find_tool(name):
 def run(cmd):
     try:
         return subprocess.run(
-            cmd, capture_output=True, text=True, cwd=REPO_ROOT
+            cmd, capture_output=True, text=True, cwd=REPO_ROOT, timeout=60
         )
     except FileNotFoundError as exc:
         raise ToolNotFound(f"Could not run '{cmd[0]}': {exc}") from exc
+    except subprocess.TimeoutExpired as exc:
+        raise ToolNotFound(f"Timed out after 60 seconds: {cmd[0]}") from exc
 
 
 def relative(path):
@@ -114,10 +116,10 @@ def first_diff(gold_path, dut_path):
                 f"  expected: {gold}\n"
                 f"  got:      {dut}"
             )
-    return (
-        f"trace length differs (gold={len(gold_lines)}, "
-        f"DUT={len(dut_lines)})"
-    )
+    at = min(len(gold_lines), len(dut_lines))
+    return (f"line {at+1}: expected {gold_lines[at] if at<len(gold_lines) else '<EOF>'}; "
+            f"got {dut_lines[at] if at<len(dut_lines) else '<EOF>'} "
+            f"(gold={len(gold_lines)}, DUT={len(dut_lines)})")
 
 
 def find_duplicate(image_path, gold_path):
@@ -334,4 +336,9 @@ def main():
 
 
 if __name__ == "__main__":
+    if os.name == 'nt' and ' ' in str(REPO_ROOT):
+        from windows_path import repository_path
+        with repository_path(REPO_ROOT) as root:
+            sys.exit(subprocess.run([sys.executable, str(root/'scripts/run_conformance.py'),
+                                     *sys.argv[1:]], cwd=root).returncode)
     sys.exit(main())

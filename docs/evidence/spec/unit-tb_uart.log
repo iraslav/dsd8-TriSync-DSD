@@ -1,0 +1,2 @@
+PASS: tb_uart all 256 bytes, independently decoded 8N1 frames and real RX loopback
+Z:\tb\tb_uart.v:33: $finish called at 212510000 (1ps)

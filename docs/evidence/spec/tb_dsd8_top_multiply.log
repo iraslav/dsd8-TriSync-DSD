@@ -1,0 +1,5 @@
+VCD info: dumpfile sim/waves/tb_dsd8_top_multiply.vcd opened for output.
+VCD warning: $dumpvars: Package ($unit) is not dumpable with VCD.
+PROFILE reset=3 execution=153 retired=51 stalls=0 dmem=0 leds=5b
+PASS: tb_dsd8_top
+tb\tb_dsd8_top.v:47: $finish called at 1600000 (1ps)

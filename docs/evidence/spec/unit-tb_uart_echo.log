@@ -1,0 +1,6 @@
+TX frame 0 = 48 at 2150000
+TX frame 1 = 69 at 4160000
+TX frame 2 = 21 at 6170000
+UART terminal: Hi!
+PASS: tb_uart_echo sent=3 RX_reads=3 TX_frames=3 polls=60 retired=246 expected_nonhalting=1
+Z:\tb\tb_uart_echo.v:55: $finish called at 7410000 (1ps)

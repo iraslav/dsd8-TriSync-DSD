@@ -1,0 +1,2 @@
+PASS: tb_flags_reg passed all checks!
+Z:\tb\tb_flags_reg.v:72: $finish called at 56000 (1ps)

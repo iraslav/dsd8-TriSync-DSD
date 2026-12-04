@@ -1,0 +1,2 @@
+PASS: tb_dsd8_interrupt_top (225 cycles)
+Z:\tb\tb_dsd8_interrupt_top.v:116: $finish called at 2276000 (1ps)

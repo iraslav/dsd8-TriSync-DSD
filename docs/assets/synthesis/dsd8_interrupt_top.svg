@@ -14,14 +14,15 @@
 <path d="M369 745.0H391V376.0H414" fill="none" stroke="#5cbfa7"/>
 <path d="M369 745.0H391V704H414" fill="none" stroke="#5cbfa7"/>
 <path d="M369 745.0H391V786H414" fill="none" stroke="#5cbfa7"/>
-<path d="M369 745.0H391V868H414" fill="none" stroke="#5cbfa7"/>
+<path d="M759 868.0H781V868H804" fill="none" stroke="#5cbfa7"/>
+<path d="M369 745.0H391V868.0H414" fill="none" stroke="#5cbfa7"/>
 <path d="M759 991.0H781V950H804" fill="none" stroke="#5cbfa7"/>
 <path d="M759 991.0H781V1032H804" fill="none" stroke="#5cbfa7"/>
 <path d="M369 745.0H391V991.0H414" fill="none" stroke="#5cbfa7"/>
 <rect x="24" y="713.0" width="345" height="64" rx="6" fill="#193c49" stroke="#5cbfa7"/>
 <text x="34" y="733.0">dsd8_interrupt_top</text>
 <text x="34" y="752.0" class="small">dsd8_interrupt_top</text>
-<text x="34" y="769.0" class="small">8561 cells; 2420 FF bits; 0 latches</text>
+<text x="34" y="769.0" class="small">9101 cells; 2499 FF bits; 0 latches</text>
 <rect x="414" y="344.0" width="345" height="64" rx="6" fill="#193c49" stroke="#5cbfa7"/>
 <text x="424" y="364.0">u_cpu</text>
 <text x="424" y="383.0" class="small">dsd8_cpu</text>
@@ -62,10 +63,14 @@
 <text x="424" y="774">u_interrupt_controller</text>
 <text x="424" y="793" class="small">interrupt_controller</text>
 <text x="424" y="810" class="small">980 cells; 80 FF bits; 0 latches</text>
-<rect x="414" y="836" width="345" height="64" rx="6" fill="#193c49" stroke="#5cbfa7"/>
-<text x="424" y="856">u_io_bus</text>
-<text x="424" y="875" class="small">io_bus</text>
-<text x="424" y="892" class="small">147 cells; 31 FF bits; 0 latches</text>
+<rect x="414" y="836.0" width="345" height="64" rx="6" fill="#193c49" stroke="#5cbfa7"/>
+<text x="424" y="856.0">u_io_bus</text>
+<text x="424" y="875.0" class="small">io_bus</text>
+<text x="424" y="892.0" class="small">687 cells; 110 FF bits; 0 latches</text>
+<rect x="804" y="836" width="345" height="64" rx="6" fill="#193c49" stroke="#5cbfa7"/>
+<text x="814" y="856">u_uart</text>
+<text x="814" y="875" class="small">instr_memory (bound IMAGE)</text>
+<text x="814" y="892" class="small">266 cells; 45 FF bits; 0 latches</text>
 <rect x="414" y="959.0" width="345" height="64" rx="6" fill="#193c49" stroke="#5cbfa7"/>
 <text x="424" y="979.0">u_pwm_controller</text>
 <text x="424" y="998.0" class="small">pwm_controller</text>

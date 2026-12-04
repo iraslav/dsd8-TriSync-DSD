@@ -1,0 +1,2 @@
+PASS: tb_register_file passed all checks!
+Z:\tb\tb_register_file.v:123: $finish called at 146000 (1ps)

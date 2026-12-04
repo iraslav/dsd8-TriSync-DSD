@@ -1,0 +1,2 @@
+PASS: tb_standard_optional LEDs=A5, standard timer=26, event=14 then 00, PWM rises=8
+Z:\tb\tb_standard_optional.v:23: $finish called at 840000 (1ps)

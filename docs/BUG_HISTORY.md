@@ -1,5 +1,7 @@
 # Debug ledger
 
+**4-Dec follow-up:** the [graded bug log](../doc/BUG_LOG.md) adds explicit found-by categories and confirmed standard-I/O/echo defects B11/B12, fixed by `f17de7a`. Current proofs are in the [standard I/O report](STANDARD_IO.md) and [fresh evidence](evidence/spec/current.json). All historical failures below are retained, with no invented personal finder or duration.
+
 Times-to-fix were not recorded; no retrospective estimates. The first four entries rely on actual history (`git show <hash>`). [Archived negative-control output](evidence/negative-controls.txt) replays the compiler rejection, bad read, idle acknowledge and random-bin accounting with the indicated old sources. Regenerate with `python scripts/replay_bugs.py` on this Icarus version. These intentional failures are not counted in the current regression.
 
 | Observed problem / discovery | Root cause and original behaviour | Correction / commit reference | Verification and lesson |

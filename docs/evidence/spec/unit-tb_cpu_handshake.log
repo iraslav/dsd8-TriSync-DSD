@@ -1,0 +1,2 @@
+PASS: tb_cpu_handshake
+Z:\tb\tb_cpu_handshake.v:44: $finish called at 220000 (1ps)

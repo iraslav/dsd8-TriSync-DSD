@@ -1,0 +1,3 @@
+PROFILE reset=3 execution=45 retired=14 stalls=3 dmem=1 leds=05
+PASS: tb_dsd8_top
+Z:\tb\tb_dsd8_top.v:47: $finish called at 520000 (1ps)

@@ -2,7 +2,7 @@
 
 **Tool:** Yosys 0.71, git `b4c586fd3`, provided by optional `yowasp-yosys==0.71.0.0.post1285`. The package and dependencies were installed in an isolated Windows temporary virtual environment, outside the project. Tool distributions are not submission artifacts.
 
-**Result:** four real generic netlists, zero inferred latch cells, successful structural checks, and **45 separately reported post-synthesis checks**. These are unplaced generic bit cells from `synth -noabc`, not FPGA LUTs, BRAM blocks, maximum clock frequency, timing closure, ASIC area or measured power.
+**4-Dec result:** seven real generic netlists, zero inferred latch cells, successful structural checks, and **46 separately reported post-synthesis checks**. These are unplaced generic bit cells from `synth -noabc`, not FPGA LUTs, BRAM blocks, maximum clock frequency, timing closure, ASIC area or measured power. The unchanged CPU and add-ons are retained; standard-I/O completion changes the extended-system counts and adds UART/bus/serial-system targets.
 
 ## Measured resources
 
@@ -11,7 +11,12 @@
 | `dsd8_cpu` | 5713 | 2169 | 3544 | 0 | 0 |
 | `pwm_controller` | 1426 | 140 | 1286 | 0 | 0 |
 | `interrupt_controller` | 980 | 80 | 900 | 0 | 0 |
-| `dsd8_interrupt_top` | 8561 | 2420 | 6141 | 0 | 0 |
+| `dsd8_interrupt_top` | 9101 | 2499 | 6602 | 0 | 0 |
+| `io_bus` (UART pins enabled) | 687 | 110 | 577 | 0 | 0 |
+| `uart` | 266 | 45 | 221 | 0 | 0 |
+| `dsd8_uart_top` | 6493 | 2279 | 4214 | 0 | 0 |
+
+The previous extended result was8561cells/2420FFbits; the current increase is540cells/79FFbits. No FPGA resource percentage is inferred. The serial system is bound to padded `sim/uart_echo.hex`; its synthesized public pins independently echo Hi! in `sim/tb_uart_gate.v`. [Serial-system hierarchy](assets/synthesis/dsd8_uart_top.svg) · [bus](assets/synthesis/io_bus.svg) · [UART](assets/synthesis/uart.svg).
 
 The script recursively counts **instances**, including both PWM channel instances, from actual Yosys JSON and checks every primitive-type count against `stat -json`. It rejects residual unmapped cells and inferred latches. The generic memory-mapping pass turns the CPU's 256×8 RAM into 2048 flip-flop bits plus access logic; the RF adds 64 bits. This explains much of the CPU's total. It is not a vendor BRAM utilization report.
 
@@ -42,8 +47,9 @@ The extended top is synthesized with `IMAGE="sim/interrupt_smoke.hex"`, a padded
 | Period-255 PWM sweep | PASS | All five duty settings, zero dead-time |
 | Timer/event bench | PASS | Threshold, countdown, event flags, masking, priority and clearing |
 | Image-bound extended system | PASS | 225 active clocks, LED=A5, both PWM sides observed, no output overlap and final disabled outputs |
+| Image-bound serial system | PASS | Real serial input48/69/21, independent output frame decoder observes Hi!; public pins only |
 
-The 40 trace checks plus five benches are **45 executions on a synthesized implementation**, separate from the **58-case RTL regression** and the public HAQ flags-register result. They do not add 45 new independent coverage cases or establish a private-grader score. No SDF delays, routed parasitics, setup/hold timing or hardware behavior were modeled.
+The40trace checks plus six benches are **46executions on a synthesized implementation**, separate from the **62-case current RTL baseline**,40overlapping public contract executions and the public HAQ flags-register result. They do not add46new independent coverage cases or establish a private-grader score. No SDF delays,routed parasitics,setup/hold timing or physical behavior were modeled. The original ROM failure logs remain preserved.
 
 ![VCD-derived generic-netlist system outputs](assets/synthesis/system-gate.svg)
 

@@ -1,0 +1,27 @@
+; Standard timer and slow echo coexist with optional timers and PWM.
+LDI R0, 8
+OUT 0x61, R0
+LDI R0, 3
+OUT 0x63, R0
+LDI R0, 1
+OUT 0x65, R0
+OUT 0x60, R0
+LDI R0, 3
+OUT 0x31, R0
+LDI R0, 0xA5
+OUT 0x40, R0
+IN R1, 0x40
+OUT 0x02, R1
+OUT 0x10, R1
+LDI R0, 3
+OUT 0x11, R0
+IN R2, 0x30
+LDI R0, 4
+OUT 0x5A, R0
+LDI R0, 1
+OUT 0x5D, R0
+IN R3, 0x58
+LDI R0, 4
+OUT 0x59, R0
+IN R4, 0x58
+HLT

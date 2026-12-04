@@ -89,7 +89,9 @@ module dsd8_top #(
         .buttons  (buttons),
         .leds     (leds),
         .seg      (seg),
-        .an       (an)
+        .an       (an),
+        .uart_rx  (1'b1),
+        .uart_tx  ()
     );
 
 endmodule

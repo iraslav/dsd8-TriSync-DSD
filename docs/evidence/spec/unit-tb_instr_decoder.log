@@ -1,0 +1,2 @@
+PASS: tb_instr_decoder passed all checks!
+Z:\tb\tb_instr_decoder.v:92: $finish called at 7000 (1ps)

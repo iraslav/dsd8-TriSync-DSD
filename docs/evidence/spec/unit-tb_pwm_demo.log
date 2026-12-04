@@ -1,0 +1,2 @@
+PASS: tb_pwm_demo
+Z:\tb\tb_pwm_demo.v:150: $finish called at 636000 (1ps)

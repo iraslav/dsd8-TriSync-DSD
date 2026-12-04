@@ -1,0 +1,8 @@
+VCD info: dumpfile sim/waves/tb_pwm_duty_sweep.vcd opened for output.
+PASS: duty=0 period=255 high=0 low=0 blank=255 start=116 end=2656
+PASS: duty=64 period=255 high=64 low=191 blank=0 start=2746 end=5286
+PASS: duty=128 period=255 high=128 low=127 blank=0 start=5376 end=7916
+PASS: duty=191 period=255 high=191 low=64 blank=0 start=8006 end=10546
+PASS: duty=255 period=255 high=255 low=0 blank=0 start=10636 end=13176
+PASS: tb_pwm_duty_sweep
+tb\tb_pwm_duty_sweep.v:140: $finish called at 13186000 (1ps)

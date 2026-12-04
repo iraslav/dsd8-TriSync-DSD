@@ -2,54 +2,6 @@
    "creator": "Yosys 0.71 (git sha1 b4c586fd3, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)",
    "invocation": "stat -json ",
    "modules": {
-      "\\dsd8_cpu": {
-         "num_wires":         84,
-         "num_wire_bits":     325,
-         "num_pub_wires":     57,
-         "num_pub_wire_bits": 275,
-         "num_ports":         21,
-         "num_port_bits":     114,
-         "num_memories":      0,
-         "num_memory_bits":   0,
-         "num_processes":     0,
-         "num_cells":         135,
-         "num_submodules":       7,
-         "num_cells_by_type": {
-            "$_AND_": 4,
-            "$_MUX_": 75,
-            "$_NOT_": 10,
-            "$_OR_": 12,
-            "$_SDFFE_PN0P_": 33,
-            "$_SDFF_PN1_": 1,
-            "alu": 1,
-            "control_unit": 1,
-            "data_memory": 1,
-            "flags_reg": 1,
-            "instr_decoder": 1,
-            "prog_counter": 1,
-            "register_file": 1
-         }
-      },
-      "\\prog_counter": {
-         "num_wires":         14,
-         "num_wire_bits":     62,
-         "num_pub_wires":     6,
-         "num_pub_wire_bits": 22,
-         "num_ports":         6,
-         "num_port_bits":     22,
-         "num_memories":      0,
-         "num_memory_bits":   0,
-         "num_processes":     0,
-         "num_cells":         38,
-         "num_submodules":       0,
-         "num_cells_by_type": {
-            "$_AND_": 11,
-            "$_MUX_": 9,
-            "$_NOT_": 1,
-            "$_SDFFE_PN0P_": 9,
-            "$_XOR_": 8
-         }
-      },
       "\\instr_decoder": {
          "num_wires":         10,
          "num_wire_bits":     58,
@@ -161,6 +113,54 @@
             "$_OR_": 92,
             "$_SDFFE_PN0P_": 7,
             "$_SDFF_PN0_": 3
+         }
+      },
+      "\\dsd8_cpu": {
+         "num_wires":         84,
+         "num_wire_bits":     325,
+         "num_pub_wires":     57,
+         "num_pub_wire_bits": 275,
+         "num_ports":         21,
+         "num_port_bits":     114,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         135,
+         "num_submodules":       7,
+         "num_cells_by_type": {
+            "$_AND_": 4,
+            "$_MUX_": 75,
+            "$_NOT_": 10,
+            "$_OR_": 12,
+            "$_SDFFE_PN0P_": 33,
+            "$_SDFF_PN1_": 1,
+            "alu": 1,
+            "control_unit": 1,
+            "data_memory": 1,
+            "flags_reg": 1,
+            "instr_decoder": 1,
+            "prog_counter": 1,
+            "register_file": 1
+         }
+      },
+      "\\prog_counter": {
+         "num_wires":         14,
+         "num_wire_bits":     62,
+         "num_pub_wires":     6,
+         "num_pub_wire_bits": 22,
+         "num_ports":         6,
+         "num_port_bits":     22,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         38,
+         "num_submodules":       0,
+         "num_cells_by_type": {
+            "$_AND_": 11,
+            "$_MUX_": 9,
+            "$_NOT_": 1,
+            "$_SDFFE_PN0P_": 9,
+            "$_XOR_": 8
          }
       }
    },

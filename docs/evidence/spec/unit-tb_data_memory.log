@@ -1,0 +1,2 @@
+PASS: tb_data_memory passed all checks!
+Z:\tb\tb_data_memory.v:79: $finish called at 3106000 (1ps)

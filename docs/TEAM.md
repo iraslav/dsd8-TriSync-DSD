@@ -1,5 +1,7 @@
 # Team record · editable, pending member confirmation
 
+**4-Dec update:** `f17de7a` records AI-assisted standard-I/O implementation and public-contract verification using the account-verified commit identity explicitly authorized by Abdul Wasia. This identifies publication provenance, not proof that a student personally authored or understood every generated change. All three members must still confirm their own work below. Separate [Muhammad](viva/MUHAMMAD_ZUHAIB.md), [Farooq](viva/FAROOQ_AHMED.md) and [Abdul](viva/ABDUL_WASIA.md) viva packets prepare the required10-minute no-notes defence; none claims attendance.
+
 Git authorship verifies a recorded change, not sole design ownership or hours. `Copilot` is an attribution on project commits, not a fourth student. The starter author is not a student team assignment. Do not turn the PDF’s Member A/B/C placeholders into names without a signed record.
 
 | Member | Verified repository evidence | Responsibilities / review / non-Git evidence (member to edit) | Sign-off date |

@@ -1,0 +1,2 @@
+PASS: tb_interrupt_controller
+Z:\tb\tb_interrupt_controller.v:161: $finish called at 487000 (1ps)

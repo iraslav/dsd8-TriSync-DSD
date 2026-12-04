@@ -2,6 +2,25 @@
 
 **Status: prepared, not recorded.** Speakers and recording date to be agreed by Muhammad Zuhaib, Farooq Ahmed and Abdul Wasia. Suggested division, subject to team confirmation: speaker 1 introduces the specification and architecture; speaker 2 traces instruction execution and verification; speaker 3 demonstrates PWM, explains limitations and closes with the handoff. Screen-share the local checkout. The narration leaves time in each shot to point at the named signal or run the command.
 
+## Current 7:30 recording script · 4 December
+
+The allocation is proposed presentation work, not historical design ownership. Use [current evidence](compliance.html), the new reports and real VCDs. The earlier storyboard below remains a historical shot reference; its47-clockecho,58-case,four-target andpending-main-merge claims are superseded.
+
+| Time | Proposed speaker / screen | Precise narration |
+| --- | --- | --- |
+| 0:00–0:40 | Muhammad Zuhaib; names, matrix, architecture | “We implement the frozen 8-bit CPU. The PC is 9 bits and instructions are 16 bits. Our evidence is digital RTL and generic netlists, with explicit remaining human and private-grader tasks.” |
+| 0:40–1:40 | Muhammad; datapath/FSM, exact ADD capture | “1205 loads R1=05, 1403 loads R2=03, and 4650 adds them. R3 becomes 08 at 115 ns in the minimal program. Four instructions take 12 active edges, including HLT.” |
+| 1:40–2:35 | Farooq Ahmed; loop and RAM | “CMP sets flags without writing a register. BNE is taken twice and then falls through. The loop retires 16 instructions in 48 edges. ST writes 05 to RAM 2A; LD reads 05. Address and store-data fields have different jobs.” |
+| 2:35–3:35 | Farooq; current UART/echo VCD | “The request stays stable through IO_WAIT. IN captures data only on acknowledgment. We send H, i, ! into actual UART pins; status bit 1 is polled, reading 21 clears valid, and TX frames independently decode Hi!. Standard timer 30/31 and hex display 10/11 are separate from the optional blocks.” |
+| 3:35–4:50 | Abdul Wasia; PWM configuration/sweep | “The CPU writes period, duty and dead-time using LDI/OUT and reads them back. At period 255, zero-dead-time high counts are 0, 64, 128, 191, 255. Separate P12/D5/T2 measures 3 high, 5 low, 4 both-off clocks. These are logic pins, not analog voltage.” |
+| 4:50–5:35 | Abdul; integrated timer/PWM | “One 52-edge interval has 17 retirements and no PWM writes. A/B periods remain 16/24 clocks, with 1/2-clock dead-time. Software polls and clears events; there is no automatic ISR.” |
+| 5:35–6:35 | Farooq; actual terminal/report | “62 local baseline cases pass: 22 benches and 40 unchanged traces. Two samples are duplicates. Forty public contract runs overlap these and are not a private grade. Multiply drives LED 5B in 153 clocks for 51 instructions; popcount drives 06 in 132 for 44. The corrected walkthrough is 45 for 14, and T34 is 15 for 4.” |
+| 6:35–7:30 | Muhammad; PDFs, synthesis, PR | “Reports are 8 design and 5 verification pages. Seven synthesis targets have zero latches; 46 netlist executions include Hi!. Generic cells are not FPGA timing. PRs 2 and 3 are merged; show the actual new compliance PR status. Individual signatures, reciprocal review, private grading, recording publication and oral defence remain human work.” |
+
+Recording instructions: use OBS or an available screen recorder at1080p if possible, enable microphone and visiblecursor, enlarge terminal/GTKWave text, show actual commands and source revision, and label archived screenshots by date. Rehearse the handovers once, record all three genuine speakers, review audio/text/timing, upload with instructor-viewable permissions, and test playback in a separate viewer session. Only then add a real URL and recordingdate. No recording exists in the inspected workspace.
+
+## Historical storyboard · 3 December
+
 The [recording-ready final handoff](FINAL_HANDOFF.md) maps this existing storyboard to proposed named speakers, preflight commands, individual sign-offs and upload/playback checks. Use the actual final PR/publication status when recording the closing shot.
 
 | Time | Picture / action | Narration |
