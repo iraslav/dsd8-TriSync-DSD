@@ -22,6 +22,8 @@ The final submission reconciled the instructor's faculty README commits with the
 
 **4 December compliance update:** [PR #3](https://github.com/iraslav/dsd8-TriSync-DSD/pull/3) is also merged. Start with the [original-specification compliance matrix](docs/FINAL_SPEC_COMPLIANCE_MATRIX.md) and [current engineering results](docs/compliance.html). The [8-page Design Report](docs/reports/TrySync_Design_Report.pdf) and [5-page Verification Report](docs/reports/TrySync_Verification_Report.pdf) have editable [design](doc/DESIGN_REPORT.md) and [verification](doc/VERIFICATION_REPORT.md) sources. [Standard I/O](docs/STANDARD_IO.md), [generated public conformance report](docs/CONFORMANCE_REPORT.md), [two T6 demonstrations](docs/DEMONSTRATIONS.md) and [individual viva preparation](docs/viva/SYSTEM_ANSWERS.md) complete the technical package; the matrix retains genuine interface ambiguities and human/private-grader blockers.
 
+**Compliance publication:** [PR #4](https://github.com/iraslav/dsd8-TriSync-DSD/pull/4) is open against instructor `main`; its initial branch and PR regression checks passed. See the [publication record](docs/PUBLICATION.md) for the actual review/merge status and remaining human tasks.
+
 ## Instructor inspection map
 
 | Required item | Actual committed source/evidence |

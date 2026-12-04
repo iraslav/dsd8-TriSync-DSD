@@ -2,7 +2,11 @@
 
 ## Current verified baseline · 4 December 2026
 
-[PR #2](https://github.com/iraslav/dsd8-TriSync-DSD/pull/2) and [PR #3](https://github.com/iraslav/dsd8-TriSync-DSD/pull/3) are merged. Instructor `main` was fetched at `1338f029` before the current compliance branch. The new branch is `fix/final-spec-compliance-2026-12-04`; its first engineering commit is `f17de7a`. Its actual new PR/check/merge status will be recorded after publication. The [current original-spec matrix](FINAL_SPEC_COMPLIANCE_MATRIX.md), [reports and measurements](compliance.html) supersede the old open-merge and partial-I/O status below.
+[PR #2](https://github.com/iraslav/dsd8-TriSync-DSD/pull/2) and [PR #3](https://github.com/iraslav/dsd8-TriSync-DSD/pull/3) are merged. Instructor `main` was fetched at `1338f029` before the current compliance branch. The branch `fix/final-spec-compliance-2026-12-04` is pushed and [PR #4 — Complete original-spec I/O compliance and required DSD-8 reports](https://github.com/iraslav/dsd8-TriSync-DSD/pull/4) is **OPEN, mergeable, awaiting review**, targeting `main`. Engineering commit `f17de7a` and evidence/report commit `3d35db6` are attributed by GitHub to the authenticated `Abdul-Wasia` account using the user-confirmed noreply identity. The work is explicitly AI-assisted, not an inferred personal ownership statement.
+
+The initial compliance checks for `3d35db6` both completed successfully: [branch-push regression](https://github.com/iraslav/dsd8-TriSync-DSD/actions/runs/47316247233), [pull-request regression](https://github.com/iraslav/dsd8-TriSync-DSD/actions/runs/47316524263). They run fresh unit/local conformance, fresh public C01–C40 contracts, the pinned HAQ module bench and report/source/asset validation on Ubuntu, then upload actual test artifacts. Use [PR #4 Checks](https://github.com/iraslav/dsd8-TriSync-DSD/pull/4/checks) for subsequent status. All171changed paths were reviewed from the paginated GitHub file list; frozen core/ISA, old goldens, course references and original harness are preserved. No direct main push, force-push or history rewrite occurred.
+
+The [current original-spec matrix](FINAL_SPEC_COMPLIANCE_MATRIX.md), [reports and measurements](compliance.html) supersede the old open-merge and partial-I/O status below. Private grading, interface interpretations and authentic human approvals remain as stated in the matrix; a passing CI run does not complete those tasks.
 
 ## Historical publication record · 3 December 2026
 
