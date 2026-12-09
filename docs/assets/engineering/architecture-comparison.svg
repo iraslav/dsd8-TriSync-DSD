@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 985" role="img" aria-labelledby="title description">
+<title id="title">Baseline and extended DSD-8 architecture</title>
+<desc id="description">Comparison of the original DSD-8 processor and standard I/O with the extended wrapper adding the event timer controller and two-channel complementary PWM. The CPU and ISA are unchanged.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="#286775"/></marker></defs>
+<rect width="1200" height="100%" fill="#f4f8fa"/><g font-family="sans-serif" fill="#173646">
+<text x="30" y="36" font-size="25" font-weight="bold">Baseline vs implemented DSD-8 architecture</text>
+<text x="30" y="65" font-size="16">The original processor and standard I/O remain; optional blocks attach through decoded I/O ports.</text>
+<rect x="20" y="90" width="1160" height="365" rx="12" fill="#eaf4f1" stroke="#91b8ae"/>
+<text x="40" y="125" font-size="21" font-weight="bold">BASELINE | dsd8_top</text>
+<rect x="20" y="470" width="1160" height="490" rx="12" fill="#edf2f8" stroke="#9eafc5"/>
+<text x="40" y="505" font-size="21" font-weight="bold">EXTENDED | dsd8_interrupt_top</text>
+<rect x="60" y="180" width="200" height="90" rx="8" fill="white" stroke="#286775" stroke-width="2"/>
+<text x="74" y="207" font-size="17" font-weight="bold">Instruction ROM</text>
+<text x="74" y="230" font-size="15">512 x 16 words</text>
+<rect x="355" y="165" width="410" height="115" rx="8" fill="white" stroke="#286775" stroke-width="2"/>
+<text x="369" y="192" font-size="17" font-weight="bold">Original dsd8_cpu</text>
+<text x="369" y="215" font-size="15">PC / IR / FSM / decoder / 8 x 8 register file</text>
+<text x="369" y="236" font-size="15">ALU / flags / 256 x 8 data RAM</text>
+<rect x="320" y="315" width="460" height="110" rx="8" fill="white" stroke="#286775" stroke-width="2"/>
+<text x="334" y="342" font-size="17" font-weight="bold">Existing standard io_bus</text>
+<text x="334" y="365" font-size="15">00/01 inputs; 02 LEDs; 10/11 display</text>
+<text x="334" y="386" font-size="15">20-22 UART registers; 30/31 byte timer/counter</text>
+<text x="334" y="407" font-size="15">40 delayed echo</text>
+<rect x="850" y="315" width="300" height="110" rx="8" fill="white" stroke="#286775" stroke-width="2"/>
+<text x="864" y="342" font-size="17" font-weight="bold">Board I/O</text>
+<text x="864" y="365" font-size="15">switches / buttons</text>
+<text x="864" y="386" font-size="15">LEDs / seven-segment display</text>
+<text x="864" y="407" font-size="15">No PWM pins on this top</text>
+<path d="M260 225H355" stroke="#286775" fill="none" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M560 280V315" stroke="#286775" fill="none" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M780 370H850" stroke="#286775" fill="none" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="40" y="445" font-size="14">The original top has no physical UART pins; serial I/O is exposed by the separate dsd8_uart_top wrapper.</text>
+<rect x="60" y="555" width="200" height="90" rx="8" fill="white" stroke="#286775" stroke-width="2"/>
+<text x="74" y="582" font-size="17" font-weight="bold">Instruction ROM</text>
+<text x="74" y="605" font-size="15">Same 512 x 16</text>
+<rect x="355" y="540" width="410" height="115" rx="8" fill="white" stroke="#286775" stroke-width="2"/>
+<text x="369" y="567" font-size="17" font-weight="bold">Unchanged dsd8_cpu</text>
+<text x="369" y="590" font-size="15">Same processor core and instruction set</text>
+<text x="369" y="611" font-size="15">No PWM-specific CPU logic or instructions</text>
+<rect x="320" y="690" width="460" height="70" rx="8" fill="white" stroke="#286775" stroke-width="2"/>
+<text x="334" y="717" font-size="17" font-weight="bold">I/O request + address decode</text>
+<text x="334" y="740" font-size="15">Base 00-40 and optional 50-6A ranges</text>
+<rect x="45" y="815" width="280" height="105" rx="8" fill="white" stroke="#286775" stroke-width="2"/>
+<text x="59" y="842" font-size="17" font-weight="bold">Baseline io_bus</text>
+<text x="59" y="865" font-size="15">Original inputs / LEDs / display</text>
+<text x="59" y="886" font-size="15">UART registers and byte timer/counter</text>
+<rect x="355" y="815" width="310" height="105" rx="8" fill="white" stroke="#286775" stroke-width="2"/>
+<text x="369" y="842" font-size="17" font-weight="bold">Event/timer controller</text>
+<text x="369" y="865" font-size="15">50-5F: two 16-bit timers</text>
+<text x="369" y="886" font-size="15">Sticky flags, mask, W1C, priority</text>
+<text x="369" y="907" font-size="15">Software polling; no CPU IRQ/ISR</text>
+<rect x="700" y="815" width="290" height="105" rx="8" fill="white" stroke="#286775" stroke-width="2"/>
+<text x="714" y="842" font-size="17" font-weight="bold">Two-channel PWM</text>
+<text x="714" y="865" font-size="15">60-6A: independent A and B</text>
+<text x="714" y="886" font-size="15">Period / duty / per-channel dead-time</text>
+<text x="714" y="907" font-size="15">Complementary high/low outputs</text>
+<rect x="1015" y="815" width="145" height="105" rx="8" fill="white" stroke="#286775" stroke-width="2"/>
+<text x="1029" y="842" font-size="17" font-weight="bold">PWM pins</text>
+<text x="1029" y="865" font-size="15">A high / low</text>
+<text x="1029" y="886" font-size="15">B high / low</text>
+<path d="M260 600H355" stroke="#286775" fill="none" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M560 655V690" stroke="#286775" fill="none" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M420 760V785H185V815" stroke="#286775" fill="none" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M550 760V815" stroke="#286775" fill="none" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M690 760V785H845V815" stroke="#286775" fill="none" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M990 867H1015" stroke="#286775" fill="none" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="40" y="948" font-size="14">Extension ports are additive: the baseline map is preserved; event timers are polled and do not vector the CPU.</text>
+</g></svg>
