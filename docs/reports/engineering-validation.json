@@ -1,9 +1,9 @@
 {
   "pdf": "docs/reports/TrySync_Engineering_Report.pdf",
-  "pages": 36,
+  "pages": 40,
   "source": "doc/ENGINEERING_REPORT.md",
-  "source_sha256": "1227cbb961dd54fb1ceee7d1ca2c99f68629e3662eac393307965cf294163893",
-  "pdf_sha256": "041b5cfbac6a3843957a86da98b2c50047c8d4b7ff09307c297753b06621f600",
+  "source_sha256": "72786314cb094a636d4af9de3b0257e6743029f98d5363d9b0aca55618176f20",
+  "pdf_sha256": "74676032354411541f5e0082e4909c0eb122652c83d70816b0960a481d68be48",
   "figure_assets": {
     "docs/assets/engineering/timeline.svg": "70dbc31b22fc54b9d41d9eccc2ed2482612c88fe8d9e7062d1c91126ef18c910",
     "docs/assets/engineering/system.svg": "c57394ca46261b5ebfd7e2f66501ddf886bf79648abe0559b9341aa6a5f34799",
@@ -19,7 +19,7 @@
     "docs/assets/screenshots/control-detail.png": "c872c23e4d263bbd2ec271c5cd3d1fef3daf8b467284f362e53780d0eb0f3f4f",
     "docs/assets/screenshots/unit-ram-detail.png": "a7f6266658f5c253f037b497b998a3b99c40ef17f7910b8ac0f1c6c9d9c22ce2",
     "docs/assets/screenshots/response-detail.png": "4ea64e282ab1f59dc257b2d2f10e76579dbfcafd2ecbaefda47e88f0c3f4652d",
-    "docs/assets/engineering/pwm-map.svg": "6dd7ced9451d7285987041e90c7c7a1ca17ec7238b05296723522d5a4efeebed",
+    "docs/assets/engineering/pwm-model.svg": "f5a0d233229b29753f116d02786ab6a4d0a97ede25ca8c7bcdc019e35b8cd699",
     "docs/assets/screenshots/configure-detail.png": "c475249a864f8530e253f6700b15fe6e32d5a9770d3261e18625863b7a8d0976",
     "docs/assets/screenshots/pwm-detail.png": "f8cfefadd8be32a82c17d4593c14ba62498a9447dd597c885b226e2c50407088",
     "docs/assets/screenshots/pwm-duty-0-detail.png": "56bc2a75ea55c866bf97891e4671021fbf3ebe11cbc2ae7c0c016cfad3b0e7bc",
@@ -42,183 +42,203 @@
   "page_records": [
     {
       "page": 1,
-      "text_characters": 1953,
+      "text_characters": 1592,
       "preview": "build/engineering-preview/page-01.png"
     },
     {
       "page": 2,
-      "text_characters": 1701,
+      "text_characters": 1726,
       "preview": "build/engineering-preview/page-02.png"
     },
     {
       "page": 3,
-      "text_characters": 2368,
+      "text_characters": 1560,
       "preview": "build/engineering-preview/page-03.png"
     },
     {
       "page": 4,
-      "text_characters": 2138,
+      "text_characters": 1162,
       "preview": "build/engineering-preview/page-04.png"
     },
     {
       "page": 5,
-      "text_characters": 2661,
+      "text_characters": 2368,
       "preview": "build/engineering-preview/page-05.png"
     },
     {
       "page": 6,
-      "text_characters": 1755,
+      "text_characters": 2195,
       "preview": "build/engineering-preview/page-06.png"
     },
     {
       "page": 7,
-      "text_characters": 1716,
+      "text_characters": 2722,
       "preview": "build/engineering-preview/page-07.png"
     },
     {
       "page": 8,
-      "text_characters": 1923,
+      "text_characters": 1808,
       "preview": "build/engineering-preview/page-08.png"
     },
     {
       "page": 9,
-      "text_characters": 2149,
+      "text_characters": 1859,
       "preview": "build/engineering-preview/page-09.png"
     },
     {
       "page": 10,
-      "text_characters": 1977,
+      "text_characters": 1968,
       "preview": "build/engineering-preview/page-10.png"
     },
     {
       "page": 11,
-      "text_characters": 1781,
+      "text_characters": 2201,
       "preview": "build/engineering-preview/page-11.png"
     },
     {
       "page": 12,
-      "text_characters": 1613,
+      "text_characters": 2029,
       "preview": "build/engineering-preview/page-12.png"
     },
     {
       "page": 13,
-      "text_characters": 1571,
+      "text_characters": 1784,
       "preview": "build/engineering-preview/page-13.png"
     },
     {
       "page": 14,
-      "text_characters": 1709,
+      "text_characters": 1613,
       "preview": "build/engineering-preview/page-14.png"
     },
     {
       "page": 15,
-      "text_characters": 2188,
+      "text_characters": 1571,
       "preview": "build/engineering-preview/page-15.png"
     },
     {
       "page": 16,
-      "text_characters": 1963,
+      "text_characters": 1709,
       "preview": "build/engineering-preview/page-16.png"
     },
     {
       "page": 17,
-      "text_characters": 1875,
+      "text_characters": 2190,
       "preview": "build/engineering-preview/page-17.png"
     },
     {
       "page": 18,
-      "text_characters": 1338,
+      "text_characters": 2084,
       "preview": "build/engineering-preview/page-18.png"
     },
     {
       "page": 19,
-      "text_characters": 1569,
+      "text_characters": 2502,
       "preview": "build/engineering-preview/page-19.png"
     },
     {
       "page": 20,
-      "text_characters": 2369,
+      "text_characters": 284,
       "preview": "build/engineering-preview/page-20.png"
     },
     {
       "page": 21,
-      "text_characters": 1943,
+      "text_characters": 2562,
       "preview": "build/engineering-preview/page-21.png"
     },
     {
       "page": 22,
-      "text_characters": 2205,
+      "text_characters": 1386,
       "preview": "build/engineering-preview/page-22.png"
     },
     {
       "page": 23,
-      "text_characters": 2164,
+      "text_characters": 1569,
       "preview": "build/engineering-preview/page-23.png"
     },
     {
       "page": 24,
-      "text_characters": 1784,
+      "text_characters": 2369,
       "preview": "build/engineering-preview/page-24.png"
     },
     {
       "page": 25,
-      "text_characters": 1884,
+      "text_characters": 2000,
       "preview": "build/engineering-preview/page-25.png"
     },
     {
       "page": 26,
-      "text_characters": 1973,
+      "text_characters": 2260,
       "preview": "build/engineering-preview/page-26.png"
     },
     {
       "page": 27,
-      "text_characters": 1913,
+      "text_characters": 2231,
       "preview": "build/engineering-preview/page-27.png"
     },
     {
       "page": 28,
-      "text_characters": 2044,
+      "text_characters": 1795,
       "preview": "build/engineering-preview/page-28.png"
     },
     {
       "page": 29,
-      "text_characters": 1690,
+      "text_characters": 1892,
       "preview": "build/engineering-preview/page-29.png"
     },
     {
       "page": 30,
-      "text_characters": 2368,
+      "text_characters": 1974,
       "preview": "build/engineering-preview/page-30.png"
     },
     {
       "page": 31,
-      "text_characters": 1813,
+      "text_characters": 1913,
       "preview": "build/engineering-preview/page-31.png"
     },
     {
       "page": 32,
-      "text_characters": 2336,
+      "text_characters": 2044,
       "preview": "build/engineering-preview/page-32.png"
     },
     {
       "page": 33,
-      "text_characters": 2344,
+      "text_characters": 1820,
       "preview": "build/engineering-preview/page-33.png"
     },
     {
       "page": 34,
-      "text_characters": 2238,
+      "text_characters": 2453,
       "preview": "build/engineering-preview/page-34.png"
     },
     {
       "page": 35,
-      "text_characters": 1376,
+      "text_characters": 2028,
       "preview": "build/engineering-preview/page-35.png"
     },
     {
       "page": 36,
-      "text_characters": 1977,
+      "text_characters": 2395,
       "preview": "build/engineering-preview/page-36.png"
+    },
+    {
+      "page": 37,
+      "text_characters": 2344,
+      "preview": "build/engineering-preview/page-37.png"
+    },
+    {
+      "page": 38,
+      "text_characters": 2238,
+      "preview": "build/engineering-preview/page-38.png"
+    },
+    {
+      "page": 39,
+      "text_characters": 1467,
+      "preview": "build/engineering-preview/page-39.png"
+    },
+    {
+      "page": 40,
+      "text_characters": 2033,
+      "preview": "build/engineering-preview/page-40.png"
     }
   ],
   "bookmarks": [
@@ -235,102 +255,102 @@
     [
       1,
       "1. Introduction",
-      3
-    ],
-    [
-      1,
-      "2. Team and Project Planning",
-      4
-    ],
-    [
-      1,
-      "3. Tools and Development Platforms",
       5
     ],
     [
       1,
-      "4. Baseline DSD-8 Architecture",
+      "2. Team and Project Planning",
       6
     ],
     [
       1,
-      "5. Instruction Set Architecture",
+      "3. Tools and Development Platforms",
       7
     ],
     [
       1,
-      "6. Clock-Level Instruction Execution",
+      "4. Baseline DSD-8 Architecture",
       8
     ],
     [
       1,
-      "7. CPU Hardware Modules",
-      11
+      "5. Instruction Set Architecture",
+      9
     ],
     [
       1,
-      "8. PWM Add-On: Our Main Extension",
-      16
+      "6. Clock-Level Instruction Execution",
+      10
+    ],
+    [
+      1,
+      "7. CPU Hardware Modules",
+      13
+    ],
+    [
+      1,
+      "8. PWM Add-On: From ISA Instruction to Two Timed Outputs",
+      18
     ],
     [
       1,
       "9. Standard I/O Hardware",
-      20
-    ],
-    [
-      1,
-      "10. Development Process and Gradual Integration",
-      22
-    ],
-    [
-      1,
-      "11. Testbench Design",
-      23
-    ],
-    [
-      1,
-      "12. Simulation and Waveform Analysis",
       24
     ],
     [
       1,
-      "13. Yosys RTL Synthesis",
+      "10. Development Process and Gradual Integration",
       26
     ],
     [
       1,
-      "14. Performance",
-      29
+      "11. Testbench Design",
+      27
     ],
     [
       1,
-      "15. Bugs and Resolutions",
+      "12. Simulation and Waveform Analysis",
+      28
+    ],
+    [
+      1,
+      "13. Yosys RTL Synthesis",
       30
     ],
     [
       1,
-      "16. Final Demonstrations",
-      31
-    ],
-    [
-      1,
-      "17. Results and Discussion",
-      32
-    ],
-    [
-      1,
-      "18. Limitations and Future Work",
+      "14. Performance",
       33
     ],
     [
       1,
-      "19. Conclusion",
+      "15. Bugs and Resolutions",
       34
     ],
     [
       1,
-      "20. References and Appendices",
+      "16. Final Demonstrations",
       35
+    ],
+    [
+      1,
+      "17. Results and Discussion",
+      36
+    ],
+    [
+      1,
+      "18. Limitations and Future Work",
+      37
+    ],
+    [
+      1,
+      "19. Conclusion",
+      38
+    ],
+    [
+      1,
+      "20. References and Appendices",
+      39
     ]
   ],
   "checks": [

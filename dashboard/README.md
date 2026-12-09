@@ -45,7 +45,7 @@ commands do not accept arbitrary paths or shell text.
 
 ## Engines and evidence
 
-- **Processor execution:** exact replay of fresh Icarus VCD clock edges, not JavaScript execution masquerading as RTL. Select program, next clock/retirement, final edge or slider. PC/IR, fields, operands, register/flag changes, RAM writes, accepted I/O and LED state come from the recorded edge ledger.
+- **Processor execution:** exact replay of fresh Icarus VCD clock edges, not JavaScript execution masquerading as RTL. Select program, next clock/retirement, final edge or slider. PC/IR, fields, operands, register/flag changes, RAM writes, accepted I/O and LED state come from the recorded edge ledger. For the main CPU-to-PWM thread, choose **CPU → PWM: integrated interrupt_smoke**, then switch to the peripheral view to compare that program with the actual standalone PWM capture.
 - **PWM/UART/I/O:** actual GTKWave images, raw UART console, port contracts and VCD-derived measurements. No emulated wire is called a physical serial result.
 - **Open the real PWM waveform:** in the **PWM / UART / I/O** tab, click **Run PWM bench + open GTKWave**. The loopback server reruns `tb_pwm_demo` with Icarus, regenerates `sim/waves/tb_pwm_demo.vcd`, and launches the bundled GTKWave with the two-channel layout zoomed to the PWM switching window. The adjacent PNG is a genuine GTKWave capture from an RTL simulation; it is a preview, not a live browser-rendered trace.
 - **Verification/synthesis:** actual command logs, 62 unique baseline / 40 overlapping public runs / seven generic targets / 46 fresh netlist executions; real Yosys signal-connected schematics.

@@ -23,12 +23,14 @@ Git authorship verifies a recorded change, not sole design ownership or hours. `
 
 The [Gantt](index.html#team) separates actual dated deliveries from the proposal. The specification gives **relative** W11–W16 deadlines, not absolute team planning dates. No milestone tags, attendance/time logs or earlier role sign-off were found. Proposed Dec 2–4: members confirm ownership and import a peer bench; Dec 5–8: record the demo, review evidence and decide whether a board is available. These are adjustable handoff windows, **not historical commitments**.
 
-## Personal reflections (not testimony yet)
+## Personal learning and reflection prompts (answers pending)
 
-* **Muhammad Zuhaib — to confirm:** Which concrete change or design review did you participate in? Add an actual waveform edge/trace line you used, what you expected, what surprised you, and what you would test next.
-* **Farooq Ahmed — to confirm:** Choose a test you personally ran or reviewed. Describe its stimulus, what a pass could miss, and the evidence that changed your understanding. Link a commit, test log or dated review.
-* **Abdul Wasia — to confirm:** Pick one recorded contribution above. Explain the design trade-off in your own words, what you learned from the duplicate counts or PWM timing, and which uncertainty remains.
+These are individual prompts, not completed testimony or assigned module ownership. Each student should answer from their own experience, name the exact file/revision/test they personally wrote, ran or reviewed, and distinguish unaided work from AI-assisted work.
 
-Each member should replace their prompt with a signed first-person account. Presentation speaking order can be decided separately from module ownership.
+* **Muhammad Zuhaib — to confirm:** What part of the processor or its review did you personally work on? Which concrete edge, trace row or failure changed your understanding? What did you initially expect, what did the evidence show, and what would you test next?
+* **Farooq Ahmed — to confirm:** Which test or design decision did you personally implement, run or review? What stimulus and oracle did it use, and what could a PASS still miss? What technical uncertainty do you now recognize, and how would you investigate it?
+* **Abdul Wasia — to confirm:** Which parts of the recorded changes did you personally write, integrate or verify? Explain one trade-off in your own words, one point you learned from the CPU-to-PWM path, and one remaining limitation. Identify AI assistance explicitly where it applied.
+
+Each member should add a separate first-person account covering: a challenge, a lesson, a contribution and why it mattered, a technical uncertainty, and how the work prepares them as an engineer. Add a real evidence link and date; do not copy the prepared viva answers as personal experience. Presentation speaking order remains separate from module ownership.
 
 The [final handoff](FINAL_HANDOFF.md) provides a separate confirmation checklist for each named student and the proposed 7:30 recording allocation. All individual sign-offs remain pending.

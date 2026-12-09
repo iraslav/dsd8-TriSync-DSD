@@ -180,6 +180,7 @@ def run():
                 a,b,c,d,e,f,g,h,i=vals
                 actual.append(f'{len(actual)+1:04d} {a:03X} {b:04X} {c} {d} {e:02X} {f} {g:02X} {h:02X} {i:04b}')
         assert actual==expected and model.uart_tx_log==[72,105,33] and not model.halted
+        print('C40 PASS',len(actual),'retirements')
         for suffix,data in [('asm',(ROOT/'sim/uart_echo.asm').read_text()),('hex',(ROOT/'sim/uart_echo.hex').read_text()),
                             ('gold.trace','\n'.join(expected)+'\n'),('dut.trace','\n'.join(actual)+'\n'),('log',log)]: archive.writestr('C40.'+suffix,data)
         (dest/'C40.vcd.gz').write_bytes(gzip.compress((work/'C40.vcd').read_bytes(),mtime=0))

@@ -59,7 +59,7 @@ def html_page():
 <title>DSD-8 comprehensive engineering report | TrySync / TriSync</title><link rel="stylesheet" href="assets/engineering.css"></head>
 <body><a class="skip" href="#main">Skip to report</a><header class="masthead"><a class="brand" href="engineering.html">TrySync <span>/</span> TriSync DSD-8</a><nav aria-label="Project"><a href="index.html">Original notebook</a><a href="review.html">Evidence summary</a><a href="modules.html">RTL atlas</a><a href="ASSET_INVENTORY.md">Assets</a><a href="../README.md">README</a></nav></header>
 <div class="layout"><aside><p class="eyebrow">Report contents</p><ol>{toc}</ol><a href="#video">Video status</a><br><a href="#downloads">Downloads</a></aside>
-<main id="main"><section class="hero"><p class="eyebrow">Sukkur IBA University · Digital System Design</p><h1>A processor project you can inspect.</h1><p class="lead">Follow a real instruction from ROM to retirement, a received byte from wire to mailbox, and a PWM setting to measured output. Every result links back to recorded project evidence.</p><div class="actions"><a class="button" href="reports/TrySync_Engineering_Report.pdf">Download engineering report</a><a href="../doc/ENGINEERING_REPORT.md">Editable Markdown</a></div>
+<main id="main"><section class="hero"><p class="eyebrow">Sukkur IBA University · Digital System Design</p><h1>A processor project you can inspect.</h1><p class="lead">Follow sim/interrupt_smoke.asm from PC001/E161 through bus acceptance, eleven register reads and measured complementary outputs while timer events are polled. Every result links to recorded project evidence.</p><div class="actions"><a class="button" href="reports/TrySync_Engineering_Report.pdf">Download engineering report</a><a href="../doc/ENGINEERING_REPORT.md">Editable Markdown</a></div>
 <div class="metrics"><div><strong>62/62</strong>local baseline</div><div><strong>40/40</strong>public bounded runs</div><div><strong>7</strong>generic targets</div><div><strong>46</strong>netlist checks</div></div><p class="note">These layers overlap. No private score, physical FPGA result, completed defence or recorded video is inferred. Documentation edition: 9 December 2026; original capture provenance is retained.</p></section>
 <section class="reader"><h2>Choose a review path</h2><div class="cards"><div><h3>New to processors?</h3><p>Start with the overview and architecture, then inspect LDI and ADD in Chapter24. A clock edge, an instruction retirement and an I/O acknowledgment are different events.</p><a href="#7-dsd-8-overview">Read the overview</a></div><div><h3>Professor review</h3><p>Requirements, module behavior, gradual integration, bugs, test strategy and limitations are explicit. Contribution fields remain pending genuine team confirmation.</p><a href="#8-system-requirements">Inspect requirements</a></div><div><h3>Engineering review</h3><p>Accepted-data timing, random-bin integrity and the synthesized ROM defect explain the decisions behind the pass counts.</p><a href="#19-reported-bugs-and-fixes">Inspect bugs and fixes</a></div></div></section>
 <article aria-label="Comprehensive engineering report">{content}</article>
@@ -76,7 +76,7 @@ def compliance_page():
     from render_compliance import page
     text=page()
     text=text.replace('<div><a href="FINAL_SPEC', '<div><a href="engineering.html">Full engineering report</a><a href="FINAL_SPEC',1)
-    text=text.replace('<section id="reports"><h2>', '<section id="engineering"><h2>Comprehensive engineering story</h2><p>The <a href="engineering.html">20-chapter engineering report</a> explains architecture and ISA before clock-level execution, modules, PWM, standard I/O, synthesis, testing and bugs. Its 26 real GTKWave views retain VCDs, signal lists, run commands, image hashes and crop records.</p><p><a href="reports/TrySync_Engineering_Report.pdf">Download comprehensive PDF</a> · <a href="../doc/ENGINEERING_REPORT.md">Editable Markdown</a> · <a href="ASSET_INVENTORY.md">Asset inventory</a> · <a href="../dashboard/">Live dashboard (start the local server)</a></p></section><section id="reports"><h2>',1)
+    text=text.replace('<section id="reports"><h2>', '<section id="engineering"><h2>Comprehensive engineering story</h2><p>The <a href="engineering.html">20-chapter engineering report</a> explains architecture and ISA before clock-level execution, modules, PWM, standard I/O, synthesis, testing and bugs. Its 26 real GTKWave views retain VCDs, signal lists, run commands, image hashes and crop records.</p><p><a href="reports/TrySync_Engineering_Report.pdf">Download comprehensive PDF</a> · <a href="../doc/ENGINEERING_REPORT.md">Editable Markdown</a> · <a href="PROFESSOR_FEEDBACK_COMPLIANCE.md">Professor feedback compliance</a> · <a href="ASSET_INVENTORY.md">Asset inventory</a> · <a href="../dashboard/">Live dashboard (start the local server)</a></p></section><section id="reports"><h2>',1)
     text=text.replace('<figcaption><a href="evidence/spec/uart-echo', '<figcaption><strong>Figure 1 — Real UART receive and echo.</strong> The VCD-derived plot shows status polling, received-byte consumption and transmission in the serial-capable shell. It is a signal plot rather than a GTKWave screenshot. <a href="evidence/spec/uart-echo',1)
     return text.replace('href="../dashboard/"','href="../dashboard/index.html"')
 
@@ -142,7 +142,9 @@ def pdf_report():
     while i<len(lines):
         line=lines[i].strip()
         if not line: i+=1; continue
-        if line=='<!-- pagebreak -->': story.append(PageBreak()); i+=1; continue
+        if line=='<!-- pagebreak -->':
+            if story and isinstance(story[-1],Spacer): story.pop()
+            story.append(PageBreak()); i+=1; continue
         if line.startswith('<!--'):i+=1;continue
         if line.startswith('#'):
             level=len(line)-len(line.lstrip('#')); story.append(Paragraph(inline(line[level:].strip()),styles['Title' if level==1 else 'Heading2' if level==2 else 'Heading3'])); i+=1; continue
@@ -170,7 +172,7 @@ def pdf_report():
         paragraph=[line]; i+=1
         while i<len(lines) and lines[i].strip() and not lines[i].strip().startswith(('#','|','![','<!--','```')):
             paragraph.append(lines[i].strip()); i+=1
-        story.append(Paragraph(inline(' '.join(paragraph)),styles['CaptionDoc' if line.startswith('**Figure') else 'BodyDoc']))
+        story.append(Paragraph(inline(' '.join(paragraph)),styles['CaptionDoc' if line.startswith(('**Figure','**Table')) else 'BodyDoc']))
     pdf=OUT/'TrySync_Engineering_Report.pdf'
     def footer(canvas,doc):
         canvas.saveState(); canvas.setFont(font,8); canvas.setFillColor(colors.HexColor('#315569'))
@@ -208,16 +210,34 @@ def pdf_report():
 if __name__=='__main__':
     OUT.mkdir(parents=True,exist_ok=True); PREVIEW.mkdir(parents=True,exist_ok=True)
     pdf_report()
-    # Resolve contents against actual PDF bookmarks; a long chapter can span
-    # several pages, so authoring-script page estimates are not authoritative.
-    for _ in range(3):
+    # Resolve all printed page references from the rendered PDF, not estimates.
+    import fitz
+    for _ in range(5):
         meta=json.loads((OUT/'engineering-validation.json').read_text())
         rows=[['—',title,str(page)] if not re.match(r'^\d+\. ',title) else [*re.match(r'^(\d+)\. (.*)$',title).groups(),str(page)] for _,title,page in meta['bookmarks']]
         contents='| Chapter | Title | Page |\n| --- | --- | ---: |\n'+'\n'.join('| '+' | '.join(row)+' |' for row in rows)
-        old=SOURCE.read_text(encoding='utf-8');new=re.sub(r'(?<=<!-- contents:start -->).*?(?=<!-- contents:end -->)','\n'+contents+'\n',old,flags=re.S)
+        old=SOURCE.read_text(encoding='utf-8')
+        new=re.sub(r'(?<=<!-- contents:start -->).*?(?=<!-- contents:end -->)','\n'+contents+'\n',old,flags=re.S)
+        rendered=fitz.open(ROOT/meta['pdf'])
+        page_text=[re.sub(r'\s+',' ',p.get_text()) for p in rendered]
+        rendered.close()
+        def locate(kind,number,title):
+            needle=f'{kind} {number} — {title}'
+            found=[i+1 for i,text in enumerate(page_text) if needle in text]
+            assert len(found)==1,f'{kind} {number} caption page is ambiguous: {found}'
+            return str(found[0])
+        def index_table(kind,captions):
+            rows=[[number,title,locate(kind,number,title)] for number,title in captions]
+            return '| '+kind+' | Title | Page |\n| --- | --- | ---: |\n'+'\n'.join('| '+' | '.join(row)+' |' for row in rows)
+        figures=[(number,title.rstrip('.')) for number,title in re.findall(r'^\*\*Figure (\d+\.\d+) — (.+?)\.\*\*',old,re.M)]
+        tables=[(number,title.rstrip('.')) for number,title in re.findall(r'^\*\*Table (\d+\.\d+) — (.+?)\.\*\*$',old,re.M)]
+        assert figures and tables,'Missing caption inventory for report page lists'
+        figure_list=index_table('Figure',figures); table_list=index_table('Table',tables)
+        new=re.sub(r'(?<=<!-- figure-list:start -->).*?(?=<!-- figure-list:end -->)','\n'+figure_list+'\n',new,flags=re.S)
+        new=re.sub(r'(?<=<!-- table-list:start -->).*?(?=<!-- table-list:end -->)','\n'+table_list+'\n',new,flags=re.S)
         if new==old:break
         write_text(SOURCE,new);pdf_report()
-    else:raise AssertionError('PDF contents did not converge')
+    else:raise AssertionError('PDF contents and figure/table page lists did not converge')
     write_text(ROOT/'docs/engineering.html',html_page())
     write_text(ROOT/'docs/review.html',compliance_page())
     print('Built engineering.html and review.html evidence summary.')

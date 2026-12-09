@@ -22,6 +22,11 @@ These are preparation materials, not evidence that a student attended or passed.
 | Standard versus optional timer? | 30/31 is a byte free-running counter with enable/clear. 50–5F is the optional dual 16-bit event system. | Coexistence bench |
 | Hex display? | Value 10 is decoded to active-low abcdefg; enable 11 bit n gates digit n. Polarity and scan division are documented choices. | All glyphs and masks |
 | PWM duty versus high time? | For T=0 and 0<D<P, high fraction is D/P. With sufficient stable intervals: high D−T, low P−D−T, both-off 2T. D=0 blanks both. | P12/D5/T2 counts 3/5/4 |
+| Trace the CPU-to-PWM write | PC001 contains E161, `OUT 0x61,R0`. The request is accepted at 75 ns with port61/data10/ready1; the instruction retires at85 ns. PC013/ED60 enables both at615 ns and retires at625 ns. | Integrated clock ledger and VCD |
+| What does the integrated program configure? | A=P16,D6,T1; B=P24,D9,T2; enable mask03. The eleven readbacks are stored in RAM F0–FA. | `interrupt_smoke.asm`, F0–FA memory writes |
+| What do those integrated outputs measure? | A: 5 high, 9 low, 2 both-off clocks per16-clock period. B: 7 high, 13 low, 4 both-off per24-clock period. | Raw `tb_dsd8_interrupt_top` VCD |
+| Is the conventional PWM picture proof? | No. It explains a counter/comparator model. The checked-in RTL and VCD establish this implementation's actual outputs. | Conceptual diagram versus integrated capture |
+| Does 160 ns establish the FPGA period? | No. It is16 cycles in this simulation at a10 ns testbench clock. No board clock, pin constraint or physical measurement is supplied. | Simulation timescale and limitations |
 | PWM independent from CPU? | Separate clocked phase engines continue while the CPU retires timer-polling instructions. | 52-edge/17-retirement capture |
 | Is there an ISR? | No. Software polls 58, branches, reports and clears 59. No CPU IRQ pin, stack or automatic vector entry exists. | Top wiring |
 | What proves conformance? | Compare all ten retirement fields with the unchanged reference; check RAM/peripheral side effects separately. Private grading remains unrun. | Legacy/public archives |

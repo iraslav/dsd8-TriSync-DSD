@@ -2,7 +2,7 @@
 
 The implementation and technical evidence are ready for review. This sheet records the remaining human actions. Check a box only after the named person completes it. Contribution statements and recording approval are still pending.
 
-**4-Dec update:** use the [current recording script](VIDEO.md#current-730-recording-script--4-december), [fresh results and PDFs](compliance.html), [individual10-minuteviva packets](viva/SYSTEM_ANSWERS.md) and [partner-review form](PARTNER_REVIEW_PACKET.md). The old allocation/timestamps below retain their3-Decscope. PRs #2/#3 are merged; the new compliance PR has its own publication status. Each named checklist below remains the actual unsigned contribution-confirmation form.
+**4-Dec update:** use the [current recording script](VIDEO.md#timed-script), [fresh results and PDFs](compliance.html), [individual10-minuteviva packets](viva/SYSTEM_ANSWERS.md) and [partner-review form](PARTNER_REVIEW_PACKET.md). The old allocation/timestamps below retain their3-Decscope. PRs #2/#3 are merged; the new compliance PR has its own publication status. Each named checklist below remains the actual unsigned contribution-confirmation form.
 
 ## Individual contribution confirmation
 

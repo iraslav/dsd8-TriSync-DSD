@@ -99,10 +99,10 @@
   },
   {
     "number": "8.1",
-    "title": "PWM register map",
-    "file": "docs/assets/engineering/pwm-map.svg",
-    "source": "[source-derived architecture and diagram provenance](../docs/assets/engineering/manifest.json) \u00b7 [RTL](../rtl/dsd8_cpu.v)",
-    "kind": "diagram"
+    "title": "Conventional counter/comparator PWM model",
+    "file": "docs/assets/engineering/pwm-model.svg",
+    "source": "[author-drawn conventional digital model](../docs/assets/engineering/pwm-model.svg) \u00b7 [implemented RTL for comparison](../rtl/pwm_controller.v) \u00b7 [diagram source/hash provenance](../docs/assets/engineering/manifest.json); explanatory only, not simulation evidence",
+    "kind": "concept"
   },
   {
     "number": "8.2",

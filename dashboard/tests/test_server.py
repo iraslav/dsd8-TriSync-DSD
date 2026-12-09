@@ -1,6 +1,7 @@
 """Meaningful routing and failure-path checks; live RTL is checked by the browser test."""
 from http.server import ThreadingHTTPServer
 import json
+import os
 from pathlib import Path
 import tempfile
 import threading
@@ -46,18 +47,21 @@ class DashboardHTTP(unittest.TestCase):
                 e.exception.close()
         finally:RUN_LOCK.release()
     def test_open_gtkwave_runs_fresh_pwm_bench_and_opens_its_vcd(self):
-        with tempfile.TemporaryDirectory() as directory:
-            root=Path(directory);vcd=root/'sim/waves/tb_pwm_demo.vcd';layout=root/'sim/waves/PWM_Two_Channel.gtkw'
-            executable=root/'tools/iverilog/app/gtkwave/bin/gtkwave.exe'
-            zoom=root/'build/gtkwave/pwm_demo_zoom.tcl'
-            vcd.parent.mkdir(parents=True,exist_ok=True);executable.parent.mkdir(parents=True,exist_ok=True)
-            executable.touch();vcd.touch();layout.touch()
-            with patch('dashboard.server.ROOT',root),patch('dashboard.server.subprocess.run',return_value=subprocess.CompletedProcess([],0,'PASS: tb_pwm_demo\n','')) as run,patch('dashboard.server.subprocess.Popen',return_value=SimpleNamespace(pid=4321)) as launch:
-                with urlopen(Request(self.base+'/api/open-gtkwave',method='POST')) as response:result=json.load(response)
-            self.assertTrue(result['success']);self.assertEqual(result['pid'],4321)
-            run.assert_called_once_with([ANY,'scripts/run_wave.py','tb_pwm_demo','--no-view'],cwd=root,capture_output=True,text=True,timeout=180)
-            self.assertEqual(zoom.read_text(encoding='utf-8'),'gtkwave::setZoomRangeTimes 125000 385000\n')
-            launch.assert_called_once_with([str(executable),str(vcd),str(layout),'-S',str(zoom)],cwd=root,stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+        platforms=(os.name,'posix' if os.name=='nt' else 'nt')
+        for platform_name in platforms:
+            with self.subTest(platform=platform_name),tempfile.TemporaryDirectory() as directory:
+                root=Path(directory);vcd=root/'sim/waves/tb_pwm_demo.vcd';layout=root/'sim/waves/PWM_Two_Channel.gtkw'
+                executable_name='gtkwave.exe' if platform_name=='nt' else 'gtkwave'
+                executable=root/'tools/iverilog/app/gtkwave/bin'/executable_name
+                zoom=root/'build/gtkwave/pwm_demo_zoom.tcl'
+                vcd.parent.mkdir(parents=True,exist_ok=True);executable.parent.mkdir(parents=True,exist_ok=True)
+                executable.touch();vcd.touch();layout.touch()
+                with patch('dashboard.server.os',SimpleNamespace(name=platform_name)),patch('dashboard.server.ROOT',root),patch('dashboard.server.subprocess.run',return_value=subprocess.CompletedProcess([],0,'PASS: tb_pwm_demo\n','')) as run,patch('dashboard.server.subprocess.Popen',return_value=SimpleNamespace(pid=4321)) as launch:
+                    with urlopen(Request(self.base+'/api/open-gtkwave',method='POST')) as response:result=json.load(response)
+                self.assertTrue(result['success']);self.assertEqual(result['pid'],4321)
+                run.assert_called_once_with([ANY,'scripts/run_wave.py','tb_pwm_demo','--no-view'],cwd=root,capture_output=True,text=True,timeout=180)
+                self.assertEqual(zoom.read_text(encoding='utf-8'),'gtkwave::setZoomRangeTimes 125000 385000\n')
+                launch.assert_called_once_with([str(executable),str(vcd),str(layout),'-S',str(zoom)],cwd=root,stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
     def test_failed_pwm_bench_does_not_open_gtkwave(self):
         with patch('dashboard.server.subprocess.run',return_value=subprocess.CompletedProcess([],1,'','PWM assertion failed')) as run,patch('dashboard.server.subprocess.Popen') as launch:
             with self.assertRaises(HTTPError) as error:urlopen(Request(self.base+'/api/open-gtkwave',method='POST'))

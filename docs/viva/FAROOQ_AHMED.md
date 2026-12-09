@@ -16,3 +16,13 @@ Examiner drills: Find the first differing trace line. Which unused fields are ze
 - Own technical reflection and one reproducible observation: **to fill**.
 - Rehearsal date, independent examiner and findings: **not recorded**.
 - Ten-minute no-notes completion and signature: **pending**.
+
+## Personal engineering reflection — answer after confirming your own work
+
+1. Which test, implementation, review or integration task did you personally perform? Link the actual file, revision or test record.
+2. What made the task challenging, and what did you expect its result to be?
+3. What did the real stimulus, oracle or waveform show that a simple final-value check would not?
+4. Which limitation or uncertainty remains in the evidence, and how would you investigate it?
+5. How will this lesson change the way you approach a future verification or design task?
+
+Do not infer ownership from this proposed viva order. Leave this section pending until answered and signed by Farooq.

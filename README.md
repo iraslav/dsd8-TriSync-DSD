@@ -2,11 +2,13 @@
 
 **Sukkur IBA University · Digital System Design**
 
-[Engineering website](docs/engineering.html) · [36-page final report](docs/reports/TrySync_Engineering_Report.pdf) · [Editable report](doc/ENGINEERING_REPORT.md) · [Dashboard guide](dashboard/README.md) · [Final visual verification](docs/FINAL_VISUAL_VERIFICATION.md)
+[Engineering website](docs/engineering.html) · [40-page final report](docs/reports/TrySync_Engineering_Report.pdf) · [Editable report](doc/ENGINEERING_REPORT.md) · [Dashboard guide](dashboard/README.md) · [Final visual verification](docs/FINAL_VISUAL_VERIFICATION.md)
 
 ## 1. Project introduction
 
 DSD-8 is an 8-bit, multi-cycle Harvard processor with real Verilog UART, timer/I/O and optional complementary PWM. Instructions, RAM and I/O occupy separate address spaces. Ordinary `IN` and `OUT` instructions configure the peripherals; the frozen course ISA is preserved.
+
+**Central end-to-end demonstration:** [`sim/interrupt_smoke.asm`](sim/interrupt_smoke.asm) follows ordinary CPU instructions into both PWM channels, reads eleven configuration bytes back to RAM F0–FA, then polls the timer while the outputs continue. The integrated VCD and per-edge ledger show the request/acceptance/retirement distinction; the report traces this one example from HEX through the measured pins.
 
 | Verified layer | Actual result | Scope |
 | --- | --- | --- |
@@ -116,6 +118,8 @@ The operand mux selects `rd` for ST/OUT and `rs2` for register ALU operations. W
 Two independent channels have 16-bit period/duty and 8-bit dead-time. Port `60` enables A/B; A uses `61–65`, B uses `66–6A`. Configure while disabled: low/high writes are live and non-atomic. [Complete map](doc/interrupt_addon.md).
 
 For stable `0<D<P` and `T<min(D,P−D)`, high width=`D−T`, low width=`P−D−T`, and total both-off=`2T` clocks. Frequency is `f_clk/P`. P=0 or D=0 holds both outputs off; D≥P requests high after startup blanking.
+
+In the integrated `interrupt_smoke` capture, A is P16/D6/T1 and measures 5 high, 9 low, 2 both-off clocks; B is P24/D9/T2 and measures 7 high, 13 low, 4 both-off clocks. The 160 ns / 240 ns periods use the 10 ns simulation clock and do **not** establish a physical switching frequency. See [the conceptual PWM model and measured comparison](docs/engineering.html#8-pwm-add-on-from-isa-instruction-to-two-timed-outputs), [raw VCD](docs/evidence/final-session/waves/tb_dsd8_interrupt_top.vcd.gz), and [readback/timing ledger](docs/evidence/final-session/clock-level.json).
 
 ![Independent complementary PWM and dead-time](docs/assets/screenshots/pwm-detail.png)
 
@@ -239,9 +243,10 @@ GTKWave is needed for the launch button and GUI captures; Node 22+ and Chrome/Ed
 
 | Review need | Artifact |
 | --- | --- |
-| Expanded final report | [36-page PDF](docs/reports/TrySync_Engineering_Report.pdf), [20-chapter editable source](doc/ENGINEERING_REPORT.md), [browser edition](docs/engineering.html) |
+| Expanded final report | [40-page PDF](docs/reports/TrySync_Engineering_Report.pdf), [20-chapter editable source](doc/ENGINEERING_REPORT.md), [browser edition](docs/engineering.html) |
 | PDF audit | [Page counts, bounds, source/PDF hashes and bookmarks](docs/reports/engineering-validation.json) |
 | Figure register | [33 sourced report figures](docs/FINAL_FIGURE_INVENTORY.md) |
+| Professor feedback | [Requirement-by-requirement compliance and remaining limitations](docs/PROFESSOR_FEEDBACK_COMPLIANCE.md) |
 | Final live/visual verification | [Review results and reproduction](docs/FINAL_VISUAL_VERIFICATION.md) |
 | Original focused deliverables | [Design](doc/DESIGN_REPORT.md) / [8-page PDF](docs/reports/TrySync_Design_Report.pdf); [Verification](doc/VERIFICATION_REPORT.md) / [5-page PDF](docs/reports/TrySync_Verification_Report.pdf) |
 | Assessment and delivery | [Compliance matrix](docs/FINAL_SPEC_COMPLIANCE_MATRIX.md), [handoff](docs/FINAL_HANDOFF.md), [video status](docs/VIDEO.md) |

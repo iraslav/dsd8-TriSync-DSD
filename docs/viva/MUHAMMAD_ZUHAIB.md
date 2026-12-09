@@ -16,3 +16,13 @@ Examiner drills: What exact logic drives flags_we? Why is R0 not hardwired zero?
 - Own technical reflection and one reproducible observation: **to fill**.
 - Rehearsal date, independent examiner and findings: **not recorded**.
 - Ten-minute no-notes completion and signature: **pending**.
+
+## Personal engineering reflection — answer after confirming your own work
+
+1. Which source change, test, integration task or review did you personally perform? Give its file, revision or test-log link.
+2. What was difficult about that task, and what did you first expect to happen?
+3. Which measured signal or trace row changed or sharpened your understanding?
+4. What technical question remains uncertain, and what experiment would resolve it?
+5. How did this work prepare you for an engineering task beyond this course?
+
+Do not infer ownership from this proposed viva order. Leave this section pending until answered and signed by Muhammad.

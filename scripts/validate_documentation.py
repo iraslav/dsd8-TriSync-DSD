@@ -45,7 +45,7 @@ class Links(HTMLParser):
 
 
 def links():
-    files=[ROOT/'README.md',ROOT/'doc/ENGINEERING_REPORT.md',ROOT/'dashboard/README.md',*[ROOT/'docs'/n for n in ['DOCUMENTATION_PLAN.md','DOCUMENTATION_BUILD.md','DOCUMENTATION_UPDATE_SUMMARY.md','TESTBENCH_STRATEGY.md','BUG_HISTORY.md','ASSET_INVENTORY.md','FINAL_FIGURE_INVENTORY.md','FINAL_VISUAL_VERIFICATION.md']]]
+    files=[ROOT/'README.md',ROOT/'doc/ENGINEERING_REPORT.md',ROOT/'dashboard/README.md',*[ROOT/'docs'/n for n in ['DOCUMENTATION_PLAN.md','DOCUMENTATION_BUILD.md','DOCUMENTATION_UPDATE_SUMMARY.md','TESTBENCH_STRATEGY.md','BUG_HISTORY.md','ASSET_INVENTORY.md','FINAL_FIGURE_INVENTORY.md','FINAL_VISUAL_VERIFICATION.md','PROFESSOR_FEEDBACK_COMPLIANCE.md']]]
     parsers={}
     for path in [*(ROOT/'docs').glob('*.html'),*(ROOT/'dashboard').glob('*.html')]:
         p=Links(); p.feed(path.read_text(encoding='utf-8')); parsers[path.resolve()]=p
@@ -69,6 +69,14 @@ def links():
     assert chapters==list(range(1,21)),chapters
     figures=re.findall(r'^\*\*Figure (\d+\.\d+) ',text,re.M)
     assert figures==[f['number'] for f in inventory] and len(set(figures))==33,figures
+    table_captions=re.findall(r'^\*\*Table (\d+\.\d+) — (.+?)\.\*\*$',text,re.M)
+    assert len(table_captions)==len({number for number,_ in table_captions})==23,table_captions
+    figure_list=re.search(r'<!-- figure-list:start -->(.*?)<!-- figure-list:end -->',text,re.S)[1]
+    figure_rows=re.findall(r'^\| (\d+\.\d+) \| ([^|]+) \| (\d+) \|$',figure_list,re.M)
+    assert [(n,t.strip()) for n,t,_ in figure_rows]==[(f['number'],f['title']) for f in inventory]
+    table_list=re.search(r'<!-- table-list:start -->(.*?)<!-- table-list:end -->',text,re.S)[1]
+    table_rows=re.findall(r'^\| (\d+\.\d+) \| ([^|]+) \| (\d+) \|$',table_list,re.M)
+    assert [(n,t.strip()) for n,t,_ in table_rows]==table_captions
     assert text.index('## 5. Instruction Set Architecture')<text.index('## 6. Clock-Level Instruction Execution')
     for f in inventory:
         assert text.count('**Figure '+f['number']+' — ')==1
@@ -78,7 +86,7 @@ def links():
     assert len(re.findall(r'^!\[',readme,re.M))==len(re.findall(r'^\*\*Figure ',readme,re.M))==14
     assert [int(n) for n in re.findall(r'^## (\d+)\. ',readme,re.M)]==list(range(1,17))
     assert [int(n) for n in re.findall(r'^\*\*Figure (\d+) ',readme,re.M)]==list(range(1,15))
-    print(f'PASS: {total} local documentation links/anchors, 20 report chapters, 33 report figures and 14 README captions in 16 sections.')
+    print(f'PASS: {total} local documentation links/anchors, 20 report chapters, 33 report figures, 23 captioned tables and 14 README captions.')
 
 
 def provenance():
@@ -108,6 +116,41 @@ def provenance():
     v=VCD(ROOT/meta['waveforms']['ldi']['source']); tick=lambda ns:round(ns*1000/v.tick_ps)
     assert v.number('tb_dsd8_top.dut.cpu_retire_rf_data',tick(55),True)==5
     assert v.number('tb_dsd8_top.dut.cpu_retire_rf_data',tick(115),True)==8
+    integration=VCD(ROOT/'docs/evidence/final-session/waves/tb_dsd8_interrupt_top.vcd.gz')
+    prefix='tb_dsd8_interrupt_top.'
+    def at(signal,ns,before=False):return integration.number(prefix+signal,tick_for_integration(ns),before)
+    def tick_for_integration(ns):return round(ns*1000/integration.tick_ps)
+    for ns,port,data in [(75,0x61,0x10),(615,0x60,0x03)]:
+        assert at('dut.io_wr',ns,True)==at('dut.io_ready',ns,True)==1
+        assert at('dut.io_port',ns,True)==port and at('dut.io_wdata',ns,True)==data
+        assert at('dut.io_wr',ns)==0
+    assert at('dut.u_pwm_controller.period_a',75)==16
+    assert at('dut.u_pwm_controller.enable_a',615)==at('dut.u_pwm_controller.enable_b',615)==1
+    clock_rises=integration.rises(prefix+'clk')
+    clock_periods={b-a for a,b in zip(clock_rises,clock_rises[1:])}
+    assert len(clock_periods)==1
+    clock_period=clock_periods.pop()
+    def measure_channel(channel):
+        high_path=prefix+f'pwm_{channel}_high';low_path=prefix+f'pwm_{channel}_low'
+        start=tick_for_integration(1500)
+        rises=[t for t in integration.rises(high_path) if t>=start]
+        assert len(rises)>=2
+        first,last=rises[:2]
+        points={first,last}
+        for path in (high_path,low_path):
+            points.update(t for t,value in zip(*integration.events(path)) if first<t<last)
+        counts={'high':0,'low':0,'both_off':0}
+        points=sorted(points)
+        for left,right in zip(points,points[1:]):
+            cycles=(right-left)/clock_period
+            assert cycles.is_integer(),f'{channel} output transition is not clock-aligned'
+            high=integration.number(high_path,left);low=integration.number(low_path,left)
+            assert not (high and low),f'{channel} complementary outputs overlap'
+            counts['high' if high else 'low' if low else 'both_off']+=int(cycles)
+        counts['period']=int((last-first)/clock_period)
+        return counts
+    assert measure_channel('a')==dict(high=5,low=9,both_off=2,period=16)
+    assert measure_channel('b')==dict(high=7,low=13,both_off=4,period=24)
     print('PASS: eight real VCD sources, exact SVG re-renders, GTKWave hashes/signal lists, crop pixels and instruction-edge witnesses.')
 
 
@@ -135,11 +178,21 @@ def pdf():
         caption_count=sum(len(re.findall(r'Figure \d+\.\d+ — ',p.get_text())) for p in doc)
         # Each figure is introduced as well, but only the bold caption includes —.
         assert caption_count==33,('PDF captions',caption_count)
+        page_text=[re.sub(r'\s+',' ',p.get_text()) for p in doc]
         for f in json.loads((ROOT/'docs/evidence/final-session/report-figures.json').read_text()):
-            pages=[p for p in doc if ('Figure '+f['number']+' — ') in p.get_text()]
-            assert len(pages)==1 and pages[0].get_images(),f['number']+' caption separated from image'
+            needle='Figure '+f['number']+' — '+f['title']
+            pages=[i for i,text in enumerate(page_text,1) if needle in text]
+            assert len(pages)==1 and doc[pages[0]-1].get_images(),f['number']+' caption separated from image'
+        for (number,title),(_,_,page) in zip(table_captions,table_rows):
+            needle='Table '+number+' — '+title
+            actual=[i for i,text in enumerate(page_text,1) if needle in text]
+            assert len(actual)==1 and str(actual[0])==page,f'Table page reference wrong: {number} -> {page}, actual {actual}'
+        for (number,title),(_,_,page) in zip([(f['number'],f['title']) for f in json.loads((ROOT/'docs/evidence/final-session/report-figures.json').read_text())],figure_rows):
+            needle='Figure '+number+' — '+title
+            actual=[i for i,text in enumerate(page_text,1) if needle in text]
+            assert len(actual)==1 and str(actual[0])==page,f'Figure page reference wrong: {number} -> {page}, actual {actual}'
         assert '<!--' not in ''.join(p.get_text() for p in doc),'HTML authoring markers leaked into PDF'
-        print(f'PASS: {len(doc)} actual PDF pages, 22 contents references/bookmarks, 33 captions/images and all text bounds.')
+        print(f'PASS: {len(doc)} actual PDF pages, 22 contents references/bookmarks, 33 figure pages, 23 table pages and all text bounds.')
     except ImportError:
         print(f'PASS: PDF/source hashes and {record["pages"]}-page render manifest; install PyMuPDF for direct PDF inspection.')
 

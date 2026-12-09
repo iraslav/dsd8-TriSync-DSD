@@ -11,7 +11,32 @@ import subprocess
 
 ROOT=Path(__file__).resolve().parent.parent
 DATA=ROOT/'docs/evidence/final-session'
-PAGES=[];FIGURES=[];COUNTS={};CHAPTERS=[]
+PAGES=[];FIGURES=[];TABLES=[];COUNTS={};CHAPTERS=[]
+TABLE_CAPTIONS={
+    (2,1):'Recorded team roles and confirmation status',
+    (3,1):'Development tools and evidence limitations',
+    (4,1):'As-built processor and programmer model',
+    (5,1):'Frozen instruction-set summary',
+    (5,2):'Branch-condition encoding',
+    (5,3):'Assembler source and emitted instruction words',
+    (6,1):'Per-edge LDI and ADD execution',
+    (6,2):'Per-edge compare and branch execution',
+    (6,3):'Per-edge RAM and delayed-I/O execution',
+    (8,1):'PWM register map and programmed values',
+    (8,2):'CPU issue, acceptance and retirement edges',
+    (8,3):'Integrated PWM output widths measured from the VCD',
+    (8,4):'Period-255 duty sweep measurements',
+    (9,1):'Standard and optional I/O port contracts',
+    (10,1):'Progressive integration checkpoints',
+    (11,1):'Verification oracles and scope',
+    (14,1):'Measured processor execution performance',
+    (14,2):'Generic synthesis resources, not FPGA utilization',
+    (15,1):'Observed defects and verified corrections',
+    (16,1):'Demonstration programs and measured results',
+    (17,1):'Verification conclusions and evidence limits',
+    (20,1):'Primary project and technical sources',
+    (20,2):'Human confirmation and assessment status',
+}
 
 
 def page(text):PAGES.append(text.strip())
@@ -19,6 +44,37 @@ def write_text(path,text):path.write_text(text,encoding='utf-8',newline='\n')
 def chapter(n,title,text):
     CHAPTERS.append((n,title,len(PAGES)+1));page(f'## {n}. {title}\n\n'+text)
 def table(headers,rows):return '\n'.join(['| '+' | '.join(headers)+' |','| '+' | '.join(['---']*len(headers))+' |',*['| '+' | '.join(map(str,r))+' |' for r in rows]])
+
+
+def caption_tables(text):
+    lines=text.splitlines(); output=[]; in_code=False; chapter_number=None; counts={}; records=[]; i=0
+    while i<len(lines):
+        line=lines[i]
+        if line.startswith('```'):
+            in_code=not in_code
+            output.append(line); i+=1; continue
+        if not in_code:
+            match=re.match(r'^## (\d+)\. ',line)
+            if match: chapter_number=int(match.group(1))
+            if line.startswith('|'):
+                block=[]
+                while i<len(lines) and lines[i].startswith('|'):
+                    block.append(lines[i]); i+=1
+                if chapter_number is not None:
+                    counts[chapter_number]=counts.get(chapter_number,0)+1
+                    number=(chapter_number,counts[chapter_number])
+                    title=TABLE_CAPTIONS[number]
+                    label=f'{number[0]}.{number[1]}'
+                    output.append(f'**Table {label} — {title}.**')
+                    records.append(dict(number=label,title=title))
+                output.extend(block)
+                continue
+        output.append(line); i+=1
+    expected=set(TABLE_CAPTIONS)
+    observed={(int(r['number'].split('.')[0]),int(r['number'].split('.')[1])) for r in records}
+    assert expected==observed, f'Report table captions do not match table blocks: missing {expected-observed}, extra {observed-expected}'
+    TABLES.extend(records)
+    return '\n'.join(output)
 def excerpt(file,start,end):
     lines=(ROOT/file).read_text().splitlines()
     return f'**Verilog source:** [{file}, lines {start}–{end}](../{file}#L{start}).\n\n```verilog\n'+'\n'.join(f'{i}: {lines[i-1]}'.rstrip() for i in range(start,end+1))+'\n```'
@@ -32,6 +88,8 @@ def fig(ch,key,title,explanation,kind='wave'):
         explanation={'dsd8_cpu':'the enlarged actual u_alu instance exposes its operand, result and flag ports; the full connected graph is linked below','alu':'the enlarged $add region is taken directly from Yosys output, with surrounding original connections retained','register_file':'the actual $memrd operator exposes address/data ports; the full RF graph contains both read paths and write/reset logic','pwm_controller':'this exact crop enlarges u_pwm_a and its ports; the full controller graph contains the second independent channel as well','uart':'the actual tx_busy output and neighboring signal geometry are enlarged; the full vector retains TX/RX/mailbox logic'}[key]
     elif kind=='dashboard':
         path=f'dashboard/screenshots/{key}.png';source='[actual browser URL/state/source hashes](../dashboard/screenshots/manifest.json) · [dashboard source and launch](../dashboard/README.md)'
+    elif kind=='concept':
+        path=key;source='[author-drawn conventional digital model](../docs/assets/engineering/pwm-model.svg) · [implemented RTL for comparison](../rtl/pwm_controller.v) · [diagram source/hash provenance](../docs/assets/engineering/manifest.json); explanatory only, not simulation evidence'
     else:
         path=key;source='[source-derived architecture and diagram provenance](../docs/assets/engineering/manifest.json) · [RTL](../rtl/dsd8_cpu.v)'
     FIGURES.append(dict(number=num,title=title,file=path,source=source,kind=kind))
@@ -70,11 +128,11 @@ Documentation and fresh local verification edition: **9 December 2026**.
 
 ### Abstract
 
-DSD-8 is an eight-bit Harvard processor with sixteen-bit instructions, a nine-bit program counter, eight writable byte registers and 256 bytes of RAM. This report explains the frozen ISA before following real instructions through fetch, decode, execution, acceptance and writeback. Optional two-channel complementary PWM and polled timer/events are integrated through existing IN/OUT instructions. Standard I/O includes a synthesizable UART, byte timer, scanned hexadecimal display and delayed echo.
+DSD-8 is an eight-bit Harvard processor with sixteen-bit instructions, a nine-bit program counter, eight writable byte registers and 256 bytes of RAM. The report's central demonstration follows `sim/interrupt_smoke.asm` from unchanged ISA words through CPU `OUT` transactions, PWM register readback, both independent output pairs and concurrent timer polling.
 
-Fresh local commands confirm 22 unit/integration benches plus 40 baseline traces: 62 unique passes. Forty public bounded runs overlap baseline coverage. Forty-six fresh executions of retained generic mapped netlists pass. Eight additional Yosys signal-connected schematic targets explain actual hardware structure; these are not FPGA LUT-utilization results. Twenty-six new GTKWave captures and real HTTP dashboard screenshots retain source provenance.
+The demonstration is set against a conventional counter/comparator PWM model and the actual RTL's registered dead-time interlock. Edge tables, raw VCD transitions, measured widths, a register map, and source excerpts make the path reproducible rather than illustrative.
 
-The report documents accepted-data, random-coverage and ROM-synthesis failures and the tests that exposed them. No physical FPGA, private grading, invented team ownership, completed video or defence is claimed. Those limitations are part of the engineering result rather than omitted submission details.''')
+The project retains 62 unique baseline passes, 40 overlapping public bounded runs and 46 functional mapped-netlist executions. No physical FPGA, private grade, invented team ownership, completed video or defence is claimed. Those limits are part of the result, not omitted evidence.''')
     page('''## Report contents
 
 Chapter pages are updated from the actual rendered PDF bookmarks by the renderer. The teaching order puts architecture and ISA before timing, modules and PWM.
@@ -90,6 +148,14 @@ Figures use chapter-local numbering. Each is introduced, explained and linked to
 ### Evidence authority
 
 The original specification and kickoff define the course contract [R1–R2]. RTL, testbenches and unchanged course reference tools establish implementation/checking [R3]. Fresh command logs and VCD measurements support this edition [R4]. Retained mapped netlists, fresh functional reruns and new Yosys DOT/JSON outputs provide synthesis evidence [R5]. Human contribution and publication records remain explicitly qualified [R6].''')
+    page('''### List of Figures
+
+<!-- figure-list:start -->
+<!-- figure-list:end -->''')
+    page('''### List of Tables
+
+<!-- table-list:start -->
+<!-- table-list:end -->''')
     chapter(1,'Introduction','''Digital systems combine state-holding elements with combinational functions. A microprocessor makes that combination programmable: a binary instruction selects operands and actions, while clocked control determines when results become architectural state. DSD-8 is small enough to inspect at each edge but rich enough to demonstrate arithmetic, memory, conditional control and peripheral handshakes.
 
 The course project connects architectural intent to actual Verilog behavior. An assembler's bits must agree with decoder slices; ALU carry conventions must agree with branch software; RAM latency must agree with writeback; and an I/O responder must supply data at the edge the CPU accepts. These interface relationships motivate a layered verification strategy instead of relying on a final LED value alone.
@@ -199,24 +265,48 @@ The bus takes address/write data/requests and returns read data/ready; physical-
 ### Top-level contracts
 
 The core exposes instruction address/data and I/O plus an ordered retirement interface. Baseline/serial/extended wrappers reset synchronously but instantiate different peripherals/pins. A low request gap is not required by the bus. Leaf optional blocks advertise readiness; wrapper selection prevents unrelated leaf data from becoming an acknowledgment. None of the wrappers adds a CPU interrupt pin or changes the ISA.''')
-    chapter(8,'PWM Add-On: Our Main Extension','''PWM was selected as a useful hardware extension because a short CPU setup can create ongoing timed outputs without software toggling every transition. This rationale is supported by the actual implemented behavior; it is not attributed to a student's personal design choice without confirmation. Each channel independently stores16-bit period/duty and8-bit dead-time.
+    chapter(8,'PWM Add-On: From ISA Instruction to Two Timed Outputs','''The end-to-end question is simple: how does the unchanged DSD-8 execute a short program that configures two independent complementary PWM outputs? The path is visible at each layer: source assembly, checked-in HEX, the `OUT` request/acceptance edge, decoded port registers, the two phase counters, comparator decisions, dead-time blanking and the resulting pins. No new CPU instruction is introduced.
 
-'''+fig(8,'docs/assets/engineering/pwm-map.svg','PWM register map','byte readback exposes both channel configurations; low/high writes are separate, live and non-atomic',kind='diagram')+'''
+The block diagram below is a conventional explanatory model, not a waveform, synthesis graph or power-stage design. It defines the counter/comparator vocabulary used to explain the measured implementation.
 
-The CPU configures while disabled, writes period/duty/dead-time and then enables both channels. The source uses real frozen instructions; the fragment below comes directly from the current program.
+'''+fig(8,'docs/assets/engineering/pwm-model.svg','Conventional counter/comparator PWM model','the explanatory path separates period counting, the duty comparison and complementary break-before-make logic; the following evidence checks the actual implementation rather than assuming the model is the RTL',kind='concept')+'''
 
-'''+excerpt('sim/interrupt_smoke.asm',1,12)+'''
+### CPU program and configuration
 
-Enable is port60 bit0A/bit1B; A period61/62,duty63/64,dead-time65; B period66/67,duty68/69,dead-time6A. Reads61–6Aand60store `10 00 06 00 01 18 00 09 00 02 03` in RAMF0–FA. Readback alone proves programming, not output timing, so separate waveform measurements are required.
+The CPU programs both channels while disabled, then enables them together. These source lines are from the actual integration program. The words are verified against its checked-in HEX: PC001 contains `E161` (`OUT 0x61,R0`), and PC013 contains `ED60` (`OUT 0x60,R6`).
 
-'''+fig(8,'configure','CPU writes enables and reads PWM settings','ordinary OUT writes port60 with03 and later IN retrieves configuration while registered PWM outputs run') )
+'''+excerpt('sim/interrupt_smoke.asm',5,25)+'''
+
+'''+table(['Port(s)','Field','Programmed value'],[
+        ['60','Enable mask: bit0 A, bit1 B','03 (both enabled)'],['61/62','A period, low/high','10 00 = 16 clocks'],['63/64','A duty, low/high','06 00 = 6 clocks'],['65','A dead-time','01 clock'],['66/67','B period, low/high','18 00 = 24 clocks'],['68/69','B duty, low/high','09 00 = 9 clocks'],['6A','B dead-time','02 clocks']])+'''
+
+The eleven-byte readback at RAM F0–FA is `10 00 06 00 01 18 00 09 00 02 03`. It establishes that the CPU can program and read both configurations; it is not, by itself, proof of PWM output timing.
+
+### A bus write is not the same event as instruction retirement
+
+The VCD shows `OUT 0x61,R0` request asserted from 65 ns and accepted at the 75 ns active edge (`io_port=61`, `io_wdata=10`, `io_wr=1`, `io_ready=1` immediately before sampling). That instruction retires at 85 ns. The enable write `OUT 0x60,R6` is similarly accepted at 615 ns and retires at 625 ns. The table records the clock-ledger state at each edge; request acceptance and CPU retirement are distinct events.
+
+'''+cycles('interrupt_smoke',lambda r:r['pc'] in {'001','013'})+'''
+
+The same captured CPU sequence reads all eleven bytes back, stores them in RAM F0–FA and later uses the timer's sticky status while both phase engines continue to run. The table below counts complete output intervals directly from the integrated raw VCD, not from requested duty alone.
+
+'''+table(['Channel','P / D / T (clocks)','Measured high','Measured low','Both off','Period'],[
+        ['A','16 / 6 / 1','5 clocks','9 clocks','2 clocks','160 ns'],['B','24 / 9 / 2','7 clocks','13 clocks','4 clocks','240 ns']])+'''
+
+The raw waveform shows A high for 50 ns, low for 90 ns, and both-off gaps of 10 ns at each transition. B is high for 70 ns, low for 130 ns, with 20 ns both-off at each transition. These observations match the corresponding whole-clock counts and the stable-intermediate-duty relation. Source: the [integrated VCD](../docs/evidence/final-session/waves/tb_dsd8_interrupt_top.vcd.gz), independently checked by the documentation validator.
+
+'''+fig(8,'configure','CPU writes enables and reads PWM settings','ordinary OUT writes port 60 with 03 and later IN retrieves configuration while registered PWM outputs run') )
     page('''### 8.1. Counter/comparator, blanking and autonomous operation
 
-For P>0, phase counts0…P−1, so nominal frequency is f_clk/P. A desired-side comparator tests duty and phase. At a side change, both outputs go low, a pending side is stored and the blanking counter delays activation. This is not simply inverting one pin to obtain the other.
+The conventional edge-aligned model assumes a stable period P, a counter that advances once per clock and wraps at the period boundary, and a comparator that requests the active side while phase < D. Its ideal single-ended duty fraction is D/P and its frequency is f_clk/P. This mathematical model does not describe analog voltage, a load, a gate driver or switching safety.
+
+The implementation adds registered complementary outputs and a break-before-make interval. A zero period, zero duty or disabled channel holds both outputs low; D≥P requests the high side after startup blanking. When the desired side changes, the controller first drives both pins low, remembers the requested side and waits for the dead-time counter. For stable 0<D<P and T<min(D,P−D), the measured active widths follow high=D−T, low=P−D−T, with two T-clock blank intervals per period.
+
+The RTL's actual desired-side comparison is:
 
 '''+excerpt('rtl/pwm_controller.v',123,124)+'''
 
-For stable intermediate duty satisfying 0<D<P and T<min(D,P−D), high-side width=D−T, low-side=P−D−T, and total blanking=2T. B=P12,D5,T2 therefore measures 3 high, 5 low, 4 both-off clocks. Zero period/duty or disable synchronously holds both outputs low; D≥P requests high after startup blanking. Long dead-time can suppress short pulses.
+The phase counter wraps when it reaches period−1 (source lines142–145); the stateful blanking and output selection follow in lines147–172 of [`pwm_controller.v`](../rtl/pwm_controller.v). In the integrated run, B's P24/D9/T2 setting therefore gives seven high, thirteen low and four both-off clocks, as independently recounted from the raw VCD. Long dead-time can suppress short pulses; live register writes are not atomic.
 
 '''+fig(8,'pwm','Actual complementary dead-time','the real registered B outputs show two both-off gaps; programmed high request 5 becomes active width 3')+'''
 
@@ -351,7 +441,7 @@ Sort includes 24 preload + 454 algorithm instructions. No ADDI means a constant 
 B05is reproduced by a responder changing after acknowledgment; stable echo had masked it. B07shows why model andDUTcanagree on invalid/default behavior. B10shows why a clean cell report needs a program-executing netlist bench. These are evidence-supported fault mechanisms, not invented success stories.
 
 The dashboard's new routing/command tests also reject falsePASSand concurrent shared builds; browser tests exercise actual supported paths. This session did not change working RTL to improve images or alter golden traces to make a mismatch disappear. Member finder identities and time-to-fix cannot be reconstructed from file timestamps.''')
-    chapter(16,'Final Demonstrations','''Two requiredT6programs are multiply andpopcount, executed through actualROM/CPU/I/O. Additional programs expose memory,looping,delays,serial andPWM/eventbehavior. Exact source,image,VCDandconsole links are retained in the [demonstration guide](../docs/DEMONSTRATIONS.md).
+    chapter(16,'Final Demonstrations','''The central integration demonstration is `interrupt_smoke`: it links the unchanged CPU ISA to both programmed PWM channels, readback in RAM, concurrent event polling, LED A5 and HLT. The separate required T6 programs are multiply and popcount; further tests expose memory, looping, delayed I/O and serial. Exact source, image, VCD and console links are retained in the [demonstration guide](../docs/DEMONSTRATIONS.md).
 
 '''+table(['Program','Input / algorithm','Actual observed result'],[['Multiply','13×7,repeatedaddition','R3=5B,LED5B;51retirements/153clocks'],['Popcount','B7,sixsetbits','R2=06,LED06;44/132'],['Sort','Eightbytes inRAM','1,2,3,4,5,7,8,9;478/1434'],['LDI/ADD','1205,1403,4650,F000','R1=05,R2=03,R3=08;4/12'],['Compare loop','Threecountdowniterations','R1=00,R2=03;16/48'],['Walkthrough','Store/load,echo,LED','RAM2A=05,LED05;14/45/3stalls'],['PWM/events','CPUconfig/readback,poll/clear','F0–FAverified,LEDA5;75/225'],['UART','ActualRX48/69/21','DecodedHi!,3RXreads/3TXframes;246retirements']])+'''
 
@@ -409,7 +499,7 @@ The project's strongest lesson is that credible verification must challenge assu
 The dashboard and website provide clear entrypoints without confusing recorded RTL replay with software teaching or physical hardware. Source-hashed figures, run commands, PDF bounds checks and browser captures make the documentation reproducible. The remaining work requires genuine human assessment and confirmation, not more invented automation results.''')
     chapter(20,'References and Appendices','''### References
 
-'''+table(['ID','Primary source and purpose'],[['R1','[Original specification](../DSD8-Processor-Project-Specification.pdf), §§2–9 andAppendicesA–C: architecture/interfaces/verification/deliverables'],['R2','[Kickoff](../DSD-8%20Processor%20Project%20Kickoff.pdf): workflow,milestones,review/defence expectations'],['R3','[CPU RTL](../rtl/dsd8_cpu.v),[bench catalog](../tb/README.md),unchangedtools/dsd8asm.pyanddsd8sim.py'],['R4','[Fresh verification](../docs/evidence/final-session/verification.json),[clock ledger](../docs/evidence/final-session/clock-level.json),[measurements](../docs/evidence/final-session/measurements.json),[screenshot manifest](../docs/assets/screenshots/manifest.json)'],['R5','[Synthesis](../docs/SYNTHESIS.md),[generic manifest](../docs/evidence/synthesis/summary.json),[fresh gate run](../docs/evidence/final-session/gate-rerun.json),[actual schematic manifest](../docs/assets/schematics/manifest.json)'],['R6','[Team](../docs/TEAM.md),[bug history](../docs/BUG_HISTORY.md),[video](../docs/VIDEO.md),[handoff](../docs/FINAL_HANDOFF.md)'],['R7','[Dashboard](../dashboard/README.md),[browser capture manifest](../dashboard/screenshots/manifest.json),[current review presentation](../docs/assets/presentation/TriSync_DSD8_Engineering_Review.pptx)'],['R8','Icarus:https://steveicarus.github.io/iverilog/;Yosys:https://yosys.readthedocs.io/;GTKWave:https://gtkwave.sourceforge.net/']])+'''
+'''+table(['ID','Primary source and purpose'],[['R1','[Original specification](../DSD8-Processor-Project-Specification.pdf), §§2–9 andAppendicesA–C: architecture/interfaces/verification/deliverables'],['R2','[Kickoff](../DSD-8%20Processor%20Project%20Kickoff.pdf): workflow,milestones,review/defence expectations'],['R3','[CPU RTL](../rtl/dsd8_cpu.v),[bench catalog](../tb/README.md),unchangedtools/dsd8asm.pyanddsd8sim.py'],['R4','[Fresh verification](../docs/evidence/final-session/verification.json),[clock ledger](../docs/evidence/final-session/clock-level.json),[measurements](../docs/evidence/final-session/measurements.json),[screenshot manifest](../docs/assets/screenshots/manifest.json)'],['R5','[Synthesis](../docs/SYNTHESIS.md),[generic manifest](../docs/evidence/synthesis/summary.json),[fresh gate run](../docs/evidence/final-session/gate-rerun.json),[actual schematic manifest](../docs/assets/schematics/manifest.json)'],['R6','[Team](../docs/TEAM.md),[bug history](../docs/BUG_HISTORY.md),[video](../docs/VIDEO.md),[viva prompts](../docs/viva/SYSTEM_ANSWERS.md),[professor feedback compliance](../docs/PROFESSOR_FEEDBACK_COMPLIANCE.md)'],['R7','[Dashboard](../dashboard/README.md),[browser capture manifest](../dashboard/screenshots/manifest.json),[31-slide viva presentation](../docs/assets/presentation/TriSync_DSD8_Final_Viva.pptx)'],['R8','Icarus:https://steveicarus.github.io/iverilog/;Yosys:https://yosys.readthedocs.io/;GTKWave:https://gtkwave.sourceforge.net/']])+'''
 
 ### Appendix A — Figure source register
 
@@ -455,6 +545,11 @@ Do not regenerate expected gold to repair a DUT failure. Do not sum overlapping 
     # handled in Markdown text below rather than altering quoted source or HEX.
     contents=table(['Chapter','Title','Page'],[[n,t,p] for n,t,p in CHAPTERS])
     text='\n\n<!-- pagebreak -->\n\n'.join(PAGES).replace('CONTENTS',contents)+'\n'
+    text=caption_tables(text)
+    figure_list=table(['Figure','Title','Page'],[[f['number'],f['title'],'?'] for f in FIGURES])
+    table_list=table(['Table','Title','Page'],[[t['number'],t['title'],'?'] for t in TABLES])
+    text=text.replace('<!-- figure-list:start -->\n<!-- figure-list:end -->','<!-- figure-list:start -->\n'+figure_list+'\n<!-- figure-list:end -->')
+    text=text.replace('<!-- table-list:start -->\n<!-- table-list:end -->','<!-- table-list:start -->\n'+table_list+'\n<!-- table-list:end -->')
     revision=subprocess.check_output(['git','rev-parse','--short','HEAD'],cwd=ROOT,text=True).strip()
     text=text.replace('local main, e8270c1 plus source-hashed working changes',f'local main, {revision} plus source-hashed working changes')
     text=text.replace('Eight additional Yosys signal-connected schematic targets','Eight retained, source-verified Yosys signal-connected schematic targets')
@@ -471,15 +566,22 @@ Do not regenerate expected gold to repair a DUT failure. Do not sum overlapping 
     terms={'word addresses000':'word addresses 000','addresses00':'addresses 00','carry1':'carry 1','words16bits':'words 16 bits','one of16values':'one of 16 values','encoded1205':'encoded 1205','PC000':'PC 000','selects1205':'selects 1205','opcode1,rd1,imm05':'opcode 1, rd 1, imm 05','operands05/03':'operands 05/03','result08':'result 08','ZNCV0000':'ZNCV 0000','at55ns':'at 55 ns','at85ns':'at 85 ns','at115ns':'at 115 ns','at145ns':'at 145 ns','at235ns':'at 235 ns','at205ns':'at 205 ns','before the115ns':'before the 115 ns','makes08':'makes 08','12clocks/4retirements=CPI3':'12 clocks / 4 retirements = CPI 3','R1=3,R2=0,R3=1':'R1=3, R2=0, R3=1','BNE003':'BNE 003','at003–006':'at 003–006','are4498,5258,B040,D203':'are 4498, 5258, B040, D203','loads003':'loads 003','advances007':'advances 007','follows16retirements/48edges':'follows 16 retirements / 48 edges','word3800':'word 3800','R0=2A':'R0=2A','The205ns':'The 205 ns','RAM2A':'RAM 2A','Word2A00':'Word 2A00','LD R5,[R0]':'LD R5,[R0]','commits05':'commits 05','OpcodeE':'Opcode E','is0':'is 0','45edges/14retirements/3stalls':'45 edges / 14 retirements / 3 stalls','historical47/5capture':'historical 47/5 capture','ZNCV0000':'ZNCV 0000','Period255':'Period 255','period255':'period 255','actualROM/CPU/I/O':'actual ROM/CPU/I/O','noSDF':'no SDF','SDFtiming':'SDF timing','RFgraph':'RF graph','the20-chaptereditable':'the 20-chapter editable'}
     parts=text.split('```')
     for i in range(0,len(parts),2):
-        for old,new in terms.items():parts[i]=parts[i].replace(old,new)
-        parts[i]=re.sub(r'(?<=\d)(?=(?:bits?|clocks?|edges?|retirements?|stalls?|ns|bytes?|words?)\b)',' ',parts[i])
+        prose=parts[i].split('`')
+        for j in range(0,len(prose),2):
+            for old,new in terms.items():prose[j]=prose[j].replace(old,new)
+            prose[j]=re.sub(r'(?<=\d)(?=(?:bits?|clocks?|edges?|retirements?|stalls?|ns|bytes?|words?)\b)',' ',prose[j])
+            prose[j]=re.sub(r'(?<=\d)(?=[a-z])',' ',prose[j])
+            prose[j]=re.sub(r'(?<=\])(?=[A-Za-z])',' ',prose[j])
+            prose[j]=re.sub(r'([A-Z]{2,})(?=[a-z]{2,})',r'\1 ',prose[j])
+            prose[j]=re.sub(r'([a-z])([A-Z]{2,}\b)',r'\1 \2',prose[j])
+        parts[i]='`'.join(prose)
     text='```'.join(parts)
     write_text(ROOT/'doc/ENGINEERING_REPORT.md',text)
     inventory=['# Final engineering figure inventory','','Generated alongside the 20-chapter editable report. Every item is introduced and explained near its use.','','| Figure | Title | Asset | Source |','| --- | --- | --- | --- |']
     for f in FIGURES:inventory.append(f'| {f["number"]} | {f["title"]} | [{f["file"]}](../{f["file"]}) | {f["source"].replace("(../", "(../")} |')
     write_text(ROOT/'docs/FINAL_FIGURE_INVENTORY.md','\n'.join(inventory)+'\n')
     write_text(DATA/'report-figures.json',json.dumps(FIGURES,indent=2)+'\n')
-    print(f'Composed20chapters,{len(PAGES)}logical pages,{len(FIGURES)}sourced figures.')
+    print(f'Composed 20 chapters, {len(PAGES)} logical pages, {len(FIGURES)} sourced figures and {len(TABLES)} captioned tables.')
 
 
 if __name__=='__main__':compose()

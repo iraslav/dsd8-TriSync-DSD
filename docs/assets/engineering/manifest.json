@@ -462,6 +462,7 @@
     "integration-log.svg": "e3c9a5478bfe6f2b57e5f832d5ccdae4c8d6ae2cb8bc25a8f812e9ccd2b5fc17",
     "io-map.svg": "7fc6288fb17129ca1365a5f7a4a0b7e56f43cf2bbc9c4472c2ab1dc5f721783c",
     "pwm-map.svg": "6dd7ced9451d7285987041e90c7c7a1ca17ec7238b05296723522d5a4efeebed",
+    "pwm-model.svg": "f5a0d233229b29753f116d02786ab6a4d0a97ede25ca8c7bcdc019e35b8cd699",
     "system.svg": "c57394ca46261b5ebfd7e2f66501ddf886bf79648abe0559b9341aa6a5f34799",
     "timeline.svg": "70dbc31b22fc54b9d41d9eccc2ed2482612c88fe8d9e7062d1c91126ef18c910",
     "uart-map.svg": "f1459a2d41f543fc9de460654047eacc9ac5fb8f9c9ecb21cb5bee4bf42097f0"
@@ -476,8 +477,9 @@
     "rtl/interrupt_controller.v": "42c8383d2353afa99dd243c2f941bbf70ce72c9bedc435179d9a48c4016fd630",
     "rtl/uart.v": "87e756cbf649b741f33a798516f258356a72ea81fdec31b270eb76adfa1eb42f",
     "rtl/pwm_controller.v": "c43619a9518fb0b3757fe556c5b39edd014ff81efb2e5e255bc970f208ff04fa",
+    "doc/interrupt_addon.md": "6d25046e1d384f0addd8a89a3fe04512756ed857b1f8765f8ef88db111e06312",
     "docs/evidence/spec/tb_uart_echo.log": "2bd87a4735136e7d18c17ac336b98b15822a28fc845608e0eded8b35807bb840",
-    "docs/TEAM.md": "4bc112ff4f04693d7506d8e4548e9cf16fa6e986d10215b33f8d8ee38f04232c"
+    "docs/TEAM.md": "e321d0eb70354b94abd2a1d53e3a3b796194b7832a634d10a10980f6e87a31f5"
   },
   "generator": "scripts/build_documentation_assets.py"
 }

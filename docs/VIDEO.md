@@ -1,45 +1,67 @@
-# 7:30 demonstration · storyboard and narration
+# Eight-minute demonstration script
 
-**Status: prepared, not recorded.** Speakers and recording date to be agreed by Muhammad Zuhaib, Farooq Ahmed and Abdul Wasia. Suggested division, subject to team confirmation: speaker 1 introduces the specification and architecture; speaker 2 traces instruction execution and verification; speaker 3 demonstrates PWM, explains limitations and closes with the handoff. Screen-share the local checkout. The narration leaves time in each shot to point at the named signal or run the command.
+**Status: script prepared; no recording or playback URL is present.** This is a proposed walkthrough, not proof that any named member implemented a particular block. Muhammad Zuhaib, Farooq Ahmed and Abdul Wasia must confirm the speaker order, personal reflections and contributions before recording.
 
-## Current 7:30 recording script · 4 December
+## Central thread
 
-The allocation is proposed presentation work, not historical design ownership. Use [current evidence](compliance.html), the new reports and real VCDs. The earlier storyboard below remains a historical shot reference; its47-clockecho,58-case,four-target andpending-main-merge claims are superseded.
+Follow `sim/interrupt_smoke.asm` and its checked-in `sim/interrupt_smoke.hex` from an unchanged DSD-8 instruction to two independent PWM output pairs. Use the actual integrated RTL capture, not the JavaScript teaching model. The conceptual PWM diagram explains terminology; the VCD, RTL and testbench establish what this implementation does.
 
-| Time | Proposed speaker / screen | Precise narration |
+### Preflight
+
+From the repository root, confirm the normal regressions and report before screen-sharing:
+
+```powershell
+python scripts/run_all.py
+python scripts/run_spec_contracts.py --ci
+python scripts/run_wave.py tb_dsd8_interrupt_top
+python dashboard/server.py --no-browser --port 8080
+```
+
+The integrated command compiles and runs the testbench and opens its freshly generated VCD in GTKWave. Its local `.vcd` and `.gtkw` outputs under `sim/waves/` are disposable generated files; do not link or describe them as published artifacts. In the browser, use the URL printed by the server.
+
+## Timed script
+
+| Time | Screen and action | Narration |
 | --- | --- | --- |
-| 0:00–0:40 | Muhammad Zuhaib; names, matrix, architecture | “We implement the frozen 8-bit CPU. The PC is 9 bits and instructions are 16 bits. Our evidence is digital RTL and generic netlists, with explicit remaining human and private-grader tasks.” |
-| 0:40–1:40 | Muhammad; datapath/FSM, exact ADD capture | “1205 loads R1=05, 1403 loads R2=03, and 4650 adds them. R3 becomes 08 at 115 ns in the minimal program. Four instructions take 12 active edges, including HLT.” |
-| 1:40–2:35 | Farooq Ahmed; loop and RAM | “CMP sets flags without writing a register. BNE is taken twice and then falls through. The loop retires 16 instructions in 48 edges. ST writes 05 to RAM 2A; LD reads 05. Address and store-data fields have different jobs.” |
-| 2:35–3:35 | Farooq; current UART/echo VCD | “The request stays stable through IO_WAIT. IN captures data only on acknowledgment. We send H, i, ! into actual UART pins; status bit 1 is polled, reading 21 clears valid, and TX frames independently decode Hi!. Standard timer 30/31 and hex display 10/11 are separate from the optional blocks.” |
-| 3:35–4:50 | Abdul Wasia; PWM configuration/sweep | “The CPU writes period, duty and dead-time using LDI/OUT and reads them back. At period 255, zero-dead-time high counts are 0, 64, 128, 191, 255. Separate P12/D5/T2 measures 3 high, 5 low, 4 both-off clocks. These are logic pins, not analog voltage.” |
-| 4:50–5:35 | Abdul; integrated timer/PWM | “One 52-edge interval has 17 retirements and no PWM writes. A/B periods remain 16/24 clocks, with 1/2-clock dead-time. Software polls and clears events; there is no automatic ISR.” |
-| 5:35–6:35 | Farooq; actual terminal/report | “62 local baseline cases pass: 22 benches and 40 unchanged traces. Two samples are duplicates. Forty public contract runs overlap these and are not a private grade. Multiply drives LED 5B in 153 clocks for 51 instructions; popcount drives 06 in 132 for 44. The corrected walkthrough is 45 for 14, and T34 is 15 for 4.” |
-| 6:35–7:30 | Muhammad; PDFs, synthesis, PR | “Reports are 8 design and 5 verification pages. Seven synthesis targets have zero latches; 46 netlist executions include Hi!. Generic cells are not FPGA timing. PRs 2 and 3 are merged; show the actual new compliance PR status. Individual signatures, reciprocal review, private grading, recording publication and oral defence remain human work.” |
+| 0:00–0:40 | Dashboard → **Processor execution**; introduce the selected `interrupt_smoke` program and repository. | “We will trace one CPU program from ordinary DSD-8 instructions to two complementary digital outputs. The processor ISA is unchanged. This is RTL simulation evidence, not an inverter board or an analog measurement.” |
+| 0:40–1:20 | Open `sim/interrupt_smoke.asm` beside `sim/interrupt_smoke.hex`; point to the channel-A setup and enable. | “The program writes configuration through existing `LDI` and `OUT` instructions. The source and checked-in image agree. Period and duty are two-byte fields; dead-time and the enable mask are separate registers.” |
+| 1:20–2:10 | GTKWave, zoom **65–85 ns**; add instruction/PC, `dut.io_port`, `dut.io_wdata`, `dut.io_wr`, `dut.io_ready` and `dut.u_cpu.retire`. | “At PC 001 the word is E161, `OUT 0x61,R0`. The request is asserted before the 75 ns active edge and is accepted with port 61, data 10 and ready high. The instruction retires at 85 ns. A peripheral write and an instruction retirement are related but distinct events.” |
+| 2:10–2:55 | Show the PWM register map and the report table; in the Processor view select the integrated program through its readback sequence. | “The CPU programs A as P16/D6/T1 and B as P24/D9/T2, enables both with mask 03, then reads eleven bytes back into RAM F0 through FA. Readback proves the settings reached the register interface; it does not alone prove the output pulse widths.” |
+| 2:55–4:15 | GTKWave, zoom **1665–2175 ns**; add A/B periods, duties, phase counters, dead-time counters and all four outputs. | “Now compare the actual outputs with the settings. A repeats every 16 clocks: five high, nine low and two both-off clocks per period. B repeats every 24 clocks: seven high, thirteen low and four both-off clocks. The blank intervals keep the complementary pins from overlapping in this synchronous simulation.” |
+| 4:15–4:55 | Show the explanatory conventional counter/comparator diagram, then return to the raw VCD and `rtl/pwm_controller.v`. | “This diagram is a teaching model, not measurement evidence. The RTL uses a phase counter, duty decision and registered dead-time interlock. We use the captured VCD and assertions—not the illustration—to substantiate behavior.” |
+| 4:55–5:45 | Show timer-status polling and retirement during the concurrent window; finish at the final LED and HLT. | “The CPU polls and clears the optional event status while the PWM engines continue. In the measured interval, 52 execution edges contain 17 retirements and no PWM configuration writes. The program reports A5 on the LEDs and halts. This is software polling, not automatic CPU interrupt entry.” |
+| 5:45–6:35 | Show the actual bench and results summary, then the five-setting period-255 duty sweep. | “The integration test checks readback, both channels, output activity, non-overlap, event behavior and final state. A separate period-255 sweep checks zero through full duty with zero dead-time. Do not mix those sweep settings with the integrated P16/P24 case or the standalone P8/P12 demo.” |
+| 6:35–7:20 | Open the engineering report’s List of Figures, List of Tables, Chapter 8 and compliance table. | “The report compares the conventional model to this implementation and gives source paths, raw VCD provenance, exact page references, register values and limitations. The compliance table separates completed documentation from the human work that is still pending.” |
+| 7:20–8:00 | Close on the human-status and technical-limitations sections. | “We have verified digital simulation behavior. We do not claim physical switching, gate-driver safety, FPGA timing closure, private grading, signed contributions or a completed recording. Each team member will describe only personally confirmed work and their own remaining questions.” |
 
-Recording instructions: use OBS or an available screen recorder at1080p if possible, enable microphone and visiblecursor, enlarge terminal/GTKWave text, show actual commands and source revision, and label archived screenshots by date. Rehearse the handovers once, record all three genuine speakers, review audio/text/timing, upload with instructor-viewable permissions, and test playback in a separate viewer session. Only then add a real URL and recordingdate. No recording exists in the inspected workspace.
+Speaker names may be assigned to these time blocks only after the actual speakers agree. The allocation is presentation planning, not evidence of design ownership. Before the final take, each student should add one truthful first-person sentence on a challenge, a lesson, why their confirmed contribution mattered, an unresolved technical uncertainty and how the work prepares them as an engineer. The individual prompts are in `docs/viva/`.
 
-## Historical storyboard · 3 December
+## GTKWave signal checklist
 
-The [recording-ready final handoff](FINAL_HANDOFF.md) maps this existing storyboard to proposed named speakers, preflight commands, individual sign-offs and upload/playback checks. Use the actual final PR/publication status when recording the closing shot.
+For the first view, use the integrated `tb_dsd8_interrupt_top` VCD and inspect the instruction, port, write data, request, ready and retirement signals over 65–85 ns. For the output view, inspect:
 
-| Time | Picture / action | Narration |
-|---|---|---|
-| 0:00–0:35 | Report home, team line, highlight ED60 readout | “We are Muhammad Zuhaib, Farooq Ahmed and Abdul Wasia. Our objective is to build the same defined processor as the rest of the class and show what actually executes. This word enables two independent PWM channels. We will follow its path and inspect the resulting outputs.” |
-| 0:35–1:30 | Datapath then FSM. Trace PC → ROM → IR → RF → WB with cursor. | “Nine PC bits select one of 512 words. The decoder slices a 16-bit word; eight byte registers supply operands. Instruction, data and port space are separate. FETCH captures; EXECUTE issues I/O if needed; WRITEBACK commits once. WAIT is entered only when a request cannot finish. HLT holds its address.” |
-| 1:30–2:35 | Open `execution.html`, show LDI/ADD and the CMP/BNE loop views, then select ST/LD and expand `memory.svg`. | “At address 003 the assembler emits 4650. Its fields select R3, R1 and R2. The ALU adds 05 and 03; at 145 ns WB writes 08. In the supplementary loop, CMP updates flags without a register write; BNE is taken twice before the final compare falls through. The RTL retire trace matches the course model. The later store takes its data from rd, not rs2. At 205 ns RAM[2A] gets 05; LD reads it back.” |
-| 2:35–3:20 | GTKWave transfer capture; point to state 2, ready and retire. | “Watch EC40 stay in the instruction register while the port is busy. The CPU accepts 05 at 385 ns, then writes it at 395 ns. A real fix here was sampling IN on acknowledge: using the next cycle’s bus value failed with a volatile responder.” |
-| 3:20–4:40 | Show smoke listing/TSV and `configure-gtkw.png`; switch to PWM unit capture and the period-255 duty sweep. | “ED60 puts 03 on port 60. A and B have separate 16-bit periods and duties and byte dead-times. The CPU reads the registers back into F0 through FA. In this separate short demo A repeats in eight clocks, B in twelve. B requests five high clocks but only three reach the high pin: two clocks are blank at each transition. In the separate period-255 sweep, duty values 0, 64, 128, 191 and 255 produce the measured high/low/off counts in the report. These are RTL pin levels, not voltages.” |
-| 4:40–5:30 | Open `cycles.html#concurrent`, show `concurrent-pwm.svg` and the timer status reads at 1845/1965 ns. | “This is one integrated RTL capture: the CPU polls Timer A while both PWM engines continue counting. From 1665 to 2175 ns, 17 instructions retire in 52 clock edges with no PWM configuration writes. A repeats every 160 ns, B every 240 ns. Their measured both-off gaps are one and two clocks, with no observed overlap after reset. Status is first 00, then 11. Software reports A5 on LEDs and clears the flag; there is no automatic interrupt entry.” |
-| 5:30–6:35 | Run `python scripts/run_all.py`, show complete summary, open performance table. | “Eighteen benches and forty local trace comparisons pass. The two sample pipelines duplicate T36 and T37. Multiply takes 153 active edges for 51 retirements. Echo T34 takes 14 for four, including two stalls. We exclude reset and drain, include the retiring HLT. Compare our sort’s eight touched RAM bytes with the full 256-byte capacity.” |
-| 6:35–7:30 | Show the HAQ result, `results.html#synthesis`, ROM failure/fix and final audit. | “The separate public HAQ flags bench passes 3000 random cycles. We also synthesized four tops: the core has 5713 generic cells and 2169 flip-flop bits; all have zero inferred latches. Forty CPU netlist traces and five netlist benches pass. Synthesis caught ROM file-probing and initialization problems that RTL simulation alone had missed. These are generic netlists, not FPGA utilization or routed timing. Member sign-off, reciprocal review, private grading, video publication and the full instructor-main merge remain open.” |
+```text
+tb_dsd8_interrupt_top.dut.u_pwm_controller.period_a
+tb_dsd8_interrupt_top.dut.u_pwm_controller.duty_a
+tb_dsd8_interrupt_top.dut.u_pwm_controller.u_pwm_a.phase_count
+tb_dsd8_interrupt_top.dut.u_pwm_controller.deadtime_a
+tb_dsd8_interrupt_top.dut.u_pwm_controller.period_b
+tb_dsd8_interrupt_top.dut.u_pwm_controller.duty_b
+tb_dsd8_interrupt_top.dut.u_pwm_controller.u_pwm_b.phase_count
+tb_dsd8_interrupt_top.dut.u_pwm_controller.deadtime_b
+tb_dsd8_interrupt_top.pwm_a_high
+tb_dsd8_interrupt_top.pwm_a_low
+tb_dsd8_interrupt_top.pwm_b_high
+tb_dsd8_interrupt_top.pwm_b_low
+```
 
-## Recording checklist
+The saved source, signal names and screenshot provenance are listed in `docs/assets/screenshots/manifest.json`; the integrated VCD is `docs/evidence/final-session/waves/tb_dsd8_interrupt_top.vcd.gz`. These repository artifacts are the reproducible evidence; do not present a local GTKWave window or generated `sim/waves/` path as a newly published screenshot.
 
-- [ ] Agree on speakers, confirm personal reflections, verify microphone, 720p or better capture and readable terminal/GTKWave zoom. Hide unrelated windows and notifications.
-- [ ] On the recording machine run the regression and explicit lint. Open a real `.vcd` and its `.gtkw`; rehearse without conflating T36, walkthrough and smoke time axes.
-- [ ] Show the opcode, address, data, clock/reset, retire edge, A/B high and low, status read, PASS totals and one stalled CPI. Say when using an archived screenshot.
-- [ ] Keep between 5 and 10 minutes. Review text legibility, audio and the numerical claims against the local evidence.
-- [ ] Obtain team approval, publish with viewer permissions, verify playback, and only then add the actual recording URL to the README and site.
+## Recording and review checklist
 
-The prepared editable deck and embedded slide notes are linked from the [final submission checklist](FINAL_SUBMISSION_CHECKLIST.md). Recording and individual contribution statements remain pending; do not imply that either is complete.
+- [ ] Confirm speaker order, every individual's first-person reflection and the actual evidence each person personally owns or reviewed.
+- [ ] Run the preflight commands; verify that the source, HEX and current evidence refer to the same program and revision.
+- [ ] Use a real terminal, browser and GTKWave window. Do not replace hardware behavior with the dashboard's simplified teaching model.
+- [ ] Keep the final recording between seven and nine minutes. Check signal names, units, zoom, legibility, narration and every quoted count against the report/VCD.
+- [ ] Record and review actual audio and video; obtain team approval; upload with appropriate access; test playback from a separate session.
+- [ ] Only after playback succeeds, add the real recording URL and date. Until then, the status remains **not recorded**.

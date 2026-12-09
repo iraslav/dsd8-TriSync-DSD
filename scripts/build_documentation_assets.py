@@ -215,6 +215,22 @@ def diagrams():
         (820,400,350,120,['Optional PWM controller','60-6A: period / duty / dead-time','Two independent channel instances','A high/low and B high/low'])],
         ['M275 145H335','M540 215V280','M540 345V370H205V400','M540 370H600V400','M600 370H995V400'],
         'dsd8_interrupt_top selects standard I/O + event + PWM; serial and extended shells are distinct existing wrappers.', 575))
+    write(OUT/'pwm-model.svg', diagram(
+        'Conventional PWM: count, compare, blank, drive',
+        'Conceptual digital model only; this diagram is not a measured waveform or power-stage design.',
+        [
+            (25,112,185,112,['Clock + enable','Synchronous clock','Active-low reset']),
+            (240,112,220,112,['Phase counter','0 … P−1; wrap at P','One increment per clock']),
+            (490,112,220,112,['Duty comparator','phase < D','Single-ended request']),
+            (740,112,205,112,['Dead-time interlock','Both outputs off','For T clock counts']),
+            (975,112,200,112,['Complementary pins','PWM_H / PWM_L','Digital levels']),
+            (35,295,340,100,['Programmed values','Period P · duty D','Dead-time T']),
+            (430,295,340,100,['Ideal single-ended model','fPWM = fclk / P','Duty ratio = D / P']),
+            (825,295,340,100,['Scope','Synchronous logic only','No analog load or power stage'])
+        ],
+        ['M210 168H240','M460 168H490','M710 168H740','M945 168H975',
+         'M205 295V250H350V224','M600 295V250H600V224','M995 295V250H842V224'],
+        'Compare this explanatory model with the implemented RTL and measured outputs in Chapter 8.', 455))
     for key,title,subtitle,rows,refs in [
         ('io-map','Standard I/O contract','Hexadecimal port addresses; access direction is part of the contract',[
             ['00 R switches / 01 R buttons','02 W LED latch','10 W hex byte / 11 W digit enables'],
@@ -295,7 +311,7 @@ def figures(capture=False):
         records[key]=record
         print(('Captured GTKWave + rendered ' if capture else 'Rendered ')+key)
     extra={p.name:digest_file(p) for p in OUT.glob('*.svg') if p.stem not in records}
-    sources={p.relative_to(ROOT).as_posix():digest_file(p) for p in [ROOT/'rtl/dsd8_cpu.v',ROOT/'rtl/instr_memory.v',ROOT/'rtl/dsd8_top.v',ROOT/'rtl/dsd8_interrupt_top.v',ROOT/'rtl/dsd8_uart_top.v',ROOT/'rtl/io_bus.v',ROOT/'rtl/interrupt_controller.v',ROOT/'rtl/uart.v',ROOT/'rtl/pwm_controller.v',SPEC/'tb_uart_echo.log',ROOT/'docs/TEAM.md']}
+    sources={p.relative_to(ROOT).as_posix():digest_file(p) for p in [ROOT/'rtl/dsd8_cpu.v',ROOT/'rtl/instr_memory.v',ROOT/'rtl/dsd8_top.v',ROOT/'rtl/dsd8_interrupt_top.v',ROOT/'rtl/dsd8_uart_top.v',ROOT/'rtl/io_bus.v',ROOT/'rtl/interrupt_controller.v',ROOT/'rtl/uart.v',ROOT/'rtl/pwm_controller.v',ROOT/'doc/interrupt_addon.md',SPEC/'tb_uart_echo.log',ROOT/'docs/TEAM.md']}
     write(OUT/'manifest.json',json.dumps(dict(waveforms=records, explanatory_diagrams=extra, diagram_sources=sources, generator='scripts/build_documentation_assets.py'),indent=2)+'\n')
 
 

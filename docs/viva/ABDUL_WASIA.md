@@ -16,3 +16,13 @@ Examiner drills: Why does P12/D5/T2 give three high clocks rather than five? Wha
 - Own technical reflection and one reproducible observation: **to fill**.
 - Rehearsal date, independent examiner and findings: **not recorded**.
 - Ten-minute no-notes completion and signature: **pending**.
+
+## Personal engineering reflection — answer after confirming your own work
+
+1. Which recorded change did you personally write, integrate, test or review? Separate those roles and link the evidence.
+2. Which parts were AI-assisted or produced by another contributor, and how did you check that work?
+3. What was challenging about following the CPU-to-PWM path from an `OUT` instruction to the measured pins?
+4. What did the VCD or a failing test teach you that you had not understood beforehand?
+5. Which technical uncertainty remains, and how does this project prepare you to address it as an engineer?
+
+Do not treat Git attribution or this proposed viva order as proof of individual ownership. Leave this section pending until answered and signed by Abdul.
