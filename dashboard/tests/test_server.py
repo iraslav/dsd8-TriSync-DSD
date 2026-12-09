@@ -24,7 +24,13 @@ class DashboardHTTP(unittest.TestCase):
     def tearDownClass(cls):cls.server.shutdown();cls.server.server_close();cls.thread.join()
     def test_root_redirect_resolves_relative_assets(self):
         with urlopen(self.base+'/') as r:self.assertTrue(r.url.endswith('/dashboard/'));self.assertIn(b'Recorded RTL replay',r.read())
-        for p in ['/dashboard/static/app.js','/dashboard/assets/replay.json','/web/app.js','/docs/STANDARD_IO.md','/rtl/alu.v','/api/health']:
+        with urlopen(self.base+'/dashboard/guide.html') as r:
+            guide=r.read()
+        self.assertIn(b'<title>Dashboard guide | TrySync DSD-8</title>',guide)
+        self.assertIn(b'python run_dashboard.py',guide)
+        with urlopen(self.base+'/dashboard/') as r:
+            self.assertIn(b'href="guide.html">Dashboard guide</a>',r.read())
+        for p in ['/dashboard/static/app.js','/dashboard/assets/replay.json','/web/app.js','/docs/STANDARD_IO.md','/rtl/alu.v','/api/health','/favicon.ico']:
             with self.subTest(p=p),urlopen(self.base+p) as r:self.assertEqual(r.status,200)
     def test_failure_cannot_be_reported_as_pass(self):
         with patch('dashboard.server.subprocess.run',return_value=subprocess.CompletedProcess([],1,'FAIL actual test','compiler error')):
@@ -56,6 +62,21 @@ class DashboardHTTP(unittest.TestCase):
         with patch('dashboard.server.subprocess.run',return_value=subprocess.CompletedProcess([],1,'','PWM assertion failed')) as run,patch('dashboard.server.subprocess.Popen') as launch:
             with self.assertRaises(HTTPError) as error:urlopen(Request(self.base+'/api/open-gtkwave',method='POST'))
         self.assertEqual(error.exception.code,500);error.exception.close();run.assert_called_once();launch.assert_not_called()
+    def test_missing_iverilog_is_reported_and_does_not_open_gtkwave(self):
+        with patch('dashboard.server.subprocess.run',return_value=subprocess.CompletedProcess([],1,'','iverilog not found on PATH or under tools/iverilog/app')) as run,patch('dashboard.server.subprocess.Popen') as launch:
+            with self.assertRaises(HTTPError) as error:urlopen(Request(self.base+'/api/open-gtkwave',method='POST'))
+        self.assertEqual(error.exception.code,500)
+        self.assertIn('iverilog not found',json.loads(error.exception.read())['stderr'])
+        error.exception.close();run.assert_called_once();launch.assert_not_called()
+    def test_missing_gtkwave_is_reported_after_successful_pwm_simulation(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);(root/'sim/waves').mkdir(parents=True)
+            (root/'sim/waves/tb_pwm_demo.vcd').touch();(root/'sim/waves/PWM_Two_Channel.gtkw').touch()
+            with patch('dashboard.server.ROOT',root),patch('dashboard.server.subprocess.run',return_value=subprocess.CompletedProcess([],0,'PASS: tb_pwm_demo\n','')) as run,patch('dashboard.server.shutil.which',return_value=None),patch('dashboard.server.subprocess.Popen') as launch:
+                with self.assertRaises(HTTPError) as error:urlopen(Request(self.base+'/api/open-gtkwave',method='POST'))
+        self.assertEqual(error.exception.code,503)
+        self.assertIn('GTKWave was not found',json.loads(error.exception.read())['error'])
+        error.exception.close();run.assert_called_once();launch.assert_not_called()
 
 
 if __name__=='__main__':unittest.main()

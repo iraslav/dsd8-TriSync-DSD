@@ -7,6 +7,7 @@ script emits Markdown; build_engineering_report.py renders/audits the result.
 import json
 from pathlib import Path
 import re
+import subprocess
 
 ROOT=Path(__file__).resolve().parent.parent
 DATA=ROOT/'docs/evidence/final-session'
@@ -14,24 +15,27 @@ PAGES=[];FIGURES=[];COUNTS={};CHAPTERS=[]
 
 
 def page(text):PAGES.append(text.strip())
+def write_text(path,text):path.write_text(text,encoding='utf-8',newline='\n')
 def chapter(n,title,text):
     CHAPTERS.append((n,title,len(PAGES)+1));page(f'## {n}. {title}\n\n'+text)
 def table(headers,rows):return '\n'.join(['| '+' | '.join(headers)+' |','| '+' | '.join(['---']*len(headers))+' |',*['| '+' | '.join(map(str,r))+' |' for r in rows]])
 def excerpt(file,start,end):
     lines=(ROOT/file).read_text().splitlines()
-    return f'**Verilog source:** [{file}, lines {start}–{end}](../{file}#L{start}).\n\n```verilog\n'+'\n'.join(f'{i}: {lines[i-1]}' for i in range(start,end+1))+'\n```'
+    return f'**Verilog source:** [{file}, lines {start}–{end}](../{file}#L{start}).\n\n```verilog\n'+'\n'.join(f'{i}: {lines[i-1]}'.rstrip() for i in range(start,end+1))+'\n```'
 def fig(ch,key,title,explanation,kind='wave'):
     COUNTS[ch]=COUNTS.get(ch,0)+1;num=f'{ch}.{COUNTS[ch]}'
     if kind=='wave':
         path=f'docs/assets/screenshots/{key}-detail.png';row=WAVES['waveforms'][key];source=f'[{row["testbench"]}](../{row["testbench"]}) · [actual VCD](../{row["source"]}) · [run/signals/hashes](../docs/assets/screenshots/manifest.json)'
     elif kind=='schematic':
-        path=f'docs/assets/schematics/{key}.svg';row=SCHEM['targets'][key];source=f'Yosys {key}: [actual DOT](../{row["dot"]}) · [JSON](../{row["source_json"]}) · [executed script](../{row["script"]}) · [log](../{row["log"]})'
+        path=f'docs/assets/schematics/print/{key}-detail.png';row=SCHEM['targets'][key];source=f'Yosys {key}: [full signal-connected SVG](../docs/assets/schematics/{key}.svg) · [actual DOT](../{row["dot"]}) · [JSON](../{row["source_json"]}) · [executed script](../{row["script"]}) · [log](../{row["log"]}) · [exact crop provenance](../docs/assets/schematics/print/manifest.json)'
+        title={'dsd8_cpu':'Yosys CPU: ALU instance and real ports','alu':'Yosys ALU: shared-arithmetic operator detail','register_file':'Yosys RF: asynchronous memory-read port detail','pwm_controller':'Yosys PWM: channel-A instance detail','uart':'Yosys UART: TX-busy net detail'}[key]
+        explanation={'dsd8_cpu':'the enlarged actual u_alu instance exposes its operand, result and flag ports; the full connected graph is linked below','alu':'the enlarged $add region is taken directly from Yosys output, with surrounding original connections retained','register_file':'the actual $memrd operator exposes address/data ports; the full RF graph contains both read paths and write/reset logic','pwm_controller':'this exact crop enlarges u_pwm_a and its ports; the full controller graph contains the second independent channel as well','uart':'the actual tx_busy output and neighboring signal geometry are enlarged; the full vector retains TX/RX/mailbox logic'}[key]
     elif kind=='dashboard':
         path=f'dashboard/screenshots/{key}.png';source='[actual browser URL/state/source hashes](../dashboard/screenshots/manifest.json) · [dashboard source and launch](../dashboard/README.md)'
     else:
         path=key;source='[source-derived architecture and diagram provenance](../docs/assets/engineering/manifest.json) · [RTL](../rtl/dsd8_cpu.v)'
     FIGURES.append(dict(number=num,title=title,file=path,source=source,kind=kind))
-    return f'As shown in Figure {num}, {explanation}\n\n![{title}](../{path})\n\n**Figure {num} — {title}.** {explanation}\n\n**Source:** {source}.\n'
+    return f'As shown in Figure {num}, {explanation}.\n\n![{title}](../{path})\n\n**Figure {num} — {title}.** {explanation}.\n\n**Source:** {source}.\n\n'
 def cycles(name,select=None):
     rows=CLOCK[name]['cycles'];rows=rows if select is None else [r for r in rows if select(r)]
     return table(['Clock / ns','PC / HEX','FSM','Register / flags','Memory or I/O','Observed result'],[
@@ -451,11 +455,30 @@ Do not regenerate expected gold to repair a DUT failure. Do not sum overlapping 
     # handled in Markdown text below rather than altering quoted source or HEX.
     contents=table(['Chapter','Title','Page'],[[n,t,p] for n,t,p in CHAPTERS])
     text='\n\n<!-- pagebreak -->\n\n'.join(PAGES).replace('CONTENTS',contents)+'\n'
-    (ROOT/'doc/ENGINEERING_REPORT.md').write_text(text,encoding='utf-8')
-    inventory=['# Final engineering figure inventory','','Generated alongside the20-chaptereditable report. Every item is introduced and explained near its use.','','| Figure | Title | Asset | Source |','| --- | --- | --- | --- |']
+    revision=subprocess.check_output(['git','rev-parse','--short','HEAD'],cwd=ROOT,text=True).strip()
+    text=text.replace('local main, e8270c1 plus source-hashed working changes',f'local main, {revision} plus source-hashed working changes')
+    text=text.replace('Eight additional Yosys signal-connected schematic targets','Eight retained, source-verified Yosys signal-connected schematic targets')
+    text=text.replace('8 fresh show graphs','8 retained source-verified show graphs')
+    text=text.replace('Fresh targets coverCPU,ALU,RF,PWMcontroller/channel,eventtimer,UARTandextendedsystem.', 'Retained source-verified targets cover CPU, ALU, RF, PWM controller/channel, event timer, UART and extended system.')
+    text=text.replace('new Yosys DOT/JSON outputs','retained source-verified Yosys DOT/JSON outputs')
+    text=text.replace('The fresh procedure selects actual RTL','The retained synthesis procedure selects actual RTL')
+    text=text.replace('Fresh Yosys show graphs','Retained source-verified Yosys show graphs')
+    text=text.replace('New Yosys signal graphs','Retained source-verified Yosys signal graphs')
+    text=text.replace('[current review presentation](../docs/assets/presentation/TriSync_DSD8_Engineering_Review.pptx)','[31-slide viva presentation](../docs/assets/presentation/TriSync_DSD8_Final_Viva.pptx)')
+    text=text.replace('The new report, README, dashboard, website and current review presentation share the fresh session dataset.', 'The rebuilt report, README, dashboard and website use this verified session dataset. The viva presentation retains its original dated evidence.')
+    text=text.replace('captured the visible page, then shut server/browser down.', 'captured the visible page and closed the automated browser. The final review server remains running at the URL in the manifest.')
+    # Readable typography in authored prose only; quoted code/HEX is preserved.
+    terms={'word addresses000':'word addresses 000','addresses00':'addresses 00','carry1':'carry 1','words16bits':'words 16 bits','one of16values':'one of 16 values','encoded1205':'encoded 1205','PC000':'PC 000','selects1205':'selects 1205','opcode1,rd1,imm05':'opcode 1, rd 1, imm 05','operands05/03':'operands 05/03','result08':'result 08','ZNCV0000':'ZNCV 0000','at55ns':'at 55 ns','at85ns':'at 85 ns','at115ns':'at 115 ns','at145ns':'at 145 ns','at235ns':'at 235 ns','at205ns':'at 205 ns','before the115ns':'before the 115 ns','makes08':'makes 08','12clocks/4retirements=CPI3':'12 clocks / 4 retirements = CPI 3','R1=3,R2=0,R3=1':'R1=3, R2=0, R3=1','BNE003':'BNE 003','at003–006':'at 003–006','are4498,5258,B040,D203':'are 4498, 5258, B040, D203','loads003':'loads 003','advances007':'advances 007','follows16retirements/48edges':'follows 16 retirements / 48 edges','word3800':'word 3800','R0=2A':'R0=2A','The205ns':'The 205 ns','RAM2A':'RAM 2A','Word2A00':'Word 2A00','LD R5,[R0]':'LD R5,[R0]','commits05':'commits 05','OpcodeE':'Opcode E','is0':'is 0','45edges/14retirements/3stalls':'45 edges / 14 retirements / 3 stalls','historical47/5capture':'historical 47/5 capture','ZNCV0000':'ZNCV 0000','Period255':'Period 255','period255':'period 255','actualROM/CPU/I/O':'actual ROM/CPU/I/O','noSDF':'no SDF','SDFtiming':'SDF timing','RFgraph':'RF graph','the20-chaptereditable':'the 20-chapter editable'}
+    parts=text.split('```')
+    for i in range(0,len(parts),2):
+        for old,new in terms.items():parts[i]=parts[i].replace(old,new)
+        parts[i]=re.sub(r'(?<=\d)(?=(?:bits?|clocks?|edges?|retirements?|stalls?|ns|bytes?|words?)\b)',' ',parts[i])
+    text='```'.join(parts)
+    write_text(ROOT/'doc/ENGINEERING_REPORT.md',text)
+    inventory=['# Final engineering figure inventory','','Generated alongside the 20-chapter editable report. Every item is introduced and explained near its use.','','| Figure | Title | Asset | Source |','| --- | --- | --- | --- |']
     for f in FIGURES:inventory.append(f'| {f["number"]} | {f["title"]} | [{f["file"]}](../{f["file"]}) | {f["source"].replace("(../", "(../")} |')
-    (ROOT/'docs/FINAL_FIGURE_INVENTORY.md').write_text('\n'.join(inventory)+'\n',encoding='utf-8')
-    (DATA/'report-figures.json').write_text(json.dumps(FIGURES,indent=2)+'\n',encoding='utf-8')
+    write_text(ROOT/'docs/FINAL_FIGURE_INVENTORY.md','\n'.join(inventory)+'\n')
+    write_text(DATA/'report-figures.json',json.dumps(FIGURES,indent=2)+'\n')
     print(f'Composed20chapters,{len(PAGES)}logical pages,{len(FIGURES)}sourced figures.')
 
 

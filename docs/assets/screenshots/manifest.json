@@ -1,12 +1,12 @@
 {
-  "captured_utc": "2026-12-09T09:42:43.285863+00:00",
+  "captured_utc": "2026-12-09T15:17:53.123515+00:00",
   "generator": "scripts/build_final_evidence.py --waves",
   "waveforms": {
     "ldi": {
       "source": "docs/evidence/final-session/waves/tb_dsd8_top_ldi_add.vcd.gz",
       "testbench": "tb/tb_dsd8_top.v",
       "command": "python scripts/run_wave.py tb_dsd8_top --asm ldi_add --no-view",
-      "revision": "e8270c1148b10545000003a3fa5884e158136d83",
+      "revision": "405a50d1d399c6f6a0aef4d93a6eeca27955a593",
       "rtl_sources": {
         "rtl/alu.v": "b6ef7841736a3637ae8552d48ec2c32c545859d393721d861bced2573ea94322",
         "rtl/control_unit.v": "c9e08451bd3e0a92e63777b7abddb255ded9c31e1157bc28854f51f343fea6c1",
@@ -25,8 +25,8 @@
         "rtl/register_file.v": "377cf843db4a7d85c500f406f5d82001e3fcf5a05f10346382ea42d3f0feaf45",
         "rtl/uart.v": "87e756cbf649b741f33a798516f258356a72ea81fdec31b270eb76adfa1eb42f"
       },
-      "vcd_sha256": "84ed260f4e2af33cb2a39bf605f49a97105c0c32ab0ec7dffb649a33b9e43d8e",
-      "archive_sha256": "c1fcd24b8abd093bcd096772d6f4f856d3f1fdd79325635ae8b57303f10da998",
+      "vcd_sha256": "263fa436ab4b9511a51baab27593cfffd7c1580d59319c53bd034adcdad83582",
+      "archive_sha256": "c52dca228064c578171aaf9c6b2b9c36fbd95aca9fa6c59f870563d795fda928",
       "view": {
         "capture": "tb_dsd8_top",
         "title": "LDI R1,5: fetch, execute, commit",
@@ -81,7 +81,7 @@
       "source": "docs/evidence/final-session/waves/tb_dsd8_top_ldi_add.vcd.gz",
       "testbench": "tb/tb_dsd8_top.v",
       "command": "python scripts/run_wave.py tb_dsd8_top --asm ldi_add --no-view",
-      "revision": "e8270c1148b10545000003a3fa5884e158136d83",
+      "revision": "405a50d1d399c6f6a0aef4d93a6eeca27955a593",
       "rtl_sources": {
         "rtl/alu.v": "b6ef7841736a3637ae8552d48ec2c32c545859d393721d861bced2573ea94322",
         "rtl/control_unit.v": "c9e08451bd3e0a92e63777b7abddb255ded9c31e1157bc28854f51f343fea6c1",
@@ -100,8 +100,8 @@
         "rtl/register_file.v": "377cf843db4a7d85c500f406f5d82001e3fcf5a05f10346382ea42d3f0feaf45",
         "rtl/uart.v": "87e756cbf649b741f33a798516f258356a72ea81fdec31b270eb76adfa1eb42f"
       },
-      "vcd_sha256": "84ed260f4e2af33cb2a39bf605f49a97105c0c32ab0ec7dffb649a33b9e43d8e",
-      "archive_sha256": "c1fcd24b8abd093bcd096772d6f4f856d3f1fdd79325635ae8b57303f10da998",
+      "vcd_sha256": "263fa436ab4b9511a51baab27593cfffd7c1580d59319c53bd034adcdad83582",
+      "archive_sha256": "c52dca228064c578171aaf9c6b2b9c36fbd95aca9fa6c59f870563d795fda928",
       "view": {
         "capture": "tb_dsd8_top",
         "title": "ADD R3,R1,R2: 05 + 03 = 08",
@@ -160,7 +160,7 @@
       "source": "docs/evidence/final-session/waves/tb_dsd8_top_compare_loop.vcd.gz",
       "testbench": "tb/tb_dsd8_top.v",
       "command": "python scripts/run_wave.py tb_dsd8_top --asm compare_loop --no-view",
-      "revision": "e8270c1148b10545000003a3fa5884e158136d83",
+      "revision": "405a50d1d399c6f6a0aef4d93a6eeca27955a593",
       "rtl_sources": {
         "rtl/alu.v": "b6ef7841736a3637ae8552d48ec2c32c545859d393721d861bced2573ea94322",
         "rtl/control_unit.v": "c9e08451bd3e0a92e63777b7abddb255ded9c31e1157bc28854f51f343fea6c1",
@@ -179,8 +179,8 @@
         "rtl/register_file.v": "377cf843db4a7d85c500f406f5d82001e3fcf5a05f10346382ea42d3f0feaf45",
         "rtl/uart.v": "87e756cbf649b741f33a798516f258356a72ea81fdec31b270eb76adfa1eb42f"
       },
-      "vcd_sha256": "bc4c5f35cb124facd2a8ed8f7d155f34cbfd56095e69c75a074f1f0eb5dee6ec",
-      "archive_sha256": "e0600bb37b465dcc67fc8a32c8760cf0423ec93227c0b83d4312cfc77f16b0a9",
+      "vcd_sha256": "51d51e64d2924fd6e1386338db0416275f15d5c135c1710ca7526b863ba65b8c",
+      "archive_sha256": "530c4d0900c656562254dd761955ac1538c50ff387fa846b16a989cd4994eeba",
       "view": {
         "capture": "tb_dsd8_top",
         "title": "CMP and BNE: final taken branch and loop exit",
@@ -237,7 +237,7 @@
       "source": "docs/evidence/final-session/waves/tb_dsd8_top_walkthrough.vcd.gz",
       "testbench": "tb/tb_dsd8_top.v",
       "command": "python scripts/run_wave.py tb_dsd8_top --asm walkthrough --no-view",
-      "revision": "e8270c1148b10545000003a3fa5884e158136d83",
+      "revision": "405a50d1d399c6f6a0aef4d93a6eeca27955a593",
       "rtl_sources": {
         "rtl/alu.v": "b6ef7841736a3637ae8552d48ec2c32c545859d393721d861bced2573ea94322",
         "rtl/control_unit.v": "c9e08451bd3e0a92e63777b7abddb255ded9c31e1157bc28854f51f343fea6c1",
@@ -256,8 +256,8 @@
         "rtl/register_file.v": "377cf843db4a7d85c500f406f5d82001e3fcf5a05f10346382ea42d3f0feaf45",
         "rtl/uart.v": "87e756cbf649b741f33a798516f258356a72ea81fdec31b270eb76adfa1eb42f"
       },
-      "vcd_sha256": "5dec73b7b0c07db5bf412c19652e00bb17da7ed585b033a67268f18cb3e7756d",
-      "archive_sha256": "0867b8901a412a3437803efc307fecf341c3d08dd991c29eae84955f3b50994d",
+      "vcd_sha256": "09e467f0c4fd50aae02dad318684d34100971efb9e769b048e0f934ae4666255",
+      "archive_sha256": "4eeb4d2d36b67e2e9b74446d8d652623d3271e44830a2b260a083e72f6379c72",
       "view": {
         "capture": "tb_dsd8_top",
         "title": "RAM store and load: address 2A, byte 05",
@@ -318,7 +318,7 @@
       "source": "docs/evidence/final-session/waves/tb_dsd8_top_walkthrough.vcd.gz",
       "testbench": "tb/tb_dsd8_top.v",
       "command": "python scripts/run_wave.py tb_dsd8_top --asm walkthrough --no-view",
-      "revision": "e8270c1148b10545000003a3fa5884e158136d83",
+      "revision": "405a50d1d399c6f6a0aef4d93a6eeca27955a593",
       "rtl_sources": {
         "rtl/alu.v": "b6ef7841736a3637ae8552d48ec2c32c545859d393721d861bced2573ea94322",
         "rtl/control_unit.v": "c9e08451bd3e0a92e63777b7abddb255ded9c31e1157bc28854f51f343fea6c1",
@@ -337,8 +337,8 @@
         "rtl/register_file.v": "377cf843db4a7d85c500f406f5d82001e3fcf5a05f10346382ea42d3f0feaf45",
         "rtl/uart.v": "87e756cbf649b741f33a798516f258356a72ea81fdec31b270eb76adfa1eb42f"
       },
-      "vcd_sha256": "5dec73b7b0c07db5bf412c19652e00bb17da7ed585b033a67268f18cb3e7756d",
-      "archive_sha256": "0867b8901a412a3437803efc307fecf341c3d08dd991c29eae84955f3b50994d",
+      "vcd_sha256": "09e467f0c4fd50aae02dad318684d34100971efb9e769b048e0f934ae4666255",
+      "archive_sha256": "4eeb4d2d36b67e2e9b74446d8d652623d3271e44830a2b260a083e72f6379c72",
       "view": {
         "capture": "tb_dsd8_top",
         "title": "SLOW_ECHO: pre-ack waits, accepted input, later writeback",
@@ -401,7 +401,7 @@
       "source": "docs/evidence/final-session/waves/tb_uart_echo.vcd.gz",
       "testbench": "tb/tb_uart_echo.v",
       "command": "python scripts/run_wave.py tb_uart_echo --no-view",
-      "revision": "e8270c1148b10545000003a3fa5884e158136d83",
+      "revision": "405a50d1d399c6f6a0aef4d93a6eeca27955a593",
       "rtl_sources": {
         "rtl/alu.v": "b6ef7841736a3637ae8552d48ec2c32c545859d393721d861bced2573ea94322",
         "rtl/control_unit.v": "c9e08451bd3e0a92e63777b7abddb255ded9c31e1157bc28854f51f343fea6c1",
@@ -420,8 +420,8 @@
         "rtl/register_file.v": "377cf843db4a7d85c500f406f5d82001e3fcf5a05f10346382ea42d3f0feaf45",
         "rtl/uart.v": "87e756cbf649b741f33a798516f258356a72ea81fdec31b270eb76adfa1eb42f"
       },
-      "vcd_sha256": "46d083d6aa4831fc747eda32307a02bed95003539b16b3776a1e66aae675f092",
-      "archive_sha256": "fe688c950995803f31c5c9ed9f6a0789f8d3586753276307a24ef493234243fe",
+      "vcd_sha256": "faa7c83a2d24c95235f3b8861619a24714e197845f6884cab1a9b7b15736ddec",
+      "archive_sha256": "d4be99655ef383a382ec862bd9e79c176dd5e2ac9441fdf8320a271296a14751",
       "view": {
         "capture": "tb_uart_echo",
         "title": "Serial H: RX valid, accepting read-to-clear, TX busy",
@@ -482,7 +482,7 @@
       "source": "docs/evidence/final-session/waves/tb_standard_io.vcd.gz",
       "testbench": "tb/tb_standard_io.v",
       "command": "python scripts/run_wave.py tb_standard_io --no-view",
-      "revision": "e8270c1148b10545000003a3fa5884e158136d83",
+      "revision": "405a50d1d399c6f6a0aef4d93a6eeca27955a593",
       "rtl_sources": {
         "rtl/alu.v": "b6ef7841736a3637ae8552d48ec2c32c545859d393721d861bced2573ea94322",
         "rtl/control_unit.v": "c9e08451bd3e0a92e63777b7abddb255ded9c31e1157bc28854f51f343fea6c1",
@@ -501,8 +501,8 @@
         "rtl/register_file.v": "377cf843db4a7d85c500f406f5d82001e3fcf5a05f10346382ea42d3f0feaf45",
         "rtl/uart.v": "87e756cbf649b741f33a798516f258356a72ea81fdec31b270eb76adfa1eb42f"
       },
-      "vcd_sha256": "eb6c82449aeb191e2b5c36b0d3545407be626383c62a83f27a90e0e8e650b7d2",
-      "archive_sha256": "28b156516107d1d6485dc6588e49988ba4b2557b372d784c3814beac02287a6c",
+      "vcd_sha256": "50d10d90c60ae55b50cb6ebed895e7aa01a86b1d50f3a73541a10e42ac11269d",
+      "archive_sha256": "50a330995c3b14ca357bf211f1f72f436b4a7835293735af5308b270dd8fe2f0",
       "view": {
         "capture": "tb_standard_io",
         "title": "Standard timer: clear+enable, count, then disable",
@@ -557,7 +557,7 @@
       "source": "docs/evidence/final-session/waves/tb_pwm_demo.vcd.gz",
       "testbench": "tb/tb_pwm_demo.v",
       "command": "python scripts/run_wave.py tb_pwm_demo --no-view",
-      "revision": "e8270c1148b10545000003a3fa5884e158136d83",
+      "revision": "405a50d1d399c6f6a0aef4d93a6eeca27955a593",
       "rtl_sources": {
         "rtl/alu.v": "b6ef7841736a3637ae8552d48ec2c32c545859d393721d861bced2573ea94322",
         "rtl/control_unit.v": "c9e08451bd3e0a92e63777b7abddb255ded9c31e1157bc28854f51f343fea6c1",
@@ -576,8 +576,8 @@
         "rtl/register_file.v": "377cf843db4a7d85c500f406f5d82001e3fcf5a05f10346382ea42d3f0feaf45",
         "rtl/uart.v": "87e756cbf649b741f33a798516f258356a72ea81fdec31b270eb76adfa1eb42f"
       },
-      "vcd_sha256": "fe9b0256b64c00f1e14ceead335228062e8759bc3f229146c0bb73887dcc20e2",
-      "archive_sha256": "b32beda1bab43c930270d31cd7e9ef0dbdbe6ae280a136c1990ce4a515ae8257",
+      "vcd_sha256": "40255a73a6fb7a1a92ce931d7ac737fef9ebb2a6dda8862da5ea0fb0f1b84913",
+      "archive_sha256": "5c667606e207f053664aab0df1ede86fdca543994a3ec87cb416d004e577ab7c",
       "view": {
         "capture": "tb_pwm_demo",
         "title": "Complementary PWM: independent channels and real dead-time",
@@ -638,7 +638,7 @@
       "source": "docs/evidence/final-session/waves/tb_alu.vcd.gz",
       "testbench": "tb/tb_alu.v",
       "command": "python scripts/run_wave.py tb_alu --no-view",
-      "revision": "e8270c1148b10545000003a3fa5884e158136d83",
+      "revision": "405a50d1d399c6f6a0aef4d93a6eeca27955a593",
       "rtl_sources": {
         "rtl/alu.v": "b6ef7841736a3637ae8552d48ec2c32c545859d393721d861bced2573ea94322",
         "rtl/control_unit.v": "c9e08451bd3e0a92e63777b7abddb255ded9c31e1157bc28854f51f343fea6c1",
@@ -657,8 +657,8 @@
         "rtl/register_file.v": "377cf843db4a7d85c500f406f5d82001e3fcf5a05f10346382ea42d3f0feaf45",
         "rtl/uart.v": "87e756cbf649b741f33a798516f258356a72ea81fdec31b270eb76adfa1eb42f"
       },
-      "vcd_sha256": "6c32b302d853beb2e8b1d4908c405560ca9f7d5802e50e1ca2021b7cd9e2639c",
-      "archive_sha256": "4543ed2f1aecf811f75fdd48222759c29fbc97191a1166df52f3e757f9b17cde",
+      "vcd_sha256": "4b2e1fbce29af3441c7ff7f51ca6fa4a96c81b60a7f40a6f643cd0993ec14f21",
+      "archive_sha256": "fa7ffeb2ae0fbc01c8fd62dccfd2e0d61b055ea6625fbbe226476c2391dc9ea8",
       "view": {
         "capture": "tb_alu",
         "title": "Combinational ALU \u00b7 carry, overflow and borrow",
@@ -711,7 +711,7 @@
       "source": "docs/evidence/final-session/waves/tb_prog_counter.vcd.gz",
       "testbench": "tb/tb_prog_counter.v",
       "command": "python scripts/run_wave.py tb_prog_counter --no-view",
-      "revision": "e8270c1148b10545000003a3fa5884e158136d83",
+      "revision": "405a50d1d399c6f6a0aef4d93a6eeca27955a593",
       "rtl_sources": {
         "rtl/alu.v": "b6ef7841736a3637ae8552d48ec2c32c545859d393721d861bced2573ea94322",
         "rtl/control_unit.v": "c9e08451bd3e0a92e63777b7abddb255ded9c31e1157bc28854f51f343fea6c1",
@@ -730,8 +730,8 @@
         "rtl/register_file.v": "377cf843db4a7d85c500f406f5d82001e3fcf5a05f10346382ea42d3f0feaf45",
         "rtl/uart.v": "87e756cbf649b741f33a798516f258356a72ea81fdec31b270eb76adfa1eb42f"
       },
-      "vcd_sha256": "b51657a8528111d9294d17a91950172d2a2d610558e196c9e351141ff6d67ee4",
-      "archive_sha256": "5373b2a87e58e6099b900335eee1e12445dcdfe54806bdf1b8627b0056360f68",
+      "vcd_sha256": "8f1b52d60861128324cd2ffcb12cc15668aaf555215879a922d71acf14745e6d",
+      "archive_sha256": "eeecd605d7299dab56372e0147173833e10c4308efd497f5d348cbbc55bac362",
       "view": {
         "capture": "tb_prog_counter",
         "title": "PC \u00b7 enable, branch load and wrap",
@@ -778,7 +778,7 @@
       "source": "docs/evidence/final-session/waves/tb_instr_memory.vcd.gz",
       "testbench": "tb/tb_instr_memory.v",
       "command": "python scripts/run_wave.py tb_instr_memory --no-view",
-      "revision": "e8270c1148b10545000003a3fa5884e158136d83",
+      "revision": "405a50d1d399c6f6a0aef4d93a6eeca27955a593",
       "rtl_sources": {
         "rtl/alu.v": "b6ef7841736a3637ae8552d48ec2c32c545859d393721d861bced2573ea94322",
         "rtl/control_unit.v": "c9e08451bd3e0a92e63777b7abddb255ded9c31e1157bc28854f51f343fea6c1",
@@ -797,8 +797,8 @@
         "rtl/register_file.v": "377cf843db4a7d85c500f406f5d82001e3fcf5a05f10346382ea42d3f0feaf45",
         "rtl/uart.v": "87e756cbf649b741f33a798516f258356a72ea81fdec31b270eb76adfa1eb42f"
       },
-      "vcd_sha256": "3d6144aea426816c0a80d172e5667dbc67705f147a1f198aec9e51d9392b5422",
-      "archive_sha256": "08eb99d36f1b5de8c60e2540234c73b2a1d3502fac3fe431f9a18b3407dcb73e",
+      "vcd_sha256": "2522296d3345b2b2717f88eab7640f68a639b9c6773f9d068518ab9b546273df",
+      "archive_sha256": "703079ac4176c56c65818934b0e549e29da918938e1ad7527783558100151aa3",
       "view": {
         "capture": "tb_instr_memory",
         "title": "ROM \u00b7 addresses change without a clock edge",
@@ -839,7 +839,7 @@
       "source": "docs/evidence/final-session/waves/tb_instr_decoder.vcd.gz",
       "testbench": "tb/tb_instr_decoder.v",
       "command": "python scripts/run_wave.py tb_instr_decoder --no-view",
-      "revision": "e8270c1148b10545000003a3fa5884e158136d83",
+      "revision": "405a50d1d399c6f6a0aef4d93a6eeca27955a593",
       "rtl_sources": {
         "rtl/alu.v": "b6ef7841736a3637ae8552d48ec2c32c545859d393721d861bced2573ea94322",
         "rtl/control_unit.v": "c9e08451bd3e0a92e63777b7abddb255ded9c31e1157bc28854f51f343fea6c1",
@@ -858,8 +858,8 @@
         "rtl/register_file.v": "377cf843db4a7d85c500f406f5d82001e3fcf5a05f10346382ea42d3f0feaf45",
         "rtl/uart.v": "87e756cbf649b741f33a798516f258356a72ea81fdec31b270eb76adfa1eb42f"
       },
-      "vcd_sha256": "29f757d8f3fe2221877c346d29a3ffe98f27456a9f9979fc856ce255cf522f38",
-      "archive_sha256": "d6fdb3fe3e2d629867f99a9ecf944a295dfbdcf3834c32caecb3faaa1eda8f1f",
+      "vcd_sha256": "87d2554f72dcba01c15c23c62d9ddc165c5316c290f9c2b73d9d25e420c1ebdf",
+      "archive_sha256": "3483c8c2b703830a487e114f1e35e24ae47f89e4fa9db5c03a4f1a1ae6f86416",
       "view": {
         "capture": "tb_instr_decoder",
         "title": "Decoder \u00b7 overlapping register, branch and port fields",
@@ -914,7 +914,7 @@
       "source": "docs/evidence/final-session/waves/tb_control_unit.vcd.gz",
       "testbench": "tb/tb_control_unit.v",
       "command": "python scripts/run_wave.py tb_control_unit --no-view",
-      "revision": "e8270c1148b10545000003a3fa5884e158136d83",
+      "revision": "405a50d1d399c6f6a0aef4d93a6eeca27955a593",
       "rtl_sources": {
         "rtl/alu.v": "b6ef7841736a3637ae8552d48ec2c32c545859d393721d861bced2573ea94322",
         "rtl/control_unit.v": "c9e08451bd3e0a92e63777b7abddb255ded9c31e1157bc28854f51f343fea6c1",
@@ -933,8 +933,8 @@
         "rtl/register_file.v": "377cf843db4a7d85c500f406f5d82001e3fcf5a05f10346382ea42d3f0feaf45",
         "rtl/uart.v": "87e756cbf649b741f33a798516f258356a72ea81fdec31b270eb76adfa1eb42f"
       },
-      "vcd_sha256": "a3952d4111d18d645091b6d490ce48163afd4f7b5f89406809d1e59695560593",
-      "archive_sha256": "f9d0ed3b9a39e24ba86ec21ca1fd3c5c4fecdffcbb77b7d08be884a0eb1fa887",
+      "vcd_sha256": "4b1d6cbbca104125cebe48d103629ab6205cfe70be8d02ed1c19f423bbc070d7",
+      "archive_sha256": "3a20d93b0f096288d684529db83a130f1a82675593a84e2ac7b5779690ee749a",
       "view": {
         "capture": "tb_control_unit",
         "title": "Controller \u00b7 quiet fetch, execute, committing WB",
@@ -989,7 +989,7 @@
       "source": "docs/evidence/final-session/waves/tb_register_file.vcd.gz",
       "testbench": "tb/tb_register_file.v",
       "command": "python scripts/run_wave.py tb_register_file --no-view",
-      "revision": "e8270c1148b10545000003a3fa5884e158136d83",
+      "revision": "405a50d1d399c6f6a0aef4d93a6eeca27955a593",
       "rtl_sources": {
         "rtl/alu.v": "b6ef7841736a3637ae8552d48ec2c32c545859d393721d861bced2573ea94322",
         "rtl/control_unit.v": "c9e08451bd3e0a92e63777b7abddb255ded9c31e1157bc28854f51f343fea6c1",
@@ -1008,8 +1008,8 @@
         "rtl/register_file.v": "377cf843db4a7d85c500f406f5d82001e3fcf5a05f10346382ea42d3f0feaf45",
         "rtl/uart.v": "87e756cbf649b741f33a798516f258356a72ea81fdec31b270eb76adfa1eb42f"
       },
-      "vcd_sha256": "a69a20428ffb4bad44448bd097a0c1fe41eb58eef1944a1dff7070a126b74a94",
-      "archive_sha256": "74711949e3b231b50c2998938041651c3aaedc9cf3acd55f898af607290224df",
+      "vcd_sha256": "353f83481083f706aa11809b824e234dc793046b86a9a97e50be8203e6cde6a9",
+      "archive_sha256": "e5cd2a5650c1e41afa81c7ffabe765ddd824c433061cc1cced3313ae49d6284c",
       "view": {
         "capture": "tb_register_file",
         "title": "Register file \u00b7 two reads and a same-address write",
@@ -1062,7 +1062,7 @@
       "source": "docs/evidence/final-session/waves/tb_flags_reg.vcd.gz",
       "testbench": "tb/tb_flags_reg.v",
       "command": "python scripts/run_wave.py tb_flags_reg --no-view",
-      "revision": "e8270c1148b10545000003a3fa5884e158136d83",
+      "revision": "405a50d1d399c6f6a0aef4d93a6eeca27955a593",
       "rtl_sources": {
         "rtl/alu.v": "b6ef7841736a3637ae8552d48ec2c32c545859d393721d861bced2573ea94322",
         "rtl/control_unit.v": "c9e08451bd3e0a92e63777b7abddb255ded9c31e1157bc28854f51f343fea6c1",
@@ -1081,8 +1081,8 @@
         "rtl/register_file.v": "377cf843db4a7d85c500f406f5d82001e3fcf5a05f10346382ea42d3f0feaf45",
         "rtl/uart.v": "87e756cbf649b741f33a798516f258356a72ea81fdec31b270eb76adfa1eb42f"
       },
-      "vcd_sha256": "912cbb077342b863c6bd9c33d7ae6081b9e26b482f77db6d1c240ebe1379890e",
-      "archive_sha256": "9634515f686a445307c2183c2c21423f113baa10a05e274cb1789fd86baf5a67",
+      "vcd_sha256": "c8112aafdaa28097357accfb0388507f8be03d27659d9351f2da9b9ed1ebf657",
+      "archive_sha256": "aece9ec22741ed8c6c856e58a3620b9f1afab27013a8f6154b9e9de5466a751d",
       "view": {
         "capture": "tb_flags_reg",
         "title": "Flags \u00b7 hold and capture ZNCV",
@@ -1101,7 +1101,7 @@
       "svg_sha256": "934f0a777de53f72451a694d3b24bb685db26f4576a9561751e06fd5f170e045",
       "screenshot": {
         "file": "docs/assets/screenshots/flags-gtkw.png",
-        "sha256": "63b5b18bd7c439293924d1c06d8ecbc2ad1b776873d1f975f6490c8049a2c7d3",
+        "sha256": "2846f520f5e2236454da68fb58534a8eab34eb17bd4487881aa9e480d9f58139",
         "pixels": [
           1434,
           761
@@ -1114,7 +1114,7 @@
           "tb_flags_reg.flags_out[3:0]"
         ],
         "detail_file": "docs/assets/screenshots/flags-detail.png",
-        "detail_sha256": "b5337a382827467135b8b50afa3bfec891c2e92fcaa89b2793c50164e0368a2b",
+        "detail_sha256": "edfb9d9e142d78dfa867180536e3eb39a78da7b7eba699856dd1629e20f4e7af",
         "crop_box": [
           0,
           0,
@@ -1127,7 +1127,7 @@
       "source": "docs/evidence/final-session/waves/tb_data_memory.vcd.gz",
       "testbench": "tb/tb_data_memory.v",
       "command": "python scripts/run_wave.py tb_data_memory --no-view",
-      "revision": "e8270c1148b10545000003a3fa5884e158136d83",
+      "revision": "405a50d1d399c6f6a0aef4d93a6eeca27955a593",
       "rtl_sources": {
         "rtl/alu.v": "b6ef7841736a3637ae8552d48ec2c32c545859d393721d861bced2573ea94322",
         "rtl/control_unit.v": "c9e08451bd3e0a92e63777b7abddb255ded9c31e1157bc28854f51f343fea6c1",
@@ -1146,8 +1146,8 @@
         "rtl/register_file.v": "377cf843db4a7d85c500f406f5d82001e3fcf5a05f10346382ea42d3f0feaf45",
         "rtl/uart.v": "87e756cbf649b741f33a798516f258356a72ea81fdec31b270eb76adfa1eb42f"
       },
-      "vcd_sha256": "e9aa7589d82b1ef052134a48f41eaf505498999a432aa6284e29bc902df09415",
-      "archive_sha256": "5492bdf8f6bd5c7a47f6af42d46c45361ec23251d67b07ae47476d5aa30c1eec",
+      "vcd_sha256": "26ec85d22a85ba583b9a48a77df0bb3d1cc0dca6a81c077a1338711df33c253c",
+      "archive_sha256": "09c214917fc8e80faa0840fa76e1e51b514a5debf17850a49a63bfc9f38aec19",
       "view": {
         "capture": "tb_data_memory",
         "title": "RAM \u00b7 addressed synchronous byte writes",
@@ -1167,7 +1167,7 @@
       "svg_sha256": "9d30dd6e7693f1e11d6d400ecd33cdec6523f5216840957894ec05b32b6950a1",
       "screenshot": {
         "file": "docs/assets/screenshots/unit-ram-gtkw.png",
-        "sha256": "eb03f88a8455a14563b840a429bdc90a5c4419128b5a42938459484b65529d5d",
+        "sha256": "7c7f00fc15d2852481effc86d52d5fbeaaa03b108f03e5679aedbaa04cc0b83d",
         "pixels": [
           1434,
           761
@@ -1181,7 +1181,7 @@
           "tb_data_memory.rdata[7:0]"
         ],
         "detail_file": "docs/assets/screenshots/unit-ram-detail.png",
-        "detail_sha256": "c9ef6fc66e99ded64b9eff32d552a2422a3e0b0b9aa767e73636757b810c035b",
+        "detail_sha256": "a7f6266658f5c253f037b497b998a3b99c40ef17f7910b8ac0f1c6c9d9c22ce2",
         "crop_box": [
           0,
           0,
@@ -1194,7 +1194,7 @@
       "source": "docs/evidence/final-session/waves/tb_cpu_handshake.vcd.gz",
       "testbench": "tb/tb_cpu_handshake.v",
       "command": "python scripts/run_wave.py tb_cpu_handshake --no-view",
-      "revision": "e8270c1148b10545000003a3fa5884e158136d83",
+      "revision": "405a50d1d399c6f6a0aef4d93a6eeca27955a593",
       "rtl_sources": {
         "rtl/alu.v": "b6ef7841736a3637ae8552d48ec2c32c545859d393721d861bced2573ea94322",
         "rtl/control_unit.v": "c9e08451bd3e0a92e63777b7abddb255ded9c31e1157bc28854f51f343fea6c1",
@@ -1213,8 +1213,8 @@
         "rtl/register_file.v": "377cf843db4a7d85c500f406f5d82001e3fcf5a05f10346382ea42d3f0feaf45",
         "rtl/uart.v": "87e756cbf649b741f33a798516f258356a72ea81fdec31b270eb76adfa1eb42f"
       },
-      "vcd_sha256": "fcdc9acbdfd05b3c13ad6114a30159860f608ed3ab08f4790a6c99f4381a8749",
-      "archive_sha256": "b192d39e8a05ab9d756df5072cb4d649466e73853bd8e7e8ef3cc99f5c64581c",
+      "vcd_sha256": "319a29879e74df07efab22cb980517ee8a45451259acc64ca8dff0a1aa747edf",
+      "archive_sha256": "535ce08994a8aad2f05c78b689d45e8c04ce879a220f63193688724512a503b6",
       "view": {
         "capture": "tb_cpu_handshake",
         "title": "CPU \u00b7 data valid only at acknowledge",
@@ -1267,7 +1267,7 @@
       "source": "docs/evidence/final-session/waves/tb_io_bus.vcd.gz",
       "testbench": "tb/tb_io_bus.v",
       "command": "python scripts/run_wave.py tb_io_bus --no-view",
-      "revision": "e8270c1148b10545000003a3fa5884e158136d83",
+      "revision": "405a50d1d399c6f6a0aef4d93a6eeca27955a593",
       "rtl_sources": {
         "rtl/alu.v": "b6ef7841736a3637ae8552d48ec2c32c545859d393721d861bced2573ea94322",
         "rtl/control_unit.v": "c9e08451bd3e0a92e63777b7abddb255ded9c31e1157bc28854f51f343fea6c1",
@@ -1286,8 +1286,8 @@
         "rtl/register_file.v": "377cf843db4a7d85c500f406f5d82001e3fcf5a05f10346382ea42d3f0feaf45",
         "rtl/uart.v": "87e756cbf649b741f33a798516f258356a72ea81fdec31b270eb76adfa1eb42f"
       },
-      "vcd_sha256": "d8c0509d45f573fa4f8794aef173d4348f7fe11b20af09fb489972b344b94271",
-      "archive_sha256": "03cbcc6feede0ac09d45c1374980334269383598e5184a8342b58a6e35d2eba1",
+      "vcd_sha256": "579da1f5d11c700e638f790053192d80be5dcd70c5630c5933780dfba87f0bc4",
+      "archive_sha256": "2aa0d3a782783c6ca6f378339ba55abb2d04f571b4b82e95146a743feda2a542",
       "view": {
         "capture": "tb_io_bus",
         "title": "I/O bus \u00b7 switch/button reads and latched LED write",
@@ -1340,7 +1340,7 @@
       "source": "docs/evidence/final-session/waves/tb_interrupt_controller.vcd.gz",
       "testbench": "tb/tb_interrupt_controller.v",
       "command": "python scripts/run_wave.py tb_interrupt_controller --no-view",
-      "revision": "e8270c1148b10545000003a3fa5884e158136d83",
+      "revision": "405a50d1d399c6f6a0aef4d93a6eeca27955a593",
       "rtl_sources": {
         "rtl/alu.v": "b6ef7841736a3637ae8552d48ec2c32c545859d393721d861bced2573ea94322",
         "rtl/control_unit.v": "c9e08451bd3e0a92e63777b7abddb255ded9c31e1157bc28854f51f343fea6c1",
@@ -1359,8 +1359,8 @@
         "rtl/register_file.v": "377cf843db4a7d85c500f406f5d82001e3fcf5a05f10346382ea42d3f0feaf45",
         "rtl/uart.v": "87e756cbf649b741f33a798516f258356a72ea81fdec31b270eb76adfa1eb42f"
       },
-      "vcd_sha256": "917ae79b41893b5bcf80dea36560fc49c7026509d623abcd6116138eca40470d",
-      "archive_sha256": "eab14f8f9fea905d04f6c75b609c31b9a8903386d901e3157ec9f91d42f4e986",
+      "vcd_sha256": "6e9286fb33c095b28d31b8732122327f8a982850bb3ab8ea7f720acb190fa093",
+      "archive_sha256": "3df0c1fe2722b8fb5449f74263a298055fcd25d6449c63473ef03f1f3775b025",
       "view": {
         "capture": "tb_interrupt_controller",
         "title": "Timer unit \u00b7 up-match, W1C and B countdown",
@@ -1419,7 +1419,7 @@
       "source": "docs/evidence/final-session/waves/tb_dsd8_interrupt_top.vcd.gz",
       "testbench": "tb/tb_dsd8_interrupt_top.v",
       "command": "python scripts/run_wave.py tb_dsd8_interrupt_top --no-view",
-      "revision": "e8270c1148b10545000003a3fa5884e158136d83",
+      "revision": "405a50d1d399c6f6a0aef4d93a6eeca27955a593",
       "rtl_sources": {
         "rtl/alu.v": "b6ef7841736a3637ae8552d48ec2c32c545859d393721d861bced2573ea94322",
         "rtl/control_unit.v": "c9e08451bd3e0a92e63777b7abddb255ded9c31e1157bc28854f51f343fea6c1",
@@ -1438,8 +1438,8 @@
         "rtl/register_file.v": "377cf843db4a7d85c500f406f5d82001e3fcf5a05f10346382ea42d3f0feaf45",
         "rtl/uart.v": "87e756cbf649b741f33a798516f258356a72ea81fdec31b270eb76adfa1eb42f"
       },
-      "vcd_sha256": "d8bba4ccfcd9a021ecef717ec8b0b872833f331ccb352b147d6e210d6e592d8b",
-      "archive_sha256": "6a672147958ef38fee109e68c3e1b8ecd99d85a4d089caabc40a9a15c81c8b26",
+      "vcd_sha256": "af32e3a99e15acb9bcfa9f7398f6aa58766e9d3ac1f543eeae1b0dc84d82872c",
+      "archive_sha256": "0ce8086a0704a887f0a5c8c5e5803a9c4cb867f7631bd96d1d49abeccb4da40c",
       "view": {
         "capture": "tb_dsd8_interrupt_top",
         "title": "Software enables PWM, then samples the period register",
@@ -1466,7 +1466,7 @@
       "svg_sha256": "7e269d26fdf9996284b8414adc7e37afa2093848afe2a563ded1afcc86cfbec1",
       "screenshot": {
         "file": "docs/assets/screenshots/configure-gtkw.png",
-        "sha256": "07ed010a0c4b2a95275ca5da2f85b3fa7b4c48db256a9535ac45b933a5a9923e",
+        "sha256": "0067fe27478ecc78ad55e11fb25c8c5073bc8d61384e361dca4296eb818a9e2f",
         "pixels": [
           1434,
           761
@@ -1487,7 +1487,7 @@
           "tb_dsd8_interrupt_top.dut.u_cpu.retire"
         ],
         "detail_file": "docs/assets/screenshots/configure-detail.png",
-        "detail_sha256": "e34fe29d1e7868e9a1f0d31e985680a587dce7336343c7c0364f2d83b06666fb",
+        "detail_sha256": "c475249a864f8530e253f6700b15fe6e32d5a9770d3261e18625863b7a8d0976",
         "crop_box": [
           0,
           0,
@@ -1500,7 +1500,7 @@
       "source": "docs/evidence/final-session/waves/tb_pwm_duty_sweep.vcd.gz",
       "testbench": "tb/tb_pwm_duty_sweep.v",
       "command": "python scripts/run_wave.py tb_pwm_duty_sweep --no-view",
-      "revision": "e8270c1148b10545000003a3fa5884e158136d83",
+      "revision": "405a50d1d399c6f6a0aef4d93a6eeca27955a593",
       "rtl_sources": {
         "rtl/alu.v": "b6ef7841736a3637ae8552d48ec2c32c545859d393721d861bced2573ea94322",
         "rtl/control_unit.v": "c9e08451bd3e0a92e63777b7abddb255ded9c31e1157bc28854f51f343fea6c1",
@@ -1519,8 +1519,8 @@
         "rtl/register_file.v": "377cf843db4a7d85c500f406f5d82001e3fcf5a05f10346382ea42d3f0feaf45",
         "rtl/uart.v": "87e756cbf649b741f33a798516f258356a72ea81fdec31b270eb76adfa1eb42f"
       },
-      "vcd_sha256": "1f9ed7fc6f45dca1cd6aa0b3def4fc8d828a6c0cd30c00cb274aed98c4d0f0e5",
-      "archive_sha256": "6d3f0cafb8c83514ffb963843ef9ffdee30e811b825449923b6b755e1f16737e",
+      "vcd_sha256": "99e84724cdebcd30ceaaad3cd3b9b37d3008d5e4a3f753ecb0788be080d84a2f",
+      "archive_sha256": "52af9a21c488e693a96cc90371d26a4f9e7482152356283df4e204328ab2126b",
       "view": {
         "capture": "tb_pwm_duty_sweep",
         "title": "PWM duty sweep \u00b7 period 255, duty 0",
@@ -1567,7 +1567,7 @@
       "source": "docs/evidence/final-session/waves/tb_pwm_duty_sweep.vcd.gz",
       "testbench": "tb/tb_pwm_duty_sweep.v",
       "command": "python scripts/run_wave.py tb_pwm_duty_sweep --no-view",
-      "revision": "e8270c1148b10545000003a3fa5884e158136d83",
+      "revision": "405a50d1d399c6f6a0aef4d93a6eeca27955a593",
       "rtl_sources": {
         "rtl/alu.v": "b6ef7841736a3637ae8552d48ec2c32c545859d393721d861bced2573ea94322",
         "rtl/control_unit.v": "c9e08451bd3e0a92e63777b7abddb255ded9c31e1157bc28854f51f343fea6c1",
@@ -1586,8 +1586,8 @@
         "rtl/register_file.v": "377cf843db4a7d85c500f406f5d82001e3fcf5a05f10346382ea42d3f0feaf45",
         "rtl/uart.v": "87e756cbf649b741f33a798516f258356a72ea81fdec31b270eb76adfa1eb42f"
       },
-      "vcd_sha256": "1f9ed7fc6f45dca1cd6aa0b3def4fc8d828a6c0cd30c00cb274aed98c4d0f0e5",
-      "archive_sha256": "6d3f0cafb8c83514ffb963843ef9ffdee30e811b825449923b6b755e1f16737e",
+      "vcd_sha256": "99e84724cdebcd30ceaaad3cd3b9b37d3008d5e4a3f753ecb0788be080d84a2f",
+      "archive_sha256": "52af9a21c488e693a96cc90371d26a4f9e7482152356283df4e204328ab2126b",
       "view": {
         "capture": "tb_pwm_duty_sweep",
         "title": "PWM duty sweep \u00b7 period 255, duty 64",
@@ -1634,7 +1634,7 @@
       "source": "docs/evidence/final-session/waves/tb_pwm_duty_sweep.vcd.gz",
       "testbench": "tb/tb_pwm_duty_sweep.v",
       "command": "python scripts/run_wave.py tb_pwm_duty_sweep --no-view",
-      "revision": "e8270c1148b10545000003a3fa5884e158136d83",
+      "revision": "405a50d1d399c6f6a0aef4d93a6eeca27955a593",
       "rtl_sources": {
         "rtl/alu.v": "b6ef7841736a3637ae8552d48ec2c32c545859d393721d861bced2573ea94322",
         "rtl/control_unit.v": "c9e08451bd3e0a92e63777b7abddb255ded9c31e1157bc28854f51f343fea6c1",
@@ -1653,8 +1653,8 @@
         "rtl/register_file.v": "377cf843db4a7d85c500f406f5d82001e3fcf5a05f10346382ea42d3f0feaf45",
         "rtl/uart.v": "87e756cbf649b741f33a798516f258356a72ea81fdec31b270eb76adfa1eb42f"
       },
-      "vcd_sha256": "1f9ed7fc6f45dca1cd6aa0b3def4fc8d828a6c0cd30c00cb274aed98c4d0f0e5",
-      "archive_sha256": "6d3f0cafb8c83514ffb963843ef9ffdee30e811b825449923b6b755e1f16737e",
+      "vcd_sha256": "99e84724cdebcd30ceaaad3cd3b9b37d3008d5e4a3f753ecb0788be080d84a2f",
+      "archive_sha256": "52af9a21c488e693a96cc90371d26a4f9e7482152356283df4e204328ab2126b",
       "view": {
         "capture": "tb_pwm_duty_sweep",
         "title": "PWM duty sweep \u00b7 period 255, duty 128",
@@ -1701,7 +1701,7 @@
       "source": "docs/evidence/final-session/waves/tb_pwm_duty_sweep.vcd.gz",
       "testbench": "tb/tb_pwm_duty_sweep.v",
       "command": "python scripts/run_wave.py tb_pwm_duty_sweep --no-view",
-      "revision": "e8270c1148b10545000003a3fa5884e158136d83",
+      "revision": "405a50d1d399c6f6a0aef4d93a6eeca27955a593",
       "rtl_sources": {
         "rtl/alu.v": "b6ef7841736a3637ae8552d48ec2c32c545859d393721d861bced2573ea94322",
         "rtl/control_unit.v": "c9e08451bd3e0a92e63777b7abddb255ded9c31e1157bc28854f51f343fea6c1",
@@ -1720,8 +1720,8 @@
         "rtl/register_file.v": "377cf843db4a7d85c500f406f5d82001e3fcf5a05f10346382ea42d3f0feaf45",
         "rtl/uart.v": "87e756cbf649b741f33a798516f258356a72ea81fdec31b270eb76adfa1eb42f"
       },
-      "vcd_sha256": "1f9ed7fc6f45dca1cd6aa0b3def4fc8d828a6c0cd30c00cb274aed98c4d0f0e5",
-      "archive_sha256": "6d3f0cafb8c83514ffb963843ef9ffdee30e811b825449923b6b755e1f16737e",
+      "vcd_sha256": "99e84724cdebcd30ceaaad3cd3b9b37d3008d5e4a3f753ecb0788be080d84a2f",
+      "archive_sha256": "52af9a21c488e693a96cc90371d26a4f9e7482152356283df4e204328ab2126b",
       "view": {
         "capture": "tb_pwm_duty_sweep",
         "title": "PWM duty sweep \u00b7 period 255, duty 191",
@@ -1768,7 +1768,7 @@
       "source": "docs/evidence/final-session/waves/tb_pwm_duty_sweep.vcd.gz",
       "testbench": "tb/tb_pwm_duty_sweep.v",
       "command": "python scripts/run_wave.py tb_pwm_duty_sweep --no-view",
-      "revision": "e8270c1148b10545000003a3fa5884e158136d83",
+      "revision": "405a50d1d399c6f6a0aef4d93a6eeca27955a593",
       "rtl_sources": {
         "rtl/alu.v": "b6ef7841736a3637ae8552d48ec2c32c545859d393721d861bced2573ea94322",
         "rtl/control_unit.v": "c9e08451bd3e0a92e63777b7abddb255ded9c31e1157bc28854f51f343fea6c1",
@@ -1787,8 +1787,8 @@
         "rtl/register_file.v": "377cf843db4a7d85c500f406f5d82001e3fcf5a05f10346382ea42d3f0feaf45",
         "rtl/uart.v": "87e756cbf649b741f33a798516f258356a72ea81fdec31b270eb76adfa1eb42f"
       },
-      "vcd_sha256": "1f9ed7fc6f45dca1cd6aa0b3def4fc8d828a6c0cd30c00cb274aed98c4d0f0e5",
-      "archive_sha256": "6d3f0cafb8c83514ffb963843ef9ffdee30e811b825449923b6b755e1f16737e",
+      "vcd_sha256": "99e84724cdebcd30ceaaad3cd3b9b37d3008d5e4a3f753ecb0788be080d84a2f",
+      "archive_sha256": "52af9a21c488e693a96cc90371d26a4f9e7482152356283df4e204328ab2126b",
       "view": {
         "capture": "tb_pwm_duty_sweep",
         "title": "PWM duty sweep \u00b7 period 255, duty 255",
@@ -1835,7 +1835,7 @@
       "source": "docs/evidence/final-session/waves/tb_dsd8_interrupt_top.vcd.gz",
       "testbench": "tb/tb_dsd8_interrupt_top.v",
       "command": "python scripts/run_wave.py tb_dsd8_interrupt_top --no-view",
-      "revision": "e8270c1148b10545000003a3fa5884e158136d83",
+      "revision": "405a50d1d399c6f6a0aef4d93a6eeca27955a593",
       "rtl_sources": {
         "rtl/alu.v": "b6ef7841736a3637ae8552d48ec2c32c545859d393721d861bced2573ea94322",
         "rtl/control_unit.v": "c9e08451bd3e0a92e63777b7abddb255ded9c31e1157bc28854f51f343fea6c1",
@@ -1854,8 +1854,8 @@
         "rtl/register_file.v": "377cf843db4a7d85c500f406f5d82001e3fcf5a05f10346382ea42d3f0feaf45",
         "rtl/uart.v": "87e756cbf649b741f33a798516f258356a72ea81fdec31b270eb76adfa1eb42f"
       },
-      "vcd_sha256": "d8bba4ccfcd9a021ecef717ec8b0b872833f331ccb352b147d6e210d6e592d8b",
-      "archive_sha256": "6a672147958ef38fee109e68c3e1b8ecd99d85a4d089caabc40a9a15c81c8b26",
+      "vcd_sha256": "af32e3a99e15acb9bcfa9f7398f6aa58766e9d3ac1f543eeae1b0dc84d82872c",
+      "archive_sha256": "0ce8086a0704a887f0a5c8c5e5803a9c4cb867f7631bd96d1d49abeccb4da40c",
       "view": {
         "capture": "tb_dsd8_interrupt_top",
         "title": "Complete system: timer event, LED A5, PWM disable, HLT",

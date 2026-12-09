@@ -31,13 +31,14 @@ try{
     for(const name of['engineering','review']){
       await open(name);
       const r=await evaluate(`(async()=>{for(const i of document.images)i.loading='eager';await Promise.all([...document.images].map(i=>i.decode()));const bad=[...document.querySelectorAll('a[href^="#"]')].filter(a=>!document.getElementById(decodeURIComponent(a.hash.slice(1))));return {viewport:document.documentElement.clientWidth,pageWidth:document.documentElement.scrollWidth,images:document.images.length,figures:document.querySelectorAll('figure').length,brokenAnchors:bad.length,heading:document.querySelector('h1').textContent}})()`);
-      assert.ok(r.pageWidth<=r.viewport,`${name} horizontal overflow at ${width}: ${JSON.stringify(r)}`);
+       if(r.pageWidth>r.viewport)console.log(await evaluate(`JSON.stringify([...document.querySelectorAll('main *')].filter(e=>e.getBoundingClientRect().right>document.documentElement.clientWidth+1).map(e=>({tag:e.tagName,cls:e.className,width:e.getBoundingClientRect().width,text:e.textContent.slice(0,70)})))`));
+       assert.ok(r.pageWidth<=r.viewport,`${name} horizontal overflow at ${width}: ${JSON.stringify(r)}`);
       assert.equal(r.brokenAnchors,0);
-      if(name==='engineering'){assert.equal(r.images,18);assert.equal(r.figures,18);}
+       if(name==='engineering'){assert.equal(r.images,33);assert.equal(r.figures,33);}
       results.push({name,width,...r});
       const{data}=await call('Page.captureScreenshot',{format:'png'});await writeFile(path.join(out,`${name}-${width}.png`),Buffer.from(data,'base64'));
       if(name==='engineering'){
-        const top=await evaluate(`(()=>{const h=document.getElementById('24-real-waveform-evidence');h.scrollIntoView({behavior:'instant',block:'start'});return h.getBoundingClientRect().top})()`);
+         const top=await evaluate(`(()=>{const h=document.getElementById('12-simulation-and-waveform-analysis');h.scrollIntoView({behavior:'instant',block:'start'});return h.getBoundingClientRect().top})()`);
         assert.ok(top>=0&&top<200,'Waveform chapter did not scroll into view');
         const{data}=await call('Page.captureScreenshot',{format:'png'});await writeFile(path.join(out,`waveforms-${width}.png`),Buffer.from(data,'base64'));
       }

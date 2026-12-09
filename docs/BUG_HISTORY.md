@@ -2,7 +2,7 @@
 
 ## Review navigation
 
-The [identified B01–B12 register](../doc/BUG_LOG.md) supplies bug ID, module, symptom, found-by category, root cause, correction, unknown time-to-fix and fixing revision. [Engineering report Chapter 19](engineering.html#19-reported-bugs-and-fixes) explains the closure argument; the [testbench strategy](TESTBENCH_STRATEGY.md) shows which verification layer catches each fault. The historical before/after narratives below retain their original evidence.
+The [identified B01–B12 register](../doc/BUG_LOG.md) supplies bug ID, module, symptom, found-by category, root cause, correction, unknown time-to-fix and fixing revision. [Engineering report Chapter 15](engineering.html#15-bugs-and-resolutions) explains the closure argument; the [testbench strategy](TESTBENCH_STRATEGY.md) shows which verification layer catches each fault. The historical before/after narratives below retain their original evidence.
 
 | ID / module | Symptom | Cause | Fix / revision | Evidence |
 | --- | --- | --- | --- | --- |

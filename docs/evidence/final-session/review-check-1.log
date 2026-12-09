@@ -1,0 +1,30 @@
+test_concurrent_build_is_rejected (test_server.DashboardHTTP.test_concurrent_build_is_rejected) ... 127.0.0.1 - - [09/Dec/2026 21:22:54] "POST /api/run_tests HTTP/1.1" 409 -
+127.0.0.1 - - [09/Dec/2026 21:22:54] "POST /api/open-gtkwave HTTP/1.1" 409 -
+ok
+test_failed_pwm_bench_does_not_open_gtkwave (test_server.DashboardHTTP.test_failed_pwm_bench_does_not_open_gtkwave) ... 127.0.0.1 - - [09/Dec/2026 21:22:54] "POST /api/open-gtkwave HTTP/1.1" 500 -
+ok
+test_failure_cannot_be_reported_as_pass (test_server.DashboardHTTP.test_failure_cannot_be_reported_as_pass) ... 127.0.0.1 - - [09/Dec/2026 21:22:54] "GET /api/run_tests HTTP/1.1" 200 -
+ok
+test_missing_gtkwave_is_reported_after_successful_pwm_simulation (test_server.DashboardHTTP.test_missing_gtkwave_is_reported_after_successful_pwm_simulation) ... 127.0.0.1 - - [09/Dec/2026 21:22:54] "POST /api/open-gtkwave HTTP/1.1" 503 -
+ok
+test_missing_iverilog_is_reported_and_does_not_open_gtkwave (test_server.DashboardHTTP.test_missing_iverilog_is_reported_and_does_not_open_gtkwave) ... 127.0.0.1 - - [09/Dec/2026 21:22:54] "POST /api/open-gtkwave HTTP/1.1" 500 -
+ok
+test_open_gtkwave_runs_fresh_pwm_bench_and_opens_its_vcd (test_server.DashboardHTTP.test_open_gtkwave_runs_fresh_pwm_bench_and_opens_its_vcd) ... 127.0.0.1 - - [09/Dec/2026 21:22:54] "POST /api/open-gtkwave HTTP/1.1" 200 -
+ok
+test_root_redirect_resolves_relative_assets (test_server.DashboardHTTP.test_root_redirect_resolves_relative_assets) ... 127.0.0.1 - - [09/Dec/2026 21:22:54] "GET / HTTP/1.1" 302 -
+127.0.0.1 - - [09/Dec/2026 21:22:54] "GET /dashboard/ HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 21:22:54] "GET /dashboard/guide.html HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 21:22:54] "GET /dashboard/ HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 21:22:54] "GET /dashboard/static/app.js HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 21:22:54] "GET /dashboard/assets/replay.json HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 21:22:54] "GET /web/app.js HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 21:22:54] "GET /docs/STANDARD_IO.md HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 21:22:54] "GET /rtl/alu.v HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 21:22:54] "GET /api/health HTTP/1.1" 200 -
+127.0.0.1 - - [09/Dec/2026 21:22:54] "GET /favicon.ico HTTP/1.1" 200 -
+ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.850s
+
+OK

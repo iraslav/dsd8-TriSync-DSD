@@ -25,6 +25,11 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / 'docs/assets/engineering'
 DATA = ROOT / 'docs/evidence/documentation'
 SPEC = ROOT / 'docs/evidence/spec'
+TEXT_SUFFIXES = {
+    '.asm', '.css', '.gtkw', '.hex', '.html', '.js', '.json', '.log', '.md',
+    '.mjs', '.ps1', '.py', '.sh', '.svg', '.tcl', '.trace', '.tsv', '.txt',
+    '.v', '.ys',
+}
 
 CPU = 'clk rst_n dut.imem_addr dut.u_cpu.instr_reg dut.u_cpu.u_ctrl.state'
 VIEWS = {
@@ -52,9 +57,20 @@ def digest(raw):
     return hashlib.sha256(raw).hexdigest()
 
 
+def canonical_bytes(path):
+    raw = path.read_bytes()
+    if path.suffix.lower() in TEXT_SUFFIXES:
+        return raw.replace(b'\r\n', b'\n')
+    return raw
+
+
+def digest_file(path):
+    return digest(canonical_bytes(path))
+
+
 def write(path, text):
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(text, encoding='utf-8')
+    path.write_text(text, encoding='utf-8', newline='\n')
 
 
 def inventory():
@@ -68,7 +84,8 @@ def inventory():
         if not p.is_file(): continue
         folders[rel.parts[0]] = folders.get(rel.parts[0], 0)+1
         if p.suffix.lower() not in allowed or p == DATA/'asset-inventory.json' or p == ROOT/'docs/ASSET_INVENTORY.md': continue
-        raw = p.read_bytes(); item = dict(path=rel.as_posix(), bytes=len(raw), sha256=digest(raw),
+        raw = p.read_bytes(); normalized = canonical_bytes(p)
+        item = dict(path=rel.as_posix(), bytes=len(normalized), sha256=digest(normalized),
             publication='tracked' if rel.as_posix() in tracked else 'local or newly generated')
         try:
             if p.name.endswith('.vcd.gz') or p.suffix == '.vcd':
@@ -106,8 +123,14 @@ def inventory():
         counts[ext] = counts.get(ext, 0)+1
     md = ['# Repository asset inventory', '', 'Generated from the actual checkout by `python scripts/build_documentation_assets.py --inventory`. SHA-256, sizes, VCD signal counts, image dimensions, PDF page counts and PowerPoint slide/note counts are in the [JSON inventory](evidence/documentation/asset-inventory.json).', '', record['scope'], '', '## Artifact counts', '', '| Type | Files |', '| --- | ---: |']
     md += [f'| `{k}` | {v} |' for k,v in sorted(counts.items())]
-    md += ['', '## Usability and provenance', '', 'Use `evidence/spec/` for current standard-I/O/echo timing, `evidence/synthesis/` for generic netlists, and `assets/waveforms/` for dated original captures. A log figure is a verbatim rendering, not a terminal screenshot. Architecture/register diagrams explain actual source; they are not measurement evidence. Local build outputs may be absent in a clone. See the [gap assessment](DOCUMENTATION_PLAN.md) and [figure manifest](assets/engineering/manifest.json).', '', '## Complete artifact list', '', '| Artifact | Bytes | Publication state |', '| --- | ---: | --- |']
-    md += [f'| [{r["path"]}](../{r["path"].replace(" ", "%20")}) | {r["bytes"]} | {r["publication"]} |' for r in rows]
+    md += ['', '## Usability and provenance', '', 'Use `evidence/spec/` for current standard-I/O/echo timing, `evidence/synthesis/` for generic netlists, and `assets/waveforms/` for dated original captures. A log figure is a verbatim rendering, not a terminal screenshot. Architecture/register diagrams explain actual source; they are not measurement evidence. Paths under ignored `build/` and untracked `sim/waves/` are plain text, not links; regenerate build outputs with the commands in [DOCUMENTATION_BUILD.md](DOCUMENTATION_BUILD.md), and GTKWave working files with the documented `scripts/run_wave.py` command. Local build outputs may be absent in a clone. See the [gap assessment](DOCUMENTATION_PLAN.md) and [figure manifest](assets/engineering/manifest.json).', '', '## Complete artifact list', '', '| Artifact | Bytes | Publication state |', '| --- | ---: | --- |']
+    def artifact_reference(row):
+        path = row['path']
+        is_local_work = path.startswith('build/') or path.startswith('sim/waves/')
+        if row['publication'] != 'tracked' or is_local_work:
+            return f'`{path}`'
+        return f'[{path}](../{path.replace(" ", "%20")})'
+    md += [f'| {artifact_reference(r)} | {r["bytes"]} | {r["publication"]} |' for r in rows]
     write(ROOT/'docs/ASSET_INVENTORY.md', '\n'.join(md)+'\n')
     print(f'Inventory: {len(rows)} artifacts; {counts}')
 
@@ -212,7 +235,7 @@ def diagrams():
     write(OUT/'timeline.svg', diagram('Recorded delivery timeline', 'Milestone chart from TEAM.md and Git; these points do not establish task durations or individual ownership.',boxes,[], 'No retrospective Gantt work intervals are invented. See TEAM.md for sign-off prompts.', 540))
     log = SPEC/'tb_uart_echo.log'; lines = log.read_text().splitlines()
     boxes = [(30,95,1140,280,lines)]
-    write(OUT/'integration-log.svg', diagram('Integration evidence: actual serial echo log', 'Verbatim archived console content; this is a log rendering, not a terminal screenshot.',boxes,[], 'Source: docs/evidence/spec/tb_uart_echo.log | SHA-256: '+digest(log.read_bytes()),420))
+    write(OUT/'integration-log.svg', diagram('Integration evidence: actual serial echo log', 'Verbatim archived console content; this is a log rendering, not a terminal screenshot.',boxes,[], 'Source: docs/evidence/spec/tb_uart_echo.log | SHA-256: '+digest_file(log),420))
 
 
 def capture_window(raw, v, spec, key):
@@ -261,7 +284,7 @@ def figures(capture=False):
             spec.update(start_ns=v.ns(edges[0])-20, end_ns=v.ns(edges[0])+135)
         spec['display_source']=source.name.removesuffix('.gz')
         write(OUT/(key+'.svg'), render(v,spec))
-        record=dict(source=source.relative_to(ROOT).as_posix(), archive_sha256=digest(source.read_bytes()), vcd_sha256=digest(raw), view=spec, svg_sha256=digest((OUT/(key+'.svg')).read_bytes()))
+        record=dict(source=source.relative_to(ROOT).as_posix(), archive_sha256=digest(source.read_bytes()), vcd_sha256=digest(raw), view=spec, svg_sha256=digest_file(OUT/(key+'.svg')))
         if capture: record['screenshot']=capture_window(raw,v,spec,key)
         else:
             old=OUT/'manifest.json'
@@ -271,8 +294,8 @@ def figures(capture=False):
                     record['screenshot']=prev['screenshot']
         records[key]=record
         print(('Captured GTKWave + rendered ' if capture else 'Rendered ')+key)
-    extra={p.name:digest(p.read_bytes()) for p in OUT.glob('*.svg') if p.stem not in records}
-    sources={p.relative_to(ROOT).as_posix():digest(p.read_bytes()) for p in [ROOT/'rtl/dsd8_cpu.v',ROOT/'rtl/instr_memory.v',ROOT/'rtl/dsd8_top.v',ROOT/'rtl/dsd8_interrupt_top.v',ROOT/'rtl/dsd8_uart_top.v',ROOT/'rtl/io_bus.v',ROOT/'rtl/interrupt_controller.v',ROOT/'rtl/uart.v',ROOT/'rtl/pwm_controller.v',SPEC/'tb_uart_echo.log',ROOT/'docs/TEAM.md']}
+    extra={p.name:digest_file(p) for p in OUT.glob('*.svg') if p.stem not in records}
+    sources={p.relative_to(ROOT).as_posix():digest_file(p) for p in [ROOT/'rtl/dsd8_cpu.v',ROOT/'rtl/instr_memory.v',ROOT/'rtl/dsd8_top.v',ROOT/'rtl/dsd8_interrupt_top.v',ROOT/'rtl/dsd8_uart_top.v',ROOT/'rtl/io_bus.v',ROOT/'rtl/interrupt_controller.v',ROOT/'rtl/uart.v',ROOT/'rtl/pwm_controller.v',SPEC/'tb_uart_echo.log',ROOT/'docs/TEAM.md']}
     write(OUT/'manifest.json',json.dumps(dict(waveforms=records, explanatory_diagrams=extra, diagram_sources=sources, generator='scripts/build_documentation_assets.py'),indent=2)+'\n')
 
 

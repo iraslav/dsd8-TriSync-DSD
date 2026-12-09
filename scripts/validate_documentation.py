@@ -20,7 +20,15 @@ ROOT=Path(__file__).resolve().parent.parent
 ASSETS=ROOT/'docs/assets/engineering'
 
 
-def sha(path): return hashlib.sha256(path.read_bytes()).hexdigest()
+TEXT_SUFFIXES={'.asm','.css','.gtkw','.hex','.html','.js','.json','.log','.md',
+               '.mjs','.ps1','.py','.sh','.svg','.tcl','.trace','.tsv','.txt',
+               '.v','.ys'}
+
+
+def sha(path):
+    raw=path.read_bytes()
+    if path.suffix.lower() in TEXT_SUFFIXES:raw=raw.replace(b'\r\n',b'\n')
+    return hashlib.sha256(raw).hexdigest()
 
 
 class Links(HTMLParser):
@@ -37,12 +45,12 @@ class Links(HTMLParser):
 
 
 def links():
-    files=[ROOT/'README.md',ROOT/'doc/ENGINEERING_REPORT.md',*[ROOT/'docs'/n for n in ['DOCUMENTATION_PLAN.md','DOCUMENTATION_BUILD.md','DOCUMENTATION_UPDATE_SUMMARY.md','TESTBENCH_STRATEGY.md','BUG_HISTORY.md','ASSET_INVENTORY.md']]]
+    files=[ROOT/'README.md',ROOT/'doc/ENGINEERING_REPORT.md',ROOT/'dashboard/README.md',*[ROOT/'docs'/n for n in ['DOCUMENTATION_PLAN.md','DOCUMENTATION_BUILD.md','DOCUMENTATION_UPDATE_SUMMARY.md','TESTBENCH_STRATEGY.md','BUG_HISTORY.md','ASSET_INVENTORY.md','FINAL_FIGURE_INVENTORY.md','FINAL_VISUAL_VERIFICATION.md']]]
     parsers={}
-    for path in (ROOT/'docs').glob('*.html'):
+    for path in [*(ROOT/'docs').glob('*.html'),*(ROOT/'dashboard').glob('*.html')]:
         p=Links(); p.feed(path.read_text(encoding='utf-8')); parsers[path.resolve()]=p
     for path,p in parsers.items():
-        if path.name in ('engineering.html','review.html','compliance.html'): files.append(path)
+        if path.name in ('engineering.html','review.html','compliance.html','index.html','guide.html'): files.append(path)
     total=0
     for path in files:
         refs=parsers[path.resolve()].refs if path.suffix=='.html' else re.findall(r'!?\[[^\]\n]*\]\(([^\s)]+)\)',path.read_text(encoding='utf-8'))
@@ -54,15 +62,23 @@ def links():
             if u.fragment and dest in parsers: assert unquote(u.fragment) in parsers[dest].ids,f'Missing anchor {ref}'
             total+=1
     report=parsers[(ROOT/'docs/engineering.html').resolve()]
-    assert report.images==report.figures==report.captions==18,'Report figure/caption mismatch'
+    inventory=json.loads((ROOT/'docs/evidence/final-session/report-figures.json').read_text())
+    assert report.images==report.figures==report.captions==len(inventory)==33,'Report figure/caption mismatch'
     text=(ROOT/'doc/ENGINEERING_REPORT.md').read_text(encoding='utf-8')
     chapters=[int(n) for n in re.findall(r'^## (\d+)\. ',text,re.M)]
-    assert chapters==list(range(1,33)),chapters
-    figures=[int(n) for n in re.findall(r'^\*\*Figure (\d+) ',text,re.M)]
-    assert figures==list(range(1,19)),figures
+    assert chapters==list(range(1,21)),chapters
+    figures=re.findall(r'^\*\*Figure (\d+\.\d+) ',text,re.M)
+    assert figures==[f['number'] for f in inventory] and len(set(figures))==33,figures
+    assert text.index('## 5. Instruction Set Architecture')<text.index('## 6. Clock-Level Instruction Execution')
+    for f in inventory:
+        assert text.count('**Figure '+f['number']+' — ')==1
+        assert 'As shown in Figure '+f['number']+',' in text
+        assert (ROOT/f['file']).is_file()
     readme=(ROOT/'README.md').read_text(encoding='utf-8')
-    assert len(re.findall(r'^!\[',readme,re.M))==len(re.findall(r'^\*\*Figure ',readme,re.M))==10
-    print(f'PASS: {total} local documentation links/anchors, 32 report chapters, 18 report figures and 10 README captions.')
+    assert len(re.findall(r'^!\[',readme,re.M))==len(re.findall(r'^\*\*Figure ',readme,re.M))==14
+    assert [int(n) for n in re.findall(r'^## (\d+)\. ',readme,re.M)]==list(range(1,17))
+    assert [int(n) for n in re.findall(r'^\*\*Figure (\d+) ',readme,re.M)]==list(range(1,15))
+    print(f'PASS: {total} local documentation links/anchors, 20 report chapters, 33 report figures and 14 README captions in 16 sections.')
 
 
 def provenance():
@@ -98,21 +114,32 @@ def provenance():
 def pdf():
     record=json.loads((ROOT/'docs/reports/engineering-validation.json').read_text())
     assert sha(ROOT/record['source'])==record['source_sha256'] and sha(ROOT/record['pdf'])==record['pdf_sha256']
+    assert len(record['figure_assets'])==33
+    for path,h in record['figure_assets'].items():assert sha(ROOT/path)==h,'PDF figure changed after render: '+path
     assert 30<=record['pages']<=40 and len(record['page_records'])==record['pages']
     try:
         import fitz
         doc=fitz.open(ROOT/record['pdf']); assert len(doc)==record['pages']
-        toc=doc.get_toc(); assert len(toc)==33,'Missing PDF chapter bookmarks'
+        toc=doc.get_toc(); assert len(toc)==22,'Missing PDF chapter bookmarks'
         text=(ROOT/'doc/ENGINEERING_REPORT.md').read_text(encoding='utf-8')
-        rows=re.findall(r'^\| (\d+|—) \| ([^|]+) \| (\d+)(?:–\d+)? \|$',text,re.M)
-        assert len(rows)==33
+        contents=re.search(r'<!-- contents:start -->(.*?)<!-- contents:end -->',text,re.S)[1]
+        rows=re.findall(r'^\| (\d+|—) \| ([^|]+) \| (\d+)(?:–\d+)? \|$',contents,re.M)
+        assert len(rows)==22
         for number,title,page in rows:
             needle=(number+'. ' if number!='—' else '')+title.strip()
             assert needle in doc[int(page)-1].get_text(),f'Contents page reference wrong: {needle} -> {page}'
         for n,p in enumerate(doc,1):
             assert len(p.get_text())==record['page_records'][n-1]['text_characters']
-            for block in p.get_text('blocks'): assert 0<=block[1]<block[3]<=p.rect.height
-        print(f'PASS: {len(doc)} actual PDF pages, 33 contents references/bookmarks and all text bounds.')
+            for block in p.get_text('blocks'):
+                assert 35<=block[0]<block[2]<=p.rect.width-35 and 0<=block[1]<block[3]<=p.rect.height, f'Out-of-page text {n}: {block[:4]}'
+        caption_count=sum(len(re.findall(r'Figure \d+\.\d+ — ',p.get_text())) for p in doc)
+        # Each figure is introduced as well, but only the bold caption includes —.
+        assert caption_count==33,('PDF captions',caption_count)
+        for f in json.loads((ROOT/'docs/evidence/final-session/report-figures.json').read_text()):
+            pages=[p for p in doc if ('Figure '+f['number']+' — ') in p.get_text()]
+            assert len(pages)==1 and pages[0].get_images(),f['number']+' caption separated from image'
+        assert '<!--' not in ''.join(p.get_text() for p in doc),'HTML authoring markers leaked into PDF'
+        print(f'PASS: {len(doc)} actual PDF pages, 22 contents references/bookmarks, 33 captions/images and all text bounds.')
     except ImportError:
         print(f'PASS: PDF/source hashes and {record["pages"]}-page render manifest; install PyMuPDF for direct PDF inspection.')
 

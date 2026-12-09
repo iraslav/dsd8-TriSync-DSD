@@ -1,211 +1,344 @@
 {
   "pdf": "docs/reports/TrySync_Engineering_Report.pdf",
-  "pages": 39,
+  "pages": 36,
   "source": "doc/ENGINEERING_REPORT.md",
-  "source_sha256": "8382a0bd5f15e083979d2a864c9e0a75f87ebe7b631a3a431d2610e3ac122f3d",
-  "pdf_sha256": "161cc735cba3eb062be9c4e7f95b933a4cae75a4fa9e288532242c806f73f995",
+  "source_sha256": "1227cbb961dd54fb1ceee7d1ca2c99f68629e3662eac393307965cf294163893",
+  "pdf_sha256": "041b5cfbac6a3843957a86da98b2c50047c8d4b7ff09307c297753b06621f600",
+  "figure_assets": {
+    "docs/assets/engineering/timeline.svg": "70dbc31b22fc54b9d41d9eccc2ed2482612c88fe8d9e7062d1c91126ef18c910",
+    "docs/assets/engineering/system.svg": "c57394ca46261b5ebfd7e2f66501ddf886bf79648abe0559b9341aa6a5f34799",
+    "docs/assets/screenshots/add-detail.png": "784d7341133b2c8c1d18367465abb2988bcdcb680e6e0dec91de295853026435",
+    "docs/assets/screenshots/branch-detail.png": "96f838ea28c554668a62e7efcee93dd7d1ab37b0bd9885e2b3f533cf9a4aa404",
+    "docs/assets/screenshots/handshake-detail.png": "8d434b646c9e0a71b2711f667745f64fe27c289ae4855fc64003966af10590d4",
+    "docs/assets/screenshots/pc-detail.png": "0b0a0ba8753a8df842f59ac9959a239037e6635d20c793855af682c957892258",
+    "docs/assets/screenshots/rom-detail.png": "7958f858d924e7f4b4a4b71d2075413fdf8143ecf37ad02362764619dfe6b3c1",
+    "docs/assets/screenshots/decode-detail.png": "a0d8229b5eb788f75fea34c3e3e140b45c69e5141946c65d8d3595b8f20985d4",
+    "docs/assets/screenshots/rf-detail.png": "1a342c938697f2635b29546fc09b8eb113e28920e676573ecedc2deb2ddf1962",
+    "docs/assets/screenshots/alu-detail.png": "193184d605800e5629d7725e364275af2cb4d66ead7acdf6926852a63acdbab3",
+    "docs/assets/screenshots/flags-detail.png": "edfb9d9e142d78dfa867180536e3eb39a78da7b7eba699856dd1629e20f4e7af",
+    "docs/assets/screenshots/control-detail.png": "c872c23e4d263bbd2ec271c5cd3d1fef3daf8b467284f362e53780d0eb0f3f4f",
+    "docs/assets/screenshots/unit-ram-detail.png": "a7f6266658f5c253f037b497b998a3b99c40ef17f7910b8ac0f1c6c9d9c22ce2",
+    "docs/assets/screenshots/response-detail.png": "4ea64e282ab1f59dc257b2d2f10e76579dbfcafd2ecbaefda47e88f0c3f4652d",
+    "docs/assets/engineering/pwm-map.svg": "6dd7ced9451d7285987041e90c7c7a1ca17ec7238b05296723522d5a4efeebed",
+    "docs/assets/screenshots/configure-detail.png": "c475249a864f8530e253f6700b15fe6e32d5a9770d3261e18625863b7a8d0976",
+    "docs/assets/screenshots/pwm-detail.png": "f8cfefadd8be32a82c17d4593c14ba62498a9447dd597c885b226e2c50407088",
+    "docs/assets/screenshots/pwm-duty-0-detail.png": "56bc2a75ea55c866bf97891e4671021fbf3ebe11cbc2ae7c0c016cfad3b0e7bc",
+    "docs/assets/screenshots/pwm-duty-64-detail.png": "7034ca2fbf6adf2421d3640fccdadb772a319876ef90bafb7958903ca4d5d8be",
+    "docs/assets/screenshots/pwm-duty-128-detail.png": "0dc2aeef8316086c6b1873d72da350a79d2f0b30109f99f183883b1cfa9f2e1d",
+    "docs/assets/screenshots/pwm-duty-191-detail.png": "69a81e3d934b6136d1f4d641b0179c68dd53bbebe9d9b7d163252a70509347b9",
+    "docs/assets/screenshots/pwm-duty-255-detail.png": "5d464086e970408c804ad09a317441867d3b057597ca179cdd75ec53760a034b",
+    "docs/assets/screenshots/uart-detail.png": "4ded93001e1f4ac32b1421d69f46449e854b0a1d3fecf2e528aa49fd0834b647",
+    "docs/assets/screenshots/timer-detail.png": "16baacd9036d4b06f126268f231073694b4aa8463deee8a35c70319d12b5f969",
+    "docs/assets/screenshots/ram-detail.png": "890d94bd264659e8cc8c50816387a65f123a4d629296943095a34e25b644d305",
+    "docs/assets/screenshots/system-detail.png": "add69cc57151e8d2de59933fc8ffc07a423b76bc0f2aeb24a383089d290e3942",
+    "dashboard/screenshots/processor-add.png": "8ef91525792a2921f18eab5d938a2ce911946dd6da4395bb8b72ed99d858b00e",
+    "dashboard/screenshots/peripherals.png": "6582ab566f54fc3f2ed83cdc608f417dd638871e97ab46adbacfa0d9c3298198",
+    "docs/assets/schematics/print/dsd8_cpu-detail.png": "4e8ed35428e8a852abe4c396946aadcb18969002efc4827be870b4d653de1527",
+    "docs/assets/schematics/print/alu-detail.png": "f36f5bf67f2f1af6ea50550259e51886d09a387ea55ae593681ceac498f6cf29",
+    "docs/assets/schematics/print/register_file-detail.png": "bfdca9e3980d243663f4c5e701f5999e16f1daca95c09cb5e6144a6474bb0b56",
+    "docs/assets/schematics/print/pwm_controller-detail.png": "ab7736ca5f983849bf2cb24d9fa210e4044818a31e769f911bdef8188898a395",
+    "docs/assets/schematics/print/uart-detail.png": "bd1f687b62a89d6a52458d50f75b0e443feac86a18ecf02f4414402b5d84a346"
+  },
   "page_records": [
     {
       "page": 1,
-      "text_characters": 1918,
+      "text_characters": 1953,
       "preview": "build/engineering-preview/page-01.png"
     },
     {
       "page": 2,
-      "text_characters": 1193,
+      "text_characters": 1701,
       "preview": "build/engineering-preview/page-02.png"
     },
     {
       "page": 3,
-      "text_characters": 2438,
+      "text_characters": 2368,
       "preview": "build/engineering-preview/page-03.png"
     },
     {
       "page": 4,
-      "text_characters": 2213,
+      "text_characters": 2138,
       "preview": "build/engineering-preview/page-04.png"
     },
     {
       "page": 5,
-      "text_characters": 2081,
+      "text_characters": 2661,
       "preview": "build/engineering-preview/page-05.png"
     },
     {
       "page": 6,
-      "text_characters": 1491,
+      "text_characters": 1755,
       "preview": "build/engineering-preview/page-06.png"
     },
     {
       "page": 7,
-      "text_characters": 2096,
+      "text_characters": 1716,
       "preview": "build/engineering-preview/page-07.png"
     },
     {
       "page": 8,
-      "text_characters": 1935,
+      "text_characters": 1923,
       "preview": "build/engineering-preview/page-08.png"
     },
     {
       "page": 9,
-      "text_characters": 2056,
+      "text_characters": 2149,
       "preview": "build/engineering-preview/page-09.png"
     },
     {
       "page": 10,
-      "text_characters": 1795,
+      "text_characters": 1977,
       "preview": "build/engineering-preview/page-10.png"
     },
     {
       "page": 11,
-      "text_characters": 1557,
+      "text_characters": 1781,
       "preview": "build/engineering-preview/page-11.png"
     },
     {
       "page": 12,
-      "text_characters": 1507,
+      "text_characters": 1613,
       "preview": "build/engineering-preview/page-12.png"
     },
     {
       "page": 13,
-      "text_characters": 2281,
+      "text_characters": 1571,
       "preview": "build/engineering-preview/page-13.png"
     },
     {
       "page": 14,
-      "text_characters": 2199,
+      "text_characters": 1709,
       "preview": "build/engineering-preview/page-14.png"
     },
     {
       "page": 15,
-      "text_characters": 2113,
+      "text_characters": 2188,
       "preview": "build/engineering-preview/page-15.png"
     },
     {
       "page": 16,
-      "text_characters": 1623,
+      "text_characters": 1963,
       "preview": "build/engineering-preview/page-16.png"
     },
     {
       "page": 17,
-      "text_characters": 1911,
+      "text_characters": 1875,
       "preview": "build/engineering-preview/page-17.png"
     },
     {
       "page": 18,
-      "text_characters": 1935,
+      "text_characters": 1338,
       "preview": "build/engineering-preview/page-18.png"
     },
     {
       "page": 19,
-      "text_characters": 1843,
+      "text_characters": 1569,
       "preview": "build/engineering-preview/page-19.png"
     },
     {
       "page": 20,
-      "text_characters": 1811,
+      "text_characters": 2369,
       "preview": "build/engineering-preview/page-20.png"
     },
     {
       "page": 21,
-      "text_characters": 1965,
+      "text_characters": 1943,
       "preview": "build/engineering-preview/page-21.png"
     },
     {
       "page": 22,
-      "text_characters": 2284,
+      "text_characters": 2205,
       "preview": "build/engineering-preview/page-22.png"
     },
     {
       "page": 23,
-      "text_characters": 2181,
+      "text_characters": 2164,
       "preview": "build/engineering-preview/page-23.png"
     },
     {
       "page": 24,
-      "text_characters": 1969,
+      "text_characters": 1784,
       "preview": "build/engineering-preview/page-24.png"
     },
     {
       "page": 25,
-      "text_characters": 1949,
+      "text_characters": 1884,
       "preview": "build/engineering-preview/page-25.png"
     },
     {
       "page": 26,
-      "text_characters": 2190,
+      "text_characters": 1973,
       "preview": "build/engineering-preview/page-26.png"
     },
     {
       "page": 27,
-      "text_characters": 1156,
+      "text_characters": 1913,
       "preview": "build/engineering-preview/page-27.png"
     },
     {
       "page": 28,
-      "text_characters": 1061,
+      "text_characters": 2044,
       "preview": "build/engineering-preview/page-28.png"
     },
     {
       "page": 29,
-      "text_characters": 1098,
+      "text_characters": 1690,
       "preview": "build/engineering-preview/page-29.png"
     },
     {
       "page": 30,
-      "text_characters": 1200,
+      "text_characters": 2368,
       "preview": "build/engineering-preview/page-30.png"
     },
     {
       "page": 31,
-      "text_characters": 1352,
+      "text_characters": 1813,
       "preview": "build/engineering-preview/page-31.png"
     },
     {
       "page": 32,
-      "text_characters": 1636,
+      "text_characters": 2336,
       "preview": "build/engineering-preview/page-32.png"
     },
     {
       "page": 33,
-      "text_characters": 1991,
+      "text_characters": 2344,
       "preview": "build/engineering-preview/page-33.png"
     },
     {
       "page": 34,
-      "text_characters": 2245,
+      "text_characters": 2238,
       "preview": "build/engineering-preview/page-34.png"
     },
     {
       "page": 35,
-      "text_characters": 2119,
+      "text_characters": 1376,
       "preview": "build/engineering-preview/page-35.png"
     },
     {
       "page": 36,
-      "text_characters": 2140,
+      "text_characters": 1977,
       "preview": "build/engineering-preview/page-36.png"
-    },
-    {
-      "page": 37,
-      "text_characters": 1525,
-      "preview": "build/engineering-preview/page-37.png"
-    },
-    {
-      "page": 38,
-      "text_characters": 1693,
-      "preview": "build/engineering-preview/page-38.png"
-    },
-    {
-      "page": 39,
-      "text_characters": 2009,
-      "preview": "build/engineering-preview/page-39.png"
     }
+  ],
+  "bookmarks": [
+    [
+      1,
+      "Final engineering project report",
+      1
+    ],
+    [
+      1,
+      "Report contents",
+      2
+    ],
+    [
+      1,
+      "1. Introduction",
+      3
+    ],
+    [
+      1,
+      "2. Team and Project Planning",
+      4
+    ],
+    [
+      1,
+      "3. Tools and Development Platforms",
+      5
+    ],
+    [
+      1,
+      "4. Baseline DSD-8 Architecture",
+      6
+    ],
+    [
+      1,
+      "5. Instruction Set Architecture",
+      7
+    ],
+    [
+      1,
+      "6. Clock-Level Instruction Execution",
+      8
+    ],
+    [
+      1,
+      "7. CPU Hardware Modules",
+      11
+    ],
+    [
+      1,
+      "8. PWM Add-On: Our Main Extension",
+      16
+    ],
+    [
+      1,
+      "9. Standard I/O Hardware",
+      20
+    ],
+    [
+      1,
+      "10. Development Process and Gradual Integration",
+      22
+    ],
+    [
+      1,
+      "11. Testbench Design",
+      23
+    ],
+    [
+      1,
+      "12. Simulation and Waveform Analysis",
+      24
+    ],
+    [
+      1,
+      "13. Yosys RTL Synthesis",
+      26
+    ],
+    [
+      1,
+      "14. Performance",
+      29
+    ],
+    [
+      1,
+      "15. Bugs and Resolutions",
+      30
+    ],
+    [
+      1,
+      "16. Final Demonstrations",
+      31
+    ],
+    [
+      1,
+      "17. Results and Discussion",
+      32
+    ],
+    [
+      1,
+      "18. Limitations and Future Work",
+      33
+    ],
+    [
+      1,
+      "19. Conclusion",
+      34
+    ],
+    [
+      1,
+      "20. References and Appendices",
+      35
+    ]
   ],
   "checks": [
     "30-40 pages",
     "nonempty text",
     "no replacement glyph",
     "text within page bounds",
-    "every page rendered"
+    "every page rendered",
+    "source image hashes retained"
   ]
 }

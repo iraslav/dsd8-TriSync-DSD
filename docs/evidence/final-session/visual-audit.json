@@ -1,0 +1,719 @@
+{
+  "checked_utc": "2026-12-09T16:23:10.713554+00:00",
+  "waveform_views": 26,
+  "waveform_pngs": 52,
+  "browser_pngs": 14,
+  "schematic_crops": 5,
+  "waveforms": [
+    {
+      "feature": "ldi",
+      "title": "LDI R1,5: fetch, execute, commit",
+      "source": "docs/evidence/final-session/waves/tb_dsd8_top_ldi_add.vcd.gz",
+      "command": "python scripts/run_wave.py tb_dsd8_top --asm ldi_add --no-view",
+      "pngs": [
+        "docs/assets/screenshots/ldi-gtkw.png",
+        "docs/assets/screenshots/ldi-detail.png"
+      ],
+      "signal_events_in_window": {
+        "clk": 9,
+        "rst_n": 1,
+        "dut.imem_addr": 1,
+        "dut.u_cpu.instr_reg": 2,
+        "dut.u_cpu.u_ctrl.state": 4,
+        "dut.u_cpu.wb_sel": 2,
+        "dut.cpu_retire_rf_we": 2,
+        "dut.cpu_retire_rf_addr": 2,
+        "dut.cpu_retire_rf_data": 2,
+        "dut.cpu_retire": 2
+      },
+      "status": "PASS"
+    },
+    {
+      "feature": "add",
+      "title": "ADD R3,R1,R2: 05 + 03 = 08",
+      "source": "docs/evidence/final-session/waves/tb_dsd8_top_ldi_add.vcd.gz",
+      "command": "python scripts/run_wave.py tb_dsd8_top --asm ldi_add --no-view",
+      "pngs": [
+        "docs/assets/screenshots/add-gtkw.png",
+        "docs/assets/screenshots/add-detail.png"
+      ],
+      "signal_events_in_window": {
+        "clk": 9,
+        "rst_n": 0,
+        "dut.imem_addr": 2,
+        "dut.u_cpu.instr_reg": 2,
+        "dut.u_cpu.u_ctrl.state": 5,
+        "dut.u_cpu.rf_rd1": 2,
+        "dut.u_cpu.rf_rd2": 2,
+        "dut.u_cpu.alu_result": 2,
+        "dut.cpu_retire_rf_we": 3,
+        "dut.cpu_retire_rf_data": 3,
+        "dut.cpu_retire_flags": 0,
+        "dut.cpu_retire": 3
+      },
+      "status": "PASS"
+    },
+    {
+      "feature": "branch",
+      "title": "CMP and BNE: final taken branch and loop exit",
+      "source": "docs/evidence/final-session/waves/tb_dsd8_top_compare_loop.vcd.gz",
+      "command": "python scripts/run_wave.py tb_dsd8_top --asm compare_loop --no-view",
+      "pngs": [
+        "docs/assets/screenshots/branch-gtkw.png",
+        "docs/assets/screenshots/branch-detail.png"
+      ],
+      "signal_events_in_window": {
+        "clk": 55,
+        "rst_n": 0,
+        "dut.imem_addr": 8,
+        "dut.u_cpu.instr_reg": 9,
+        "dut.u_cpu.u_ctrl.state": 27,
+        "dut.u_cpu.flags_out": 4,
+        "dut.u_cpu.pc_load_w": 2,
+        "dut.cpu_retire": 18,
+        "dut.cpu_retire_pc": 9,
+        "dut.cpu_retire_ir": 9,
+        "dut.cpu_retire_flags": 4
+      },
+      "status": "PASS"
+    },
+    {
+      "feature": "ram",
+      "title": "RAM store and load: address 2A, byte 05",
+      "source": "docs/evidence/final-session/waves/tb_dsd8_top_walkthrough.vcd.gz",
+      "command": "python scripts/run_wave.py tb_dsd8_top --asm walkthrough --no-view",
+      "pngs": [
+        "docs/assets/screenshots/ram-gtkw.png",
+        "docs/assets/screenshots/ram-detail.png"
+      ],
+      "signal_events_in_window": {
+        "clk": 15,
+        "rst_n": 0,
+        "dut.imem_addr": 3,
+        "dut.u_cpu.instr_reg": 3,
+        "dut.u_cpu.u_ctrl.state": 8,
+        "dut.u_cpu.rf_rd1": 2,
+        "dut.u_cpu.rf_rd2": 3,
+        "dut.u_cpu.dmem_rdata": 2,
+        "dut.cpu_retire_mem_we": 2,
+        "dut.cpu_retire_mem_addr": 2,
+        "dut.cpu_retire_mem_data": 2,
+        "dut.cpu_retire_rf_we": 3,
+        "dut.cpu_retire_rf_data": 3
+      },
+      "status": "PASS"
+    },
+    {
+      "feature": "handshake",
+      "title": "SLOW_ECHO: pre-ack waits, accepted input, later writeback",
+      "source": "docs/evidence/final-session/waves/tb_dsd8_top_walkthrough.vcd.gz",
+      "command": "python scripts/run_wave.py tb_dsd8_top --asm walkthrough --no-view",
+      "pngs": [
+        "docs/assets/screenshots/handshake-gtkw.png",
+        "docs/assets/screenshots/handshake-detail.png"
+      ],
+      "signal_events_in_window": {
+        "clk": 41,
+        "rst_n": 0,
+        "dut.imem_addr": 5,
+        "dut.u_cpu.instr_reg": 5,
+        "dut.u_cpu.u_ctrl.state": 19,
+        "dut.io_port": 4,
+        "dut.io_wr": 5,
+        "dut.io_rd": 3,
+        "dut.io_ready": 6,
+        "dut.io_rdata": 3,
+        "dut.u_cpu.io_sample": 1,
+        "dut.cpu_retire_rf_data": 2,
+        "dut.cpu_retire": 12,
+        "leds": 1
+      },
+      "status": "PASS"
+    },
+    {
+      "feature": "uart",
+      "title": "Serial H: RX valid, accepting read-to-clear, TX busy",
+      "source": "docs/evidence/final-session/waves/tb_uart_echo.vcd.gz",
+      "command": "python scripts/run_wave.py tb_uart_echo --no-view",
+      "pngs": [
+        "docs/assets/screenshots/uart-gtkw.png",
+        "docs/assets/screenshots/uart-detail.png"
+      ],
+      "signal_events_in_window": {
+        "clk": 381,
+        "rst_n": 0,
+        "rx": 6,
+        "tx": 6,
+        "dut.io_rd": 33,
+        "dut.io_wr": 2,
+        "dut.io_port": 63,
+        "dut.io_rdata": 18,
+        "dut.io_ready": 35,
+        "dut.u_io.rx_valid": 2,
+        "dut.u_io.tx_busy": 2,
+        "dut.u_cpu.io_sample": 4,
+        "dut.u_cpu.retire": 127
+      },
+      "status": "PASS"
+    },
+    {
+      "feature": "timer",
+      "title": "Standard timer: clear+enable, count, then disable",
+      "source": "docs/evidence/final-session/waves/tb_standard_io.vcd.gz",
+      "command": "python scripts/run_wave.py tb_standard_io --no-view",
+      "pngs": [
+        "docs/assets/screenshots/timer-gtkw.png",
+        "docs/assets/screenshots/timer-detail.png"
+      ],
+      "signal_events_in_window": {
+        "clk": 32,
+        "rst_n": 0,
+        "port": 1,
+        "data": 2,
+        "rd": 0,
+        "wr": 5,
+        "ready": 5,
+        "rdata": 0,
+        "dut.timer_enable": 2,
+        "dut.timer_count": 7
+      },
+      "status": "PASS"
+    },
+    {
+      "feature": "pwm",
+      "title": "Complementary PWM: independent channels and real dead-time",
+      "source": "docs/evidence/final-session/waves/tb_pwm_demo.vcd.gz",
+      "command": "python scripts/run_wave.py tb_pwm_demo --no-view",
+      "pngs": [
+        "docs/assets/screenshots/pwm-gtkw.png",
+        "docs/assets/screenshots/pwm-detail.png"
+      ],
+      "signal_events_in_window": {
+        "clk": 53,
+        "rst_n": 0,
+        "dut.period_a": 0,
+        "dut.duty_a": 0,
+        "dut.u_pwm_a.phase_count": 25,
+        "pwm_a_high": 7,
+        "pwm_a_low": 6,
+        "dut.period_b": 0,
+        "dut.duty_b": 0,
+        "dut.deadtime_b": 1,
+        "dut.u_pwm_b.deadtime_count": 13,
+        "pwm_b_high": 4,
+        "pwm_b_low": 4
+      },
+      "status": "PASS"
+    },
+    {
+      "feature": "alu",
+      "title": "Combinational ALU \u00b7 carry, overflow and borrow",
+      "source": "docs/evidence/final-session/waves/tb_alu.vcd.gz",
+      "command": "python scripts/run_wave.py tb_alu --no-view",
+      "pngs": [
+        "docs/assets/screenshots/alu-gtkw.png",
+        "docs/assets/screenshots/alu-detail.png"
+      ],
+      "signal_events_in_window": {
+        "op": 8,
+        "a": 13,
+        "b": 8,
+        "dut.adder_sum": 13,
+        "result": 14,
+        "flag_z": 14,
+        "flag_n": 7,
+        "flag_c": 12,
+        "flag_v": 5
+      },
+      "status": "PASS"
+    },
+    {
+      "feature": "pc",
+      "title": "PC \u00b7 enable, branch load and wrap",
+      "source": "docs/evidence/final-session/waves/tb_prog_counter.vcd.gz",
+      "command": "python scripts/run_wave.py tb_prog_counter --no-view",
+      "pngs": [
+        "docs/assets/screenshots/pc-gtkw.png",
+        "docs/assets/screenshots/pc-detail.png"
+      ],
+      "signal_events_in_window": {
+        "clk": 16,
+        "rst_n": 1,
+        "pc_en": 1,
+        "pc_load": 4,
+        "branch_addr": 2,
+        "pc": 6
+      },
+      "status": "PASS"
+    },
+    {
+      "feature": "rom",
+      "title": "ROM \u00b7 addresses change without a clock edge",
+      "source": "docs/evidence/final-session/waves/tb_instr_memory.vcd.gz",
+      "command": "python scripts/run_wave.py tb_instr_memory --no-view",
+      "pngs": [
+        "docs/assets/screenshots/rom-gtkw.png",
+        "docs/assets/screenshots/rom-detail.png"
+      ],
+      "signal_events_in_window": {
+        "clk": 1,
+        "addr": 4,
+        "data": 4
+      },
+      "status": "PASS"
+    },
+    {
+      "feature": "decode",
+      "title": "Decoder \u00b7 overlapping register, branch and port fields",
+      "source": "docs/evidence/final-session/waves/tb_instr_decoder.vcd.gz",
+      "command": "python scripts/run_wave.py tb_instr_decoder --no-view",
+      "pngs": [
+        "docs/assets/screenshots/decode-gtkw.png",
+        "docs/assets/screenshots/decode-detail.png"
+      ],
+      "signal_events_in_window": {
+        "instr": 7,
+        "opcode": 6,
+        "rd": 7,
+        "rs1": 4,
+        "rs2": 5,
+        "addr9": 7,
+        "imm8": 7,
+        "cond": 7,
+        "port": 7,
+        "io_dir": 2
+      },
+      "status": "PASS"
+    },
+    {
+      "feature": "control",
+      "title": "Controller \u00b7 quiet fetch, execute, committing WB",
+      "source": "docs/evidence/final-session/waves/tb_control_unit.vcd.gz",
+      "command": "python scripts/run_wave.py tb_control_unit --no-view",
+      "pngs": [
+        "docs/assets/screenshots/control-gtkw.png",
+        "docs/assets/screenshots/control-detail.png"
+      ],
+      "signal_events_in_window": {
+        "clk": 36,
+        "rst_n": 2,
+        "opcode": 4,
+        "dut.opcode_r": 5,
+        "dut.state": 18,
+        "pc_en": 11,
+        "pc_load": 3,
+        "rf_we": 3,
+        "flags_we": 3,
+        "retire": 11
+      },
+      "status": "PASS"
+    },
+    {
+      "feature": "rf",
+      "title": "Register file \u00b7 two reads and a same-address write",
+      "source": "docs/evidence/final-session/waves/tb_register_file.vcd.gz",
+      "command": "python scripts/run_wave.py tb_register_file --no-view",
+      "pngs": [
+        "docs/assets/screenshots/rf-gtkw.png",
+        "docs/assets/screenshots/rf-detail.png"
+      ],
+      "signal_events_in_window": {
+        "clk": 8,
+        "rst_n": 0,
+        "we": 2,
+        "wa": 3,
+        "wd": 3,
+        "ra1": 10,
+        "rd1": 13,
+        "ra2": 8,
+        "rd2": 8
+      },
+      "status": "PASS"
+    },
+    {
+      "feature": "flags",
+      "title": "Flags \u00b7 hold and capture ZNCV",
+      "source": "docs/evidence/final-session/waves/tb_flags_reg.vcd.gz",
+      "command": "python scripts/run_wave.py tb_flags_reg --no-view",
+      "pngs": [
+        "docs/assets/screenshots/flags-gtkw.png",
+        "docs/assets/screenshots/flags-detail.png"
+      ],
+      "signal_events_in_window": {
+        "clk": 12,
+        "rst_n": 2,
+        "flags_we": 2,
+        "flags_in": 3,
+        "flags_out": 4
+      },
+      "status": "PASS"
+    },
+    {
+      "feature": "unit-ram",
+      "title": "RAM \u00b7 addressed synchronous byte writes",
+      "source": "docs/evidence/final-session/waves/tb_data_memory.vcd.gz",
+      "command": "python scripts/run_wave.py tb_data_memory --no-view",
+      "pngs": [
+        "docs/assets/screenshots/unit-ram-gtkw.png",
+        "docs/assets/screenshots/unit-ram-detail.png"
+      ],
+      "signal_events_in_window": {
+        "clk": 19,
+        "rst_n": 1,
+        "we": 1,
+        "addr": 9,
+        "wdata": 8,
+        "rdata": 15
+      },
+      "status": "PASS"
+    },
+    {
+      "feature": "response",
+      "title": "CPU \u00b7 data valid only at acknowledge",
+      "source": "docs/evidence/final-session/waves/tb_cpu_handshake.vcd.gz",
+      "command": "python scripts/run_wave.py tb_cpu_handshake --no-view",
+      "pngs": [
+        "docs/assets/screenshots/response-gtkw.png",
+        "docs/assets/screenshots/response-detail.png"
+      ],
+      "signal_events_in_window": {
+        "clk": 19,
+        "rst_n": 1,
+        "pc": 1,
+        "rd": 3,
+        "ready": 2,
+        "response": 2,
+        "dut.io_sample": 1,
+        "wb_data": 2,
+        "retire": 2
+      },
+      "status": "PASS"
+    },
+    {
+      "feature": "io",
+      "title": "I/O bus \u00b7 switch/button reads and latched LED write",
+      "source": "docs/evidence/final-session/waves/tb_io_bus.vcd.gz",
+      "command": "python scripts/run_wave.py tb_io_bus --no-view",
+      "pngs": [
+        "docs/assets/screenshots/io-gtkw.png",
+        "docs/assets/screenshots/io-detail.png"
+      ],
+      "signal_events_in_window": {
+        "clk": 9,
+        "rst_n": 2,
+        "io_port": 4,
+        "io_rd": 6,
+        "io_wr": 3,
+        "io_ready": 7,
+        "io_rdata": 4,
+        "io_wdata": 2,
+        "leds": 3
+      },
+      "status": "PASS"
+    },
+    {
+      "feature": "timers",
+      "title": "Timer unit \u00b7 up-match, W1C and B countdown",
+      "source": "docs/evidence/final-session/waves/tb_interrupt_controller.vcd.gz",
+      "command": "python scripts/run_wave.py tb_interrupt_controller --no-view",
+      "pngs": [
+        "docs/assets/screenshots/timers-gtkw.png",
+        "docs/assets/screenshots/timers-detail.png"
+      ],
+      "signal_events_in_window": {
+        "clk": 32,
+        "rst_n": 0,
+        "io_wr": 22,
+        "io_port": 24,
+        "dut.timer_a_threshold": 0,
+        "dut.timer_a_count": 6,
+        "dut.timer_b_threshold": 1,
+        "dut.timer_b_count": 3,
+        "dut.timer_a_irq": 2,
+        "dut.timer_b_irq": 2,
+        "dut.irq_any_pending": 4,
+        "dut.irq_source": 4
+      },
+      "status": "PASS"
+    },
+    {
+      "feature": "configure",
+      "title": "Software enables PWM, then samples the period register",
+      "source": "docs/evidence/final-session/waves/tb_dsd8_interrupt_top.vcd.gz",
+      "command": "python scripts/run_wave.py tb_dsd8_interrupt_top --no-view",
+      "pngs": [
+        "docs/assets/screenshots/configure-gtkw.png",
+        "docs/assets/screenshots/configure-detail.png"
+      ],
+      "signal_events_in_window": {
+        "clk": 39,
+        "rst_n": 0,
+        "dut.u_cpu.instr_reg": 6,
+        "dut.io_wr": 3,
+        "dut.io_rd": 2,
+        "dut.io_ready": 5,
+        "dut.io_port": 6,
+        "dut.io_wdata": 5,
+        "dut.io_rdata": 6,
+        "dut.u_pwm_controller.enable_a": 1,
+        "pwm_a_high": 2,
+        "pwm_b_high": 2,
+        "dut.u_cpu.retire": 13
+      },
+      "status": "PASS"
+    },
+    {
+      "feature": "pwm-duty-0",
+      "title": "PWM duty sweep \u00b7 period 255, duty 0",
+      "source": "docs/evidence/final-session/waves/tb_pwm_duty_sweep.vcd.gz",
+      "command": "python scripts/run_wave.py tb_pwm_duty_sweep --no-view",
+      "pngs": [
+        "docs/assets/screenshots/pwm-duty-0-gtkw.png",
+        "docs/assets/screenshots/pwm-duty-0-detail.png"
+      ],
+      "signal_events_in_window": {
+        "clk": 508,
+        "dut.enable_a": 0,
+        "dut.period_a": 0,
+        "dut.duty_a": 0,
+        "pwm_a_high": 0,
+        "pwm_a_low": 0
+      },
+      "status": "PASS"
+    },
+    {
+      "feature": "pwm-duty-64",
+      "title": "PWM duty sweep \u00b7 period 255, duty 64",
+      "source": "docs/evidence/final-session/waves/tb_pwm_duty_sweep.vcd.gz",
+      "command": "python scripts/run_wave.py tb_pwm_duty_sweep --no-view",
+      "pngs": [
+        "docs/assets/screenshots/pwm-duty-64-gtkw.png",
+        "docs/assets/screenshots/pwm-duty-64-detail.png"
+      ],
+      "signal_events_in_window": {
+        "clk": 508,
+        "dut.enable_a": 0,
+        "dut.period_a": 0,
+        "dut.duty_a": 0,
+        "pwm_a_high": 1,
+        "pwm_a_low": 1
+      },
+      "status": "PASS"
+    },
+    {
+      "feature": "pwm-duty-128",
+      "title": "PWM duty sweep \u00b7 period 255, duty 128",
+      "source": "docs/evidence/final-session/waves/tb_pwm_duty_sweep.vcd.gz",
+      "command": "python scripts/run_wave.py tb_pwm_duty_sweep --no-view",
+      "pngs": [
+        "docs/assets/screenshots/pwm-duty-128-gtkw.png",
+        "docs/assets/screenshots/pwm-duty-128-detail.png"
+      ],
+      "signal_events_in_window": {
+        "clk": 508,
+        "dut.enable_a": 0,
+        "dut.period_a": 0,
+        "dut.duty_a": 0,
+        "pwm_a_high": 1,
+        "pwm_a_low": 1
+      },
+      "status": "PASS"
+    },
+    {
+      "feature": "pwm-duty-191",
+      "title": "PWM duty sweep \u00b7 period 255, duty 191",
+      "source": "docs/evidence/final-session/waves/tb_pwm_duty_sweep.vcd.gz",
+      "command": "python scripts/run_wave.py tb_pwm_duty_sweep --no-view",
+      "pngs": [
+        "docs/assets/screenshots/pwm-duty-191-gtkw.png",
+        "docs/assets/screenshots/pwm-duty-191-detail.png"
+      ],
+      "signal_events_in_window": {
+        "clk": 508,
+        "dut.enable_a": 0,
+        "dut.period_a": 0,
+        "dut.duty_a": 0,
+        "pwm_a_high": 1,
+        "pwm_a_low": 1
+      },
+      "status": "PASS"
+    },
+    {
+      "feature": "pwm-duty-255",
+      "title": "PWM duty sweep \u00b7 period 255, duty 255",
+      "source": "docs/evidence/final-session/waves/tb_pwm_duty_sweep.vcd.gz",
+      "command": "python scripts/run_wave.py tb_pwm_duty_sweep --no-view",
+      "pngs": [
+        "docs/assets/screenshots/pwm-duty-255-gtkw.png",
+        "docs/assets/screenshots/pwm-duty-255-detail.png"
+      ],
+      "signal_events_in_window": {
+        "clk": 508,
+        "dut.enable_a": 0,
+        "dut.period_a": 0,
+        "dut.duty_a": 0,
+        "pwm_a_high": 0,
+        "pwm_a_low": 0
+      },
+      "status": "PASS"
+    },
+    {
+      "feature": "system",
+      "title": "Complete system: timer event, LED A5, PWM disable, HLT",
+      "source": "docs/evidence/final-session/waves/tb_dsd8_interrupt_top.vcd.gz",
+      "command": "python scripts/run_wave.py tb_dsd8_interrupt_top --no-view",
+      "pngs": [
+        "docs/assets/screenshots/system-gtkw.png",
+        "docs/assets/screenshots/system-detail.png"
+      ],
+      "signal_events_in_window": {
+        "clk": 108,
+        "rst_n": 0,
+        "dut.imem_addr": 17,
+        "dut.u_cpu.instr_reg": 18,
+        "dut.u_cpu.u_ctrl.state": 54,
+        "dut.io_rd": 4,
+        "dut.io_wr": 10,
+        "dut.io_port": 18,
+        "dut.io_ready": 14,
+        "dut.u_interrupt_controller.timer_a_count": 46,
+        "dut.u_interrupt_controller.timer_a_irq": 2,
+        "leds": 1,
+        "pwm_a_high": 8,
+        "pwm_a_low": 7,
+        "pwm_b_high": 4,
+        "pwm_b_low": 5,
+        "halted": 1
+      },
+      "status": "PASS"
+    }
+  ],
+  "browser": [
+    {
+      "file": "dashboard/screenshots/processor-overview-desktop.png",
+      "pixels": [
+        1600,
+        1100
+      ],
+      "status": "PASS"
+    },
+    {
+      "file": "dashboard/screenshots/add-writeback-datapath.png",
+      "pixels": [
+        1600,
+        1100
+      ],
+      "status": "PASS"
+    },
+    {
+      "file": "dashboard/screenshots/processor-add.png",
+      "pixels": [
+        1600,
+        1100
+      ],
+      "status": "PASS"
+    },
+    {
+      "file": "dashboard/screenshots/memory-io.png",
+      "pixels": [
+        1600,
+        1100
+      ],
+      "status": "PASS"
+    },
+    {
+      "file": "dashboard/screenshots/memory-io-desktop-full.png",
+      "pixels": [
+        1585,
+        1682
+      ],
+      "status": "PASS"
+    },
+    {
+      "file": "dashboard/screenshots/peripherals.png",
+      "pixels": [
+        1600,
+        1100
+      ],
+      "status": "PASS"
+    },
+    {
+      "file": "dashboard/screenshots/pwm-timer-uart-desktop-full.png",
+      "pixels": [
+        1585,
+        1645
+      ],
+      "status": "PASS"
+    },
+    {
+      "file": "dashboard/screenshots/uart-timer-evidence.png",
+      "pixels": [
+        1600,
+        1100
+      ],
+      "status": "PASS"
+    },
+    {
+      "file": "dashboard/screenshots/verification-synthesis.png",
+      "pixels": [
+        1600,
+        1100
+      ],
+      "status": "PASS"
+    },
+    {
+      "file": "dashboard/screenshots/verification-synthesis-desktop-full.png",
+      "pixels": [
+        1585,
+        1121
+      ],
+      "status": "PASS"
+    },
+    {
+      "file": "dashboard/screenshots/mobile-peripherals.png",
+      "pixels": [
+        390,
+        844
+      ],
+      "status": "PASS"
+    },
+    {
+      "file": "dashboard/screenshots/pwm-timer-uart-mobile-full.png",
+      "pixels": [
+        390,
+        2361
+      ],
+      "status": "PASS"
+    },
+    {
+      "file": "dashboard/screenshots/mobile.png",
+      "pixels": [
+        390,
+        844
+      ],
+      "status": "PASS"
+    },
+    {
+      "file": "dashboard/screenshots/processor-mobile-full.png",
+      "pixels": [
+        390,
+        3032
+      ],
+      "status": "PASS"
+    }
+  ],
+  "checks": [
+    "PNG decode/dimensions/contrast",
+    "all PNGs covered by manifests",
+    "raw/archive/image hashes",
+    "current normalized RTL hashes",
+    "exact crop pixels",
+    "exact VCD SVG re-renders and signal names",
+    "non-clock activity inside selected windows (constant zero/full duty explicitly recounted)",
+    "PWM period/duty/dead-time recounted",
+    "browser source hashes, URL, state, console/network results",
+    "synthesis crop source/image hashes (exact SVG clip rerender when PyMuPDF available)"
+  ],
+  "contact_sheets": "build/visual-review/",
+  "status": "PASS"
+}

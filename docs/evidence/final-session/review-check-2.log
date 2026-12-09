@@ -1,0 +1,8 @@
+Regression ledger: 58 unique + 2 sample pipelines, all 40 archived trace diffs checked.
+Waveforms: 22 raw hashes, 29 exact SVG re-renders, 5 GTKWave PNGs; 6 profiles recomputed.
+Clock evidence: exact ADD, three-iteration loop, memory/I/O edge tables and concurrent PWM remeasured.
+Generic synthesis: seven tops, netlist/stat recount, zero latches, 40 trace matches + six netlist benches including serial Hi!.
+Submission: pinned external bench, nine-group survey, 31-slide deck with notes, 288 local Markdown targets.
+HTML: 11 pages, 656 local link/image targets & fragments, 4 external URLs.
+PASS: current sources/artifacts, 40 public contracts, six remeasured profiles, UART/I/O views, five duty cases and autonomous PWM.
+PASS: current reports (8/5 pages), 40 expected/actual traces, current website, 1717 Markdown targets and 25 fragments.

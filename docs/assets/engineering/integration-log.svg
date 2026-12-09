@@ -11,4 +11,4 @@
 <text x="45" y="242" font-size="16">UART terminal: Hi!</text>
 <text x="45" y="266" font-size="16">PASS: tb_uart_echo sent=3 RX_reads=3 TX_frames=3 polls=60 retired=246 expected_nonhalting=1</text>
 <text x="45" y="290" font-size="16">tb\tb_uart_echo.v:55: $finish called at 7410000 (1ps)</text>
-<text x="30" y="400" font-size="15">Source: docs/evidence/spec/tb_uart_echo.log | SHA-256: c985f385bd783da6640626b9bc1788069d92baec622c750d33e63373102f19ba</text></g></svg>
+<text x="30" y="400" font-size="15">Source: docs/evidence/spec/tb_uart_echo.log | SHA-256: 2bd87a4735136e7d18c17ac336b98b15822a28fc845608e0eded8b35807bb840</text></g></svg>

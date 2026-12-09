@@ -27,6 +27,7 @@ class DashboardHandler(SimpleHTTPRequestHandler):
             self.send_response(302);self.send_header('Location','/dashboard/');self.end_headers();return
         elif path=='/api/health':return self.json_response(200,dict(service='TrySync dashboard',engine='recorded Icarus replay + separate JS teaching model',revision=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()))
         elif path=='/api/run_tests':return self.run_tests() # original endpoint retained
+        elif path=='/favicon.ico':self.path='/dashboard/static/favicon.svg'
         # Original /style.css and /app.js URLs are kept for legacy launch links.
         elif path in ['/style.css','/app.js']:self.path='/web'+path
         return super().do_GET()

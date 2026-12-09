@@ -1,0 +1,3 @@
+PASS: 1700 local documentation links/anchors, 20 report chapters, 33 report figures and 14 README captions in 16 sections.
+PASS: eight real VCD sources, exact SVG re-renders, GTKWave hashes/signal lists, crop pixels and instruction-edge witnesses.
+PASS: 36 actual PDF pages, 22 contents references/bookmarks, 33 captions/images and all text bounds.

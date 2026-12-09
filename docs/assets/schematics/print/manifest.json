@@ -1,0 +1,119 @@
+{
+  "dsd8_cpu": {
+    "source": "docs/assets/schematics/dsd8_cpu.svg",
+    "source_sha256": "93292543b9144a755f48fef1a4cd27b44938929c460c35fa7d607491f76f29da",
+    "selected_node": "node106",
+    "selected_label": "u_alu",
+    "labels": [
+      "a",
+      "b",
+      "op",
+      "u_alu",
+      "alu",
+      "flag_c",
+      "flag_n",
+      "flag_v",
+      "flag_z",
+      "result"
+    ],
+    "clip_points": [
+      4020.679931640625,
+      414.6000061035156,
+      4468.66015625,
+      633.7999877929688
+    ],
+    "file": "docs/assets/schematics/print/dsd8_cpu-detail.png",
+    "sha256": "4e8ed35428e8a852abe4c396946aadcb18969002efc4827be870b4d653de1527",
+    "method": "PyMuPDF 2x raster of exact SVG clip; no geometry or labels changed"
+  },
+  "alu": {
+    "source": "docs/assets/schematics/alu.svg",
+    "source_sha256": "160f00f256586a7bfd7424d429aed8a9ffaf2f8d338a8db02496ca8cabe8c4fd",
+    "selected_node": "node53",
+    "selected_label": "$add",
+    "labels": [
+      "A",
+      "B",
+      "$8",
+      "$add",
+      "Y"
+    ],
+    "clip_points": [
+      1207.72998046875,
+      674.7999877929688,
+      1637.050048828125,
+      819.5999755859375
+    ],
+    "file": "docs/assets/schematics/print/alu-detail.png",
+    "sha256": "f36f5bf67f2f1af6ea50550259e51886d09a387ea55ae593681ceac498f6cf29",
+    "method": "PyMuPDF 2x raster of exact SVG clip; no geometry or labels changed"
+  },
+  "register_file": {
+    "source": "docs/assets/schematics/register_file.svg",
+    "source_sha256": "87ffdd42e4209980e9aede90a85dd4ee0e6d827c8313e8c26d39321c87176528",
+    "selected_node": "node67",
+    "selected_label": "$memrd",
+    "labels": [
+      "ADDR",
+      "CLK",
+      "EN",
+      "$\u2572regs",
+      "$memrd",
+      "DATA"
+    ],
+    "clip_points": [
+      0.0,
+      1214.4000244140625,
+      419.7699890136719,
+      1384.0
+    ],
+    "file": "docs/assets/schematics/print/register_file-detail.png",
+    "sha256": "bfdca9e3980d243663f4c5e701f5999e16f1daca95c09cb5e6144a6474bb0b56",
+    "method": "PyMuPDF 2x raster of exact SVG clip; no geometry or labels changed"
+  },
+  "pwm_controller": {
+    "source": "docs/assets/schematics/pwm_controller.svg",
+    "source_sha256": "f9220145125b0c2011f477eafd0da0a31eec92631774ee56648f01208e0c3580",
+    "selected_node": "node91",
+    "selected_label": "u_pwm_a",
+    "labels": [
+      "clk",
+      "deadtime",
+      "duty",
+      "enable",
+      "period",
+      "rst_n",
+      "u_pwm_a",
+      "pwm_channel",
+      "pwm_high",
+      "pwm_low"
+    ],
+    "clip_points": [
+      1123.8800048828125,
+      476.20001220703125,
+      1650.010009765625,
+      720.2000122070312
+    ],
+    "file": "docs/assets/schematics/print/pwm_controller-detail.png",
+    "sha256": "ab7736ca5f983849bf2cb24d9fa210e4044818a31e769f911bdef8188898a395",
+    "method": "PyMuPDF 2x raster of exact SVG clip; no geometry or labels changed"
+  },
+  "uart": {
+    "source": "docs/assets/schematics/uart.svg",
+    "source_sha256": "75e32d490465809f0ee249a4b57eb4fa174441b7b592ee80b8f95dbcbfaba081",
+    "selected_node": "node15",
+    "selected_label": "tx_busy",
+    "labels": [
+      "tx_busy"
+    ],
+    "clip_points": [
+      1866.8900146484375,
+      3241.199951171875,
+      2226.889892578125,
+      3361.199951171875
+    ],
+    "file": "docs/assets/schematics/print/uart-detail.png",
+    "sha256": "bd1f687b62a89d6a52458d50f75b0e443feac86a18ecf02f4414402b5d84a346",
+    "method": "PyMuPDF 2x raster of exact SVG clip; no geometry or labels changed"
+  }
+}

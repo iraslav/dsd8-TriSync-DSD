@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="How to run and use the TrySync DSD-8 engineering dashboard.">
+  <title>Dashboard guide | TrySync DSD-8</title>
+  <link rel="stylesheet" href="static/dashboard.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to guide</a>
+  <header>
+    <div>
+      <span class="eyebrow">Sukkur IBA University · Digital System Design</span>
+      <h1>Dashboard <em>guide</em></h1>
+    </div>
+    <nav aria-label="Project">
+      <a href="index.html">Engineering dashboard</a>
+      <a href="../docs/engineering.html">Engineering report</a>
+      <a href="../web/index.html">JS teaching model</a>
+    </nav>
+  </header>
+  <main id="main" class="guide">
+    <p class="guide-lead">Run the dashboard in Chrome or Microsoft Edge and explore recorded processor behavior, peripheral evidence, waveforms, and verification results.</p>
+
+    <section class="guide-card" aria-labelledby="run-title">
+      <h2 id="run-title">Start the dashboard</h2>
+      <p>Open PowerShell in the project folder, run this command, and leave the terminal window open while using the site:</p>
+      <pre><code>python run_dashboard.py</code></pre>
+      <p>The launcher opens your default browser. If it does not, copy the printed local address into Chrome or Edge. To choose a port explicitly:</p>
+      <pre><code>python run_dashboard.py --no-browser --port 8080</code></pre>
+      <p>Then open <code>http://127.0.0.1:8080/</code>. The root address redirects to the dashboard. Press <kbd>Ctrl</kbd>+<kbd>C</kbd> in PowerShell to stop the local server.</p>
+    </section>
+
+    <section class="guide-card" aria-labelledby="views-title">
+      <h2 id="views-title">Explore the dashboard</h2>
+      <div class="guide-grid">
+        <article>
+          <h3>Processor execution</h3>
+          <p>Choose a recorded program and step through clock edges or instruction retirements. Registers, flags, memory, and I/O are replayed from RTL simulation evidence.</p>
+        </article>
+        <article>
+          <h3>PWM / UART / I/O</h3>
+          <p>Inspect complementary PWM, dead-time, serial and timer captures. Use <strong>Run PWM bench + open GTKWave</strong> to rerun the PWM testbench and open its fresh waveform in GTKWave.</p>
+        </article>
+        <article>
+          <h3>Verification &amp; synthesis</h3>
+          <p>Review recorded regression and synthesis results. The run button executes the local RTL regression; it requires the project tools installed on this computer.</p>
+        </article>
+      </div>
+    </section>
+
+    <aside class="guide-note">
+      <strong>Local-only features:</strong> The dashboard runs from this computer and is served at <code>127.0.0.1</code>. Keep its PowerShell server running. Opening the HTML file directly, or viewing a hosted/static copy, cannot run local RTL tests or launch GTKWave.
+    </aside>
+
+    <p class="guide-back"><a href="index.html">← Back to the engineering dashboard</a> · <a href="README.md">Developer and regeneration notes</a></p>
+  </main>
+</body>
+</html>

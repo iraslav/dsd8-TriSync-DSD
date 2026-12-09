@@ -1,253 +1,258 @@
 # TrySync / TriSync — DSD-8 processor system
 
 **Sukkur IBA University · Digital System Design**
-An 8-bit processor, real serial I/O, software-polled events, and complementary PWM—explained through RTL, self-checking tests, actual waveforms, and generic netlists.
 
-[Engineering website](docs/engineering.html) · [Comprehensive report source](doc/ENGINEERING_REPORT.md) · [39-page report PDF](docs/reports/TrySync_Engineering_Report.pdf) · [Evidence summary](docs/review.html) · [Evidence inventory](docs/ASSET_INVENTORY.md)
+[Engineering website](docs/engineering.html) · [36-page final report](docs/reports/TrySync_Engineering_Report.pdf) · [Editable report](doc/ENGINEERING_REPORT.md) · [Dashboard guide](dashboard/README.md) · [Final visual verification](docs/FINAL_VISUAL_VERIFICATION.md)
 
-| Recorded RTL baseline | Public bounded contracts | Generic synthesis | Post-synthesis |
-| --- | --- | --- | --- |
-| **62/62 PASS** | **40/40 executions PASS** | **7 targets; 0 latches** | **46 checks PASS** |
+## 1. Project introduction
 
-These are separate evidence layers with overlapping coverage, not 148 independent tests. Private grading, physical FPGA operation and a completed video are not claimed. Measurements below come from the existing current-evidence snapshot; the documentation refresh adds real GTKWave captures from those VCDs.
+DSD-8 is an 8-bit, multi-cycle Harvard processor with real Verilog UART, timer/I/O and optional complementary PWM. Instructions, RAM and I/O occupy separate address spaces. Ordinary `IN` and `OUT` instructions configure the peripherals; the frozen course ISA is preserved.
 
-## 1. Project overview
+| Verified layer | Actual result | Scope |
+| --- | --- | --- |
+| Local baseline | **62 PASS** | 22 unit/integration benches + T01–T40 |
+| Public bounded contracts | **40 executions PASS** | Overlaps baseline; C26 interpretation remains qualified |
+| Generic synthesis | **7 targets, 0 latches** | Retained netlist/source/count checks |
+| Fresh mapped-netlist simulation | **46 PASS** | 40 instruction traces + 6 benches, zero delay |
 
-DSD-8 is a multi-cycle Harvard processor: instructions, byte RAM and I/O ports occupy separate address spaces. The CPU runs the course's frozen sixteen-opcode ISA and exposes an in-order retirement trace for verification. Software programs port-mapped peripherals using ordinary `IN` and `OUT` instructions.
+These layers overlap; they are not 148 independent cases. The dashboard replays captured RTL edges and separately offers a real local Icarus regression button. The browser teaching model is identified separately. [Executed command records](docs/evidence/final-session/verification.json).
 
-The engineering story extends beyond making a program finish: a volatile-input test exposed an accepting-edge bug; coverage-bin review exposed missing random trials; netlist simulation exposed a zero-filled synthesized ROM. The [bug ledger](docs/BUG_HISTORY.md) preserves these mechanisms and their fixes.
-
-## 2. Team members
+## 2. Team information
 
 | Member | Contribution record |
 | --- | --- |
-| Muhammad Zuhaib | **To be confirmed by team:** personal implementation, testing/review and reflection |
-| Farooq Ahmed | **To be confirmed by team:** personal implementation, testing/review and reflection |
-| Abdul Wasia | Named Git records exist; personal scope and AI-assisted versus individual work require confirmation |
+| Muhammad Zuhaib | Personal implementation, tests/reviews and reflection to be confirmed |
+| Farooq Ahmed | Personal implementation, tests/reviews and reflection to be confirmed |
+| Abdul Wasia | Named Git records exist; individual scope and AI assistance require confirmation |
 
-The [team record](docs/TEAM.md) separates recorded authorship, speaking order and actual ownership. Student IDs, section/instructor details and signed task delegation remain to be confirmed by team.
+The [team record](docs/TEAM.md) separates recorded authorship, speaking order and actual ownership. IDs, instructor/section and signed individual statements need genuine team input.
 
-## 3. Project objectives
+## 3. System objectives
 
-- Implement the fixed programmer model without changing opcode encodings or architectural flag semantics.
-- Verify modules independently, then compare complete instruction traces and top-level side effects.
-- Demonstrate RAM, delayed I/O, serial receive/echo, timer polling and CPU-programmed PWM.
-- Check synthesized functional behavior as well as resource counts.
-- Make every result inspectable through sources, logs, VCDs and reproducible commands.
+- Preserve the fixed programmer model, instruction encodings and flag semantics.
+- Verify arithmetic/storage/control independently, then compare complete retirement traces.
+- Demonstrate RAM, delayed I/O, serial echo, timer polling and CPU-programmed PWM.
+- Check synthesized functional behavior as well as generic cell counts.
+- Provide reproducible sources, logs, VCDs, real screenshots and readable explanations.
 
-## 4. Architecture overview
+## 4. Baseline DSD-8 architecture
 
-![Complete DSD-8 system and wrapper boundaries](docs/assets/engineering/system.svg)
+![Complete system and wrapper boundaries](docs/assets/engineering/system.svg)
 
-**Figure 1 — Complete system architecture.** The source-derived diagram connects instruction ROM, CPU and the port bus, including the RAM inside the core.
-The extended wrapper selects standard I/O, events and PWM; the separate serial wrapper exposes RX/TX. It does not imply a combined serial-plus-PWM wrapper or physical board wiring. [RTL atlas](docs/modules.html).
+**Figure 1 — Complete DSD-8 system.** Instruction ROM feeds the CPU; RAM is inside the core. Standard I/O and optional event/PWM windows use the port bus. Serial and extended wrappers are distinct. This is a source-derived explanation. **Source:** [CPU RTL](rtl/dsd8_cpu.v), [extended shell](rtl/dsd8_interrupt_top.v), [diagram provenance](docs/assets/engineering/manifest.json).
 
 | Property | Implemented value |
 | --- | --- |
-| Datapath / instruction / PC | 8 / 16 / 9 bits |
-| ROM / RAM / registers | 512 × 16 words / 256 × 8 bytes / eight writable byte registers |
+| Data / instruction / PC | 8 / 16 / 9 bits |
+| ROM / RAM / register file | 512×16 words / 256×8 bytes / eight writable byte registers |
 | Flags | Z, N, C, V; subtraction carry means **no borrow** |
-| Controller | FETCH → EXECUTE → WRITEBACK; IO_WAIT and HALTED |
-| Ready instruction | Normally 3 active clock edges; I/O can add waits |
-| Reset and completion | Active-low synchronous reset; HLT retires once |
+| Control states | FETCH → EXECUTE → WRITEBACK; IO_WAIT and HALTED |
+| Normal cost / reset | Three active edges per ready instruction; synchronous active-low reset |
 
-[CPU datapath](docs/assets/datapath.svg) · [Control FSM](docs/assets/fsm.svg) · [Clock-level explanations](docs/CLOCK_LEVEL_ENGINEERING.md).
+`dsd8_top` has the frozen baseline pins and holds UART RX idle. [dsd8_uart_top](rtl/dsd8_uart_top.v) exposes actual RX/TX; [dsd8_interrupt_top](rtl/dsd8_interrupt_top.v) adds events/PWM. No combined serial-plus-PWM board shell or automatic CPU interrupt entry is implied.
 
-## 5. Standard features of DSD-8
+## 5. ISA cheat sheet
 
-Opcodes `0–F` implement NOP, LDI, LD, ST, ADD, SUB, AND, OR, XOR, SHL, SHR, CMP, JMP, conditional branches, IN/OUT, and HLT. IN and OUT share opcode `E`. Eight branch predicates inspect Z/N/C/V; CMP changes flags without writing a register. R0 is writable, SHR is logical, and instructions other than the specified arithmetic/logic/compare group preserve flags.
+The opcode is `[15:12]`; `rd/cond=[11:9]`, `rs1=[8:6]`, `rs2=[5:3]`, `imm8/port=[7:0]`, `addr9=[8:0]`, I/O direction `[8]`. Fields overlap; the opcode determines their meaning.
 
-There is no hardware multiply, stack, call instruction or CPU interrupt entry. Multiply and population count are software demonstrations. See [ISA detail](final.md), [design report](doc/DESIGN_REPORT.md) and the [original specification](DSD8-Processor-Project-Specification.pdf).
-
-## 6. Additional implemented features
-
-| Feature | Actual implementation and proof |
-| --- | --- |
-| Complementary PWM | Two independent channels, 16-bit period/duty, 8-bit dead-time, readback; [controller](rtl/pwm_controller.v), [bench](tb/tb_pwm_controller.v) |
-| Timer/event add-on | Two 16-bit counters, gated sticky flags, W1C and priority; software polls status, with **no CPU IRQ/vector entry** |
-| UART | Synthesizable 8N1 TX/RX, one-byte mailbox, accepting-read clear; independent wire decoder observes `Hi!` |
-| Complete standard I/O | Switches, buttons, LEDs, hexadecimal display, UART registers, byte timer, port-local delayed echo |
-| Verification interface | Per-instruction PC/IR, RF write, RAM write and post-instruction flags |
-
-The original `dsd8_top` has no UART pins and holds RX idle. Use [dsd8_uart_top](rtl/dsd8_uart_top.v) for actual serial stimulus. Use [dsd8_interrupt_top](rtl/dsd8_interrupt_top.v) for events/PWM.
-
-## 7. Standard I/O and additional register maps
-
-All addresses below are hexadecimal **I/O ports**, distinct from RAM addresses. R = read; W = write.
-
-| Standard port | Access | Meaning |
+| Opcode | Mnemonic | Effect |
 | --- | --- | --- |
-| `00`, `01`, `02` | R, R, W | Switches; five buttons; LED latch |
-| `10`, `11` | W | Hexadecimal byte shown as 00HH; digit-enable mask |
-| `20`, `21`, `22` | W, R, R | UART TX; RX read-to-clear; status bit0 busy / bit1 valid |
-| `30`, `31` | R, W | Byte timer count; control bit0 enable / bit1 clear |
-| `40` | R/W | SLOW_ECHO, 0–7 pre-ack wait edges |
+| `0`, `1` | NOP, LDI | No write / immediate → register |
+| `2`, `3` | LD, ST | RAM[rs1] → rd / rd → RAM[rs1] |
+| `4`, `5` | ADD, SUB | Byte arithmetic result and ZNCV |
+| `6`, `7`, `8` | AND, OR, XOR | Logic result and flags |
+| `9`, `A` | SHL, SHR | Logical shift; shifted-out bit → C |
+| `B` | CMP | Subtraction flags only; no register write |
+| `C`, `D` | JMP, Bcc | Absolute branch; conditional for D |
+| `E` | IN, OUT | Direction 0/1; accepted port read/write |
+| `F` | HLT | Retires once, then stops CPU writes |
 
-| Optional ports | Access | Meaning |
+Conditions 0–7 are BEQ/BNE, BCS/BCC, BMI/BPL, BVS/BVC. R0 is writable; SHR zero-fills. CMP never writes a destination. MOV is an OR pseudo-instruction and changes flags. There is no hardware multiply, call stack or CPU IRQ. [Full ISA](final.md) · [Original specification](DSD8-Processor-Project-Specification.pdf).
+
+## 6. Instruction execution: actual HEX and clock-level waveforms
+
+| PC | Actual assembly | ROM word | Writeback/retirement edge |
+| --- | --- | --- | --- |
+| `000` | `LDI R1, 5` | `1205` | 55 ns: R1=`05` |
+| `001` | `LDI R2, 3` | `1403` | 85 ns: R2=`03` |
+| `002` | `ADD R3, R1, R2` | `4650` | 115 ns: R3=`08`, ZNCV=`0000` |
+| `003` | `HLT` | `F000` | 145 ns: fourth retirement |
+
+The run uses 12 active edges for four instructions. Numeric control states 0/1/2/3/4 mean FETCH/EXECUTE/IO_WAIT/WRITEBACK/HALTED. An ALU value becomes architectural state only at its enabled committing edge. [Actual program](sim/ldi_add.asm) · [Per-edge ledger](docs/evidence/final-session/clock-level.json).
+
+![LDI fetch and writeback](docs/assets/screenshots/ldi-detail.png)
+
+**Figure 2 — LDI immediate writeback.** IR=`1205` selects R1 and immediate `05`; writeback commits at 55 ns without changing flags. **Source:** [actual VCD](docs/evidence/final-session/waves/tb_dsd8_top_ldi_add.vcd.gz), [bench](tb/tb_dsd8_top.v), [signal/window/image provenance](docs/assets/screenshots/manifest.json).
+
+![ADD operands, result and retirement](docs/assets/screenshots/add-detail.png)
+
+**Figure 3 — ADD at 115 ns.** RF operands `05`/`03` produce `08`; write-enable and retirement identify the accepting writeback edge. **Source:** [actual VCD](docs/evidence/final-session/waves/tb_dsd8_top_ldi_add.vcd.gz), [readable VCD plot](docs/assets/screenshots/add.svg), [provenance](docs/assets/screenshots/manifest.json).
+
+![CMP and BNE loop](docs/assets/screenshots/branch-detail.png)
+
+**Figure 4 — Comparison controls the branch.** CMP changes flags without an RF write. BNE is taken twice, then falls through after zero; final R1=`00`, R2=`03`, 16 retirements. **Source:** [program](sim/compare_loop.asm), [VCD](docs/evidence/final-session/waves/tb_dsd8_top_compare_loop.vcd.gz), [provenance](docs/assets/screenshots/manifest.json).
+
+![RAM store and load](docs/assets/screenshots/ram-detail.png)
+
+**Figure 5 — RAM store/load.** ST writes `05` to RAM `2A` at 205 ns; LD subsequently commits that byte at 235 ns. RAM addresses and port addresses remain distinct. **Source:** [walkthrough](sim/walkthrough.asm), [VCD](docs/evidence/final-session/waves/tb_dsd8_top_walkthrough.vcd.gz), [provenance](docs/assets/screenshots/manifest.json).
+
+![SLOW_ECHO request and acceptance](docs/assets/screenshots/handshake-detail.png)
+
+**Figure 6 — Wait, accept, then write back.** Request/port/data persist while ready is low. IN samples on `io_rd && io_ready`; `io_sample` preserves the byte for later RF writeback. **Source:** [VCD](docs/evidence/final-session/waves/tb_dsd8_top_walkthrough.vcd.gz), [CPU RTL](rtl/dsd8_cpu.v), [provenance](docs/assets/screenshots/manifest.json).
+
+## 7. CPU hardware modules
+
+| Module | Hardware role | Verification |
 | --- | --- | --- |
-| `50–51`, `54–55` | R/W | Event timer A/B counter low/high |
-| `52–53`, `56–57` | W | A/B threshold low/high |
-| `58`, `59` | R, W | Sticky status/pending; write-one-to-clear |
-| `5A`, `5B`, `5C` | R/W, R, W | Enables/vector storage; priority source; timer mode/load |
-| `5D`, `5E`, `5F` | W | Event trigger; manual trigger; reserved |
-| `60` | R/W | PWM enable bits A/B = 0/1 |
-| `61–62`, `63–64`, `65` | R/W | A period; duty; dead-time |
-| `66–67`, `68–69`, `6A` | R/W | B period; duty; dead-time |
+| `prog_counter`, `instr_memory`, `instr_decoder` | PC hold/load/wrap, 512-word ROM, instruction slices | PC/ROM/decoder benches |
+| `register_file`, `alu`, `flags_reg` | Dual-read RF, arithmetic/logic, enabled ZNCV | Directed/random models and flag tests |
+| `data_memory` | Asynchronous read, synchronous byte write/reset clear | All 256 bytes and integration readback |
+| `control_unit`, `dsd8_cpu` | Enables, five-state sequencing, accepted-input storage, ordered trace | Controller/protocol benches and 40 traces |
 
-Unmapped/wrong-direction standard reads return zero; writes are discarded. PWM multi-byte writes are live and non-atomic: configure while disabled. [Full standard contract](docs/STANDARD_IO.md) · [Complete add-on reference](doc/interrupt_addon.md).
+The operand mux selects `rd` for ST/OUT and `rs2` for register ALU operations. Writeback selects ALU, RAM, immediate or accepted I/O data. [Module atlas](docs/modules.html) · [Bench catalog](tb/README.md) · [Report Chapter 7](docs/engineering.html#7-cpu-hardware-modules).
 
-## 8. How to run the project
+## 8. PWM add-on
 
-Run from the repository root with **Python 3.10+** and **Icarus Verilog** (`iverilog`, `vvp`). Regression uses the Python standard library. The runner also supports the local Windows tool distribution at `tools/iverilog/app/bin/`; it handles paths containing spaces through a temporary drive alias.
+Two independent channels have 16-bit period/duty and 8-bit dead-time. Port `60` enables A/B; A uses `61–65`, B uses `66–6A`. Configure while disabled: low/high writes are live and non-atomic. [Complete map](doc/interrupt_addon.md).
+
+For stable `0<D<P` and `T<min(D,P−D)`, high width=`D−T`, low width=`P−D−T`, and total both-off=`2T` clocks. Frequency is `f_clk/P`. P=0 or D=0 holds both outputs off; D≥P requests high after startup blanking.
+
+![Independent complementary PWM and dead-time](docs/assets/screenshots/pwm-detail.png)
+
+**Figure 7 — Measured complementary PWM.** A uses P8/D3/T0. B uses P12/D5/T2 and measures **3 high, 5 low, 4 both-off clocks**. These are digital RTL outputs. **Source:** [PWM RTL](rtl/pwm_controller.v), [bench](tb/tb_pwm_demo.v), [VCD](docs/evidence/final-session/waves/tb_pwm_demo.vcd.gz), [provenance](docs/assets/screenshots/manifest.json).
+
+The P=255/T=0 sweep measures high counts **0,64,128,191,255**. Zero/full duty correctly show constant outputs across a measured period; intermediate cases show real transitions. CPU-programmed readbacks are `10 00 06 00 01 18 00 09 00 02 03` at RAM F0–FA. [Measured data](docs/evidence/final-session/measurements.json).
+
+## 9. UART, Timer, Display and I/O
+
+| Hex port | Access | Contract |
+| --- | --- | --- |
+| `00`, `01`, `02` | R, R, W | Switches, five buttons, LED latch |
+| `10`, `11` | W | Hex byte shown as 00HH, digit-enable mask |
+| `20`, `21`, `22` | W, R, R | UART TX, RX read-clear, status bit0 busy / bit1 valid |
+| `30`, `31` | R, W | Byte timer count, control bit0 enable / bit1 clear |
+| `40` | R/W | SLOW_ECHO, 0–7 pre-ack waits |
+| `50–5F` | Optional | Two 16-bit event timers, sticky flags, masks, W1C and priority |
+
+The UART implements 8N1 with a synchronized RX sampler and one-byte mailbox. Busy TX writes are acknowledged/ignored; accepted RX reads clear valid. The display scans decoded hexadecimal glyphs. Unmapped/wrong-direction standard reads return zero; writes are discarded. [Full I/O contract](docs/STANDARD_IO.md).
+
+![Actual serial RX and TX](docs/assets/screenshots/uart-detail.png)
+
+**Figure 8 — UART mailbox acceptance and echo.** Real serial H sets valid, an accepted `21` read consumes it, then `20` starts TX. The independent decoder verifies all three `Hi!` frames. **Source:** [UART RTL](rtl/uart.v), [serial bench](tb/tb_uart_echo.v), [VCD](docs/evidence/final-session/waves/tb_uart_echo.vcd.gz), [provenance](docs/assets/screenshots/manifest.json).
+
+![Standard timer enable, count and disable](docs/assets/screenshots/timer-detail.png)
+
+**Figure 9 — Byte timer at clock level.** Accepted `31 ← 03` clears/enables; increments follow, and later disable preserves the count. This is distinct from the optional polled event timers. **Source:** [standard bench](tb/tb_standard_io.v), [VCD](docs/evidence/final-session/waves/tb_standard_io.vcd.gz), [provenance](docs/assets/screenshots/manifest.json).
+
+## 10. Yosys RTL synthesis
+
+The retained flow reads RTL, checks hierarchy, converts processes, optimizes and checks connectivity, then emits real JSON/DOT. The separate `synth -noabc` flow produces generic mapped cells and resource counts.
+
+```text
+read_verilog -sv -defer rtl/*.v
+hierarchy -check -top dsd8_cpu
+proc; opt; check -assert
+write_json <target>.json
+show -format dot -prefix <target> -notitle dsd8_cpu
+```
+
+![Actual Yosys CPU ALU instance detail](docs/assets/schematics/print/dsd8_cpu-detail.png)
+
+**Figure 10 — Readable detail from the actual Yosys CPU graph.** The exact `u_alu` region exposes real operand/result/flag ports. It is a crop of synthesis output. **Source:** [full connected SVG](docs/assets/schematics/dsd8_cpu.svg), [DOT/JSON/logs](docs/assets/schematics/manifest.json), [crop coordinates/hashes](docs/assets/schematics/print/manifest.json).
+
+| Generic target | Cells | FF bits | Latches |
+| --- | ---: | ---: | ---: |
+| CPU | 5,713 | 2,169 | 0 |
+| PWM controller | 1,426 | 140 | 0 |
+| Event controller | 980 | 80 | 0 |
+| Extended system | 9,101 | 2,499 | 0 |
+| Serial-enabled I/O bus | 687 | 110 | 0 |
+| UART | 266 | 45 | 0 |
+| Serial system | 6,493 | 2,279 | 0 |
+
+These are generic cells, not FPGA LUT/BRAM utilization or Fmax. This review checked retained source/netlist artifacts and freshly executed 46 mapped-netlist cases. [Synthesis report](docs/SYNTHESIS.md) · [Fresh gate results](docs/evidence/final-session/gate-rerun.json).
+
+## 11. Testing and verification
+
+The 22 self-checking benches plus T01–T40 yield 62 unique baseline cases. Two sample pipelines duplicate T36/T37. Public C01–C40 and gate runs overlap that coverage. The ALU model checks 200 directed + 12,000 random vectors with accounted opcode bins. Serial wire decoding, RAM/output scoreboards and PWM timing assertions complement instruction traces.
+
+[Testbench strategy](docs/TESTBENCH_STRATEGY.md) · [Fresh command results](docs/evidence/final-session/verification.json) · [Conformance qualifications](docs/CONFORMANCE_REPORT.md) · [Identified bugs and fixes](docs/BUG_HISTORY.md) · [Visual/source audit](docs/evidence/final-session/visual-audit.json).
+
+## 12. Dashboard screenshots
+
+The dashboard uses plain HTML/CSS/JS and a standard-library Python loopback service. Real Chrome automation exercises controls, verifies expected states, runs the actual regression/GTKWave buttons, rejects console/network errors and checks mobile overflow. **14 fresh browser PNGs** and **52 genuine GTKWave PNGs (26 full-window/crop pairs)** are retained.
+
+![Live dashboard processor overview](dashboard/screenshots/processor-overview-desktop.png)
+
+**Figure 11 — Desktop processor overview.** The initial recorded edge displays the fetched program, PC/FSM, registers, flags, RAM and trace. **Source:** [browser URL/state/source hashes](dashboard/screenshots/manifest.json), [browser test](dashboard/tests/browser.mjs).
+
+![ADD writeback in the real dashboard](dashboard/screenshots/add-writeback-datapath.png)
+
+**Figure 12 — ADD datapath at the committing edge.** Actual replay edge 9 / 115 ns shows IR `4650`, operands `05`/`03`, result/R3 `08`, and ZNCV `0000`. **Source:** [browser provenance](dashboard/screenshots/manifest.json), [raw edge ledger](docs/evidence/final-session/clock-level.json).
+
+![Full desktop PWM, UART and timer view](dashboard/screenshots/pwm-timer-uart-desktop-full.png)
+
+**Figure 13 — Complete peripheral evidence view.** The actual browser renders the measured duty table, GTKWave previews, UART decoder log and timer explanation. **Source:** [browser provenance](dashboard/screenshots/manifest.json), [waveform provenance](docs/assets/screenshots/manifest.json).
+
+![Mobile dashboard controls](dashboard/screenshots/mobile.png)
+
+**Figure 14 — Mobile processor layout at 390 pixels.** Controls wrap and remain functional without horizontal page overflow. The full-page mobile views are linked in the manifest. **Source:** [browser checks/captures](dashboard/screenshots/manifest.json).
+
+## 13. Performance results
+
+| Program | Actual result | Retired / clocks / stalls | CPI |
+| --- | --- | --- | ---: |
+| Multiply | 13×7=`5B`; LEDs | 51 / 153 / 0 | 3.000 |
+| Popcount | `B7` has six set bits | 44 / 132 / 0 | 3.000 |
+| Bubble sort | RAM: 1,2,3,4,5,7,8,9 | 478 / 1,434 / 0 | 3.000 |
+| Walkthrough | RAM `2A=05`, echo/LED `05` | 14 / 45 / 3 | 3.214 |
+| Delayed echo T34 | Accepted/read `03` | 4 / 15 / 3 | 3.750 |
+| PWM/event smoke | F0–FA readback, event clear, LED `A5` | 75 / 225 / 0 | 3.000 |
+
+CPI = active execution edges / retired instructions, including waits and retiring HLT but excluding reset/drain. [Fresh VCD-derived measurements](docs/evidence/final-session/measurements.json) · [Demonstrations](docs/DEMONSTRATIONS.md). Historical walkthrough 47-clock/5-stall captures describe the earlier echo implementation, not this run.
+
+## 14. How to run
+
+From the repository root, with Python **3.10+** and Icarus (`iverilog`, `vvp`) on PATH or in the supported bundled Windows distribution:
+
+```powershell
+python dashboard/server.py
+```
+
+Open the URL actually printed (default `http://127.0.0.1:8080/`; occupied ports advance). Compatibility commands: `python run_dashboard.py` or `python -m dashboard.server`. Use `--no-browser --port 8080` for a terminal-controlled server. Ctrl+C stops it.
 
 ```powershell
 python scripts/run_all.py
 python scripts/run_all.py --lint-only
 python scripts/run_conformance.py
 python scripts/run_spec_contracts.py --ci
-python scripts/validate_report.py
 python scripts/run_synthesis.py --check
+python scripts/build_final_evidence.py --gate
+python -m unittest discover -s dashboard/tests -v
+node dashboard/tests/browser.mjs "C:\Program Files\Google\Chrome\Application\chrome.exe"
+python scripts/verify_visual_evidence.py
 ```
 
-Inspect an actual waveform (GTKWave is optional):
+GTKWave is needed for the launch button and GUI captures; Node 22+ and Chrome/Edge are needed for browser tests. View actual waveforms with `python scripts/run_wave.py tb_dsd8_top --asm ldi_add` or `python scripts/run_wave.py tb_pwm_demo`; add `--no-view` for simulation alone. [Document environment/build/validators](docs/DOCUMENTATION_BUILD.md).
 
-```powershell
-python scripts/run_wave.py tb_dsd8_top --asm ldi_add --no-view
-python scripts/run_wave.py tb_uart_echo --no-view
-python scripts/run_wave.py tb_dsd8_interrupt_top --no-view
-```
-
-Omit `--no-view` to open GTKWave. `make all`, `make test`, `make lint` and `make conformance` are aliases. Offline website: open `docs/engineering.html`; no backend is needed. [Documentation build instructions](docs/DOCUMENTATION_BUILD.md) explain optional PDF tools, inventory and authenticated screenshot generation.
-
-Start the local engineering dashboard with:
-
-```powershell
-python run_dashboard.py
-```
-
-In the **PWM / UART / I/O** tab, **Run PWM bench + open GTKWave** runs the real
-`tb_pwm_demo` RTL simulation, writes a fresh VCD, and opens it in GTKWave. The
-[dashboard guide](dashboard/README.md) has details; its [fresh browser capture](dashboard/screenshots/peripherals.png)
-shows the real GTKWave preview and launch button.
-
-## 9. Verification summary
-
-| Layer | Recorded result | What it establishes |
-| --- | --- | --- |
-| Unit/integration benches | 22 PASS | Arithmetic, storage, control, handshake and peripherals |
-| Repository baseline | T01–T40 PASS | All ten retirement fields match stored golden traces |
-| Public bounded campaign | C01–C40 executions PASS | Stronger generated programs, all-RAM and output checks; C26 interpretation remains partial |
-| Serial integration | `48 69 21` → `Hi!` | Real RX wire stimulus, read-to-clear and independently decoded TX |
-| Generic netlists | 40 traces + 6 benches PASS | Synthesized functional behavior, including serial and PWM smoke |
-| External flags bench | 5 directed + 3,000 random cycles PASS | Pinned HAQ test against the RTL; separate from signed reciprocal review |
-
-The ALU bench checks 200 directed + 12,000 random vectors with zero mismatches and verified opcode-bin totals. Two sample pipelines duplicate T36/T37 and are not counted again. [Raw current console](docs/evidence/spec/command-1.log) · [Conformance detail](docs/CONFORMANCE_REPORT.md) · [Testbench strategy](docs/TESTBENCH_STRATEGY.md).
-
-## 10. Real waveform highlights
-
-The following are readable crops of actual GTKWave windows opened from the current retained VCDs. Full window captures, SVG views, crop coordinates, signal lists, time windows and input/output SHA-256 values are in the [figure manifest](docs/assets/engineering/manifest.json). Click an image for inspection at original size.
-
-### Instruction and memory execution
-
-![LDI GTKWave capture](docs/assets/engineering/ldi-detail.png)
-
-**Figure 2 — LDI fetch to commit.** The real `1205` instruction selects immediate `05` and destination R1.
-The accepting writeback edge is 55 ns; flags remain unchanged. [Readable VCD view](docs/assets/engineering/ldi.svg) · [Original dump](docs/evidence/spec/tb_dsd8_top_ldi_add.vcd.gz).
-
-![ADD GTKWave capture](docs/assets/engineering/add-detail.png)
-
-**Figure 3 — ADD result and flags.** The next arithmetic instruction selects `05` and `03`, producing `08`.
-At 115 ns R3 is written and post-instruction ZNCV is `0000`; the four-instruction example uses 12 active clocks. [Readable view](docs/assets/engineering/add.svg).
-
-![CMP and branch GTKWave capture](docs/assets/engineering/branch-detail.png)
-
-**Figure 4 — CMP/BNE loop termination.** The final loop iterations show comparison flags controlling the PC load.
-BNE is taken twice and then falls through; the complete run retires 16 instructions with final R1=`00`, R2=`03`. [Readable view](docs/assets/engineering/branch.svg) · [Program](sim/compare_loop.asm).
-
-![RAM store/load GTKWave capture](docs/assets/engineering/ram-detail.png)
-
-**Figure 5 — RAM write and readback.** ST commits byte `05` to address `2A` at 205 ns.
-The subsequent LD returns that byte through the RAM writeback path; memory addresses and I/O ports remain separate. [Readable view](docs/assets/engineering/ram.svg).
-
-### Handshake and serial I/O
-
-![Delayed echo GTKWave capture](docs/assets/engineering/handshake-detail.png)
-
-**Figure 6 — SLOW_ECHO and io_ready.** `io_rd`/`io_wr` are the real read/write requests; their asserted direction is the active I/O request.
-The CPU holds its instruction during pre-ack waits, captures IN data on `io_rd && io_ready`, and writes it back later. Current walkthrough: 45 clocks, 14 retirements, 3 stalls. [Readable view](docs/assets/engineering/handshake.svg).
-
-![UART GTKWave capture](docs/assets/engineering/uart-detail.png)
-
-**Figure 7 — UART receive, read-to-clear and transmit.** Actual serial `H` reaches the receive mailbox, sets valid, and is consumed by an accepting port `21` read.
-Port `20` starts TX and busy asserts; the full self-checking run independently decodes `Hi!`. [Readable view](docs/assets/engineering/uart.svg) · [Actual console](docs/evidence/spec/tb_uart_echo.log).
-
-### Autonomous peripherals
-
-![PWM dead-time GTKWave capture](docs/assets/engineering/pwm-detail.png)
-
-**Figure 8 — Independent PWM and dead-time.** Channel B uses P=12, D=5 and T=2 clocks.
-Measured steady-state widths are 3 high-side, 5 low-side and 4 both-off clocks; dead-time reduces actual active duty. These are digital logic outputs. [Readable view](docs/assets/engineering/pwm.svg).
-
-![Timer counting GTKWave capture](docs/assets/engineering/timer-detail.png)
-
-**Figure 9 — Standard timer clear, count and disable.** An accepted `31 ← 03` clears and enables the byte counter.
-The counter increments on clock edges, then retains its value after disable; the full bench also checks disabled clear and modulo-256 wrap. [Readable view](docs/assets/engineering/timer.svg).
-
-## 11. Synthesis summary
-
-![Actual Yosys extended-system hierarchy](docs/assets/synthesis/dsd8_interrupt_top.svg)
-
-**Figure 10 — Synthesized extended-system hierarchy.** This existing diagram is generated from actual Yosys module instances.
-Edges denote containment rather than pin routing. The image-bound generic netlist completes the 225-clock smoke program and drives LED `A5`. [Netlists, stats and logs](docs/evidence/synthesis/summary.json).
-
-| Target | Generic cells | Flip-flop bits | Latches |
-| --- | ---: | ---: | ---: |
-| CPU | 5,713 | 2,169 | 0 |
-| PWM controller | 1,426 | 140 | 0 |
-| Timer/event controller | 980 | 80 | 0 |
-| Extended system | 9,101 | 2,499 | 0 |
-| I/O bus, serial enabled | 687 | 110 | 0 |
-| UART | 266 | 45 | 0 |
-| Serial system | 6,493 | 2,279 | 0 |
-
-Yosys `synth -noabc` produces generic cells, not FPGA LUT/BRAM utilization. RAM becomes flip-flops in this flow. There is no target-board Fmax, routed timing, power or physical test result. The [synthesis report](docs/SYNTHESIS.md) preserves the original ROM failures and corrected run.
-
-## 12. Demonstration programs
-
-| Program | Observed result | Retired / clocks / stalls | CPI |
-| --- | --- | --- | ---: |
-| [Multiply](sim/multiply.asm) | 13 × 7 = `5B`; LEDs | 51 / 153 / 0 | 3.000 |
-| [Popcount](sim/popcount.asm) | `B7` has 6 set bits; LEDs | 44 / 132 / 0 | 3.000 |
-| [Bubble sort](sim/bubblesort.asm) | RAM: 1,2,3,4,5,7,8,9 | 478 / 1,434 / 0 | 3.000 |
-| [Walkthrough](sim/walkthrough.asm) | RAM `2A=05`, echo and LED `05` | 14 / 45 / 3 | 3.214 |
-| Local delayed echo T34 | Accepted/read `03` | 4 / 15 / 3 | 3.750 |
-| [PWM/event smoke](sim/interrupt_smoke.asm) | Readback F0–FA, event clear, LED `A5` | 75 / 225 / 0 | 3.000 |
-
-CPI = active execution edges / retired instructions; reset/drain excluded, stalls and retiring HLT included. [Current dataset](docs/evidence/spec/current.json) · [Demonstration guide](docs/DEMONSTRATIONS.md).
-
-## 13. Reports and documentation links
+## 15. Reports and documentation
 
 | Review need | Artifact |
 | --- | --- |
-| Comprehensive engineering account | [Editable main report](doc/ENGINEERING_REPORT.md), [PDF](docs/reports/TrySync_Engineering_Report.pdf), [browser edition](docs/engineering.html) |
-| Original focused deliverables | [Design source](doc/DESIGN_REPORT.md) / [8-page PDF](docs/reports/TrySync_Design_Report.pdf); [verification source](doc/VERIFICATION_REPORT.md) / [5-page PDF](docs/reports/TrySync_Verification_Report.pdf) |
-| Requirements and tests | [Compliance matrix](docs/FINAL_SPEC_COMPLIANCE_MATRIX.md), [public report](docs/CONFORMANCE_REPORT.md), [bench catalog](tb/README.md), [test strategy](docs/TESTBENCH_STRATEGY.md) |
-| Design history | [Bug history](docs/BUG_HISTORY.md), [identified bug log](doc/BUG_LOG.md), [team/timeline](docs/TEAM.md) |
-| Evidence navigation | [Complete inventory](docs/ASSET_INVENTORY.md), [figure provenance](docs/assets/engineering/manifest.json), [execution notebook](docs/execution.html), [clock ledger](docs/cycles.html) |
-| Viva and presentation | [Editable 31-slide PowerPoint](docs/assets/presentation/TriSync_DSD8_Final_Viva.pptx), [speaking notes](docs/FINAL_PRESENTATION_NOTES.md), [individual preparation](docs/viva/SYSTEM_ANSWERS.md) |
-| Delivery status | [Publication record](docs/PUBLICATION.md), [handoff](docs/FINAL_HANDOFF.md), [video script/status](docs/VIDEO.md) |
+| Expanded final report | [36-page PDF](docs/reports/TrySync_Engineering_Report.pdf), [20-chapter editable source](doc/ENGINEERING_REPORT.md), [browser edition](docs/engineering.html) |
+| PDF audit | [Page counts, bounds, source/PDF hashes and bookmarks](docs/reports/engineering-validation.json) |
+| Figure register | [33 sourced report figures](docs/FINAL_FIGURE_INVENTORY.md) |
+| Final live/visual verification | [Review results and reproduction](docs/FINAL_VISUAL_VERIFICATION.md) |
+| Original focused deliverables | [Design](doc/DESIGN_REPORT.md) / [8-page PDF](docs/reports/TrySync_Design_Report.pdf); [Verification](doc/VERIFICATION_REPORT.md) / [5-page PDF](docs/reports/TrySync_Verification_Report.pdf) |
+| Assessment and delivery | [Compliance matrix](docs/FINAL_SPEC_COMPLIANCE_MATRIX.md), [handoff](docs/FINAL_HANDOFF.md), [video status](docs/VIDEO.md) |
+| Viva | [31-slide presentation](docs/assets/presentation/TriSync_DSD8_Final_Viva.pptx), [speaking notes](docs/FINAL_PRESENTATION_NOTES.md), [individual preparation](docs/viva/SYSTEM_ANSWERS.md) |
 
-[Documentation enhancement summary](docs/DOCUMENTATION_UPDATE_SUMMARY.md) lists the changed files, new figures/screenshots, validation and remaining human input.
+Repository map: `rtl/` hardware; `tb/` benches; `sim/` programs/images/traces; `tests/` public/partner cases; `dashboard/` local UI/service/tests/screenshots; `scripts/` reproducible tools; `doc/` editable reports; `docs/` offline site and evidence.
 
-Repository map: `rtl/` hardware; `tb/` benches; `sim/` assembly/images/traces; `tests/` public and partner cases; `scripts/` reproducible tooling; `doc/` editable reports; `docs/` offline website and published evidence. The [browser simulator](DSD8_Interactive_Processor_Simulator.html) is a teaching aid; measured results come from Icarus and recorded VCDs.
+## 16. Limitations and conclusion
 
-## 14. Project limitations and honest outstanding items
+The project provides bounded digital simulation, source-backed waveforms and generic netlist behavior. It has no evidenced physical FPGA/PCB test, pin constraints, vendor timing closure, power result, private-grader score or completed recording. C26 self-loop interpretation, RAM reset-interface wording and serial-shell expectations need instructor clarification.
 
-- **Human input:** confirm member responsibilities/reflections, IDs, instructor/section, reciprocal review and individual oral-defence completion.
-- **Video:** the 7:30 storyboard exists; recording/upload and a verified viewing URL remain pending. No playback link is fabricated.
-- **Grading:** no private-grader score; public C26 taken-self-loop interpretation and RAM-reset/serial-shell interfaces need instructor clarification.
-- **Hardware:** no physical FPGA/PCB testing, vendor utilization, pin constraints, timing closure or analog PWM/serial measurements are evidenced.
-- **Design:** serialized three-cycle core, polling overhead, single-byte UART RX mailbox and non-atomic live PWM register updates.
-- **Publication:** local/offline website is available; live GitHub Pages hosting is unconfirmed. Current Git history contains the PR #4 merge (`e8270c1`); older publication prose retains its dated open-PR status.
+The CPU remains serialized; events are polled; UART RX has one unread-byte slot; PWM updates are non-atomic. Proposed FIFO, shadow registers, pipeline or CPU IRQ work is not implemented. Team sign-offs, IDs and defence/recording completion require genuine human input.
 
-The missing professor audio/original LMS announcement cannot be transcribed or authenticated. [Outstanding requirement record](docs/PROFESSOR_AUDIO_REQUIREMENTS.md). Future pipeline, shadow PWM registers or hardware IRQ proposals are not implemented features.
+The engineering result is an inspectable chain from source/HEX to clock edge, state and output. Volatile-input, random-bin and synthesized-ROM failures demonstrate why that chain needs independent checks. All final review changes remain local; no push, merge or PR is part of this verification.
