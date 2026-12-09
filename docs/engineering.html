@@ -1,0 +1,1675 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DSD-8 comprehensive engineering report | TrySync / TriSync</title><link rel="stylesheet" href="assets/engineering.css"></head>
+<body><a class="skip" href="#main">Skip to report</a><header class="masthead"><a class="brand" href="engineering.html">TrySync <span>/</span> TriSync DSD-8</a><nav aria-label="Project"><a href="index.html">Original notebook</a><a href="review.html">Evidence summary</a><a href="modules.html">RTL atlas</a><a href="ASSET_INVENTORY.md">Assets</a><a href="../README.md">README</a></nav></header>
+<div class="layout"><aside><p class="eyebrow">Report contents</p><ol><li><a href="#1-title-page">1. Title page</a></li><li><a href="#report-contents">Report contents</a></li><li><a href="#2-abstract">2. Abstract</a></li><li><a href="#3-introduction">3. Introduction</a></li><li><a href="#4-team-and-delegation-of-tasks">4. Team and delegation of tasks</a></li><li><a href="#5-gantt-chart-project-timeline">5. Gantt chart / project timeline</a></li><li><a href="#6-tools-and-environment">6. Tools and environment</a></li><li><a href="#7-dsd-8-overview">7. DSD-8 overview</a></li><li><a href="#8-system-requirements">8. System requirements</a></li><li><a href="#9-hardware-architecture">9. Hardware architecture</a></li><li><a href="#10-cpu-datapath-and-control">10. CPU datapath and control</a></li><li><a href="#11-instruction-format-and-execution-flow">11. Instruction format and execution flow</a></li><li><a href="#12-module-by-module-implementation">12. Module-by-module implementation</a></li><li><a href="#13-additional-add-on-introduction">13. Additional add-on introduction</a></li><li><a href="#14-pwm-design-and-implementation">14. PWM design and implementation</a></li><li><a href="#15-timer-and-standard-io-design">15. Timer and standard I/O design</a></li><li><a href="#16-uart-implementation">16. UART implementation</a></li><li><a href="#17-process-of-development">17. Process of development</a></li><li><a href="#18-gradual-module-integration">18. Gradual module integration</a></li><li><a href="#19-reported-bugs-and-fixes">19. Reported bugs and fixes</a></li><li><a href="#20-testbench-design-strategy">20. Testbench design strategy</a></li><li><a href="#21-unit-verification-results">21. Unit verification results</a></li><li><a href="#22-integration-verification-results">22. Integration verification results</a></li><li><a href="#23-conformance-testing">23. Conformance testing</a></li><li><a href="#24-real-waveform-evidence">24. Real waveform evidence</a></li><li><a href="#25-synthesis-and-post-synthesis-testing">25. Synthesis and post-synthesis testing</a></li><li><a href="#26-performance-analysis">26. Performance analysis</a></li><li><a href="#27-demonstration-programs">27. Demonstration programs</a></li><li><a href="#28-discussion-and-lessons-learned">28. Discussion and lessons learned</a></li><li><a href="#29-limitations">29. Limitations</a></li><li><a href="#30-conclusion">30. Conclusion</a></li><li><a href="#31-references">31. References</a></li><li><a href="#32-appendices">32. Appendices</a></li></ol><a href="#video">Video status</a><br><a href="#downloads">Downloads</a></aside>
+<main id="main"><section class="hero"><p class="eyebrow">Sukkur IBA University · Digital System Design</p><h1>A processor project you can inspect.</h1><p class="lead">Follow a real instruction from ROM to retirement, a received byte from wire to mailbox, and a PWM setting to measured output. Every result links back to recorded project evidence.</p><div class="actions"><a class="button" href="reports/TrySync_Engineering_Report.pdf">Download engineering report</a><a href="../doc/ENGINEERING_REPORT.md">Editable Markdown</a></div>
+<div class="metrics"><div><strong>62/62</strong>local baseline</div><div><strong>40/40</strong>public bounded runs</div><div><strong>7</strong>generic targets</div><div><strong>46</strong>netlist checks</div></div><p class="note">These layers overlap. No private score, physical FPGA result, completed defence or recorded video is inferred. Documentation edition: 9 December 2026; original capture provenance is retained.</p></section>
+<section class="reader"><h2>Choose a review path</h2><div class="cards"><div><h3>New to processors?</h3><p>Start with the overview and architecture, then inspect LDI and ADD in Chapter24. A clock edge, an instruction retirement and an I/O acknowledgment are different events.</p><a href="#7-dsd-8-overview">Read the overview</a></div><div><h3>Professor review</h3><p>Requirements, module behavior, gradual integration, bugs, test strategy and limitations are explicit. Contribution fields remain pending genuine team confirmation.</p><a href="#8-system-requirements">Inspect requirements</a></div><div><h3>Engineering review</h3><p>Accepted-data timing, random-bin integrity and the synthesized ROM defect explain the decisions behind the pass counts.</p><a href="#19-reported-bugs-and-fixes">Inspect bugs and fixes</a></div></div></section>
+<article aria-label="Comprehensive engineering report"><h1 id="trysync-trisync-dsd-8-comprehensive-engineering-report">TrySync / TriSync DSD-8 — Comprehensive Engineering Report</h1>
+<h2 id="1-title-page">1. Title page</h2>
+<p><strong>Sukkur IBA University</strong></p>
+<p><strong>Digital System Design course</strong></p>
+<p><strong>DSD-8 processor, standard I/O, timer/event controller and complementary PWM</strong></p>
+<p>Muhammad Zuhaib · Farooq Ahmed · Abdul Wasia</p>
+<p>Documentation edition: <strong>9 December 2026</strong>. Measurements refer to the retained current specification and synthesis snapshots, not a newly claimed hardware campaign.</p>
+<table>
+<thead>
+<tr>
+<th>Submission detail</th>
+<th>Record</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Project names</td>
+<td>TrySync / TriSync, as used in repository and presentation</td>
+</tr>
+<tr>
+<td>Student IDs</td>
+<td><strong>To be confirmed by team</strong></td>
+</tr>
+<tr>
+<td>Instructor, section and academic session</td>
+<td><strong>To be confirmed by team</strong></td>
+</tr>
+<tr>
+<td>Implementation scope</td>
+<td>Synthesizable Verilog RTL, simulation, generic synthesis and zero-delay netlist verification</td>
+</tr>
+<tr>
+<td>Main editable source</td>
+<td><code>doc/ENGINEERING_REPORT.md</code></td>
+</tr>
+<tr>
+<td>Browser edition</td>
+<td><a href="engineering.html">Engineering website</a></td>
+</tr>
+<tr>
+<td>Rendered report</td>
+<td><a href="reports/TrySync_Engineering_Report.pdf">Engineering PDF</a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="document-control-and-reading-guide">Document control and reading guide</h3>
+<p>The report develops the complete argument from requirements to implementation, fault discovery and measured results. Chapters 7–16 explain the hardware; Chapters 17–23 explain development and verification; Chapters 24–27 connect real waveforms, netlists and demonstration outcomes. Chapters 28–32 discuss lessons, limits, references and reproduction.</p>
+<p>Figures are either clearly identified source-derived explanations, authentic GTKWave captures, VCD-derived plots, actual synthesis hierarchies, or verbatim log renderings. Source-derived diagrams are not measurements. The figure inventory and machine-readable provenance are linked in Appendix A.</p>
+<p>The original <a href="../doc/DESIGN_REPORT.md">design</a> and <a href="../doc/VERIFICATION_REPORT.md">verification</a> deliverables remain useful focused reports. This comprehensive volume supplements them with technical explanation, development history, real screenshots and a navigable browser edition. The existing editable viva deck is inspected as a presentation artifact; its earlier measurements do not supersede current logs.</p>
+<!-- pagebreak -->
+
+<h2 id="report-contents">Report contents</h2>
+<p>The PDF bookmarks and browser contents provide chapter navigation. Page references correspond to this rendered edition and are checked against the actual PDF text.</p>
+<table>
+<thead>
+<tr>
+<th>Chapter</th>
+<th>Title</th>
+<th style="text-align: right;">Page</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Title page</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>—</td>
+<td>Report contents</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Abstract</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Introduction</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Team and delegation of tasks</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Gantt chart / project timeline</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Tools and environment</td>
+<td style="text-align: right;">7</td>
+</tr>
+<tr>
+<td>7</td>
+<td>DSD-8 overview</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr>
+<td>8</td>
+<td>System requirements</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Hardware architecture</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td>10</td>
+<td>CPU datapath and control</td>
+<td style="text-align: right;">11</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Instruction format and execution flow</td>
+<td style="text-align: right;">12</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Module-by-module implementation</td>
+<td style="text-align: right;">13–14</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Additional add-on introduction</td>
+<td style="text-align: right;">15</td>
+</tr>
+<tr>
+<td>14</td>
+<td>PWM design and implementation</td>
+<td style="text-align: right;">16–17</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Timer and standard I/O design</td>
+<td style="text-align: right;">18</td>
+</tr>
+<tr>
+<td>16</td>
+<td>UART implementation</td>
+<td style="text-align: right;">19</td>
+</tr>
+<tr>
+<td>17</td>
+<td>Process of development</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr>
+<td>18</td>
+<td>Gradual module integration</td>
+<td style="text-align: right;">21</td>
+</tr>
+<tr>
+<td>19</td>
+<td>Reported bugs and fixes</td>
+<td style="text-align: right;">22</td>
+</tr>
+<tr>
+<td>20</td>
+<td>Testbench design strategy</td>
+<td style="text-align: right;">23</td>
+</tr>
+<tr>
+<td>21</td>
+<td>Unit verification results</td>
+<td style="text-align: right;">24</td>
+</tr>
+<tr>
+<td>22</td>
+<td>Integration verification results</td>
+<td style="text-align: right;">25</td>
+</tr>
+<tr>
+<td>23</td>
+<td>Conformance testing</td>
+<td style="text-align: right;">26</td>
+</tr>
+<tr>
+<td>24</td>
+<td>Real waveform evidence</td>
+<td style="text-align: right;">27–30</td>
+</tr>
+<tr>
+<td>25</td>
+<td>Synthesis and post-synthesis testing</td>
+<td style="text-align: right;">31</td>
+</tr>
+<tr>
+<td>26</td>
+<td>Performance analysis</td>
+<td style="text-align: right;">32</td>
+</tr>
+<tr>
+<td>27</td>
+<td>Demonstration programs</td>
+<td style="text-align: right;">33</td>
+</tr>
+<tr>
+<td>28</td>
+<td>Discussion and lessons learned</td>
+<td style="text-align: right;">34</td>
+</tr>
+<tr>
+<td>29</td>
+<td>Limitations</td>
+<td style="text-align: right;">35</td>
+</tr>
+<tr>
+<td>30</td>
+<td>Conclusion</td>
+<td style="text-align: right;">36</td>
+</tr>
+<tr>
+<td>31</td>
+<td>References</td>
+<td style="text-align: right;">37</td>
+</tr>
+<tr>
+<td>32</td>
+<td>Appendices</td>
+<td style="text-align: right;">38–39</td>
+</tr>
+</tbody>
+</table>
+<!-- pagebreak -->
+
+<h2 id="2-abstract">2. Abstract</h2>
+<p>This project implements and verifies the course-defined DSD-8 processor, an eight-bit Harvard architecture with sixteen-bit instruction words, a nine-bit program counter, eight writable byte registers and 256 bytes of data RAM. A serialized controller coordinates fetch, execute and writeback, with an explicit wait state for peripheral transactions. An in-order retirement interface exposes instruction identity, register and memory writes, and post-instruction flags for comparison with the course reference model.</p>
+<p>The system includes switches, buttons, LEDs, a hexadecimal display, a synthesizable 8N1 UART, a byte-wide standard timer and delayed SLOW_ECHO. Separate optional address windows implement two sixteen-bit event timers and two complementary PWM channels with independent period, duty and dead-time settings. Optional events are handled by software polling. No automatic interrupt entry or ISA extension is claimed.</p>
+<p>The retained current campaign records 22 self-checking unit/integration benches and 40 repository trace cases, giving 62 unique baseline passes. Forty additional public bounded contract executions pass, with overlapping coverage and an explicitly partial interpretation of the taken-self-loop requirement. Seven generic synthesis targets contain zero inferred latches. Forty netlist trace comparisons and six netlist benches pass. A real serial stimulus/decoder exchanges <code>Hi!</code>; the extended smoke program completes in 225 active clocks and drives LEDs to <code>A5</code>.</p>
+<p>The engineering findings are as important as the pass counts. A volatile responder revealed that input data must be sampled on acceptance rather than at later writeback. Random-bin accounting revealed invalid stimulus indices despite an earlier PASS. Functional netlist testing exposed a synthesized all-zero ROM after structural checks had succeeded. These failures motivated stronger edge-aware tests and evidence integrity controls.</p>
+<p>Results support bounded digital functional behavior and reproducibility. They do not establish a private grade, physical FPGA operation, routed timing, analog serial tolerance or a power-stage guarantee. Signed contributions, individual defence and a recorded video remain human completion items.</p>
+<p><strong>Keywords:</strong> multi-cycle CPU; Harvard architecture; RTL verification; I/O handshake; UART; complementary PWM; dead-time; generic synthesis; trace comparison.</p>
+<!-- pagebreak -->
+
+<h2 id="3-introduction">3. Introduction</h2>
+<p>A small processor is a useful digital-design exercise because errors often arise at interfaces rather than within an isolated arithmetic expression. The instruction decoder must agree with the assembler; memory timing must agree with control; flag updates must agree with branches; and a peripheral must deliver data on the edge at which the CPU actually accepts it. DSD-8 makes these relationships inspectable without requiring a large commercial instruction set.</p>
+<p>The project goal is a credible engineering implementation of the frozen course contract. Its principal deliverable is not a decorative interface: it is a chain of evidence from assembly and RTL through automatic checks, recorded waveforms and synthesized functional behavior. This report makes that chain understandable to a professor reviewing requirements, a beginner learning clocked systems and an employer assessing engineering judgment.</p>
+<h3 id="scope-and-terminology">Scope and terminology</h3>
+<p>“Eight-bit” describes register and arithmetic width, not instruction or address width. “Harvard” means separate instruction and data storage. Here, port I/O is a third address space: <code>IN 0x40</code> does not read RAM location <code>0x40</code>. “Retirement” denotes completion of one architectural instruction. “Acceptance” denotes an I/O transfer at a rising edge with request and ready; it precedes IN retirement.</p>
+<p>The project name appears as both TrySync and TriSync in existing assets. This report retains both spellings rather than implying two designs. The module named <code>interrupt_controller</code> is a polled event peripheral: its name alone is not evidence of a CPU interrupt architecture.</p>
+<h3 id="evidence-method">Evidence method</h3>
+<p>Requirements come from the original specification and kickoff [R1–R2]. Implementation claims are checked against RTL and benches [R3]. Current counts and timing come from recorded logs, VCDs and manifests [R4–R6]. The repository also contains older captures; these remain historical evidence, particularly for pre-correction echo timing. Chapter 24 uses new actual GTKWave captures opened from the current retained dumps. Human roles and unpublished grades are never inferred from filenames, ownership placeholders or a screenshot.</p>
+<!-- pagebreak -->
+
+<h2 id="4-team-and-delegation-of-tasks">4. Team and delegation of tasks</h2>
+<p>The named team consists of Muhammad Zuhaib, Farooq Ahmed and Abdul Wasia. The current repository does not support assigning all RTL modules to these individuals. Source comments such as “Member A” and “Shared” are starter role labels, not signed delegation. Git authorship establishes a recorded publication identity, not sole authorship, hours worked or personal understanding.</p>
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Repository-supported observation</th>
+<th>Required confirmation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Muhammad Zuhaib</td>
+<td>No identifiable author entry in the inspected team record</td>
+<td>Personal files, tests/reviews, decisions and reflection: <strong>to be confirmed by team</strong></td>
+</tr>
+<tr>
+<td>Farooq Ahmed</td>
+<td>No identifiable author entry in the inspected team record</td>
+<td>Personal files, tests/reviews, decisions and reflection: <strong>to be confirmed by team</strong></td>
+</tr>
+<tr>
+<td>Abdul Wasia</td>
+<td>Named records include accounting, PWM/deliverables and showcase commits</td>
+<td>Distinguish personal implementation, integration, review and AI-assisted changes</td>
+</tr>
+</tbody>
+</table>
+<p>The <a href="TEAM.md">editable team record</a> documents the available commit references. It also records AI assistance: <code>Copilot</code> is an attribution, not a fourth student. The 4-Dec implementation record identifies authorized publication provenance but cannot demonstrate that a student independently implemented every change.</p>
+<h3 id="delegation-record-to-complete">Delegation record to complete</h3>
+<p>Each member should identify a concrete artifact, explain one technical decision, name a test personally run or reviewed, and sign/date that account. A useful contribution statement links a commit, log or dated review and states the member's actual participation. Non-Git work can be recorded honestly with its evidence rather than excluded or guessed.</p>
+<p>The existing individual viva packets prepare a ten-minute no-notes defence. Speaking order in the 31-slide deck and recording storyboard is separate from design ownership. No packet proves attendance or approval. Until genuine confirmation arrives, all allocation and personal-reflection fields remain <strong>to be confirmed by team</strong>. This preserves an assessable project without inventing student testimony.</p>
+<!-- pagebreak -->
+
+<h2 id="5-gantt-chart-project-timeline">5. Gantt chart / project timeline</h2>
+<p>Figure 1 presents actual dated deliveries. A conventional Gantt chart implies task start/end intervals and allocation; no time logs or signed historical plan support reconstructing those intervals. The milestone chart therefore shows verified delivery points and leaves work durations unknown.</p>
+<figure><img loading="lazy" alt="Recorded delivery milestones" src="assets/engineering/timeline.svg" /><figcaption><strong>Figure 1 — Evidence-backed project timeline.</strong> Dates and revision identifiers come from the recorded team milestones and Git history. The chart does not claim continuous work across intervals, individual ownership or effort estimates.</figcaption></figure>
+<table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>Actual delivery evidence</th>
+<th>Engineering significance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Starter, 20 Oct</td>
+<td><code>86b8c02</code></td>
+<td>Common interfaces and course tools</td>
+</tr>
+<tr>
+<td>Processor, 27 Oct</td>
+<td><code>a684414</code></td>
+<td>CPU and event integration baseline</td>
+</tr>
+<tr>
+<td>Test corrections, 3 Nov</td>
+<td><code>66f8789</code></td>
+<td>Compile/runner behavior distinguished from functional failures</td>
+</tr>
+<tr>
+<td>Accounting, 19 Nov</td>
+<td><code>c14e089</code></td>
+<td>Duplicate sample pipelines separated</td>
+</tr>
+<tr>
+<td>Protocol correction, 1 Dec</td>
+<td><code>6328113</code></td>
+<td>Accepted IN byte retained correctly</td>
+</tr>
+<tr>
+<td>Synthesis correction, 3 Dec</td>
+<td><code>5978aad</code></td>
+<td>Padded ROM initialization and passing netlist behavior</td>
+</tr>
+<tr>
+<td>Standard I/O, 4 Dec</td>
+<td><code>f17de7a</code></td>
+<td>UART, timer, display and pre-ack echo completed</td>
+</tr>
+</tbody>
+</table>
+<p>Course milestones use relative weeks W11–W16. They are not evidence of absolute student planning dates. The team record's proposed recording windows remain proposals, not completed work. This documentation edition records the later presentation/report work without backdating it into those delivery phases.</p>
+<!-- pagebreak -->
+
+<h2 id="6-tools-and-environment">6. Tools and environment</h2>
+<p>The functional workflow uses Python 3.10+ with Icarus Verilog (<code>iverilog</code>, <code>vvp</code>). The regression, VCD parser and original static evidence builder use the Python standard library. GTKWave provides interactive waveform inspection. The current retained manifests record exact tool/platform strings rather than relying on the reader's installed version.</p>
+<table>
+<thead>
+<tr>
+<th>Tool or artifact</th>
+<th>Role</th>
+<th>Scope qualification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Course assembler and simulator</td>
+<td>Instruction encoding and expected retirement traces</td>
+<td>Unmodified starter tools used by public contract generation</td>
+</tr>
+<tr>
+<td>Icarus Verilog</td>
+<td>Compile and run actual RTL/testbenches</td>
+<td>Digital event simulation</td>
+</tr>
+<tr>
+<td>GTKWave</td>
+<td>Inspect actual VCD signal histories</td>
+<td>New screenshots are real application-window captures</td>
+</tr>
+<tr>
+<td>Yosys 0.71, <code>synth -noabc</code></td>
+<td>Generic mapped netlists and structural checks</td>
+<td>No FPGA vendor mapping or routed delay</td>
+</tr>
+<tr>
+<td>Python scripts</td>
+<td>Runners, scoreboards, VCD measurements and reports</td>
+<td>Source and evidence paths remain inspectable</td>
+</tr>
+<tr>
+<td>ReportLab / PyMuPDF / Markdown</td>
+<td>Optional comprehensive PDF/browser build</td>
+<td>Documentation tools, not CPU execution models</td>
+</tr>
+<tr>
+<td>PowerPoint OOXML</td>
+<td>Editable 31-slide viva deck with 31 note records</td>
+<td>Earlier presentation snapshot, not fresh measurements</td>
+</tr>
+</tbody>
+</table>
+<p>Windows paths containing spaces exposed a bundled Icarus child-process issue. The project runner uses a temporary drive alias and compiles/runs within the same alias so embedded tool paths remain valid. Quoting the outer executable alone had not solved the child invocation problem.</p>
+<p>Reproduction starts with <code>python scripts/run_all.py</code>, followed by the public contracts and offline evidence validator. Optional document dependencies and exact build commands are in <a href="DOCUMENTATION_BUILD.md">DOCUMENTATION_BUILD</a>. The new documentation generator reads retained artifacts and does not silently rerun or replace the measurement campaign.</p>
+<p>The GUI captures require an interactive Windows desktop and Pillow. Their full window images are retained; print crops remove unused blank space only, and record crop coordinates and hashes. No artificial waveform trace is drawn into a screenshot.</p>
+<!-- pagebreak -->
+
+<h2 id="7-dsd-8-overview">7. DSD-8 overview</h2>
+<p>The architecture combines a small programmer model with enough control and peripheral behavior to expose realistic design issues. The fixed instruction word is sixteen bits. A nine-bit PC selects one of 512 instruction words. Eight general-purpose registers and the ALU are byte-wide. Data RAM contains 256 independently addressed bytes. R0 is writable; software must not assume it is a hard-wired zero register.</p>
+<table>
+<thead>
+<tr>
+<th>Architectural property</th>
+<th>Implemented contract</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Program memory</td>
+<td>512 × 16, combinational instruction output</td>
+</tr>
+<tr>
+<td>Data memory</td>
+<td>256 × 8, combinational read, synchronous write/reset clear</td>
+</tr>
+<tr>
+<td>Register file</td>
+<td>Eight × 8, two combinational reads, one synchronous write</td>
+</tr>
+<tr>
+<td>Condition state</td>
+<td>Z, N, C, V</td>
+</tr>
+<tr>
+<td>Instruction classes</td>
+<td>Immediate, memory, register ALU, control flow, port I/O, halt</td>
+</tr>
+<tr>
+<td>Port space</td>
+<td>256 byte addresses with byte data</td>
+</tr>
+<tr>
+<td>Completion</td>
+<td>In-order ten-field trace, HLT retires once</td>
+</tr>
+</tbody>
+</table>
+<p>The sixteen opcode values include a shared I/O opcode, whose direction bit distinguishes IN from OUT. Conditional branches select one of eight predicates over Z/N/C/V. Signed less-than is not an independent condition; software must combine sign and overflow correctly. There is no hardware multiply, call stack, pipeline or automatic interrupt entry.</p>
+<p>At normal readiness, one instruction takes FETCH, EXECUTE and WRITEBACK edges. An unready I/O responder adds wait edges while the current instruction remains active. This simple sequencing avoids pipeline hazards and makes retirement precise, at the cost of a minimum measured CPI of three for the retained ready-only programs.</p>
+<p>The complete baseline top adds instruction ROM and standard I/O to the CPU. Optional PWM/events are selected in the extended wrapper. Actual serial pins are exposed by the separate UART wrapper. Figure 3 in Chapter 9 makes these boundaries explicit; they must not be collapsed into an unevidenced all-feature board shell.</p>
+<!-- pagebreak -->
+
+<h2 id="8-system-requirements">8. System requirements</h2>
+<p>The course specification is authoritative [R1]. The detailed <a href="FINAL_SPEC_COMPLIANCE_MATRIX.md">compliance matrix</a> tracks R1–R25, milestones and deliverables. This chapter groups the most consequential engineering contracts and identifies their observable proof.</p>
+<table>
+<thead>
+<tr>
+<th>Requirement group</th>
+<th>Implemented interpretation</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Programmer model</td>
+<td>Fixed widths, encodings and writable R0</td>
+<td>Decoder/RF benches and T/C traces</td>
+</tr>
+<tr>
+<td>Arithmetic and flags</td>
+<td>ADD/SUB/logic/shifts/CMP update ZNCV; other instructions preserve</td>
+<td>Directed/random ALU and public flag contracts</td>
+</tr>
+<tr>
+<td>Storage</td>
+<td>PC wrap, initialized/reset RAM and separate ROM/RAM/ports</td>
+<td>Memory/PC benches and all-RAM scoreboards</td>
+</tr>
+<tr>
+<td>I/O completion</td>
+<td>Request held until ready; IN sampled on accepting edge</td>
+<td>Volatile responder bench, C34 and waveforms</td>
+</tr>
+<tr>
+<td>Standard peripheral map</td>
+<td>All required ports implemented with direction semantics</td>
+<td>Standard-I/O and UART tests</td>
+</tr>
+<tr>
+<td>Reporting</td>
+<td>One ordered retirement per instruction, including HLT</td>
+<td>Ten-field comparisons, halt observation</td>
+</tr>
+<tr>
+<td>Additional functions</td>
+<td>Disjoint optional port ranges; unchanged ISA</td>
+<td>Extended integration and isolation bench</td>
+</tr>
+</tbody>
+</table>
+<p>Two interface interpretations require instructor confirmation. The RAM interface section omits a reset input while reset requirements require clearing; the implementation retains its documented reset extension. The frozen top has no UART pins, so the serial wrapper provides genuine RX/TX while the original top holds RX idle. Neither ambiguity is concealed by a blanket “100% compliant” statement.</p>
+<p>Public C26 also retains a taken-self-loop escape qualification. A branch that preserves flags cannot spontaneously escape its own taken self-loop without state changes elsewhere. Executing the bounded public harness is therefore not the same as proving every interpretation of that wording.</p>
+<figure><img loading="lazy" alt="Source-derived standard port contract" src="assets/engineering/io-map.svg" /><figcaption><strong>Figure 2 — Standard I/O requirement map.</strong> The diagram summarizes the implemented decode and access directions from <code>io_bus.v</code>. Full edge semantics and implementation-defined display/serial choices appear in Chapter 15 and the standard-I/O reference.</figcaption></figure>
+<!-- pagebreak -->
+
+<h2 id="9-hardware-architecture">9. Hardware architecture</h2>
+<p>Figure 3 compares the original baseline with the implemented extension. The upper diagram is the existing <code>dsd8_top</code>: instruction ROM, unchanged CPU core, standard I/O, and the byte timer/counter at <code>30/31</code>. The lower diagram is <code>dsd8_interrupt_top</code>; it retains that baseline while adding polled event timers at <code>50–5F</code> and two-channel complementary PWM at <code>60–6A</code>. The CPU and instruction set are unchanged.</p>
+<figure><img loading="lazy" alt="Baseline and implemented DSD-8 block diagrams" src="assets/engineering/architecture-comparison.svg" /><figcaption><strong>Figure 3 — Baseline and implemented DSD-8 architecture.</strong> Baseline standard ports remain separate from the optional event-timer and PWM windows. The event controller is software-polled; it does not provide CPU interrupt vectoring or an ISR. The separate <code>dsd8_uart_top</code> shell exposes physical serial pins. Connections describe logical RTL, not placed/routed wiring.</figcaption></figure>
+<p>The standard bus acknowledges only an active request. The optional controller leaves can report constant readiness because the wrapper qualifies their use through address selection and CPU request behavior. A leaf's availability and a top-level transaction acknowledgment are different concepts; Chapter 19 documents the idle-ready defect that exposed this distinction.</p>
+<p><code>dsd8_interrupt_top</code> preserves the CPU's existing instruction set and uses disjoint <code>50–5F</code> and <code>60–6A</code> windows. The timer/event block has no wire causing CPU context save or vector entry. The UART shell does not add an instruction either; it connects the synthesizable UART already present in the bus to actual digital serial pins.</p>
+<p>The design keeps memory latency transparent. ROM and RAM reads are combinational, while RAM writes commit on the clock edge. Changing to synchronous-read block RAM would require control changes and renewed verification, not merely a resource-report substitution. The current architecture favors straightforward contractual behavior and observability.</p>
+<!-- pagebreak -->
+
+<h2 id="10-cpu-datapath-and-control">10. CPU datapath and control</h2>
+<p>The datapath in Figure 4 follows the actual RTL connectivity. PC selects ROM; FETCH latches the instruction and its PC tag. Decoder fields select register operands. One operand supplies the RAM address; the second operand mux selects <code>rd</code> for ST/OUT and <code>rs2</code> for register ALU operations. This is why a store can fail even when LD and arithmetic independently pass.</p>
+<figure><img loading="lazy" alt="Actual CPU datapath explanation" src="assets/datapath.svg" /><figcaption><strong>Figure 4 — Source-derived CPU datapath.</strong> The writeback mux selects ALU, RAM, immediate or the accepted I/O sample. Control enables determine which architectural state changes; a combinational value alone is not a committed result.</figcaption></figure>
+<figure><img loading="lazy" alt="Actual five-state control flow" src="assets/fsm.svg" /><figcaption><strong>Figure 5 — Five-state execution flow.</strong> FETCH and EXECUTE lead to WRITEBACK for ready instructions. I/O repeats IO_WAIT until acceptance; HLT retires once before HALTED suppresses later CPU writes.</figcaption></figure>
+<p>The controller encodes FETCH=0, EXECUTE=1, IO_WAIT=2, WRITEBACK=3 and HALTED=4. These values explain the numeric state rows in GTKWave. In WRITEBACK, LDI/LD/IN and ordinary ALU operations write the RF; ST writes RAM; CMP writes only flags; JMP/Bcc choose PC load; HLT holds PC. I/O requests occur in EXECUTE/IO_WAIT rather than WRITEBACK.</p>
+<p>The CPU's <code>io_sample</code> captures only on <code>io_rd &amp;&amp; io_ready</code>. The later writeback mux reads that register, not the live responder. Retirement flags forward newly computed ALU flags at the committing edge so the trace represents post-instruction state even before nonblocking assignments settle. This is an observation convention, not pipelined forwarding.</p>
+<!-- pagebreak -->
+
+<h2 id="11-instruction-format-and-execution-flow">11. Instruction format and execution flow</h2>
+<p>The decoder slices overlapping fields unconditionally. Opcode occupies bits 15:12; <code>rd</code> and branch condition share 11:9; <code>rs1</code> is 8:6; <code>rs2</code> is 5:3; immediate/port is 7:0; branch address is 8:0; I/O direction is bit 8. The opcode determines which slices matter. Reserved patterns remain undefined rather than becoming undocumented extensions.</p>
+<table>
+<thead>
+<tr>
+<th>Opcode</th>
+<th>Instruction</th>
+<th>Architectural writeback</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 / 1</td>
+<td>NOP / LDI</td>
+<td>None / immediate to RF</td>
+</tr>
+<tr>
+<td>2 / 3</td>
+<td>LD / ST</td>
+<td>RAM to RF / RF byte to RAM</td>
+</tr>
+<tr>
+<td>4 / 5</td>
+<td>ADD / SUB</td>
+<td>RF result and flags</td>
+</tr>
+<tr>
+<td>6 / 7 / 8</td>
+<td>AND / OR / XOR</td>
+<td>RF result and flags</td>
+</tr>
+<tr>
+<td>9 / A</td>
+<td>SHL / SHR</td>
+<td>RF result and flags; SHR zero-fills</td>
+</tr>
+<tr>
+<td>B</td>
+<td>CMP</td>
+<td>Flags only</td>
+</tr>
+<tr>
+<td>C / D</td>
+<td>JMP / conditional branch</td>
+<td>PC load, conditional for D</td>
+</tr>
+<tr>
+<td>E</td>
+<td>IN / OUT</td>
+<td>Accepted byte to RF / peripheral side effect</td>
+</tr>
+<tr>
+<td>F</td>
+<td>HLT</td>
+<td>One retirement, then halt</td>
+</tr>
+</tbody>
+</table>
+<p>The minimal sequence <code>1205 1403 4650 F000</code> encodes LDI R1,5; LDI R2,3; ADD R3,R1,R2; HLT. The first load commits at 55 ns, the second at 85 ns, ADD at 115 ns and HLT at 145 ns. Twelve active clocks retire four instructions. Chapter 24 shows the actual signal histories.</p>
+<p>Carry and overflow answer different questions. For SUB/CMP, C=1 means no unsigned borrow. Signed ordering depends on N and V together, not N alone. Branch predicates are Z/~Z, C/~C, N/~N and V/~V. Instructions not in the flag-setting group preserve flags, including I/O. A MOV pseudo-instruction expands to OR and therefore changes flags; it is not an extra opcode or flag-preserving move.</p>
+<!-- pagebreak -->
+
+<h2 id="12-module-by-module-implementation">12. Module-by-module implementation</h2>
+<h3 id="core-and-storage-modules">Core and storage modules</h3>
+<p>The implementation is divided so that local invariants can be checked before complete programs are run. The <a href="modules.html">RTL atlas</a> supplies additional signal-level commentary. The table below records as-built behavior rather than assigning starter ownership labels to students.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Behavior and interface boundary</th>
+<th>Verification focus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>prog_counter</code></td>
+<td>Nine-bit synchronous reset/enable/load; wrap at 1FF</td>
+<td>Hold, branch load, reset and wrap</td>
+</tr>
+<tr>
+<td><code>instr_memory</code></td>
+<td>IMAGE-bound 512-word combinational ROM; separate simulation/synthesis initialization</td>
+<td>Sparse endpoints, image contents and synthesized execution</td>
+</tr>
+<tr>
+<td><code>instr_decoder</code></td>
+<td>Pure instruction-field slices</td>
+<td>Worked encodings and all formats</td>
+</tr>
+<tr>
+<td><code>register_file</code></td>
+<td>Eight byte registers, two async reads, one clocked write</td>
+<td>Every register, R0, reset and old/new edge behavior</td>
+</tr>
+<tr>
+<td><code>alu</code></td>
+<td>Shared add/sub arithmetic, logic, shifts and flags</td>
+<td>Independent model, boundary pairs and random bins</td>
+</tr>
+<tr>
+<td><code>flags_reg</code></td>
+<td>Enabled ZNCV storage; reset priority</td>
+<td>Hold/capture/order and reset</td>
+</tr>
+<tr>
+<td><code>data_memory</code></td>
+<td>Async read, edge write, parallel reset clear</td>
+<td>All 256 bytes, walking patterns and readback</td>
+</tr>
+<tr>
+<td><code>control_unit</code></td>
+<td>Five-state controller with quiet defaults</td>
+<td>Opcode enables, stalls, branch predicates and halt</td>
+</tr>
+<tr>
+<td><code>dsd8_cpu</code></td>
+<td>Datapath integration and ordered trace</td>
+<td>Accepted-data preservation and full programs</td>
+</tr>
+</tbody>
+</table>
+<p>The ALU uses byte results but widened intermediate arithmetic for carry. The RF and RAM expose current addressed data combinationally, allowing writeback without an extra memory-read state. PC update occurs at instruction completion, while the latched PC tag preserves the identity of the retiring instruction.</p>
+<p>RAM reset behavior is intentionally visible and expensive in a generic flip-flop mapping. Its 2,048 storage bits dominate much of the CPU's 2,169 FF-bit count. The report does not claim that this maps to efficient FPGA block RAM. An alternative inferred memory style must retain the required reset/read contract or be explicitly approved and reverified.</p>
+<p>Module boundaries are verification boundaries, not proof of correctness by themselves. A locally correct RAM and decoder can still be connected incorrectly, which is why integration scoreboards inspect actual writes and complete memory state.</p>
+<!-- pagebreak -->
+
+<h3 id="121-peripheral-and-system-modules">12.1. Peripheral and system modules</h3>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Behavior and integration</th>
+<th>Important limitation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>io_bus</code></td>
+<td>Standard decode, display scan, timer, delayed echo and UART instance</td>
+<td>Original top has no external RX pin</td>
+</tr>
+<tr>
+<td><code>uart</code></td>
+<td>8N1 TX shift/count and synchronized RX sampler/mailbox</td>
+<td>One receive byte; baud drift uncharacterized</td>
+</tr>
+<tr>
+<td><code>interrupt_controller</code></td>
+<td>Two counters, thresholds, sticky events, masking, W1C and source priority</td>
+<td>Polled peripheral, no CPU IRQ</td>
+</tr>
+<tr>
+<td><code>pwm_controller</code></td>
+<td>Byte register interface and two channel instances</td>
+<td>Live multi-byte updates are non-atomic</td>
+</tr>
+<tr>
+<td><code>pwm_channel</code></td>
+<td>Phase count, desired-side compare and blanking sequence</td>
+<td>Digital synchronous outputs only</td>
+</tr>
+<tr>
+<td><code>dsd8_top</code></td>
+<td>ROM, CPU and standard I/O with frozen original pins</td>
+<td>RX tied idle</td>
+</tr>
+<tr>
+<td><code>dsd8_interrupt_top</code></td>
+<td>Standard I/O plus address-selected event/PWM blocks</td>
+<td>Separate from serial wrapper</td>
+</tr>
+<tr>
+<td><code>dsd8_uart_top</code></td>
+<td>ROM/CPU/bus with actual RX/TX ports</td>
+<td>Does not add the optional PWM/event shell</td>
+</tr>
+</tbody>
+</table>
+<p>Sixteen RTL files contain seventeen module definitions because the PWM channel is defined with its controller. The original atlas predates the UART additions; the source tree is authoritative for the current inventory.</p>
+<p>The I/O bus distinguishes a selected peripheral's transaction from global availability. Standard requests acknowledge immediately except SLOW_ECHO, whose chosen delay precedes acceptance and remains local to port <code>40</code>. Writes update selected state only at the accepting edge. UART TX busy does not stall an OUT: a busy write is acknowledged and ignored according to the contract.</p>
+<p>Display scanning converts the stored byte into hexadecimal glyphs; it is not a raw-segment register. Digit enables select active-low scan outputs. This behavior is verified with all sixteen glyphs and masks, while board-specific polarity/scan choices remain documented integration decisions.</p>
+<p>The wrapper hierarchy also matters in synthesis. The fixed-ROM system is image-bound and its logic count can change with program contents. The core-only netlist instead accepts external instruction data, allowing all forty program traces to run without resynthesizing each image. These are different experimental setups, not contradictory resource results.</p>
+<!-- pagebreak -->
+
+<h2 id="13-additional-add-on-introduction">13. Additional add-on introduction</h2>
+<p>The optional functions demonstrate that a stable processor can control useful concurrent hardware through a small port contract. They are genuine Verilog modules, not Python services or scripted browser behavior. Host scripts assemble and measure; clocked RTL performs counting, event capture and pulse generation.</p>
+<p>Two sixteen-bit timers and event/status logic occupy <code>50–5F</code>. Two PWM channels occupy <code>60–6A</code>. These windows do not collide with standard UART <code>20–22</code>, standard timer <code>30/31</code> or delayed echo <code>40</code>. Figure 3 shows how the extended wrapper selects them while preserving the original CPU interface.</p>
+<h3 id="integration-invariants">Integration invariants</h3>
+<p>Only the addressed peripheral should observe a write. Read data must correspond to the selected port. Delayed echo must not block unrelated standard or optional accesses. Autonomous counters/PWM must continue while the CPU polls, waits or halts unless software disables them. Add-ons must not change instruction encodings, flags or retirement ordering.</p>
+<p>The event block exposes status and priority for ordinary software dispatch. The stored vector-base nibble is readback state; it does not push PC, save registers or transfer control. A real interrupt mechanism would require a defined CPU request, entry/return and context convention. None is inferred from <code>irq_*</code> signal names.</p>
+<p>The PWM block exposes period, requested duty and dead-time. Its actual output duty is affected by blanking and may differ materially from the programmed fraction. Chapter 14 derives that relationship and shows measured examples. Register readback tests verify programming separately from pin timing tests, so a correct register map cannot conceal incorrect pulse generation.</p>
+<p>The combined smoke reads all configuration bytes into RAM, polls an event, drives a visible LED result, clears the event and disables PWM before HLT. A separate coexistence bench exercises standard timer/echo while optional functions run. Together they test decode isolation and software-to-hardware behavior rather than merely instantiating modules.</p>
+<!-- pagebreak -->
+
+<h2 id="14-pwm-design-and-implementation">14. PWM design and implementation</h2>
+<p>Each channel has independent sixteen-bit period P and duty D, plus eight-bit dead-time T. The common control byte enables A/B independently. Figure 6 summarizes the exact port map; full low/high-byte behavior is in <a href="../doc/interrupt_addon.md">interrupt_addon</a>.</p>
+<figure><img loading="lazy" alt="PWM register map from RTL" src="assets/engineering/pwm-map.svg" /><figcaption><strong>Figure 6 — PWM programming contract.</strong> All listed bytes support readback. Sixteen-bit values are written through separate low/high accesses, with no shadow register or atomic commit. Configure disabled channels before enabling to avoid intermediate settings.</figcaption></figure>
+<p>For P &gt; 0, phase runs through 0 to P−1 and the nominal repetition frequency is <code>f_clk / P</code>. For zero dead-time and an intermediate duty, the high request lasts D clocks. A side change first drives both outputs low, stores the pending side and counts blanking clocks before activating the new side.</p>
+<p>For stable settings satisfying <code>0 &lt; D &lt; P</code> and <code>T &lt; min(D, P−D)</code>, steady-state widths are:</p>
+<table>
+<thead>
+<tr>
+<th>Quantity</th>
+<th>Clocks per period</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>High-side active</td>
+<td>D − T</td>
+</tr>
+<tr>
+<td>Low-side active</td>
+<td>P − D − T</td>
+</tr>
+<tr>
+<td>Both outputs off</td>
+<td>2T</td>
+</tr>
+<tr>
+<td>Total</td>
+<td>P</td>
+</tr>
+</tbody>
+</table>
+<p>This formula explains why a five-clock requested high interval can produce only three high-side clocks with T=2. Complementary output does not mean simple logical inversion: dead-time deliberately creates intervals where both pins are low. Figure 15 shows the actual waveform.</p>
+<p>The phase wrap uses <code>phase_count &gt;= period−1</code>, allowing a reduced live period to recover on the next PWM edge. Live duty takes effect on the next comparator sample. These behaviors are explicitly exercised by the controller bench; they should not be assumed from a static formula alone.</p>
+<!-- pagebreak -->
+
+<h3 id="141-pwm-boundaries-programming-and-measured-behavior">14.1. PWM boundaries, programming and measured behavior</h3>
+<p>Reset or disable clears phase/blanking state and drives both outputs low synchronously. P=0 or D=0 also holds both sides low. D≥P requests continuous high-side activity after startup dead-time. If T is as long as a requested side interval, a pulse can be suppressed; the intermediate-duty width formula is not valid for every setting.</p>
+<table>
+<thead>
+<tr>
+<th>Retained experiment</th>
+<th>Settings</th>
+<th>Measured result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Compact channel-B demo</td>
+<td>P12 / D5 / T2</td>
+<td>High 3, low 5, blank 4 clocks</td>
+</tr>
+<tr>
+<td>Integrated channel A</td>
+<td>P16 / D6 / T1</td>
+<td>High 5, low 9, blank 2 clocks</td>
+</tr>
+<tr>
+<td>Integrated channel B</td>
+<td>P24 / D9 / T2</td>
+<td>High 7, low 13, blank 4 clocks</td>
+</tr>
+<tr>
+<td>Period-255 sweep</td>
+<td>T0; D=0,64,128,191,255</td>
+<td>High counts exactly 0,64,128,191,255</td>
+</tr>
+</tbody>
+</table>
+<p>The zero-duty sweep confirms this design's deliberate both-off behavior rather than assuming that low-side activity fills the whole period. Boundary benches additionally test independent channels, readback, maximum period/wrap, reset, disable and live changes.</p>
+<p>The CPU smoke uses ordinary LDI/OUT to write period/duty/dead-time, enables both channels and reads ports <code>61–6A</code> plus <code>60</code>. Bytes are stored in RAM <code>F0–FA</code> as <code>10 00 06 00 01 18 00 09 00 02 03</code>. These readbacks prove the configuration path; output-change measurements prove the waveform path.</p>
+<p>During a retained 52-edge interval, the CPU retires seventeen instructions while making no PWM configuration writes. Both channels continue at 16/24-clock periods with 1/2-clock blanking. This demonstrates autonomous digital operation while software services events, not a CPU toggling each PWM edge.</p>
+<p>The outputs are synchronous logic signals. No gate driver, power stage, analog dead-time margin, emergency shutdown, physical non-overlap guarantee or FPGA pin measurement follows from the RTL result. Chapter 29 records these scope limits without treating speculative hardware as a completed feature.</p>
+<!-- pagebreak -->
+
+<h2 id="15-timer-and-standard-io-design">15. Timer and standard I/O design</h2>
+<p>The standard byte timer at <code>30/31</code> is distinct from the optional sixteen-bit event timers. When enabled, it increments each clock and wraps modulo 256. Writing control bit0 sets enable; bit1 clears with priority over the same edge's increment. Disabling preserves the count; clearing while disabled is supported. Figure 16 shows actual enable/count behavior, and the bench checks wrap and disabled clear.</p>
+<table>
+<thead>
+<tr>
+<th>Optional port</th>
+<th>Access</th>
+<th>Exact function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>50/51; 54/55</td>
+<td>R/W</td>
+<td>A/B count low/high</td>
+</tr>
+<tr>
+<td>52/53; 56/57</td>
+<td>W</td>
+<td>A/B threshold low/high</td>
+</tr>
+<tr>
+<td>58</td>
+<td>R</td>
+<td>Raw sticky flags [3:0]; enabled-pending OR in bit4</td>
+</tr>
+<tr>
+<td>59</td>
+<td>W</td>
+<td>Write-one-to-clear flags [3:0]</td>
+</tr>
+<tr>
+<td>5A</td>
+<td>R/W</td>
+<td>Source enables [3:0], stored vector nibble [7:4]</td>
+</tr>
+<tr>
+<td>5B</td>
+<td>R</td>
+<td>Highest-priority enabled source ID</td>
+</tr>
+<tr>
+<td>5C</td>
+<td>W</td>
+<td>A enable/mode/load bits 0/1/2; B bits 3/4/5</td>
+</tr>
+<tr>
+<td>5D/5E; 5F</td>
+<td>W</td>
+<td>Event/manual trigger bit 0; reserved</td>
+</tr>
+</tbody>
+</table>
+<p>Up mode flags a threshold match on the next count. Down mode counts to zero, sets the enabled source's flag and disables that timer. Load strobes copy threshold to count; they are not reset. Source enable gates event latching. Masking an already latched source preserves its visible flag but removes it from pending and priority selection. W1C can clear one flag without destroying others.</p>
+<p>Standard switches/buttons, LED latch and hexadecimal display use Figure 2's map. Inputs are assumed debounced as specified. Display segment order/polarity and scan division are documented choices, not measured board properties.</p>
+<p>SLOW_ECHO selects a deterministic pseudo-random delay of zero to seven wait edges before acknowledgment. Its LFSR advances on acceptance; delay state is local to port <code>40</code>. The standard bench observes all eight bins across 512 transfers. Holding request across successive accepted accesses is supported, and idle ready remains low. These details distinguish a correct handshake from a test that merely reads back a stable stored byte.</p>
+<!-- pagebreak -->
+
+<h2 id="16-uart-implementation">16. UART implementation</h2>
+<p>The UART transmits and receives 8N1 frames: one start bit, eight LSB-first data bits and one stop bit. <code>CLKS_PER_BIT</code> sets the integer bit interval; a value of at least four is required by the documented design. No board clock or physical baud rate is assumed. Figure 7 connects the serial engine to its software contract.</p>
+<figure><img loading="lazy" alt="UART registers and real serial path" src="assets/engineering/uart-map.svg" /><figcaption><strong>Figure 7 — UART software/serial interface.</strong> TX writes start only while idle; RX reads consume the one-byte mailbox on acceptance. Status exposes busy and valid separately. Serial reception is demonstrated through <code>dsd8_uart_top</code>, because the frozen original top has no RX/TX pins.</figcaption></figure>
+<p>TX stores a ten-bit frame and shifts once per bit interval. Busy writes are ignored without stalling the bus, preserving the current frame. RX first passes through two synchronization registers, validates the start center, samples eight data bits and checks the stop bit. Invalid-stop frames are discarded. The mailbox retains an unread byte on overrun; a simultaneous consume/new valid frame retains the new byte.</p>
+<p>These framing/overrun policies resolve unspecified behavior explicitly. They are not invented private grading requirements. Two synchronizer registers do not establish a measured metastability MTBF or oscillator-tolerance budget.</p>
+<p>The UART unit test independently decodes all 256 transmitted byte values and loops serial data through the real receiver. The standard bus bench checks receive <code>69</code>, valid status, overrun retention, read-clear and empty read. The system bench injects <code>48 69 21</code> and independently decodes exactly <code>Hi!</code>, while checking polling, RAM/flag preservation and continued non-halting execution. Figure 14 and Figure 8 retain the real wires and actual console output. This is materially stronger than a permanently empty scripted RX model.</p>
+<!-- pagebreak -->
+
+<h2 id="17-process-of-development">17. Process of development</h2>
+<p>The repository supports a development narrative built from delivered artifacts and reproducible fixes rather than reconstructed personal diaries. The initial phase established interfaces and starter tools. Processor implementation and local trace comparisons followed. Timer/events and then PWM expanded the system through the existing I/O contract. Later review exposed protocol, coverage, synthesis and standard-peripheral gaps.</p>
+<figure><img loading="lazy" alt="Actual integration-console evidence" src="assets/engineering/integration-log.svg" /><figcaption><strong>Figure 8 — Verbatim serial integration log.</strong> This figure renders the existing console file, including the independently decoded <code>Hi!</code> frames and explicit success conditions. It is not a terminal screenshot or a physical serial-console photograph. The source hash appears in the figure and asset manifest.</figcaption></figure>
+<p>The implementation process was iterative: identify a contract, isolate it in a bench, observe a concrete failure, correct the responsible logic, then retain regression protection and evidence. Narrow tests reduced diagnosis scope; full trace and integration checks guarded against collateral behavior changes.</p>
+<p>The most informative failures challenged assumptions. Stable echo readback had hidden a live-bus-at-writeback error. A PASS message had hidden missing valid random opcode trials. A structurally clean ROM netlist had hidden incorrect image contents. The resulting work strengthened both the implementation and the reliability of its verification claims.</p>
+<p>The final standard-I/O pass preserved the existing CPU and ISA while completing missing UART, timer and display behavior and correcting echo acknowledgment timing. This report's new diagrams and screenshots explain those existing changes. They do not imply a new FPGA build, retroactive member ownership or a new private grading result.</p>
+<!-- pagebreak -->
+
+<h2 id="18-gradual-module-integration">18. Gradual module integration</h2>
+<p>Integration should establish progressively larger contracts, not merely successful elaboration. The repository's benches and artifacts support the following sequence. The ordering describes dependency and delivered evidence; exact work hours and personal allocation remain unknown.</p>
+<table>
+<thead>
+<tr>
+<th>Integration level</th>
+<th>Invariant established</th>
+<th>Existing proof</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Primitive modules</td>
+<td>Arithmetic, field slicing, storage and reset behavior</td>
+<td>ALU/decoder/RF/flags/PC/RAM benches</td>
+</tr>
+<tr>
+<td>CPU with instruction stream</td>
+<td>Correct operand/control wiring and retirement</td>
+<td>T01–T40 ten-field traces</td>
+</tr>
+<tr>
+<td>Volatile I/O responder</td>
+<td>Request holding and accepting-edge sampling</td>
+<td><code>tb_cpu_handshake</code></td>
+</tr>
+<tr>
+<td>Real ROM/baseline wrapper</td>
+<td>ST/LD, echo, LED and halt at actual top</td>
+<td><code>tb_dsd8_top</code></td>
+</tr>
+<tr>
+<td>Optional controllers</td>
+<td>Register readback plus autonomous output/event behavior</td>
+<td>PWM/event benches</td>
+</tr>
+<tr>
+<td>CPU + optional wrapper</td>
+<td>Software programs, reads, polls and clears hardware</td>
+<td>Extended smoke</td>
+</tr>
+<tr>
+<td>Standard/optional coexistence</td>
+<td>No decode collision or global echo blockage</td>
+<td><code>tb_standard_optional</code></td>
+</tr>
+<tr>
+<td>Serial shell</td>
+<td>Real line RX/TX and CPU mailbox handling</td>
+<td><code>tb_uart_echo</code></td>
+</tr>
+<tr>
+<td>Generic mapped design</td>
+<td>Synthesis preserves instruction and peripheral behavior</td>
+<td>Forty netlist traces plus six benches</td>
+</tr>
+</tbody>
+</table>
+<p>This layering separates a bad arithmetic expression from bad mux wiring, a bad port decoder from a bad software sequence, and an RTL success from a synthesis initialization failure. Figure 3's wrapper boundaries and Figure 8's integration outcome should be read together: the former explains connectivity, while the latter records an observed execution.</p>
+<p>The extended smoke configures channels, stores eleven readback bytes, observes an event through port <code>58</code>, clears port <code>59</code>, displays A5 and disables outputs before halt. The coexistence run separately obtains a standard count, observes/clears optional status and sees PWM rising edges. No single case is represented as proving all possible traffic interleavings.</p>
+<!-- pagebreak -->
+
+<h2 id="19-reported-bugs-and-fixes">19. Reported bugs and fixes</h2>
+<p>The compact register below links to the full symptom/cause/fix/evidence records [R7]. Bug IDs follow the existing graded log. Durations and unrecorded personal finders remain unknown.</p>
+<table>
+<thead>
+<tr>
+<th>ID / module</th>
+<th>Symptom and cause</th>
+<th>Fix and evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B01 / ALU example bench</td>
+<td>Compiler rejected direct bit-select of function result</td>
+<td>Local byte then select; <code>66f8789</code>, retained diagnosis</td>
+</tr>
+<tr>
+<td>B02 / Windows runner</td>
+<td>Spaced path split in tool child process</td>
+<td>Temporary drive alias; <code>c14e089</code> / <code>073d18b</code></td>
+</tr>
+<tr>
+<td>B03 / accounting</td>
+<td>Duplicate sample pipelines inflated distinct coverage</td>
+<td>Compare canonical image and trace; separate totals</td>
+</tr>
+<tr>
+<td>B04 / timer docs</td>
+<td>Polled block described as automatic vectoring</td>
+<td>Correct source-backed wording; <code>073d18b</code></td>
+</tr>
+<tr>
+<td>B05 / CPU IN</td>
+<td>Accepted A6 became idle DE at writeback</td>
+<td>Latch accepted data; <code>6328113</code>, volatile responder bench</td>
+</tr>
+<tr>
+<td>B06 / bus</td>
+<td>Idle acknowledged without request</td>
+<td>Request-qualified ready; <code>6328113</code>, idle assertion</td>
+</tr>
+<tr>
+<td>B07 / random bench</td>
+<td>Only 6,718 valid opcode hits in 12,000 iterations</td>
+<td>Bounded indices, unknown rejection, exact bin sum</td>
+</tr>
+<tr>
+<td>B08 / browser</td>
+<td>Canned trace and success after API failure</td>
+<td>Real per-case records and error state</td>
+</tr>
+<tr>
+<td>B09 / ROM synthesis</td>
+<td>Yosys could not resolve <code>$fopen</code></td>
+<td>Separate simulation initialization; <code>5978aad</code></td>
+</tr>
+<tr>
+<td>B10 / ROM netlist</td>
+<td>Zero-filled ROM executed NOPs; LED=00 after 300 clocks</td>
+<td>Padded synthesis <code>$readmemh</code> only; passing 225-clock smoke</td>
+</tr>
+<tr>
+<td>B11 / standard bus</td>
+<td>Missing UART/timer; raw segments instead of hex</td>
+<td>Synthesizable implementations; <code>f17de7a</code>, new standard/serial benches</td>
+</tr>
+<tr>
+<td>B12 / SLOW_ECHO</td>
+<td>Delay followed acceptance and blocked other ports</td>
+<td>Port-local pre-ack wait; <code>f17de7a</code>, all delay bins/C34</td>
+</tr>
+</tbody>
+</table>
+<p>B05 demonstrates an edge contract: data is owed on acknowledgment, not indefinitely. B07 demonstrates a verification defect: matching unknown/default behavior can produce a misleading PASS. B10 demonstrates why cell counts and structural checks need functional netlist testing.</p>
+<p>Historical negative controls remain in <code>negative-controls.txt</code>; original ROM failure logs remain under synthesis evidence. They are intentional retained failures, not failures in the current regression. Fixing revisions are identified where recorded; B08's exact individual fixing commit and all historical time-to-fix estimates are not invented.</p>
+<!-- pagebreak -->
+
+<h2 id="20-testbench-design-strategy">20. Testbench design strategy</h2>
+<p>The strategy combines independent checks with different failure sensitivities. Automatic scoreboards and trace comparison decide pass/fail; screenshots help humans explain a result but do not determine it. The full runnable cross-reference is in <a href="TESTBENCH_STRATEGY.md">TESTBENCH_STRATEGY</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Stimulus and oracle</th>
+<th>Faults it targets</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unit directed</td>
+<td>Reset, boundaries, holds, read/write directions; explicit expected values</td>
+<td>Local logic and interface semantics</td>
+</tr>
+<tr>
+<td>ALU constrained-random</td>
+<td>Independent byte/flag model; counted bins</td>
+<td>Broad operand/opcode combinations and invalid stimulus</td>
+</tr>
+<tr>
+<td>Instruction trace</td>
+<td>Course expected trace against all retirement fields</td>
+<td>Decode, sequencing, writes and post-instruction flags</td>
+</tr>
+<tr>
+<td>Integration scoreboard</td>
+<td>Actual ROM/CPU/bus; RAM and output checks</td>
+<td>Wiring and peripheral side effects absent from trace</td>
+</tr>
+<tr>
+<td>Serial wire decode</td>
+<td>Drive RX bits; independently decode TX bits</td>
+<td>Real serializer/receiver behavior</td>
+</tr>
+<tr>
+<td>Public bounded contracts</td>
+<td>Generated expected/actual artifacts, finite watchdogs</td>
+<td>Stronger specification-oriented programs</td>
+</tr>
+<tr>
+<td>VCD measurement</td>
+<td>Count actual active edges, waits and output widths</td>
+<td>Timing/count discrepancies in reported results</td>
+</tr>
+<tr>
+<td>Generic netlist</td>
+<td>Reuse behavioral contracts on mapped logic</td>
+<td>Synthesis divergence, especially initialized ROM</td>
+</tr>
+</tbody>
+</table>
+<p>New benches drive/reset away from sampling edges and distinguish setup values from settled nonblocking updates. The VCD parser can query values before a timestamp for synchronous consumers and after it for settled state. Unknown arithmetic stimuli are fatal rather than tolerated as coincident model/DUT unknowns.</p>
+<p>Watchdogs bound failures; timeout is not a pass. Missing verdicts, failed compilation or missing golden files produce failure or explicit blockage. The non-halting UART loop ends only after correct frame counts, mailbox behavior and state checks.</p>
+<p>Coverage limits include unbounded I/O waits, arbitrary traffic/reset sequences, exhaustive ALU operand pairs, physical CDC behavior and vendor timing. Independent-looking checks can still share a correlated misunderstanding, so source review and preserved failure reproduction complement positive tests.</p>
+<!-- pagebreak -->
+
+<h2 id="21-unit-verification-results">21. Unit verification results</h2>
+<p>The current console records 22 passing self-checking unit/integration benches. The label is a runner grouping; not all 22 are isolated units. Full filenames and verdicts are retained in <code>command-1.log</code> and <code>current.json</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Block/class</th>
+<th>Current check</th>
+<th>Scope of observed pass</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ALU</td>
+<td>Three benches including random model</td>
+<td>12,200 directed/random vectors; zero mismatches</td>
+</tr>
+<tr>
+<td>PC/decoder/ROM</td>
+<td>Individual benches</td>
+<td>Wrap, slices, sparse endpoints and image read</td>
+</tr>
+<tr>
+<td>RF/flags/RAM</td>
+<td>Individual benches</td>
+<td>Reset, hold, dual reads, all bytes and writes</td>
+</tr>
+<tr>
+<td>Controller</td>
+<td>Opcode/branch combinations</td>
+<td>All eight conditions × sixteen flag words</td>
+</tr>
+<tr>
+<td>CPU protocol</td>
+<td>Volatile read and stalled accesses</td>
+<td>A6 retained after responder returns DE</td>
+</tr>
+<tr>
+<td>Standard bus</td>
+<td>1,085 accesses</td>
+<td>All addresses/directions, glyphs, masks and waits</td>
+</tr>
+<tr>
+<td>UART</td>
+<td>All 256 byte values</td>
+<td>Independent TX decode and real RX loopback</td>
+</tr>
+<tr>
+<td>PWM</td>
+<td>Controller/demo/duty sweep</td>
+<td>Register limits, periods, widths, dead-time and reconfiguration</td>
+</tr>
+<tr>
+<td>Events</td>
+<td>Counter/status bench</td>
+<td>Threshold, downcount, mask, priority and W1C</td>
+</tr>
+</tbody>
+</table>
+<p>The ALU's 200 directed checks are <code>5 × 5 × 8</code>: operands 00,01,7F,80,FF crossed for eight operations. The additional 12,000 random checks must sum to exactly 12,000 valid opcode hits. Current raw counts are ADD=1535, SUB=1457, AND=1477, OR=1548, XOR=1535, SHL=1513, SHR=1462 and CMP=1473. Boundary operand bins are also positive. These counts support bounded coverage, not all 65,536 input pairs per operation.</p>
+<p>The echo wait bins 0–7 contain 62,65,65,64,64,64,64,64 observations, summing to 512. Busy TX overwrite, unread RX retention, empty reads and accepting read-clear are explicitly exercised. All sixteen display glyphs and digit masks are checked.</p>
+<p>Original negative-control results show that these checks can reject relevant old defects. A modern PASS alone would not demonstrate sensitivity to a live-input or idle-ready bug; the retained before/after evidence strengthens that argument.</p>
+<!-- pagebreak -->
+
+<h2 id="22-integration-verification-results">22. Integration verification results</h2>
+<p>Integration tests execute actual instruction ROM and connected peripherals. They verify effects beyond register retirement, including RAM contents, accepted OUT behavior, serial wires and autonomous PWM. Figure 8 preserves the serial log; Figure 18 shows generic-netlist output behavior later in the report.</p>
+<table>
+<thead>
+<tr>
+<th>Run</th>
+<th>Observed integration result</th>
+<th>Recorded execution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Walkthrough</td>
+<td>RAM[2A]=05, delayed echo returns 05, LEDs=05, halt</td>
+<td>14 retired, 45 clocks, 3 stalls</td>
+</tr>
+<tr>
+<td>Multiply</td>
+<td>13×7=91, LEDs=5B</td>
+<td>51 retired, 153 clocks</td>
+</tr>
+<tr>
+<td>Popcount</td>
+<td>B7 produces 6, LEDs=06</td>
+<td>44 retired, 132 clocks</td>
+</tr>
+<tr>
+<td>Sort</td>
+<td>RAM bytes1,2,3,4,5,7,8,9</td>
+<td>478 retired, 1,434 clocks</td>
+</tr>
+<tr>
+<td>Extended smoke</td>
+<td>Eleven PWM readbacks, event poll/clear, LED=A5, disabled final PWM</td>
+<td>75 retired, 225 clocks</td>
+</tr>
+<tr>
+<td>Standard/optional</td>
+<td>Standard count=26, optional status 14→00, LED=A5, eight PWM rises</td>
+<td>Independent coexistence scoreboard</td>
+</tr>
+<tr>
+<td>Serial system</td>
+<td>RX=48/69/21; exactly three decoded TX frames <code>Hi!</code></td>
+<td>60 polls, 3 RX reads, 246 retirements</td>
+</tr>
+</tbody>
+</table>
+<p>The serial program intentionally continues polling rather than halting. Its bench requires all success conditions and uses a watchdog only to reject failure. It checks RAM/flag preservation and mailbox semantics alongside wire decode. The frozen baseline top's idle RX is not presented as received-byte coverage.</p>
+<p>The original walkthrough capture used 47 clocks and five stalls. After port-local pre-ack echo correction, the current retained run uses 45 and three. Both are genuine, but only the latter describes current bus timing. The documentation preserves the distinction instead of selecting whichever CPI appears preferable.</p>
+<p>No integration test proves every combination of concurrent accesses, resets and serial timing. The present evidence demonstrates the recorded software/configuration scenarios and selected boundary behavior. Physical board timing and peripheral analog behavior are outside these scoreboards.</p>
+<!-- pagebreak -->
+
+<h2 id="23-conformance-testing">23. Conformance testing</h2>
+<p>Two campaigns must remain distinct. Repository T01–T40 compare the original stored golden retirement traces and remain unchanged. Public C01–C40 strengthen specification-oriented stimulus, generate expected traces with the unmodified course tools and add complete RAM/output checks. The forty C executions overlap baseline/program coverage and are not added to the 62 unique baseline cases.</p>
+<table>
+<thead>
+<tr>
+<th>Public check category</th>
+<th>Strengthened behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Register/memory</td>
+<td>All 64 MOV pairs, all 256 unwritten RAM bytes and walking patterns</td>
+</tr>
+<tr>
+<td>Control flow</td>
+<td>Eight branch conditions both ways; jumps forward/back and boundary addresses</td>
+</tr>
+<tr>
+<td>Signed behavior</td>
+<td>Twenty-five ordered boundary pairs, including overflow</td>
+</tr>
+<tr>
+<td>I/O</td>
+<td>Accepted delay, I/O flag preservation and complete echo iteration block</td>
+</tr>
+<tr>
+<td>Program outputs</td>
+<td>Multiply/popcount/sort and full-block min/max</td>
+</tr>
+<tr>
+<td>UART</td>
+<td>Accepted external status/input adapter plus independent actual wire scoreboard</td>
+</tr>
+</tbody>
+</table>
+<p>C01–C39 use the real baseline top and unmodified instruction-level tools. UART C40 needs externally observed accepted input/status because the ISA model has no wall-clock serial engine. That adapter is explicit; it does not replace the reference model with a hidden cycle model. Real RX/TX correctness is separately checked through digital serial stimulus and decoding.</p>
+<p>Every case's source/image, expected/actual trace, verdict, first difference and side effects is archived in <code>contracts.zip</code> and listed in <a href="CONFORMANCE_REPORT.md">CONFORMANCE_REPORT</a>. Expected results are generated before DUT execution. Golden files are not rewritten to make a failing DUT pass.</p>
+<p>All forty public executions pass within their bounds. C26's taken-self-loop interpretation remains partial, and private images/stimulus are unavailable. A public execution result therefore cannot establish a private-grader score or eliminate instructor interpretation of RAM reset and serial-top interfaces.</p>
+<p>Two sample assembly pipelines duplicate T36/T37 by normalized image and trace. They demonstrate the assembler/simulator pipeline but are reported separately. Honest accounting treats a repeated command as another execution, not automatically another independent test.</p>
+<!-- pagebreak -->
+
+<h2 id="24-real-waveform-evidence">24. Real waveform evidence</h2>
+<h3 id="241-immediate-and-arithmetic-execution">24.1. Immediate and arithmetic execution</h3>
+<p>Figures 9–10 are cropped reproductions of actual GTKWave windows opened from <code>tb_dsd8_top_ldi_add.vcd.gz</code>. Full unaltered captures and VCD-derived SVGs are linked in the figure manifest [R5]. Cropping removes unused workspace only. State values are FETCH0, EXECUTE1, IO_WAIT2, WRITEBACK3, HALTED4.</p>
+<figure><img loading="lazy" alt="Real GTKWave LDI capture" src="assets/engineering/ldi-detail.png" /><figcaption><strong>Figure 9 — LDI R1,5.</strong> ROM/IR <code>1205</code> selects immediate <code>05</code> and R1. RF write enable and retirement identify the committing edge at 55 ns; flags do not change. <a href="assets/engineering/ldi.svg">VCD-derived readable plot</a>.</figcaption></figure>
+<figure><img loading="lazy" alt="Real GTKWave ADD capture" src="assets/engineering/add-detail.png" /><figcaption><strong>Figure 10 — ADD R3,R1,R2.</strong> The real operands <code>05</code>/<code>03</code> produce <code>08</code>; writeback commits R3 at 115 ns with ZNCV=<code>0000</code>. This is a three-edge instruction, not single-cycle execution. <a href="assets/engineering/add.svg">Readable plot</a>.</figcaption></figure>
+<p>Inspect enables at the rising edge rather than assuming every visible ALU value is an architectural update. Combinational logic can evaluate during other states while writes remain disabled. The trace fields describe the instruction completing at that edge, whereas the live PC/IR may advance afterward. The retained every-edge records disambiguate setup and settled values.</p>
+<!-- pagebreak -->
+
+<h3 id="242-branch-and-ram-behavior">24.2. Branch and RAM behavior</h3>
+<p>The branch example loads R1=3, R2=0 and R3=1, then accumulates, decrements, compares against reset-zero R0 and repeats. Sixteen instructions retire in 48 active clocks. Figure 11 shows later iterations and termination; the complete source and current VCD remain available.</p>
+<figure><img loading="lazy" alt="Real GTKWave CMP and branch capture" src="assets/engineering/branch-detail.png" /><figcaption><strong>Figure 11 — CMP/BNE loop.</strong> CMP changes flags without RF writes. BNE targets <code>003</code> twice, then falls through <code>007</code> after Z becomes 1. Final R1=00 and R2=03. <a href="assets/engineering/branch.svg">Readable plot</a>.</figcaption></figure>
+<figure><img loading="lazy" alt="Real GTKWave RAM write/read capture" src="assets/engineering/ram-detail.png" /><figcaption><strong>Figure 12 — RAM store/readback.</strong> ST writes <code>05</code> to RAM[2A] at 205 ns; LD returns <code>05</code> through writeback mux 1. The real memory write address/data and RF result are visible. <a href="assets/engineering/ram.svg">Readable plot</a>.</figcaption></figure>
+<p>For ST, the address comes from rs1 but data comes from rd through the operand2 mux. A monitor that assumes the ordinary ALU rs2 field would misinterpret the store. RAM output changes after the accepting write edge; the subsequent LD commits later. This demonstrates why the test checks actual storage and retirement rather than merely displaying a mnemonic.</p>
+<!-- pagebreak -->
+
+<h3 id="243-delayed-input-and-actual-serial-echo">24.3. Delayed input and actual serial echo</h3>
+<p>The active request is <code>io_rd</code> or <code>io_wr</code>. Figure 13 shows pre-ack delay and the CPU's retained input sample. The current run is used because the older transfer PNG depicts different echo timing.</p>
+<figure><img loading="lazy" alt="Real GTKWave SLOW_ECHO capture" src="assets/engineering/handshake-detail.png" /><figcaption><strong>Figure 13 — SLOW_ECHO acceptance versus retirement.</strong> During waits, PC/IR and the request remain held. On <code>io_rd &amp;&amp; io_ready</code>, the byte enters <code>io_sample</code>; later RF writeback uses that sample. Current whole-program counts are 45 clocks / 14 retirements / 3 stalls. <a href="assets/engineering/handshake.svg">Readable plot</a>.</figcaption></figure>
+<figure><img loading="lazy" alt="Real GTKWave UART capture" src="assets/engineering/uart-detail.png" /><figcaption><strong>Figure 14 — UART RX valid, read-clear and TX busy.</strong> Real serial H is received, polled and consumed from port <code>21</code>; accepted OUT <code>20</code> starts a genuine TX frame and busy asserts. The complete run independently decodes <code>Hi!</code>. <a href="assets/engineering/uart.svg">Readable plot</a>.</figcaption></figure>
+<p>The mailbox can clear immediately after acceptance, so using live RX data at later writeback would be incorrect. This connects the UART protocol to B05's volatile-input regression. Neither screenshot alone establishes all 256 byte cases; that result comes from the separate automatic unit bench and its log.</p>
+<!-- pagebreak -->
+
+<h3 id="244-autonomous-pwm-and-standard-timer">24.4. Autonomous PWM and standard timer</h3>
+<p>Figure 15 observes actual registered high/low outputs and internal blanking count. Figure 16 isolates a real standard timer control sequence, located programmatically from the accepted port <code>31</code> write rather than from a guessed time window.</p>
+<figure><img loading="lazy" alt="Real GTKWave PWM capture" src="assets/engineering/pwm-detail.png" /><figcaption><strong>Figure 15 — PWM duty and dead-time.</strong> B uses P=12, D=5, T=2; steady-state counts are 3 high, 5 low, 4 both-off. The blank intervals distinguish programmable dead-time from simple complementary inversion. <a href="assets/engineering/pwm.svg">Readable plot</a>.</figcaption></figure>
+<figure><img loading="lazy" alt="Real GTKWave timer capture" src="assets/engineering/timer-detail.png" /><figcaption><strong>Figure 16 — Standard timer clear/enable/count/disable.</strong> Accepted control <code>03</code> clears and enables, subsequent edges increment, and control <code>00</code> disables while retaining the count. The complete bench additionally checks disabled clear and 256-clock wrap. <a href="assets/engineering/timer.svg">Readable plot</a>.</figcaption></figure>
+<p>All eight screenshot records include compressed-source hash, decompressed VCD hash, signal paths, crop box and image hashes. The SVG plots are separately rendered directly from VCD changes; they are labeled as plots rather than GTKWave screenshots. Architecture and register-map figures use different provenance because they explain source structure rather than recording measured signals.</p>
+<!-- pagebreak -->
+
+<h2 id="25-synthesis-and-post-synthesis-testing">25. Synthesis and post-synthesis testing</h2>
+<p>The recorded Yosys 0.71 flow is <code>read_verilog</code> → hierarchy check → process/optimization → structural check → <code>synth -noabc</code> → check/stat/JSON/Verilog. Seven targets produce generic primitive netlists with zero inferred latch cells. Figure 17 is an actual generated hierarchy, not a hand-drawn resource claim.</p>
+<figure><img loading="lazy" alt="Actual extended-system synthesis hierarchy" src="assets/synthesis/dsd8_interrupt_top.svg" /><figcaption><strong>Figure 17 — Real synthesized hierarchy.</strong> Edges show module containment from mapped netlist instances, including both PWM channels. Full connectivity and primitive counts remain in compressed JSON/Verilog and statistics. This is not FPGA routing.</figcaption></figure>
+<figure><img loading="lazy" alt="Actual generic-netlist output waveform" src="assets/synthesis/system-gate.svg" /><figcaption><strong>Figure 18 — Post-synthesis functional outputs.</strong> The retained generic-netlist VCD completes 225 active clocks, drives LED=A5 and exercises non-overlapping PWM before final disable/halt. No SDF or routed timing is modeled.</figcaption></figure>
+<p>Forty CPU netlist traces and six benches pass, including volatile IN, PWM demo/sweep, events, extended smoke and public-pin serial Hi!. Functional simulation caught the intermediate all-zero-ROM defect that structural checks had missed. Original <code>$fopen</code> and zero-init diagnostics remain preserved [R6].</p>
+<p>Counts are image/flow dependent and not FPGA LUT/BRAM utilization. Inferred-latch absence establishes one structural property; it does not prove functional completeness or timing closure.</p>
+<!-- pagebreak -->
+
+<h2 id="26-performance-analysis">26. Performance analysis</h2>
+<p>CPI is active execution edges divided by retired instructions. Reset/drain edges are excluded; stalls and retiring HLT are included. Polling instructions are useful execution work in this definition, not bus-stall clocks. Testbench nanoseconds are simulation timing, not an achieved board frequency.</p>
+<table>
+<thead>
+<tr>
+<th>Program</th>
+<th style="text-align: right;">Retired</th>
+<th style="text-align: right;">Active clocks</th>
+<th style="text-align: right;">Stalls</th>
+<th style="text-align: right;">CPI</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Multiply</td>
+<td style="text-align: right;">51</td>
+<td style="text-align: right;">153</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">3.000</td>
+</tr>
+<tr>
+<td>Popcount</td>
+<td style="text-align: right;">44</td>
+<td style="text-align: right;">132</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">3.000</td>
+</tr>
+<tr>
+<td>Bubble sort</td>
+<td style="text-align: right;">478</td>
+<td style="text-align: right;">1434</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">3.000</td>
+</tr>
+<tr>
+<td>Walkthrough</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">45</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3.214286</td>
+</tr>
+<tr>
+<td>Local T34</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3.750</td>
+</tr>
+<tr>
+<td>PWM/event smoke</td>
+<td style="text-align: right;">75</td>
+<td style="text-align: right;">225</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">3.000</td>
+</tr>
+</tbody>
+</table>
+<p>The walkthrough satisfies <code>3×14+3=45</code>; T34 satisfies <code>3×4+3=15</code>. These checks connect measured stalls to the serialized machine rather than presenting CPI as an unexplained headline. The minimum observed 3.0 reflects the controller, not a frequency target. UART polling overhead is separate from its serial bit rate.</p>
+<table>
+<thead>
+<tr>
+<th>Synthesis top</th>
+<th style="text-align: right;">Generic cells</th>
+<th style="text-align: right;">FF bits</th>
+<th style="text-align: right;">Latches</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CPU / PWM / event</td>
+<td style="text-align: right;">5713 / 1426 / 980</td>
+<td style="text-align: right;">2169 / 140 / 80</td>
+<td style="text-align: right;">0 / 0 / 0</td>
+</tr>
+<tr>
+<td>Extended system</td>
+<td style="text-align: right;">9101</td>
+<td style="text-align: right;">2499</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Serial-enabled I/O / UART</td>
+<td style="text-align: right;">687 / 266</td>
+<td style="text-align: right;">110 / 45</td>
+<td style="text-align: right;">0 / 0</td>
+</tr>
+<tr>
+<td>Serial system</td>
+<td style="text-align: right;">6493</td>
+<td style="text-align: right;">2279</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<p>Standard-I/O completion increased extended resources from 8561/2420 to 9101/2499: 540 cells and 79 FF bits in this exact generic flow. RAM alone contributes 2048 storage bits. No relative FPGA area percentage is inferred.</p>
+<p>Sort includes 24 preload and 454 algorithm instructions. Lack of ADDI requires a constant register; software multiply uses repeated addition. Live PWM updates, polling and single-byte RX are further limits. Pipelining, buffering or IRQ would require explicit new design and verification; they are proposals only.</p>
+<!-- pagebreak -->
+
+<h2 id="27-demonstration-programs">27. Demonstration programs</h2>
+<p>The two required T6 demonstrations are multiply and population count, executed through real ROM/CPU/I/O. Other programs explain control, storage and add-ons. The <a href="DEMONSTRATIONS.md">demonstration guide</a> links exact source, image, VCD and logs.</p>
+<table>
+<thead>
+<tr>
+<th>Demonstration</th>
+<th>Input and computation</th>
+<th>Actual observable result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Multiply</td>
+<td>13×7 by repeated addition</td>
+<td>R3=5B; LED=5B; 153 clocks</td>
+</tr>
+<tr>
+<td>Population count</td>
+<td>B7 bit count using logical operations/shifts</td>
+<td>R2=06; LED=06; 132 clocks</td>
+</tr>
+<tr>
+<td>Compare loop</td>
+<td>Three countdown/accumulation iterations</td>
+<td>R1=00,R2=03; 48 clocks</td>
+</tr>
+<tr>
+<td>Walkthrough</td>
+<td>LDI/ALU/ST/LD/CMP/branch/echo</td>
+<td>RAM[2A]=05; LED=05; 45 clocks</td>
+</tr>
+<tr>
+<td>Bubble sort</td>
+<td>Eight-byte RAM sorting program</td>
+<td>1,2,3,4,5,7,8,9; 1434 clocks</td>
+</tr>
+<tr>
+<td>PWM/events</td>
+<td>Program/readback/poll/clear/disable</td>
+<td>RAM F0–FA verified; LED=A5; 225 clocks</td>
+</tr>
+<tr>
+<td>UART echo</td>
+<td>Receive 48,69,21 while polling</td>
+<td>Independent decoder prints Hi!; deliberately non-halting</td>
+</tr>
+</tbody>
+</table>
+<p>A strong live explanation follows one value end to end. First show the assembly and encoded word, then decode the fields, identify operand values, locate the accepting or committing edge, and finally inspect state/output evidence. Figures9–16 supply those links. Simply pointing at a green waveform is insufficient because some visible combinational values never commit.</p>
+<p>The recorded seven-and-a-half-minute storyboard allocates architecture, instructions, peripherals, verification and limitations. It is preparation rather than a completed video. The editable 31-slide deck has notes for every slide and three technical backups. Its earlier figures/counts must be contextualized with the current snapshot, especially echo timing and standard-I/O completion.</p>
+<p>For reproduction, run <code>python scripts/run_wave.py tb_dsd8_top --asm multiply --no-view</code> and the corresponding popcount command. Use <code>tb_uart_echo</code> for real serial wires and <code>tb_dsd8_interrupt_top</code> for events/PWM. A recording or individual viva remains a human action and cannot be inferred from these passing simulations.</p>
+<!-- pagebreak -->
+
+<h2 id="28-discussion-and-lessons-learned">28. Discussion and lessons learned</h2>
+<h3 id="engineering-conclusions-supported-by-the-record">Engineering conclusions supported by the record</h3>
+<p>First, timing contracts must identify an edge. B05 arose because input data was treated as valid at writeback, even though the peripheral owed it only at acceptance. The accepted-sample register fixes the mechanism and supports read-to-clear UART behavior. This is a general lesson for bus interfaces, not merely an echo-specific patch.</p>
+<p>Second, verification requires checking the stimulus itself. A random loop count is not a coverage count. B07's valid opcode total was only 6,718 for 12,000 iterations; bounded indexing, unknown rejection and exact bin sums made the claimed campaign accountable. Marginal boundary bins still do not prove every operand pair, so the directed cross-product remains valuable.</p>
+<p>Third, abstraction layers need complementary evidence. Trace equality checks architectural state but can omit peripheral side effects. Top-level RAM/output scoreboards fill that gap. Structural synthesis checks catch latches/unresolved cells but missed an all-zero ROM. Netlist execution then exposed the functional failure. Each layer answers a different question.</p>
+<p>Fourth, documentation is part of engineering integrity. Counting duplicate pipelines, treating an API error as success, describing a stored vector as automatic interrupt entry or quoting an older echo CPI as current can mislead reviewers even when the underlying source is available. Explicit provenance and honest status make the project more useful than inflated totals.</p>
+<p>Fifth, the PWM result demonstrates the difference between a setting and an output. Requested duty is reduced by dead-time for intermediate pulses. Measuring actual pin widths with configuration and phase visible prevents a mathematically attractive but incorrect claim about active duty.</p>
+<h3 id="personal-learning-statements">Personal learning statements</h3>
+<p>The points above are evidence-supported project lessons, not invented first-person accounts. Each member's actual learning, participation and reflection remain <strong>to be confirmed by team</strong> in the team record. A useful reflection explains one observed edge or failure, the original expectation, what changed and the next test the member would propose.</p>
+<!-- pagebreak -->
+
+<h2 id="29-limitations">29. Limitations</h2>
+<table>
+<thead>
+<tr>
+<th>Limitation</th>
+<th>Consequence / honest status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No physical FPGA/PCB evidence</td>
+<td>No board operation, pin measurements or hardware demonstration claimed</td>
+</tr>
+<tr>
+<td>Generic synthesis only</td>
+<td>Counts are not LUT/BRAM utilization, Fmax, timing closure or power</td>
+</tr>
+<tr>
+<td>Bounded digital verification</td>
+<td>No exhaustive proof of all operands, sequences or unbounded stalls</td>
+</tr>
+<tr>
+<td>Separate wrappers</td>
+<td>Original top has no serial pins; serial and optional shells are distinct</td>
+</tr>
+<tr>
+<td>Frozen ISA/multi-cycle core</td>
+<td>Three-edge ready instructions, no hardware multiply/call/IRQ</td>
+</tr>
+<tr>
+<td>PWM live byte registers</td>
+<td>Non-atomic multi-byte updates and possible transients if configured enabled</td>
+</tr>
+<tr>
+<td>UART single mailbox</td>
+<td>Unread retention on overrun; no FIFO or measured baud-drift tolerance</td>
+</tr>
+<tr>
+<td>Polling events</td>
+<td>Software response latency; vector nibble is storage only</td>
+</tr>
+<tr>
+<td>Interface ambiguities</td>
+<td>RAM reset, serial shell and taken-self-loop interpretation need instructor confirmation</td>
+</tr>
+<tr>
+<td>Missing private inputs</td>
+<td>Private-grader result cannot be established</td>
+</tr>
+</tbody>
+</table>
+<p>Human completion is also explicit. Signed member contributions/reflections, IDs and course-section details remain to be confirmed by team. Reciprocal findings/responses/approval are not established by importing a public partner bench. Individual oral defences have preparation material but no attendance evidence. The video has a storyboard but no recorded/uploaded link.</p>
+<p>The professor audio and original LMS announcement were absent from inspected artifacts. No transcript or later physical-board requirement can be authenticated from them. The original PDFs do not supply evidence of a completed physical build.</p>
+<p>Live GitHub Pages hosting is unconfirmed; the site is designed to work from a clone offline. Git history contains merge <code>e8270c1</code> for PR #4, while older publication documents preserve their dated open-PR statement. Historical documentation is read with that time context.</p>
+<p>Future shadow PWM registers, software optimization, verified pipelining, UART buffering or a CPU interrupt architecture are reasonable proposals. None is counted as an implemented feature or used to conceal present limits.</p>
+<!-- pagebreak -->
+
+<h2 id="30-conclusion">30. Conclusion</h2>
+<p>TrySync/TriSync DSD-8 demonstrates a complete small processor engineering workflow: fixed architectural requirements, synthesizable modules, integrated software/peripherals, self-checking verification, actual waveform inspection and generic post-synthesis execution. The design remains faithful to the frozen instruction set while optional functions use ordinary port I/O.</p>
+<p>The retained evidence supports 62 unique local baseline passes, 40 additional overlapping public bounded executions, seven latch-free generic synthesis targets and 46 post-synthesis checks. Real serial receive/transmit is demonstrated through an added serial shell, and CPU-programmed PWM/events operate in the extended wrapper. These are bounded functional results, not private grading or physical-board claims.</p>
+<p>The project's strongest engineering contribution is the relationship between failures and improved methods. Volatile-input stimulus corrected the CPU acceptance contract. Coverage accounting corrected a misleading random campaign. Netlist execution corrected a ROM initialization defect that clean structural reports had not exposed. Documentation now preserves the failure mechanisms and the evidence that closes each issue.</p>
+<p>The report also makes the limits assessable. It separates source-derived diagrams from measurement evidence, older timing from current timing, repeated executions from independent coverage, preparation from completed human delivery, and generic resources from FPGA implementation. This enables a reviewer to inspect a claim without relying on a promotional summary.</p>
+<p>The remaining submission work requires genuine human confirmation: task ownership and reflections, instructor interpretation of interface ambiguities, reciprocal review, private grading, individual defence and a recorded video. If physical testing is subsequently required, a board, constraints, implementation reports and actual measurements must be supplied. The repository's current artifacts provide a reproducible digital foundation for that work without pretending it has already occurred.</p>
+<!-- pagebreak -->
+
+<h2 id="31-references">31. References</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Source and relevance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R1</td>
+<td><a href="../DSD8-Processor-Project-Specification.pdf">DSD-8 Processor Design and Verification Specification v1.0</a>, sections2–9, AppendicesA–C: architecture, interfaces, verification and deliverables</td>
+</tr>
+<tr>
+<td>R2</td>
+<td><a href="../DSD-8%20Processor%20Project%20Kickoff.pdf">Project kickoff</a>, especially workflow/milestone/delivery slides cited in focused reports</td>
+</tr>
+<tr>
+<td>R3</td>
+<td><a href="../rtl/dsd8_cpu.v">CPU RTL</a> and <a href="../tb/README.md">testbench catalog</a>: as-built module behavior and automatic checks; <code>instr_decoder.v</code>, <code>control_unit.v</code>, <code>io_bus.v</code>, <code>uart.v</code>, PWM/events</td>
+</tr>
+<tr>
+<td>R4</td>
+<td><a href="evidence/spec/current.json">Current specification snapshot</a>, <a href="evidence/spec/command-1.log">console</a>, <a href="CONFORMANCE_REPORT.md">public contracts</a>, <a href="evidence/spec/contracts.zip">archive</a>: recorded results, hashes and expected/actual traces</td>
+</tr>
+<tr>
+<td>R5</td>
+<td><a href="assets/engineering/manifest.json">Figure provenance</a>, <a href="ASSET_INVENTORY.md">asset inventory</a>, current <code>.vcd.gz</code> sources: actual screenshot and waveform inputs</td>
+</tr>
+<tr>
+<td>R6</td>
+<td><a href="SYNTHESIS.md">Synthesis report</a> and <a href="evidence/synthesis/summary.json">manifest</a>: exact flow, mapped counts, logs and netlist simulation</td>
+</tr>
+<tr>
+<td>R7</td>
+<td><a href="BUG_HISTORY.md">Bug history</a>, <a href="../doc/BUG_LOG.md">identified log</a>, retained negative controls and ROM failures: defect/closure history</td>
+</tr>
+<tr>
+<td>R8</td>
+<td><a href="STANDARD_IO.md">Standard I/O</a> and <a href="../doc/interrupt_addon.md">add-on reference</a>: port contracts, timing and qualifications</td>
+</tr>
+<tr>
+<td>R9</td>
+<td><a href="TEAM.md">Team record</a>, <a href="VIDEO.md">video status</a>, <a href="FINAL_HANDOFF.md">handoff</a>: human completion status</td>
+</tr>
+<tr>
+<td>R10</td>
+<td><a href="assets/presentation/TriSync_DSD8_Final_Viva.pptx">Editable viva PowerPoint</a>, <a href="FINAL_PRESENTATION_NOTES.md">speaking notes</a>, <a href="viva/SYSTEM_ANSWERS.md">viva answers</a>: presentation artifacts</td>
+</tr>
+<tr>
+<td>R11</td>
+<td>Icarus documentation: https://steveicarus.github.io/iverilog/ ; Yosys documentation: https://yosys.readthedocs.io/ ; GTKWave: https://gtkwave.sourceforge.net/</td>
+</tr>
+</tbody>
+</table>
+<p>Repository artifacts are primary sources for implementation claims. Tool documentation explains tool behavior, not external certification. Exact revisions and SHA-256 records are preferred over assuming a filename always contains the same experiment.</p>
+<!-- pagebreak -->
+
+<h2 id="32-appendices">32. Appendices</h2>
+<h3 id="appendix-a-figure-and-source-register">Appendix A — Figure and source register</h3>
+<table>
+<thead>
+<tr>
+<th>Figure</th>
+<th>Subject</th>
+<th>Primary source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Actual delivery timeline</td>
+<td>TEAM.md and dated Git revisions</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Standard I/O map</td>
+<td>rtl/io_bus.v / STANDARD_IO.md</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Complete system</td>
+<td>Baseline, extended and serial wrapper RTL</td>
+</tr>
+<tr>
+<td>4–5</td>
+<td>CPU datapath and FSM</td>
+<td>dsd8_cpu.v / control_unit.v; retained diagrams</td>
+</tr>
+<tr>
+<td>6–7</td>
+<td>PWM and UART maps</td>
+<td>pwm_controller.v / uart.v / io_bus.v</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Verbatim serial integration log</td>
+<td>evidence/spec/tb_uart_echo.log</td>
+</tr>
+<tr>
+<td>9–10</td>
+<td>LDI / ADD GTKWave</td>
+<td>tb_dsd8_top_ldi_add.vcd.gz</td>
+</tr>
+<tr>
+<td>11</td>
+<td>CMP/BNE GTKWave</td>
+<td>tb_dsd8_top_compare_loop.vcd.gz</td>
+</tr>
+<tr>
+<td>12–13</td>
+<td>RAM / delayed I/O GTKWave</td>
+<td>tb_dsd8_top_walkthrough.vcd.gz</td>
+</tr>
+<tr>
+<td>14</td>
+<td>UART GTKWave</td>
+<td>tb_uart_echo.vcd.gz</td>
+</tr>
+<tr>
+<td>15</td>
+<td>PWM GTKWave</td>
+<td>tb_pwm_demo.vcd.gz</td>
+</tr>
+<tr>
+<td>16</td>
+<td>Standard timer GTKWave</td>
+<td>tb_standard_io.vcd.gz</td>
+</tr>
+<tr>
+<td>17–18</td>
+<td>Generic hierarchy / output plot</td>
+<td>synthesis JSON/netlists / system-gate.vcd.gz</td>
+</tr>
+</tbody>
+</table>
+<p>The <a href="ASSET_INVENTORY.md">complete inventory</a> lists every usable project report, image, log, script, trace, VCD and presentation, including local artifacts that are not assumed published. The <a href="evidence/documentation/asset-inventory.json">JSON inventory</a> records sizes/hashes and inspected metadata. Third-party tool distribution and Git internals are excluded from project evidence.</p>
+<p>New screenshot provenance is in <a href="assets/engineering/manifest.json">manifest.json</a>. Full window captures end in <code>-gtkw.png</code>; print-only crops end in <code>-detail.png</code>. The source-derived system/register/timeline diagrams are separately classified. No screenshot is a hand-drawn substitute for GTKWave.</p>
+<p>The actual final deck contains 31 slides and 31 notes records. Text extraction is retained under documentation evidence for inspection; older reference decks are inventoried separately. Their historical counts do not replace the current performance dataset.</p>
+<!-- pagebreak -->
+
+<h3 id="appendix-b-reproduction-and-review-checklist">Appendix B — Reproduction and review checklist</h3>
+<p>Run commands from the repository root. The first group executes functional checks; the second validates published evidence without needing a new synthesis installation.</p>
+<pre><code class="language-powershell">python scripts/run_all.py
+python scripts/run_all.py --lint-only
+python scripts/run_conformance.py
+python scripts/run_spec_contracts.py --ci
+python scripts/run_partner.py tests/partner/haq_flags.v --top tb_flags_reg
+</code></pre>
+<pre><code class="language-powershell">python scripts/build_spec_evidence.py --check
+python scripts/run_synthesis.py --check
+python scripts/validate_report.py
+</code></pre>
+<p>Generate local live waveforms with <code>run_wave.py</code>; open retained VCDs or use the following documentation workflow to reproduce authenticated figures:</p>
+<pre><code class="language-powershell">python scripts/build_documentation_assets.py --capture
+python scripts/build_engineering_report.py
+python scripts/build_documentation_assets.py --inventory
+python scripts/validate_documentation.py
+</code></pre>
+<p>The optional report dependencies and environment setup are in <a href="DOCUMENTATION_BUILD.md">DOCUMENTATION_BUILD</a>. Existing measured artifacts are preserved; regenerating a measurement campaign is an intentional separate action. <code>build_spec_evidence.py</code> without <code>--check</code> reruns and replaces its snapshot, so it is not required just to read or render this report.</p>
+<h3 id="appendix-c-missing-human-information">Appendix C — Missing human information</h3>
+<table>
+<thead>
+<tr>
+<th>Confirmation required</th>
+<th>Current truthful placeholder</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IDs, instructor, section/session</td>
+<td>To be confirmed by team</td>
+</tr>
+<tr>
+<td>Personal delegation and reflection</td>
+<td>Each member must sign their actual account</td>
+</tr>
+<tr>
+<td>Reciprocal partner review</td>
+<td>Findings/responses/approval pending</td>
+</tr>
+<tr>
+<td>Oral defence</td>
+<td>Preparation available; attendance/completion unconfirmed</td>
+</tr>
+<tr>
+<td>Video</td>
+<td>Storyboard available; recording/upload/viewing URL pending</td>
+</tr>
+<tr>
+<td>Private grading</td>
+<td>No authenticated result available</td>
+</tr>
+<tr>
+<td>Board requirement / measurements</td>
+<td>Missing later announcement/audio; no physical evidence</td>
+</tr>
+</tbody>
+</table>
+<p>These fields can be completed when genuine evidence is supplied. They must not be filled by extrapolating from successful simulation or from presentation speaking assignments.</p></article>
+<section id="video" class="status"><h2>Video / oral-defence status</h2><p><strong>Recording pending.</strong> The 7:30 storyboard and editable presentation exist. No playable recording URL is available. Contribution sign-offs, reciprocal review and individual defence completion require genuine human input.</p><a href="VIDEO.md">Storyboard and status</a> · <a href="assets/presentation/TriSync_DSD8_Final_Viva.pptx">31-slide PowerPoint</a> · <a href="viva/SYSTEM_ANSWERS.md">Viva preparation</a></section>
+<section id="downloads"><h2>Reports and evidence downloads</h2><ul><li><a href="reports/TrySync_Engineering_Report.pdf">Comprehensive engineering PDF</a> / <a href="../doc/ENGINEERING_REPORT.md">Markdown source</a></li><li><a href="reports/TrySync_Design_Report.pdf">Original 8-page design PDF</a> / <a href="../doc/DESIGN_REPORT.md">source</a></li><li><a href="reports/TrySync_Verification_Report.pdf">Original 5-page verification PDF</a> / <a href="../doc/VERIFICATION_REPORT.md">source</a></li><li><a href="assets/engineering/manifest.json">Figure provenance and full screenshot paths</a></li><li><a href="evidence/spec/contracts.zip">Public expected/actual trace archive</a></li><li><a href="reports/engineering-validation.json">Rendered page count, bounds and hashes</a></li></ul></section>
+</main></div><footer>TrySync / TriSync · Evidence-based digital design · <a href="DOCUMENTATION_BUILD.md">Reproduce documentation</a> · <a href="PUBLICATION.md">Publication history</a></footer></body></html>

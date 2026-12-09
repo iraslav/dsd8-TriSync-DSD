@@ -1,0 +1,4 @@
+VCD info: dumpfile sim/waves/tb_prog_counter.vcd opened for output.
+VCD warning: $dumpvars: Package ($unit) is not dumpable with VCD.
+PASS: tb_prog_counter passed all checks!
+tb\tb_prog_counter.v:106: $finish called at 96000 (1ps)

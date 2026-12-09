@@ -1,0 +1,1 @@
+read_verilog -sv -defer rtl/*.v; hierarchy -check -top interrupt_controller; proc; opt; check -assert; write_json docs/evidence/final-session/schematics/interrupt_controller.json; show -format dot -prefix docs/evidence/final-session/schematics/interrupt_controller -notitle interrupt_controller; stat

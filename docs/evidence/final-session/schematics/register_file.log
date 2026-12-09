@@ -1,0 +1,372 @@
+
+-- Running command `read_verilog -sv -defer rtl/*.v; hierarchy -check -top register_file; proc; opt; check -assert; write_json docs/evidence/final-session/schematics/register_file.json; show -format dot -prefix docs/evidence/final-session/schematics/register_file -notitle register_file; stat' --
+
+1. Executing Verilog-2005 frontend: rtl/alu.v
+Parsing SystemVerilog input from `rtl/alu.v' to AST representation.
+Storing AST representation for module `$abstract\alu'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: rtl/control_unit.v
+Parsing SystemVerilog input from `rtl/control_unit.v' to AST representation.
+Storing AST representation for module `$abstract\control_unit'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: rtl/data_memory.v
+Parsing SystemVerilog input from `rtl/data_memory.v' to AST representation.
+Storing AST representation for module `$abstract\data_memory'.
+Successfully finished Verilog frontend.
+
+4. Executing Verilog-2005 frontend: rtl/dsd8_cpu.v
+Parsing SystemVerilog input from `rtl/dsd8_cpu.v' to AST representation.
+Storing AST representation for module `$abstract\dsd8_cpu'.
+Successfully finished Verilog frontend.
+
+5. Executing Verilog-2005 frontend: rtl/dsd8_interrupt_top.v
+Parsing SystemVerilog input from `rtl/dsd8_interrupt_top.v' to AST representation.
+Storing AST representation for module `$abstract\dsd8_interrupt_top'.
+Successfully finished Verilog frontend.
+
+6. Executing Verilog-2005 frontend: rtl/dsd8_top.v
+Parsing SystemVerilog input from `rtl/dsd8_top.v' to AST representation.
+Storing AST representation for module `$abstract\dsd8_top'.
+Successfully finished Verilog frontend.
+
+7. Executing Verilog-2005 frontend: rtl/dsd8_uart_top.v
+Parsing SystemVerilog input from `rtl/dsd8_uart_top.v' to AST representation.
+Storing AST representation for module `$abstract\dsd8_uart_top'.
+Successfully finished Verilog frontend.
+
+8. Executing Verilog-2005 frontend: rtl/flags_reg.v
+Parsing SystemVerilog input from `rtl/flags_reg.v' to AST representation.
+Storing AST representation for module `$abstract\flags_reg'.
+Successfully finished Verilog frontend.
+
+9. Executing Verilog-2005 frontend: rtl/instr_decoder.v
+Parsing SystemVerilog input from `rtl/instr_decoder.v' to AST representation.
+Storing AST representation for module `$abstract\instr_decoder'.
+Successfully finished Verilog frontend.
+
+10. Executing Verilog-2005 frontend: rtl/instr_memory.v
+Parsing SystemVerilog input from `rtl/instr_memory.v' to AST representation.
+Storing AST representation for module `$abstract\instr_memory'.
+Successfully finished Verilog frontend.
+
+11. Executing Verilog-2005 frontend: rtl/interrupt_controller.v
+Parsing SystemVerilog input from `rtl/interrupt_controller.v' to AST representation.
+Storing AST representation for module `$abstract\interrupt_controller'.
+Successfully finished Verilog frontend.
+
+12. Executing Verilog-2005 frontend: rtl/io_bus.v
+Parsing SystemVerilog input from `rtl/io_bus.v' to AST representation.
+Storing AST representation for module `$abstract\io_bus'.
+Successfully finished Verilog frontend.
+
+13. Executing Verilog-2005 frontend: rtl/prog_counter.v
+Parsing SystemVerilog input from `rtl/prog_counter.v' to AST representation.
+Storing AST representation for module `$abstract\prog_counter'.
+Successfully finished Verilog frontend.
+
+14. Executing Verilog-2005 frontend: rtl/pwm_controller.v
+Parsing SystemVerilog input from `rtl/pwm_controller.v' to AST representation.
+Storing AST representation for module `$abstract\pwm_controller'.
+Storing AST representation for module `$abstract\pwm_channel'.
+Successfully finished Verilog frontend.
+
+15. Executing Verilog-2005 frontend: rtl/register_file.v
+Parsing SystemVerilog input from `rtl/register_file.v' to AST representation.
+Storing AST representation for module `$abstract\register_file'.
+Successfully finished Verilog frontend.
+
+16. Executing Verilog-2005 frontend: rtl/uart.v
+Parsing SystemVerilog input from `rtl/uart.v' to AST representation.
+Storing AST representation for module `$abstract\uart'.
+Successfully finished Verilog frontend.
+
+17. Executing HIERARCHY pass (managing design hierarchy).
+
+18. Executing AST frontend in derive mode using pre-parsed AST for module `\register_file'.
+Generating RTLIL representation for module `\register_file'.
+
+18.1. Analyzing design hierarchy..
+Top module:  \register_file
+
+18.2. Analyzing design hierarchy..
+Top module:  \register_file
+Removing unused module `$abstract\uart'.
+Removing unused module `$abstract\register_file'.
+Removing unused module `$abstract\pwm_channel'.
+Removing unused module `$abstract\pwm_controller'.
+Removing unused module `$abstract\prog_counter'.
+Removing unused module `$abstract\io_bus'.
+Removing unused module `$abstract\interrupt_controller'.
+Removing unused module `$abstract\instr_memory'.
+Removing unused module `$abstract\instr_decoder'.
+Removing unused module `$abstract\flags_reg'.
+Removing unused module `$abstract\dsd8_uart_top'.
+Removing unused module `$abstract\dsd8_top'.
+Removing unused module `$abstract\dsd8_interrupt_top'.
+Removing unused module `$abstract\dsd8_cpu'.
+Removing unused module `$abstract\data_memory'.
+Removing unused module `$abstract\control_unit'.
+Removing unused module `$abstract\alu'.
+Removed 17 unused modules.
+
+19. Executing PROC pass (convert processes to netlists).
+
+19.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+19.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 2 switch rules as full_case in process $rtl/register_file.v:30$proc$14 in module register_file.
+Removed a total of 0 dead cases.
+
+19.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 12 assignments to connections.
+
+19.4. Executing PROC_INIT pass (extract init attributes).
+
+19.5. Executing PROC_ARST pass (detect async resets in processes).
+
+19.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~2 debug messages>
+
+19.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\register_file.$rtl/register_file.v:30$proc$14'.
+     1/15: $2$memwr$\regs$rtl/register_file.v:35$11_EN[7:0]$40
+     2/15: $2$memwr$\regs$rtl/register_file.v:35$11_DATA[7:0]$39
+     3/15: $2$memwr$\regs$rtl/register_file.v:35$11_ADDR[2:0]$38
+     4/15: $1\i[31:0]
+     5/15: $1$memwr$\regs$rtl/register_file.v:33$10_EN[7:0]$34
+     6/15: $1$memwr$\regs$rtl/register_file.v:33$9_EN[7:0]$33
+     7/15: $1$memwr$\regs$rtl/register_file.v:33$8_EN[7:0]$32
+     8/15: $1$memwr$\regs$rtl/register_file.v:33$7_EN[7:0]$31
+     9/15: $1$memwr$\regs$rtl/register_file.v:33$6_EN[7:0]$30
+    10/15: $1$memwr$\regs$rtl/register_file.v:33$5_EN[7:0]$29
+    11/15: $1$memwr$\regs$rtl/register_file.v:33$4_EN[7:0]$28
+    12/15: $1$memwr$\regs$rtl/register_file.v:33$3_EN[7:0]$27
+    13/15: $1$memwr$\regs$rtl/register_file.v:35$11_EN[7:0]$37
+    14/15: $1$memwr$\regs$rtl/register_file.v:35$11_DATA[7:0]$36
+    15/15: $1$memwr$\regs$rtl/register_file.v:35$11_ADDR[2:0]$35
+
+19.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+19.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\register_file.\i' using process `\register_file.$rtl/register_file.v:30$proc$14'.
+  created $dff cell `$procdff$95' with positive edge clock.
+Creating register for signal `\register_file.$memwr$\regs$rtl/register_file.v:33$3_EN' using process `\register_file.$rtl/register_file.v:30$proc$14'.
+  created $dff cell `$procdff$96' with positive edge clock.
+Creating register for signal `\register_file.$memwr$\regs$rtl/register_file.v:33$4_EN' using process `\register_file.$rtl/register_file.v:30$proc$14'.
+  created $dff cell `$procdff$97' with positive edge clock.
+Creating register for signal `\register_file.$memwr$\regs$rtl/register_file.v:33$5_EN' using process `\register_file.$rtl/register_file.v:30$proc$14'.
+  created $dff cell `$procdff$98' with positive edge clock.
+Creating register for signal `\register_file.$memwr$\regs$rtl/register_file.v:33$6_EN' using process `\register_file.$rtl/register_file.v:30$proc$14'.
+  created $dff cell `$procdff$99' with positive edge clock.
+Creating register for signal `\register_file.$memwr$\regs$rtl/register_file.v:33$7_EN' using process `\register_file.$rtl/register_file.v:30$proc$14'.
+  created $dff cell `$procdff$100' with positive edge clock.
+Creating register for signal `\register_file.$memwr$\regs$rtl/register_file.v:33$8_EN' using process `\register_file.$rtl/register_file.v:30$proc$14'.
+  created $dff cell `$procdff$101' with positive edge clock.
+Creating register for signal `\register_file.$memwr$\regs$rtl/register_file.v:33$9_EN' using process `\register_file.$rtl/register_file.v:30$proc$14'.
+  created $dff cell `$procdff$102' with positive edge clock.
+Creating register for signal `\register_file.$memwr$\regs$rtl/register_file.v:33$10_EN' using process `\register_file.$rtl/register_file.v:30$proc$14'.
+  created $dff cell `$procdff$103' with positive edge clock.
+Creating register for signal `\register_file.$memwr$\regs$rtl/register_file.v:35$11_ADDR' using process `\register_file.$rtl/register_file.v:30$proc$14'.
+  created $dff cell `$procdff$104' with positive edge clock.
+Creating register for signal `\register_file.$memwr$\regs$rtl/register_file.v:35$11_DATA' using process `\register_file.$rtl/register_file.v:30$proc$14'.
+  created $dff cell `$procdff$105' with positive edge clock.
+Creating register for signal `\register_file.$memwr$\regs$rtl/register_file.v:35$11_EN' using process `\register_file.$rtl/register_file.v:30$proc$14'.
+  created $dff cell `$procdff$106' with positive edge clock.
+
+19.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+19.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 2 empty switches in `\register_file.$rtl/register_file.v:30$proc$14'.
+Removing empty process `register_file.$rtl/register_file.v:30$proc$14'.
+Cleaned up 2 empty switches.
+
+19.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module register_file.
+<suppressed ~15 debug messages>
+
+20. Executing OPT pass (performing simple optimizations).
+
+20.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module register_file.
+
+20.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\register_file'.
+Computing hashes of 42 cells of `\register_file'.
+Finding duplicate cells in `\register_file'.
+Removed a total of 0 cells.
+
+20.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \register_file..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$57.
+    dead port 2/2 on $mux $procmux$51.
+    dead port 2/2 on $mux $procmux$45.
+Removed 3 multiplexer ports.
+<suppressed ~30 debug messages>
+
+20.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \register_file.
+    Consolidated identical input bits for $mux cell $procmux$84:
+      Old ports: A=8'11111111, B=8'00000000, Y=$procmux$84_Y
+      New ports: A=1'1, B=1'0, Y=$procmux$84_Y [0]
+      New connections: $procmux$84_Y [7:1] = { $procmux$84_Y [0] $procmux$84_Y [0] $procmux$84_Y [0] $procmux$84_Y [0] $procmux$84_Y [0] $procmux$84_Y [0] $procmux$84_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$81:
+      Old ports: A=8'11111111, B=8'00000000, Y=$procmux$81_Y
+      New ports: A=1'1, B=1'0, Y=$procmux$81_Y [0]
+      New connections: $procmux$81_Y [7:1] = { $procmux$81_Y [0] $procmux$81_Y [0] $procmux$81_Y [0] $procmux$81_Y [0] $procmux$81_Y [0] $procmux$81_Y [0] $procmux$81_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$78:
+      Old ports: A=8'11111111, B=8'00000000, Y=$procmux$78_Y
+      New ports: A=1'1, B=1'0, Y=$procmux$78_Y [0]
+      New connections: $procmux$78_Y [7:1] = { $procmux$78_Y [0] $procmux$78_Y [0] $procmux$78_Y [0] $procmux$78_Y [0] $procmux$78_Y [0] $procmux$78_Y [0] $procmux$78_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$75:
+      Old ports: A=8'11111111, B=8'00000000, Y=$procmux$75_Y
+      New ports: A=1'1, B=1'0, Y=$procmux$75_Y [0]
+      New connections: $procmux$75_Y [7:1] = { $procmux$75_Y [0] $procmux$75_Y [0] $procmux$75_Y [0] $procmux$75_Y [0] $procmux$75_Y [0] $procmux$75_Y [0] $procmux$75_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$72:
+      Old ports: A=8'11111111, B=8'00000000, Y=$procmux$72_Y
+      New ports: A=1'1, B=1'0, Y=$procmux$72_Y [0]
+      New connections: $procmux$72_Y [7:1] = { $procmux$72_Y [0] $procmux$72_Y [0] $procmux$72_Y [0] $procmux$72_Y [0] $procmux$72_Y [0] $procmux$72_Y [0] $procmux$72_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$69:
+      Old ports: A=8'11111111, B=8'00000000, Y=$procmux$69_Y
+      New ports: A=1'1, B=1'0, Y=$procmux$69_Y [0]
+      New connections: $procmux$69_Y [7:1] = { $procmux$69_Y [0] $procmux$69_Y [0] $procmux$69_Y [0] $procmux$69_Y [0] $procmux$69_Y [0] $procmux$69_Y [0] $procmux$69_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$66:
+      Old ports: A=8'11111111, B=8'00000000, Y=$procmux$66_Y
+      New ports: A=1'1, B=1'0, Y=$procmux$66_Y [0]
+      New connections: $procmux$66_Y [7:1] = { $procmux$66_Y [0] $procmux$66_Y [0] $procmux$66_Y [0] $procmux$66_Y [0] $procmux$66_Y [0] $procmux$66_Y [0] $procmux$66_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$63:
+      Old ports: A=8'11111111, B=8'00000000, Y=$procmux$63_Y
+      New ports: A=1'1, B=1'0, Y=$procmux$63_Y [0]
+      New connections: $procmux$63_Y [7:1] = { $procmux$63_Y [0] $procmux$63_Y [0] $procmux$63_Y [0] $procmux$63_Y [0] $procmux$63_Y [0] $procmux$63_Y [0] $procmux$63_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$42:
+      Old ports: A=8'00000000, B=8'11111111, Y=$procmux$42_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$42_Y [0]
+      New connections: $procmux$42_Y [7:1] = { $procmux$42_Y [0] $procmux$42_Y [0] $procmux$42_Y [0] $procmux$42_Y [0] $procmux$42_Y [0] $procmux$42_Y [0] $procmux$42_Y [0] }
+  Optimizing cells in module \register_file.
+    Consolidated identical input bits for $mux cell $procmux$87:
+      Old ports: A=8'00000000, B=$2$memwr$\regs$rtl/register_file.v:35$11_EN[7:0]$40, Y=$procmux$87_Y
+      New ports: A=1'0, B=$procmux$42_Y [0], Y=$procmux$87_Y [0]
+      New connections: $procmux$87_Y [7:1] = { $procmux$87_Y [0] $procmux$87_Y [0] $procmux$87_Y [0] $procmux$87_Y [0] $procmux$87_Y [0] $procmux$87_Y [0] $procmux$87_Y [0] }
+  Optimizing cells in module \register_file.
+Performed a total of 10 changes.
+
+20.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\register_file'.
+Computing hashes of 39 cells of `\register_file'.
+Finding duplicate cells in `\register_file'.
+Computing hashes of 32 cells of `\register_file'.
+Finding duplicate cells in `\register_file'.
+Computing hashes of 25 cells of `\register_file'.
+Finding duplicate cells in `\register_file'.
+<suppressed ~42 debug messages>
+Removed a total of 14 cells.
+
+20.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $procdff$95 ($dff) from module register_file (D = 8, Q = \i).
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$116 ($dffe) from module register_file.
+Setting constant 0-bit at position 1 on $auto$ff.cc:337:slice$116 ($dffe) from module register_file.
+Setting constant 0-bit at position 2 on $auto$ff.cc:337:slice$116 ($dffe) from module register_file.
+Setting constant 1-bit at position 3 on $auto$ff.cc:337:slice$116 ($dffe) from module register_file.
+Setting constant 0-bit at position 4 on $auto$ff.cc:337:slice$116 ($dffe) from module register_file.
+Setting constant 0-bit at position 5 on $auto$ff.cc:337:slice$116 ($dffe) from module register_file.
+Setting constant 0-bit at position 6 on $auto$ff.cc:337:slice$116 ($dffe) from module register_file.
+Setting constant 0-bit at position 7 on $auto$ff.cc:337:slice$116 ($dffe) from module register_file.
+Setting constant 0-bit at position 8 on $auto$ff.cc:337:slice$116 ($dffe) from module register_file.
+Setting constant 0-bit at position 9 on $auto$ff.cc:337:slice$116 ($dffe) from module register_file.
+Setting constant 0-bit at position 10 on $auto$ff.cc:337:slice$116 ($dffe) from module register_file.
+Setting constant 0-bit at position 11 on $auto$ff.cc:337:slice$116 ($dffe) from module register_file.
+Setting constant 0-bit at position 12 on $auto$ff.cc:337:slice$116 ($dffe) from module register_file.
+Setting constant 0-bit at position 13 on $auto$ff.cc:337:slice$116 ($dffe) from module register_file.
+Setting constant 0-bit at position 14 on $auto$ff.cc:337:slice$116 ($dffe) from module register_file.
+Setting constant 0-bit at position 15 on $auto$ff.cc:337:slice$116 ($dffe) from module register_file.
+Setting constant 0-bit at position 16 on $auto$ff.cc:337:slice$116 ($dffe) from module register_file.
+Setting constant 0-bit at position 17 on $auto$ff.cc:337:slice$116 ($dffe) from module register_file.
+Setting constant 0-bit at position 18 on $auto$ff.cc:337:slice$116 ($dffe) from module register_file.
+Setting constant 0-bit at position 19 on $auto$ff.cc:337:slice$116 ($dffe) from module register_file.
+Setting constant 0-bit at position 20 on $auto$ff.cc:337:slice$116 ($dffe) from module register_file.
+Setting constant 0-bit at position 21 on $auto$ff.cc:337:slice$116 ($dffe) from module register_file.
+Setting constant 0-bit at position 22 on $auto$ff.cc:337:slice$116 ($dffe) from module register_file.
+Setting constant 0-bit at position 23 on $auto$ff.cc:337:slice$116 ($dffe) from module register_file.
+Setting constant 0-bit at position 24 on $auto$ff.cc:337:slice$116 ($dffe) from module register_file.
+Setting constant 0-bit at position 25 on $auto$ff.cc:337:slice$116 ($dffe) from module register_file.
+Setting constant 0-bit at position 26 on $auto$ff.cc:337:slice$116 ($dffe) from module register_file.
+Setting constant 0-bit at position 27 on $auto$ff.cc:337:slice$116 ($dffe) from module register_file.
+Setting constant 0-bit at position 28 on $auto$ff.cc:337:slice$116 ($dffe) from module register_file.
+Setting constant 0-bit at position 29 on $auto$ff.cc:337:slice$116 ($dffe) from module register_file.
+Setting constant 0-bit at position 30 on $auto$ff.cc:337:slice$116 ($dffe) from module register_file.
+Setting constant 0-bit at position 31 on $auto$ff.cc:337:slice$116 ($dffe) from module register_file.
+
+20.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \register_file..
+Removed 6 unused cells and 70 unused wires.
+<suppressed ~7 debug messages>
+
+20.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module register_file.
+
+20.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+20.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \register_file..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~11 debug messages>
+
+20.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \register_file.
+Performed a total of 0 changes.
+
+20.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\register_file'.
+Computing hashes of 18 cells of `\register_file'.
+Finding duplicate cells in `\register_file'.
+Removed a total of 0 cells.
+
+20.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+20.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \register_file..
+
+20.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module register_file.
+
+20.16. Finished fast OPT passes. (There is nothing left to do.)
+
+21. Executing CHECK pass (checking for obvious problems).
+Checking module register_file...
+Found and reported 0 problems.
+
+22. Executing JSON backend.
+
+23. Generating Graphviz representation of design.
+Writing dot description to `docs/evidence/final-session/schematics/register_file.dot'.
+Dumping module register_file to page 1.
+
+24. Printing statistics.
+
+=== register_file ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       17 wires
+      114 wire bits
+       10 public wires
+       68 public wire bits
+        9 ports
+       36 port bits
+        1 memories
+       64 memory bits
+       18 cells
+        2   $memrd
+        9   $memwr_v2
+        7   $mux
+

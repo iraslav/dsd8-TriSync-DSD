@@ -1,0 +1,497 @@
+
+-- Running command `read_verilog -sv -defer rtl/*.v; hierarchy -check -top pwm_controller; proc; opt; check -assert; write_json docs/evidence/final-session/schematics/pwm_controller.json; show -format dot -prefix docs/evidence/final-session/schematics/pwm_controller -notitle pwm_controller; stat' --
+
+1. Executing Verilog-2005 frontend: rtl/alu.v
+Parsing SystemVerilog input from `rtl/alu.v' to AST representation.
+Storing AST representation for module `$abstract\alu'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: rtl/control_unit.v
+Parsing SystemVerilog input from `rtl/control_unit.v' to AST representation.
+Storing AST representation for module `$abstract\control_unit'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: rtl/data_memory.v
+Parsing SystemVerilog input from `rtl/data_memory.v' to AST representation.
+Storing AST representation for module `$abstract\data_memory'.
+Successfully finished Verilog frontend.
+
+4. Executing Verilog-2005 frontend: rtl/dsd8_cpu.v
+Parsing SystemVerilog input from `rtl/dsd8_cpu.v' to AST representation.
+Storing AST representation for module `$abstract\dsd8_cpu'.
+Successfully finished Verilog frontend.
+
+5. Executing Verilog-2005 frontend: rtl/dsd8_interrupt_top.v
+Parsing SystemVerilog input from `rtl/dsd8_interrupt_top.v' to AST representation.
+Storing AST representation for module `$abstract\dsd8_interrupt_top'.
+Successfully finished Verilog frontend.
+
+6. Executing Verilog-2005 frontend: rtl/dsd8_top.v
+Parsing SystemVerilog input from `rtl/dsd8_top.v' to AST representation.
+Storing AST representation for module `$abstract\dsd8_top'.
+Successfully finished Verilog frontend.
+
+7. Executing Verilog-2005 frontend: rtl/dsd8_uart_top.v
+Parsing SystemVerilog input from `rtl/dsd8_uart_top.v' to AST representation.
+Storing AST representation for module `$abstract\dsd8_uart_top'.
+Successfully finished Verilog frontend.
+
+8. Executing Verilog-2005 frontend: rtl/flags_reg.v
+Parsing SystemVerilog input from `rtl/flags_reg.v' to AST representation.
+Storing AST representation for module `$abstract\flags_reg'.
+Successfully finished Verilog frontend.
+
+9. Executing Verilog-2005 frontend: rtl/instr_decoder.v
+Parsing SystemVerilog input from `rtl/instr_decoder.v' to AST representation.
+Storing AST representation for module `$abstract\instr_decoder'.
+Successfully finished Verilog frontend.
+
+10. Executing Verilog-2005 frontend: rtl/instr_memory.v
+Parsing SystemVerilog input from `rtl/instr_memory.v' to AST representation.
+Storing AST representation for module `$abstract\instr_memory'.
+Successfully finished Verilog frontend.
+
+11. Executing Verilog-2005 frontend: rtl/interrupt_controller.v
+Parsing SystemVerilog input from `rtl/interrupt_controller.v' to AST representation.
+Storing AST representation for module `$abstract\interrupt_controller'.
+Successfully finished Verilog frontend.
+
+12. Executing Verilog-2005 frontend: rtl/io_bus.v
+Parsing SystemVerilog input from `rtl/io_bus.v' to AST representation.
+Storing AST representation for module `$abstract\io_bus'.
+Successfully finished Verilog frontend.
+
+13. Executing Verilog-2005 frontend: rtl/prog_counter.v
+Parsing SystemVerilog input from `rtl/prog_counter.v' to AST representation.
+Storing AST representation for module `$abstract\prog_counter'.
+Successfully finished Verilog frontend.
+
+14. Executing Verilog-2005 frontend: rtl/pwm_controller.v
+Parsing SystemVerilog input from `rtl/pwm_controller.v' to AST representation.
+Storing AST representation for module `$abstract\pwm_controller'.
+Storing AST representation for module `$abstract\pwm_channel'.
+Successfully finished Verilog frontend.
+
+15. Executing Verilog-2005 frontend: rtl/register_file.v
+Parsing SystemVerilog input from `rtl/register_file.v' to AST representation.
+Storing AST representation for module `$abstract\register_file'.
+Successfully finished Verilog frontend.
+
+16. Executing Verilog-2005 frontend: rtl/uart.v
+Parsing SystemVerilog input from `rtl/uart.v' to AST representation.
+Storing AST representation for module `$abstract\uart'.
+Successfully finished Verilog frontend.
+
+17. Executing HIERARCHY pass (managing design hierarchy).
+
+18. Executing AST frontend in derive mode using pre-parsed AST for module `\pwm_controller'.
+Generating RTLIL representation for module `\pwm_controller'.
+
+18.1. Analyzing design hierarchy..
+Top module:  \pwm_controller
+
+18.2. Executing AST frontend in derive mode using pre-parsed AST for module `\pwm_channel'.
+Generating RTLIL representation for module `\pwm_channel'.
+
+18.3. Analyzing design hierarchy..
+Top module:  \pwm_controller
+Used module:     \pwm_channel
+
+18.4. Analyzing design hierarchy..
+Top module:  \pwm_controller
+Used module:     \pwm_channel
+Removing unused module `$abstract\uart'.
+Removing unused module `$abstract\register_file'.
+Removing unused module `$abstract\pwm_channel'.
+Removing unused module `$abstract\pwm_controller'.
+Removing unused module `$abstract\prog_counter'.
+Removing unused module `$abstract\io_bus'.
+Removing unused module `$abstract\interrupt_controller'.
+Removing unused module `$abstract\instr_memory'.
+Removing unused module `$abstract\instr_decoder'.
+Removing unused module `$abstract\flags_reg'.
+Removing unused module `$abstract\dsd8_uart_top'.
+Removing unused module `$abstract\dsd8_top'.
+Removing unused module `$abstract\dsd8_interrupt_top'.
+Removing unused module `$abstract\dsd8_cpu'.
+Removing unused module `$abstract\data_memory'.
+Removing unused module `$abstract\control_unit'.
+Removing unused module `$abstract\alu'.
+Removed 17 unused modules.
+
+19. Executing PROC pass (convert processes to netlists).
+
+19.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+19.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 1 switch rules as full_case in process $rtl/pwm_controller.v:50$proc$4 in module pwm_controller.
+Marked 1 switch rules as full_case in process $rtl/pwm_controller.v:33$proc$3 in module pwm_controller.
+Marked 6 switch rules as full_case in process $rtl/pwm_controller.v:126$proc$11 in module pwm_channel.
+Removed a total of 0 dead cases.
+
+19.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 1 redundant assignment.
+Promoted 1 assignment to connection.
+
+19.4. Executing PROC_INIT pass (extract init attributes).
+
+19.5. Executing PROC_ARST pass (detect async resets in processes).
+
+19.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~12 debug messages>
+
+19.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\pwm_controller.$rtl/pwm_controller.v:50$proc$4'.
+     1/12: $0\duty_b[15:0] [15:8]
+     2/12: $0\duty_b[15:0] [7:0]
+     3/12: $0\period_b[15:0] [7:0]
+     4/12: $0\duty_a[15:0] [7:0]
+     5/12: $0\period_a[15:0] [7:0]
+     6/12: $0\period_b[15:0] [15:8]
+     7/12: $0\duty_a[15:0] [15:8]
+     8/12: $0\deadtime_a[7:0]
+     9/12: $0\period_a[15:0] [15:8]
+    10/12: $0\deadtime_b[7:0]
+    11/12: $0\enable_b[0:0]
+    12/12: $0\enable_a[0:0]
+Creating decoders for process `\pwm_controller.$rtl/pwm_controller.v:33$proc$3'.
+     1/1: $1\io_rdata[7:0]
+Creating decoders for process `\pwm_channel.$rtl/pwm_controller.v:126$proc$11'.
+     1/7: $0\phase_count[15:0]
+     2/7: $0\active_high[0:0]
+     3/7: $0\output_active[0:0]
+     4/7: $0\pending_high[0:0]
+     5/7: $0\deadtime_count[7:0]
+     6/7: $0\pwm_low[0:0]
+     7/7: $0\pwm_high[0:0]
+
+19.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\pwm_controller.\io_rdata' from process `\pwm_controller.$rtl/pwm_controller.v:33$proc$3'.
+
+19.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\pwm_controller.\enable_a' using process `\pwm_controller.$rtl/pwm_controller.v:50$proc$4'.
+  created $dff cell `$procdff$306' with positive edge clock.
+Creating register for signal `\pwm_controller.\enable_b' using process `\pwm_controller.$rtl/pwm_controller.v:50$proc$4'.
+  created $dff cell `$procdff$307' with positive edge clock.
+Creating register for signal `\pwm_controller.\period_a' using process `\pwm_controller.$rtl/pwm_controller.v:50$proc$4'.
+  created $dff cell `$procdff$308' with positive edge clock.
+Creating register for signal `\pwm_controller.\duty_a' using process `\pwm_controller.$rtl/pwm_controller.v:50$proc$4'.
+  created $dff cell `$procdff$309' with positive edge clock.
+Creating register for signal `\pwm_controller.\deadtime_a' using process `\pwm_controller.$rtl/pwm_controller.v:50$proc$4'.
+  created $dff cell `$procdff$310' with positive edge clock.
+Creating register for signal `\pwm_controller.\period_b' using process `\pwm_controller.$rtl/pwm_controller.v:50$proc$4'.
+  created $dff cell `$procdff$311' with positive edge clock.
+Creating register for signal `\pwm_controller.\duty_b' using process `\pwm_controller.$rtl/pwm_controller.v:50$proc$4'.
+  created $dff cell `$procdff$312' with positive edge clock.
+Creating register for signal `\pwm_controller.\deadtime_b' using process `\pwm_controller.$rtl/pwm_controller.v:50$proc$4'.
+  created $dff cell `$procdff$313' with positive edge clock.
+Creating register for signal `\pwm_channel.\pwm_high' using process `\pwm_channel.$rtl/pwm_controller.v:126$proc$11'.
+  created $dff cell `$procdff$314' with positive edge clock.
+Creating register for signal `\pwm_channel.\pwm_low' using process `\pwm_channel.$rtl/pwm_controller.v:126$proc$11'.
+  created $dff cell `$procdff$315' with positive edge clock.
+Creating register for signal `\pwm_channel.\phase_count' using process `\pwm_channel.$rtl/pwm_controller.v:126$proc$11'.
+  created $dff cell `$procdff$316' with positive edge clock.
+Creating register for signal `\pwm_channel.\deadtime_count' using process `\pwm_channel.$rtl/pwm_controller.v:126$proc$11'.
+  created $dff cell `$procdff$317' with positive edge clock.
+Creating register for signal `\pwm_channel.\pending_high' using process `\pwm_channel.$rtl/pwm_controller.v:126$proc$11'.
+  created $dff cell `$procdff$318' with positive edge clock.
+Creating register for signal `\pwm_channel.\output_active' using process `\pwm_channel.$rtl/pwm_controller.v:126$proc$11'.
+  created $dff cell `$procdff$319' with positive edge clock.
+Creating register for signal `\pwm_channel.\active_high' using process `\pwm_channel.$rtl/pwm_controller.v:126$proc$11'.
+  created $dff cell `$procdff$320' with positive edge clock.
+
+19.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+19.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 3 empty switches in `\pwm_controller.$rtl/pwm_controller.v:50$proc$4'.
+Removing empty process `pwm_controller.$rtl/pwm_controller.v:50$proc$4'.
+Found and cleaned up 1 empty switch in `\pwm_controller.$rtl/pwm_controller.v:33$proc$3'.
+Removing empty process `pwm_controller.$rtl/pwm_controller.v:33$proc$3'.
+Found and cleaned up 8 empty switches in `\pwm_channel.$rtl/pwm_controller.v:126$proc$11'.
+Removing empty process `pwm_channel.$rtl/pwm_controller.v:126$proc$11'.
+Cleaned up 12 empty switches.
+
+19.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module pwm_controller.
+<suppressed ~12 debug messages>
+Optimizing module pwm_channel.
+<suppressed ~12 debug messages>
+
+20. Executing OPT pass (performing simple optimizations).
+
+20.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module pwm_controller.
+Optimizing module pwm_channel.
+
+20.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\pwm_controller'.
+Computing hashes of 71 cells of `\pwm_controller'.
+Finding duplicate cells in `\pwm_controller'.
+Computing hashes of 59 cells of `\pwm_controller'.
+Finding duplicate cells in `\pwm_controller'.
+<suppressed ~36 debug messages>
+Finding identical cells in module `\pwm_channel'.
+Computing hashes of 72 cells of `\pwm_channel'.
+Finding duplicate cells in `\pwm_channel'.
+Removed a total of 12 cells.
+
+20.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \pwm_controller..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \pwm_channel..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~98 debug messages>
+
+20.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \pwm_controller.
+  Optimizing cells in module \pwm_channel.
+Performed a total of 0 changes.
+
+20.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\pwm_controller'.
+Computing hashes of 59 cells of `\pwm_controller'.
+Finding duplicate cells in `\pwm_controller'.
+Finding identical cells in module `\pwm_channel'.
+Computing hashes of 72 cells of `\pwm_channel'.
+Finding duplicate cells in `\pwm_channel'.
+Removed a total of 0 cells.
+
+20.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $procdff$306 ($dff) from module pwm_controller (D = $procmux$175_Y, Q = \enable_a, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$321 ($sdff) from module pwm_controller (D = \io_wdata [0], Q = \enable_a).
+Adding SRST signal on $procdff$307 ($dff) from module pwm_controller (D = $procmux$158_Y, Q = \enable_b, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$325 ($sdff) from module pwm_controller (D = \io_wdata [1], Q = \enable_b).
+Adding SRST signal on $procdff$308 ($dff) from module pwm_controller (D = { $procmux$134_Y $procmux$84_Y }, Q = \period_a, rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$329 ($sdff) from module pwm_controller (D = \io_wdata, Q = \period_a [7:0]).
+Adding EN signal on $auto$ff.cc:337:slice$329 ($sdff) from module pwm_controller (D = \io_wdata, Q = \period_a [15:8]).
+Adding SRST signal on $procdff$309 ($dff) from module pwm_controller (D = { $procmux$107_Y $procmux$68_Y }, Q = \duty_a, rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$336 ($sdff) from module pwm_controller (D = \io_wdata, Q = \duty_a [7:0]).
+Adding EN signal on $auto$ff.cc:337:slice$336 ($sdff) from module pwm_controller (D = \io_wdata, Q = \duty_a [15:8]).
+Adding SRST signal on $procdff$310 ($dff) from module pwm_controller (D = $procmux$119_Y, Q = \deadtime_a, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:337:slice$343 ($sdff) from module pwm_controller (D = \io_wdata, Q = \deadtime_a).
+Adding SRST signal on $procdff$311 ($dff) from module pwm_controller (D = { $procmux$94_Y $procmux$54_Y }, Q = \period_b, rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$347 ($sdff) from module pwm_controller (D = \io_wdata, Q = \period_b [7:0]).
+Adding EN signal on $auto$ff.cc:337:slice$347 ($sdff) from module pwm_controller (D = \io_wdata, Q = \period_b [15:8]).
+Adding SRST signal on $procdff$312 ($dff) from module pwm_controller (D = { $procmux$34_Y $procmux$43_Y }, Q = \duty_b, rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$354 ($sdff) from module pwm_controller (D = \io_wdata, Q = \duty_b [15:8]).
+Adding EN signal on $auto$ff.cc:337:slice$354 ($sdff) from module pwm_controller (D = \io_wdata, Q = \duty_b [7:0]).
+Adding SRST signal on $procdff$313 ($dff) from module pwm_controller (D = $procmux$141_Y, Q = \deadtime_b, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:337:slice$361 ($sdff) from module pwm_controller (D = \io_wdata, Q = \deadtime_b).
+Adding SRST signal on $procdff$314 ($dff) from module pwm_channel (D = $procmux$298_Y, Q = \pwm_high, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$365 ($sdff) from module pwm_channel (D = $procmux$298_Y, Q = \pwm_high).
+Adding SRST signal on $procdff$315 ($dff) from module pwm_channel (D = $procmux$279_Y, Q = \pwm_low, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$379 ($sdff) from module pwm_channel (D = $procmux$279_Y, Q = \pwm_low).
+Adding SRST signal on $procdff$316 ($dff) from module pwm_channel (D = $rtl/pwm_controller.v:145$add$20_Y, Q = \phase_count, rval = 16'0000000000000000).
+Adding SRST signal on $procdff$317 ($dff) from module pwm_channel (D = $procmux$260_Y, Q = \deadtime_count, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:337:slice$398 ($sdff) from module pwm_channel (D = $procmux$260_Y, Q = \deadtime_count).
+Adding SRST signal on $procdff$318 ($dff) from module pwm_channel (D = $procmux$246_Y, Q = \pending_high, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$410 ($sdff) from module pwm_channel (D = $procmux$243_Y, Q = \pending_high).
+Adding SRST signal on $procdff$319 ($dff) from module pwm_channel (D = $procmux$229_Y, Q = \output_active, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$420 ($sdff) from module pwm_channel (D = $procmux$229_Y, Q = \output_active).
+Adding SRST signal on $procdff$320 ($dff) from module pwm_channel (D = $procmux$213_Y, Q = \active_high, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$434 ($sdff) from module pwm_channel (D = $procmux$210_Y, Q = \active_high).
+
+20.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \pwm_controller..
+Finding unused cells or wires in module \pwm_channel..
+Removed 53 unused cells and 149 unused wires.
+<suppressed ~55 debug messages>
+
+20.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module pwm_controller.
+Optimizing module pwm_channel.
+<suppressed ~6 debug messages>
+
+20.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+20.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \pwm_controller..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \pwm_channel..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~34 debug messages>
+
+20.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \pwm_controller.
+  Optimizing cells in module \pwm_channel.
+Performed a total of 0 changes.
+
+20.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\pwm_controller'.
+Computing hashes of 38 cells of `\pwm_controller'.
+Finding duplicate cells in `\pwm_controller'.
+Computing hashes of 37 cells of `\pwm_controller'.
+Finding duplicate cells in `\pwm_controller'.
+<suppressed ~3 debug messages>
+Finding identical cells in module `\pwm_channel'.
+Computing hashes of 90 cells of `\pwm_channel'.
+Finding duplicate cells in `\pwm_channel'.
+Computing hashes of 72 cells of `\pwm_channel'.
+Finding duplicate cells in `\pwm_channel'.
+Computing hashes of 66 cells of `\pwm_channel'.
+Finding duplicate cells in `\pwm_channel'.
+<suppressed ~72 debug messages>
+Removed a total of 25 cells.
+
+20.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+20.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \pwm_controller..
+Finding unused cells or wires in module \pwm_channel..
+Removed 0 unused cells and 25 unused wires.
+<suppressed ~2 debug messages>
+
+20.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module pwm_controller.
+Optimizing module pwm_channel.
+
+20.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+20.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \pwm_controller..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \pwm_channel..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~39 debug messages>
+
+20.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \pwm_controller.
+  Optimizing cells in module \pwm_channel.
+Performed a total of 0 changes.
+
+20.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\pwm_controller'.
+Computing hashes of 37 cells of `\pwm_controller'.
+Finding duplicate cells in `\pwm_controller'.
+Finding identical cells in module `\pwm_channel'.
+Computing hashes of 66 cells of `\pwm_channel'.
+Finding duplicate cells in `\pwm_channel'.
+Removed a total of 0 cells.
+
+20.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+20.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \pwm_controller..
+Finding unused cells or wires in module \pwm_channel..
+
+20.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module pwm_controller.
+Optimizing module pwm_channel.
+
+20.23. Finished fast OPT passes. (There is nothing left to do.)
+
+21. Executing CHECK pass (checking for obvious problems).
+Checking module pwm_controller...
+Checking module pwm_channel...
+Found and reported 0 problems.
+
+22. Executing JSON backend.
+
+23. Generating Graphviz representation of design.
+Writing dot description to `docs/evidence/final-session/schematics/pwm_controller.dot'.
+Dumping module pwm_controller to page 1.
+
+24. Printing statistics.
+
+=== pwm_channel ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       72 wires
+      196 wire bits
+       14 public wires
+       73 public wire bits
+        8 ports
+       45 port bits
+       66 cells
+        1   $add
+        1   $eq
+        2   $ge
+        1   $logic_and
+        7   $logic_not
+        4   $logic_or
+        1   $lt
+       23   $mux
+        6   $ne
+        2   $not
+        4   $reduce_and
+        3   $reduce_bool
+        2   $reduce_or
+        1   $sdff
+        6   $sdffe
+        2   $sub
+
+=== pwm_controller ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       42 wires
+      137 wire bits
+       20 public wires
+      115 public wire bits
+       12 ports
+       33 port bits
+       35 cells
+       11   $eq
+        1   $pmux
+       11   $reduce_and
+       12   $sdffe
+        2 submodules
+        2   pwm_channel
+
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        | 
+      167 pwm_controller
+       66 pwm_channel
+
+        +----------Count including submodules.
+        | 
+      186 wires
+      529 wire bits
+       48 public wires
+      261 public wire bits
+       28 ports
+      123 port bits
+        - memories
+        - memory bits
+        - processes
+      167 cells
+        2   $add
+       13   $eq
+        4   $ge
+        2   $logic_and
+       14   $logic_not
+        8   $logic_or
+        2   $lt
+       46   $mux
+       12   $ne
+        4   $not
+        1   $pmux
+       19   $reduce_and
+        6   $reduce_bool
+        4   $reduce_or
+        2   $sdff
+       24   $sdffe
+        4   $sub
+        2 submodules
+        2   pwm_channel
+

@@ -1,0 +1,4 @@
+VCD info: dumpfile sim/waves/tb_data_memory.vcd opened for output.
+VCD warning: $dumpvars: Package ($unit) is not dumpable with VCD.
+PASS: tb_data_memory passed all checks!
+tb\tb_data_memory.v:79: $finish called at 3106000 (1ps)

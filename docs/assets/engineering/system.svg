@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 575" role="img"><title>DSD-8 complete system and wrapper boundaries</title>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="#286775"/></marker></defs>
+<rect width="1200" height="100%" fill="#f4f8fa"/><g font-family="sans-serif" fill="#173646">
+<text x="30" y="36" font-size="25" font-weight="bold">DSD-8 complete system and wrapper boundaries</text><text x="30" y="65" font-size="16">Source-derived architecture: separate instruction, data and I/O address spaces</text>
+<rect x="30" y="100" width="245" height="90" rx="8" fill="white" stroke="#286775" stroke-width="2"/>
+<text x="45" y="127" font-size="18">Instruction ROM</text>
+<text x="45" y="151" font-size="16">512 x 16 words</text>
+<text x="45" y="175" font-size="16">9-bit address</text>
+<rect x="335" y="100" width="410" height="115" rx="8" fill="white" stroke="#286775" stroke-width="2"/>
+<text x="350" y="127" font-size="18">dsd8_cpu (unchanged ISA)</text>
+<text x="350" y="151" font-size="16">PC / IR / decode / FSM / RF</text>
+<text x="350" y="175" font-size="16">ALU / ZNCV / 256-byte RAM</text>
+<rect x="335" y="280" width="410" height="65" rx="8" fill="white" stroke="#286775" stroke-width="2"/>
+<text x="350" y="307" font-size="18">8-bit I/O address and data</text>
+<text x="350" y="331" font-size="16">io_rd / io_wr / io_ready</text>
+<rect x="30" y="400" width="350" height="120" rx="8" fill="white" stroke="#286775" stroke-width="2"/>
+<text x="45" y="427" font-size="18">Standard io_bus: baseline top</text>
+<text x="45" y="451" font-size="16">00/01 inputs; 02 LEDs; 10/11 hex</text>
+<text x="45" y="475" font-size="16">20-22 UART; 30/31 timer; 40 echo</text>
+<text x="45" y="499" font-size="16">Serial RX/TX via dsd8_uart_top</text>
+<rect x="425" y="400" width="350" height="120" rx="8" fill="white" stroke="#286775" stroke-width="2"/>
+<text x="440" y="427" font-size="18">Optional event controller</text>
+<text x="440" y="451" font-size="16">50-5F: two 16-bit timers</text>
+<text x="440" y="475" font-size="16">Sticky events, mask, W1C, priority</text>
+<text x="440" y="499" font-size="16">Software polling; no CPU IRQ</text>
+<rect x="820" y="400" width="350" height="120" rx="8" fill="white" stroke="#286775" stroke-width="2"/>
+<text x="835" y="427" font-size="18">Optional PWM controller</text>
+<text x="835" y="451" font-size="16">60-6A: period / duty / dead-time</text>
+<text x="835" y="475" font-size="16">Two independent channel instances</text>
+<text x="835" y="499" font-size="16">A high/low and B high/low</text>
+<path d="M275 145H335" stroke="#286775" fill="none" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M540 215V280" stroke="#286775" fill="none" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M540 345V370H205V400" stroke="#286775" fill="none" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M540 370H600V400" stroke="#286775" fill="none" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M600 370H995V400" stroke="#286775" fill="none" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="30" y="555" font-size="15">dsd8_interrupt_top selects standard I/O + event + PWM; serial and extended shells are distinct existing wrappers.</text></g></svg>

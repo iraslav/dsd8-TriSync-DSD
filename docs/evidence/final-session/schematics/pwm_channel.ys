@@ -1,0 +1,1 @@
+read_verilog -sv -defer rtl/*.v; hierarchy -check -top pwm_channel; proc; opt; check -assert; write_json docs/evidence/final-session/schematics/pwm_channel.json; show -format dot -prefix docs/evidence/final-session/schematics/pwm_channel -notitle pwm_channel; stat

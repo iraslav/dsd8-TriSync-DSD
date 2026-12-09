@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 480" role="img">
+<title>ADD R3,R1,R2: 05 + 03 = 08</title>
+<style>text{font:14px monospace;fill:#eff7fb}.bus{font-size:12px;fill:#abf3d9}.note{font-size:12px;fill:#a3c0cd}</style>
+<rect width="100%" height="100%" rx="8" fill="#102732"/>
+<text x="18" y="25">ADD R3,R1,R2: 05 + 03 = 08</text>
+<text class="note" x="18" y="48">VCD-derived · tb_dsd8_top_ldi_add.vcd · buses in hex · x = unknown · time in ns</text>
+<path d="M235.00 75V468" stroke="#33515f"/>
+<text class="note" x="235.00" y="70" text-anchor="middle">85</text>
+<path d="M424.00 75V468" stroke="#33515f"/>
+<text class="note" x="424.00" y="70" text-anchor="middle">93</text>
+<path d="M613.00 75V468" stroke="#33515f"/>
+<text class="note" x="613.00" y="70" text-anchor="middle">101</text>
+<path d="M802.00 75V468" stroke="#33515f"/>
+<text class="note" x="802.00" y="70" text-anchor="middle">109</text>
+<path d="M991.00 75V468" stroke="#33515f"/>
+<text class="note" x="991.00" y="70" text-anchor="middle">117</text>
+<path d="M1180.00 75V468" stroke="#33515f"/>
+<text class="note" x="1180.00" y="70" text-anchor="middle">125</text>
+<g><title>tb_dsd8_top.clk</title><text x="18" y="98">clk</text>
+<path d="M235.00 87H353.12" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M353.12 101H471.25M353.12 87v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M471.25 87H589.38M471.25 87v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M589.38 101H707.50M589.38 87v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M707.50 87H825.62M707.50 87v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M825.62 101H943.75M825.62 87v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M943.75 87H1061.88M943.75 87v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M1061.88 101H1180.00M1061.88 87v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+</g>
+<g><title>tb_dsd8_top.rst_n</title><text x="18" y="129">rst_n</text>
+<path d="M235.00 118H1180.00" fill="none" stroke="#73e0bf" stroke-width="2"/>
+</g>
+<g><title>tb_dsd8_top.dut.imem_addr</title><text x="18" y="160">imem_addr[8:0]</text>
+<polygon points="235.00,156 239.00,147 939.75,147 943.75,156 939.75,165 239.00,165" stroke="#73e0bf" fill="#193c49"><title>85 ns: 002</title></polygon>
+<text class="bus" x="589.38" y="160" text-anchor="middle">002</text>
+<polygon points="943.75,156 947.75,147 1176.00,147 1180.00,156 1176.00,165 947.75,165" stroke="#73e0bf" fill="#193c49"><title>115 ns: 003</title></polygon>
+<text class="bus" x="1061.88" y="160" text-anchor="middle">003</text>
+</g>
+<g><title>tb_dsd8_top.dut.u_cpu.instr_reg</title><text x="18" y="191">instr_reg[15:0]</text>
+<polygon points="235.00,187 239.00,178 467.25,178 471.25,187 467.25,196 239.00,196" stroke="#73e0bf" fill="#193c49"><title>85 ns: 1403</title></polygon>
+<text class="bus" x="353.12" y="191" text-anchor="middle">1403</text>
+<polygon points="471.25,187 475.25,178 1176.00,178 1180.00,187 1176.00,196 475.25,196" stroke="#73e0bf" fill="#193c49"><title>95 ns: 4650</title></polygon>
+<text class="bus" x="825.62" y="191" text-anchor="middle">4650</text>
+</g>
+<g><title>tb_dsd8_top.dut.u_cpu.u_ctrl.state</title><text x="18" y="222">state[2:0]</text>
+<polygon points="235.00,218 239.00,209 467.25,209 471.25,218 467.25,227 239.00,227" stroke="#73e0bf" fill="#193c49"><title>85 ns: 0</title></polygon>
+<text class="bus" x="353.12" y="222" text-anchor="middle">0</text>
+<polygon points="471.25,218 475.25,209 703.50,209 707.50,218 703.50,227 475.25,227" stroke="#73e0bf" fill="#193c49"><title>95 ns: 1</title></polygon>
+<text class="bus" x="589.38" y="222" text-anchor="middle">1</text>
+<polygon points="707.50,218 711.50,209 939.75,209 943.75,218 939.75,227 711.50,227" stroke="#73e0bf" fill="#193c49"><title>105 ns: 3</title></polygon>
+<text class="bus" x="825.62" y="222" text-anchor="middle">3</text>
+<polygon points="943.75,218 947.75,209 1176.00,209 1180.00,218 1176.00,227 947.75,227" stroke="#73e0bf" fill="#193c49"><title>115 ns: 0</title></polygon>
+<text class="bus" x="1061.88" y="222" text-anchor="middle">0</text>
+</g>
+<g><title>tb_dsd8_top.dut.u_cpu.rf_rd1</title><text x="18" y="253">rf_rd1[7:0]</text>
+<polygon points="235.00,249 239.00,240 467.25,240 471.25,249 467.25,258 239.00,258" stroke="#73e0bf" fill="#193c49"><title>85 ns: 00</title></polygon>
+<text class="bus" x="353.12" y="253" text-anchor="middle">00</text>
+<polygon points="471.25,249 475.25,240 1176.00,240 1180.00,249 1176.00,258 475.25,258" stroke="#73e0bf" fill="#193c49"><title>95 ns: 05</title></polygon>
+<text class="bus" x="825.62" y="253" text-anchor="middle">05</text>
+</g>
+<g><title>tb_dsd8_top.dut.u_cpu.rf_rd2</title><text x="18" y="284">rf_rd2[7:0]</text>
+<polygon points="235.00,280 239.00,271 467.25,271 471.25,280 467.25,289 239.00,289" stroke="#73e0bf" fill="#193c49"><title>85 ns: 00</title></polygon>
+<text class="bus" x="353.12" y="284" text-anchor="middle">00</text>
+<polygon points="471.25,280 475.25,271 1176.00,271 1180.00,280 1176.00,289 475.25,289" stroke="#73e0bf" fill="#193c49"><title>95 ns: 03</title></polygon>
+<text class="bus" x="825.62" y="284" text-anchor="middle">03</text>
+</g>
+<g><title>tb_dsd8_top.dut.u_cpu.alu_result</title><text x="18" y="315">alu_result[7:0]</text>
+<polygon points="235.00,311 239.00,302 467.25,302 471.25,311 467.25,320 239.00,320" stroke="#73e0bf" fill="#193c49"><title>85 ns: 00</title></polygon>
+<text class="bus" x="353.12" y="315" text-anchor="middle">00</text>
+<polygon points="471.25,311 475.25,302 1176.00,302 1180.00,311 1176.00,320 475.25,320" stroke="#73e0bf" fill="#193c49"><title>95 ns: 08</title></polygon>
+<text class="bus" x="825.62" y="315" text-anchor="middle">08</text>
+</g>
+<g><title>tb_dsd8_top.dut.cpu_retire_rf_we</title><text x="18" y="346">cpu_retire_rf_we</text>
+<path d="M235.00 349H707.50" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M707.50 335H943.75M707.50 335v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M943.75 349H1180.00M943.75 335v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+</g>
+<g><title>tb_dsd8_top.dut.cpu_retire_rf_data</title><text x="18" y="377">cpu_retire_rf_data[7:0]</text>
+<polygon points="235.00,373 239.00,364 703.50,364 707.50,373 703.50,382 239.00,382" stroke="#73e0bf" fill="#193c49"><title>85 ns: 00</title></polygon>
+<text class="bus" x="471.25" y="377" text-anchor="middle">00</text>
+<polygon points="707.50,373 711.50,364 939.75,364 943.75,373 939.75,382 711.50,382" stroke="#73e0bf" fill="#193c49"><title>105 ns: 08</title></polygon>
+<text class="bus" x="825.62" y="377" text-anchor="middle">08</text>
+<polygon points="943.75,373 947.75,364 1176.00,364 1180.00,373 1176.00,382 947.75,382" stroke="#73e0bf" fill="#193c49"><title>115 ns: 00</title></polygon>
+<text class="bus" x="1061.88" y="377" text-anchor="middle">00</text>
+</g>
+<g><title>tb_dsd8_top.dut.cpu_retire_flags</title><text x="18" y="408">cpu_retire_flags[3:0]</text>
+<polygon points="235.00,404 239.00,395 1176.00,395 1180.00,404 1176.00,413 239.00,413" stroke="#73e0bf" fill="#193c49"><title>85 ns: 0</title></polygon>
+<text class="bus" x="707.50" y="408" text-anchor="middle">0</text>
+</g>
+<g><title>tb_dsd8_top.dut.cpu_retire</title><text x="18" y="439">cpu_retire</text>
+<path d="M235.00 442H707.50" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M707.50 428H943.75M707.50 428v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M943.75 442H1180.00M943.75 428v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+</g>
+</svg>

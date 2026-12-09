@@ -1,0 +1,4 @@
+VCD info: dumpfile sim/waves/tb_pwm_demo.vcd opened for output.
+VCD warning: $dumpvars: Package ($unit) is not dumpable with VCD.
+PASS: tb_pwm_demo
+tb\tb_pwm_demo.v:150: $finish called at 636000 (1ps)

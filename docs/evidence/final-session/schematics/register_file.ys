@@ -1,0 +1,1 @@
+read_verilog -sv -defer rtl/*.v; hierarchy -check -top register_file; proc; opt; check -assert; write_json docs/evidence/final-session/schematics/register_file.json; show -format dot -prefix docs/evidence/final-session/schematics/register_file -notitle register_file; stat

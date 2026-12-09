@@ -1,0 +1,4 @@
+VCD info: dumpfile sim/waves/tb_cpu_handshake.vcd opened for output.
+VCD warning: $dumpvars: Package ($unit) is not dumpable with VCD.
+PASS: tb_cpu_handshake
+tb\tb_cpu_handshake.v:44: $finish called at 220000 (1ps)

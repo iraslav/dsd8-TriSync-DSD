@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 275" role="img"><title>PWM register map</title>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="#286775"/></marker></defs>
+<rect width="1200" height="100%" fill="#f4f8fa"/><g font-family="sans-serif" fill="#173646">
+<text x="30" y="36" font-size="25" font-weight="bold">PWM register map</text><text x="30" y="65" font-size="16">All listed registers R/W; 16-bit fields use separate low/high byte accesses</text>
+<rect x="30" y="100" width="360" height="120" rx="8" fill="white" stroke="#286775" stroke-width="2"/>
+<text x="45" y="127" font-size="18">60 enables: bit0 A / bit1 B</text>
+<text x="45" y="151" font-size="16">61/62 A period low/high</text>
+<text x="45" y="175" font-size="16">63/64 A duty low/high</text>
+<rect x="420" y="100" width="360" height="120" rx="8" fill="white" stroke="#286775" stroke-width="2"/>
+<text x="435" y="127" font-size="18">65 A dead-time (8 bits)</text>
+<text x="435" y="151" font-size="16">66/67 B period low/high</text>
+<text x="435" y="175" font-size="16">68/69 B duty low/high</text>
+<rect x="810" y="100" width="360" height="120" rx="8" fill="white" stroke="#286775" stroke-width="2"/>
+<text x="825" y="127" font-size="18">6A B dead-time (8 bits)</text>
+<text x="825" y="151" font-size="16">Configure while disabled</text>
+<text x="825" y="175" font-size="16">No atomic multi-byte commit</text>
+<text x="30" y="255" font-size="15">rtl/pwm_controller.v; doc/interrupt_addon.md</text></g></svg>

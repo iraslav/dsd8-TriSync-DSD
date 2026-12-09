@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 263" role="img">
+<title>Flags · hold and capture ZNCV</title>
+<style>text{font:14px monospace;fill:#eff7fb}.bus{font-size:12px;fill:#abf3d9}.note{font-size:12px;fill:#a3c0cd}</style>
+<rect width="100%" height="100%" rx="8" fill="#102732"/>
+<text x="18" y="25">Flags · hold and capture ZNCV</text>
+<text class="note" x="18" y="48">VCD-derived · tb_flags_reg.vcd · buses in hex · x = unknown · time in ns</text>
+<path d="M235.00 75V251" stroke="#33515f"/>
+<text class="note" x="235.00" y="70" text-anchor="middle">0</text>
+<path d="M424.00 75V251" stroke="#33515f"/>
+<text class="note" x="424.00" y="70" text-anchor="middle">11.2</text>
+<path d="M613.00 75V251" stroke="#33515f"/>
+<text class="note" x="613.00" y="70" text-anchor="middle">22.4</text>
+<path d="M802.00 75V251" stroke="#33515f"/>
+<text class="note" x="802.00" y="70" text-anchor="middle">33.6</text>
+<path d="M991.00 75V251" stroke="#33515f"/>
+<text class="note" x="991.00" y="70" text-anchor="middle">44.8</text>
+<path d="M1180.00 75V251" stroke="#33515f"/>
+<text class="note" x="1180.00" y="70" text-anchor="middle">56</text>
+<g><title>tb_flags_reg.clk</title><text x="18" y="98">clk</text>
+<path d="M235.00 101H319.38" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M319.38 87H403.75M319.38 87v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M403.75 101H488.12M403.75 87v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M488.12 87H572.50M488.12 87v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M572.50 101H656.88M572.50 87v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M656.88 87H741.25M656.88 87v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M741.25 101H825.62M741.25 87v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M825.62 87H910.00M825.62 87v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M910.00 101H994.38M910.00 87v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M994.38 87H1078.75M994.38 87v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M1078.75 101H1163.12M1078.75 87v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M1163.12 87H1180.00M1163.12 87v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+</g>
+<g><title>tb_flags_reg.rst_n</title><text x="18" y="129">rst_n</text>
+<path d="M235.00 132H572.50" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M572.50 118H1180.00M572.50 118v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+</g>
+<g><title>tb_flags_reg.flags_we</title><text x="18" y="160">flags_we</text>
+<path d="M235.00 163H842.50" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M842.50 149H1180.00M842.50 149v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+</g>
+<g><title>tb_flags_reg.flags_in</title><text x="18" y="191">flags_in[3:0]</text>
+<polygon points="235.00,187 239.00,178 652.88,178 656.88,187 652.88,196 239.00,196" stroke="#73e0bf" fill="#193c49"><title>0 ns: 0</title></polygon>
+<text class="bus" x="445.94" y="191" text-anchor="middle">0</text>
+<polygon points="656.88,187 660.88,178 1007.25,178 1011.25,187 1007.25,196 660.88,196" stroke="#73e0bf" fill="#193c49"><title>25 ns: A</title></polygon>
+<text class="bus" x="834.06" y="191" text-anchor="middle">A</text>
+<polygon points="1011.25,187 1015.25,178 1176.00,178 1180.00,187 1176.00,196 1015.25,196" stroke="#73e0bf" fill="#193c49"><title>46 ns: 5</title></polygon>
+<text class="bus" x="1095.62" y="191" text-anchor="middle">5</text>
+</g>
+<g><title>tb_flags_reg.flags_out</title><text x="18" y="222">flags_out[3:0]</text>
+<polygon points="235.00,218 239.00,209 315.38,209 319.38,218 315.38,227 239.00,227" stroke="#e8a76e" fill="#193c49"><title>0 ns: x</title></polygon>
+<text class="bus" x="277.19" y="222" text-anchor="middle">x</text>
+<polygon points="319.38,218 323.38,209 990.38,209 994.38,218 990.38,227 323.38,227" stroke="#73e0bf" fill="#193c49"><title>5 ns: 0</title></polygon>
+<text class="bus" x="656.88" y="222" text-anchor="middle">0</text>
+<polygon points="994.38,218 998.38,209 1159.12,209 1163.12,218 1159.12,227 998.38,227" stroke="#73e0bf" fill="#193c49"><title>45 ns: A</title></polygon>
+<text class="bus" x="1078.75" y="222" text-anchor="middle">A</text>
+<polygon points="1163.12,218 1167.12,209 1176.00,209 1180.00,218 1176.00,227 1167.12,227" stroke="#73e0bf" fill="#193c49"><title>55 ns: 5</title></polygon>
+<text class="bus" x="1171.56" y="222" text-anchor="middle">5</text>
+</g>
+</svg>

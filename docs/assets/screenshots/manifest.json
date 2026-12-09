@@ -1,0 +1,1924 @@
+{
+  "captured_utc": "2026-12-09T09:42:43.285863+00:00",
+  "generator": "scripts/build_final_evidence.py --waves",
+  "waveforms": {
+    "ldi": {
+      "source": "docs/evidence/final-session/waves/tb_dsd8_top_ldi_add.vcd.gz",
+      "testbench": "tb/tb_dsd8_top.v",
+      "command": "python scripts/run_wave.py tb_dsd8_top --asm ldi_add --no-view",
+      "revision": "e8270c1148b10545000003a3fa5884e158136d83",
+      "rtl_sources": {
+        "rtl/alu.v": "b6ef7841736a3637ae8552d48ec2c32c545859d393721d861bced2573ea94322",
+        "rtl/control_unit.v": "c9e08451bd3e0a92e63777b7abddb255ded9c31e1157bc28854f51f343fea6c1",
+        "rtl/data_memory.v": "33bfe97b9621d125c95c99df84457fd274673686203be4353ce4529796219178",
+        "rtl/dsd8_cpu.v": "2b87170ad00adc91318b0ca34acfbcb860d4388d6fb3deb8916db52283fc16ae",
+        "rtl/dsd8_interrupt_top.v": "a96375278c5ed6defc14587fef86f1eefb4f19b2cd5d18ca8b885250724258e7",
+        "rtl/dsd8_top.v": "624786d36d70c12861e90d840db31f20e59106b8dc230fa048fe969157b1e980",
+        "rtl/dsd8_uart_top.v": "5d3c0053d3cf29d9440d62fee93ffbb26c42e20db09d6525cf92e4fb3f13bd28",
+        "rtl/flags_reg.v": "4f5bd7168c44b23f28f17e55381ca20e9801511c9b0e1f023991c04d82404801",
+        "rtl/instr_decoder.v": "6d2d6390846b2bf7f019455f1fb8d0becd50207ee97e6b6e2d07955ed5299590",
+        "rtl/instr_memory.v": "21f4f65cccd7e4ace257d08b8de8ebcef357c3ca077da21217cb4fe00881ffb5",
+        "rtl/interrupt_controller.v": "42c8383d2353afa99dd243c2f941bbf70ce72c9bedc435179d9a48c4016fd630",
+        "rtl/io_bus.v": "7310865d9e9768db362c8d99dbb86130dc6fc8c1a14ec837424a5cd80c7c7e91",
+        "rtl/prog_counter.v": "5e5056645e5a17f543cf2916bbfeea4fdc7104d4fa270d246295661b97adee34",
+        "rtl/pwm_controller.v": "c43619a9518fb0b3757fe556c5b39edd014ff81efb2e5e255bc970f208ff04fa",
+        "rtl/register_file.v": "377cf843db4a7d85c500f406f5d82001e3fcf5a05f10346382ea42d3f0feaf45",
+        "rtl/uart.v": "87e756cbf649b741f33a798516f258356a72ea81fdec31b270eb76adfa1eb42f"
+      },
+      "vcd_sha256": "84ed260f4e2af33cb2a39bf605f49a97105c0c32ab0ec7dffb649a33b9e43d8e",
+      "archive_sha256": "c1fcd24b8abd093bcd096772d6f4f856d3f1fdd79325635ae8b57303f10da998",
+      "view": {
+        "capture": "tb_dsd8_top",
+        "title": "LDI R1,5: fetch, execute, commit",
+        "start_ns": 25,
+        "end_ns": 65,
+        "signals": [
+          "clk",
+          "rst_n",
+          "dut.imem_addr",
+          "dut.u_cpu.instr_reg",
+          "dut.u_cpu.u_ctrl.state",
+          "dut.u_cpu.wb_sel",
+          "dut.cpu_retire_rf_we",
+          "dut.cpu_retire_rf_addr",
+          "dut.cpu_retire_rf_data",
+          "dut.cpu_retire"
+        ],
+        "display_source": "tb_dsd8_top_ldi_add.vcd"
+      },
+      "svg": "docs/assets/screenshots/ldi.svg",
+      "svg_sha256": "8a514b8467e5c3ba8a8bae8a87dc240cbb16cdceffc5f137e34f869cc8ef992d",
+      "screenshot": {
+        "file": "docs/assets/screenshots/ldi-gtkw.png",
+        "sha256": "88c527f137af67f8a7b461e198f5bfa4df40a05db5247cecef5d7d2bc45e7547",
+        "pixels": [
+          1434,
+          761
+        ],
+        "signals": [
+          "tb_dsd8_top.clk",
+          "tb_dsd8_top.rst_n",
+          "tb_dsd8_top.dut.imem_addr[8:0]",
+          "tb_dsd8_top.dut.u_cpu.instr_reg[15:0]",
+          "tb_dsd8_top.dut.u_cpu.u_ctrl.state[2:0]",
+          "tb_dsd8_top.dut.u_cpu.wb_sel[1:0]",
+          "tb_dsd8_top.dut.cpu_retire_rf_we",
+          "tb_dsd8_top.dut.cpu_retire_rf_addr[2:0]",
+          "tb_dsd8_top.dut.cpu_retire_rf_data[7:0]",
+          "tb_dsd8_top.dut.cpu_retire"
+        ],
+        "detail_file": "docs/assets/screenshots/ldi-detail.png",
+        "detail_sha256": "cefd48e49efb28be3d0f8995096fbe4b2d8ebc4d57803a148bdaa2e0a7856d87",
+        "crop_box": [
+          0,
+          0,
+          1434,
+          335
+        ]
+      }
+    },
+    "add": {
+      "source": "docs/evidence/final-session/waves/tb_dsd8_top_ldi_add.vcd.gz",
+      "testbench": "tb/tb_dsd8_top.v",
+      "command": "python scripts/run_wave.py tb_dsd8_top --asm ldi_add --no-view",
+      "revision": "e8270c1148b10545000003a3fa5884e158136d83",
+      "rtl_sources": {
+        "rtl/alu.v": "b6ef7841736a3637ae8552d48ec2c32c545859d393721d861bced2573ea94322",
+        "rtl/control_unit.v": "c9e08451bd3e0a92e63777b7abddb255ded9c31e1157bc28854f51f343fea6c1",
+        "rtl/data_memory.v": "33bfe97b9621d125c95c99df84457fd274673686203be4353ce4529796219178",
+        "rtl/dsd8_cpu.v": "2b87170ad00adc91318b0ca34acfbcb860d4388d6fb3deb8916db52283fc16ae",
+        "rtl/dsd8_interrupt_top.v": "a96375278c5ed6defc14587fef86f1eefb4f19b2cd5d18ca8b885250724258e7",
+        "rtl/dsd8_top.v": "624786d36d70c12861e90d840db31f20e59106b8dc230fa048fe969157b1e980",
+        "rtl/dsd8_uart_top.v": "5d3c0053d3cf29d9440d62fee93ffbb26c42e20db09d6525cf92e4fb3f13bd28",
+        "rtl/flags_reg.v": "4f5bd7168c44b23f28f17e55381ca20e9801511c9b0e1f023991c04d82404801",
+        "rtl/instr_decoder.v": "6d2d6390846b2bf7f019455f1fb8d0becd50207ee97e6b6e2d07955ed5299590",
+        "rtl/instr_memory.v": "21f4f65cccd7e4ace257d08b8de8ebcef357c3ca077da21217cb4fe00881ffb5",
+        "rtl/interrupt_controller.v": "42c8383d2353afa99dd243c2f941bbf70ce72c9bedc435179d9a48c4016fd630",
+        "rtl/io_bus.v": "7310865d9e9768db362c8d99dbb86130dc6fc8c1a14ec837424a5cd80c7c7e91",
+        "rtl/prog_counter.v": "5e5056645e5a17f543cf2916bbfeea4fdc7104d4fa270d246295661b97adee34",
+        "rtl/pwm_controller.v": "c43619a9518fb0b3757fe556c5b39edd014ff81efb2e5e255bc970f208ff04fa",
+        "rtl/register_file.v": "377cf843db4a7d85c500f406f5d82001e3fcf5a05f10346382ea42d3f0feaf45",
+        "rtl/uart.v": "87e756cbf649b741f33a798516f258356a72ea81fdec31b270eb76adfa1eb42f"
+      },
+      "vcd_sha256": "84ed260f4e2af33cb2a39bf605f49a97105c0c32ab0ec7dffb649a33b9e43d8e",
+      "archive_sha256": "c1fcd24b8abd093bcd096772d6f4f856d3f1fdd79325635ae8b57303f10da998",
+      "view": {
+        "capture": "tb_dsd8_top",
+        "title": "ADD R3,R1,R2: 05 + 03 = 08",
+        "start_ns": 85,
+        "end_ns": 125,
+        "signals": [
+          "clk",
+          "rst_n",
+          "dut.imem_addr",
+          "dut.u_cpu.instr_reg",
+          "dut.u_cpu.u_ctrl.state",
+          "dut.u_cpu.rf_rd1",
+          "dut.u_cpu.rf_rd2",
+          "dut.u_cpu.alu_result",
+          "dut.cpu_retire_rf_we",
+          "dut.cpu_retire_rf_data",
+          "dut.cpu_retire_flags",
+          "dut.cpu_retire"
+        ],
+        "display_source": "tb_dsd8_top_ldi_add.vcd"
+      },
+      "svg": "docs/assets/screenshots/add.svg",
+      "svg_sha256": "bf53d75d5a22e5e6c8bb5e1fbee09a230d388eb5dc3f5adfc8f16c72cc5d0210",
+      "screenshot": {
+        "file": "docs/assets/screenshots/add-gtkw.png",
+        "sha256": "328fcff4bfb4ce4a14d2ec80f4b5bfae39aeaceece8691ab1c5bfe81b06c65d6",
+        "pixels": [
+          1434,
+          761
+        ],
+        "signals": [
+          "tb_dsd8_top.clk",
+          "tb_dsd8_top.rst_n",
+          "tb_dsd8_top.dut.imem_addr[8:0]",
+          "tb_dsd8_top.dut.u_cpu.instr_reg[15:0]",
+          "tb_dsd8_top.dut.u_cpu.u_ctrl.state[2:0]",
+          "tb_dsd8_top.dut.u_cpu.rf_rd1[7:0]",
+          "tb_dsd8_top.dut.u_cpu.rf_rd2[7:0]",
+          "tb_dsd8_top.dut.u_cpu.alu_result[7:0]",
+          "tb_dsd8_top.dut.cpu_retire_rf_we",
+          "tb_dsd8_top.dut.cpu_retire_rf_data[7:0]",
+          "tb_dsd8_top.dut.cpu_retire_flags[3:0]",
+          "tb_dsd8_top.dut.cpu_retire"
+        ],
+        "detail_file": "docs/assets/screenshots/add-detail.png",
+        "detail_sha256": "784d7341133b2c8c1d18367465abb2988bcdcb680e6e0dec91de295853026435",
+        "crop_box": [
+          0,
+          0,
+          1434,
+          375
+        ]
+      }
+    },
+    "branch": {
+      "source": "docs/evidence/final-session/waves/tb_dsd8_top_compare_loop.vcd.gz",
+      "testbench": "tb/tb_dsd8_top.v",
+      "command": "python scripts/run_wave.py tb_dsd8_top --asm compare_loop --no-view",
+      "revision": "e8270c1148b10545000003a3fa5884e158136d83",
+      "rtl_sources": {
+        "rtl/alu.v": "b6ef7841736a3637ae8552d48ec2c32c545859d393721d861bced2573ea94322",
+        "rtl/control_unit.v": "c9e08451bd3e0a92e63777b7abddb255ded9c31e1157bc28854f51f343fea6c1",
+        "rtl/data_memory.v": "33bfe97b9621d125c95c99df84457fd274673686203be4353ce4529796219178",
+        "rtl/dsd8_cpu.v": "2b87170ad00adc91318b0ca34acfbcb860d4388d6fb3deb8916db52283fc16ae",
+        "rtl/dsd8_interrupt_top.v": "a96375278c5ed6defc14587fef86f1eefb4f19b2cd5d18ca8b885250724258e7",
+        "rtl/dsd8_top.v": "624786d36d70c12861e90d840db31f20e59106b8dc230fa048fe969157b1e980",
+        "rtl/dsd8_uart_top.v": "5d3c0053d3cf29d9440d62fee93ffbb26c42e20db09d6525cf92e4fb3f13bd28",
+        "rtl/flags_reg.v": "4f5bd7168c44b23f28f17e55381ca20e9801511c9b0e1f023991c04d82404801",
+        "rtl/instr_decoder.v": "6d2d6390846b2bf7f019455f1fb8d0becd50207ee97e6b6e2d07955ed5299590",
+        "rtl/instr_memory.v": "21f4f65cccd7e4ace257d08b8de8ebcef357c3ca077da21217cb4fe00881ffb5",
+        "rtl/interrupt_controller.v": "42c8383d2353afa99dd243c2f941bbf70ce72c9bedc435179d9a48c4016fd630",
+        "rtl/io_bus.v": "7310865d9e9768db362c8d99dbb86130dc6fc8c1a14ec837424a5cd80c7c7e91",
+        "rtl/prog_counter.v": "5e5056645e5a17f543cf2916bbfeea4fdc7104d4fa270d246295661b97adee34",
+        "rtl/pwm_controller.v": "c43619a9518fb0b3757fe556c5b39edd014ff81efb2e5e255bc970f208ff04fa",
+        "rtl/register_file.v": "377cf843db4a7d85c500f406f5d82001e3fcf5a05f10346382ea42d3f0feaf45",
+        "rtl/uart.v": "87e756cbf649b741f33a798516f258356a72ea81fdec31b270eb76adfa1eb42f"
+      },
+      "vcd_sha256": "bc4c5f35cb124facd2a8ed8f7d155f34cbfd56095e69c75a074f1f0eb5dee6ec",
+      "archive_sha256": "e0600bb37b465dcc67fc8a32c8760cf0423ec93227c0b83d4312cfc77f16b0a9",
+      "view": {
+        "capture": "tb_dsd8_top",
+        "title": "CMP and BNE: final taken branch and loop exit",
+        "start_ns": 245,
+        "end_ns": 515,
+        "signals": [
+          "clk",
+          "rst_n",
+          "dut.imem_addr",
+          "dut.u_cpu.instr_reg",
+          "dut.u_cpu.u_ctrl.state",
+          "dut.u_cpu.flags_out",
+          "dut.u_cpu.pc_load_w",
+          "dut.cpu_retire",
+          "dut.cpu_retire_pc",
+          "dut.cpu_retire_ir",
+          "dut.cpu_retire_flags"
+        ],
+        "display_source": "tb_dsd8_top_compare_loop.vcd"
+      },
+      "svg": "docs/assets/screenshots/branch.svg",
+      "svg_sha256": "abc1839187a231c31e81d235a5dcb35f292c451e08b8ba489c7e4ed45896977d",
+      "screenshot": {
+        "file": "docs/assets/screenshots/branch-gtkw.png",
+        "sha256": "1747993d4c1d25e7ec7a24dc4ab80c7ac30f57841ce44e952a05824f74479e7b",
+        "pixels": [
+          1434,
+          761
+        ],
+        "signals": [
+          "tb_dsd8_top.clk",
+          "tb_dsd8_top.rst_n",
+          "tb_dsd8_top.dut.imem_addr[8:0]",
+          "tb_dsd8_top.dut.u_cpu.instr_reg[15:0]",
+          "tb_dsd8_top.dut.u_cpu.u_ctrl.state[2:0]",
+          "tb_dsd8_top.dut.u_cpu.flags_out[3:0]",
+          "tb_dsd8_top.dut.u_cpu.pc_load_w",
+          "tb_dsd8_top.dut.cpu_retire",
+          "tb_dsd8_top.dut.cpu_retire_pc[8:0]",
+          "tb_dsd8_top.dut.cpu_retire_ir[15:0]",
+          "tb_dsd8_top.dut.cpu_retire_flags[3:0]"
+        ],
+        "detail_file": "docs/assets/screenshots/branch-detail.png",
+        "detail_sha256": "96f838ea28c554668a62e7efcee93dd7d1ab37b0bd9885e2b3f533cf9a4aa404",
+        "crop_box": [
+          0,
+          0,
+          1434,
+          355
+        ]
+      }
+    },
+    "ram": {
+      "source": "docs/evidence/final-session/waves/tb_dsd8_top_walkthrough.vcd.gz",
+      "testbench": "tb/tb_dsd8_top.v",
+      "command": "python scripts/run_wave.py tb_dsd8_top --asm walkthrough --no-view",
+      "revision": "e8270c1148b10545000003a3fa5884e158136d83",
+      "rtl_sources": {
+        "rtl/alu.v": "b6ef7841736a3637ae8552d48ec2c32c545859d393721d861bced2573ea94322",
+        "rtl/control_unit.v": "c9e08451bd3e0a92e63777b7abddb255ded9c31e1157bc28854f51f343fea6c1",
+        "rtl/data_memory.v": "33bfe97b9621d125c95c99df84457fd274673686203be4353ce4529796219178",
+        "rtl/dsd8_cpu.v": "2b87170ad00adc91318b0ca34acfbcb860d4388d6fb3deb8916db52283fc16ae",
+        "rtl/dsd8_interrupt_top.v": "a96375278c5ed6defc14587fef86f1eefb4f19b2cd5d18ca8b885250724258e7",
+        "rtl/dsd8_top.v": "624786d36d70c12861e90d840db31f20e59106b8dc230fa048fe969157b1e980",
+        "rtl/dsd8_uart_top.v": "5d3c0053d3cf29d9440d62fee93ffbb26c42e20db09d6525cf92e4fb3f13bd28",
+        "rtl/flags_reg.v": "4f5bd7168c44b23f28f17e55381ca20e9801511c9b0e1f023991c04d82404801",
+        "rtl/instr_decoder.v": "6d2d6390846b2bf7f019455f1fb8d0becd50207ee97e6b6e2d07955ed5299590",
+        "rtl/instr_memory.v": "21f4f65cccd7e4ace257d08b8de8ebcef357c3ca077da21217cb4fe00881ffb5",
+        "rtl/interrupt_controller.v": "42c8383d2353afa99dd243c2f941bbf70ce72c9bedc435179d9a48c4016fd630",
+        "rtl/io_bus.v": "7310865d9e9768db362c8d99dbb86130dc6fc8c1a14ec837424a5cd80c7c7e91",
+        "rtl/prog_counter.v": "5e5056645e5a17f543cf2916bbfeea4fdc7104d4fa270d246295661b97adee34",
+        "rtl/pwm_controller.v": "c43619a9518fb0b3757fe556c5b39edd014ff81efb2e5e255bc970f208ff04fa",
+        "rtl/register_file.v": "377cf843db4a7d85c500f406f5d82001e3fcf5a05f10346382ea42d3f0feaf45",
+        "rtl/uart.v": "87e756cbf649b741f33a798516f258356a72ea81fdec31b270eb76adfa1eb42f"
+      },
+      "vcd_sha256": "5dec73b7b0c07db5bf412c19652e00bb17da7ed585b033a67268f18cb3e7756d",
+      "archive_sha256": "0867b8901a412a3437803efc307fecf341c3d08dd991c29eae84955f3b50994d",
+      "view": {
+        "capture": "tb_dsd8_top",
+        "title": "RAM store and load: address 2A, byte 05",
+        "start_ns": 175,
+        "end_ns": 245,
+        "signals": [
+          "clk",
+          "rst_n",
+          "dut.imem_addr",
+          "dut.u_cpu.instr_reg",
+          "dut.u_cpu.u_ctrl.state",
+          "dut.u_cpu.rf_rd1",
+          "dut.u_cpu.rf_rd2",
+          "dut.u_cpu.dmem_rdata",
+          "dut.cpu_retire_mem_we",
+          "dut.cpu_retire_mem_addr",
+          "dut.cpu_retire_mem_data",
+          "dut.cpu_retire_rf_we",
+          "dut.cpu_retire_rf_data"
+        ],
+        "display_source": "tb_dsd8_top_walkthrough.vcd"
+      },
+      "svg": "docs/assets/screenshots/ram.svg",
+      "svg_sha256": "5e5126846a2a8722ccf914707a8673217529d51b21b7bbf12c00ad9501782162",
+      "screenshot": {
+        "file": "docs/assets/screenshots/ram-gtkw.png",
+        "sha256": "c48b1af4d327dae232d25776372906cf1c334ab06d38ef5098ef5c70e999b082",
+        "pixels": [
+          1434,
+          761
+        ],
+        "signals": [
+          "tb_dsd8_top.clk",
+          "tb_dsd8_top.rst_n",
+          "tb_dsd8_top.dut.imem_addr[8:0]",
+          "tb_dsd8_top.dut.u_cpu.instr_reg[15:0]",
+          "tb_dsd8_top.dut.u_cpu.u_ctrl.state[2:0]",
+          "tb_dsd8_top.dut.u_cpu.rf_rd1[7:0]",
+          "tb_dsd8_top.dut.u_cpu.rf_rd2[7:0]",
+          "tb_dsd8_top.dut.u_cpu.dmem_rdata[7:0]",
+          "tb_dsd8_top.dut.cpu_retire_mem_we",
+          "tb_dsd8_top.dut.cpu_retire_mem_addr[7:0]",
+          "tb_dsd8_top.dut.cpu_retire_mem_data[7:0]",
+          "tb_dsd8_top.dut.cpu_retire_rf_we",
+          "tb_dsd8_top.dut.cpu_retire_rf_data[7:0]"
+        ],
+        "detail_file": "docs/assets/screenshots/ram-detail.png",
+        "detail_sha256": "890d94bd264659e8cc8c50816387a65f123a4d629296943095a34e25b644d305",
+        "crop_box": [
+          0,
+          0,
+          1434,
+          395
+        ]
+      }
+    },
+    "handshake": {
+      "source": "docs/evidence/final-session/waves/tb_dsd8_top_walkthrough.vcd.gz",
+      "testbench": "tb/tb_dsd8_top.v",
+      "command": "python scripts/run_wave.py tb_dsd8_top --asm walkthrough --no-view",
+      "revision": "e8270c1148b10545000003a3fa5884e158136d83",
+      "rtl_sources": {
+        "rtl/alu.v": "b6ef7841736a3637ae8552d48ec2c32c545859d393721d861bced2573ea94322",
+        "rtl/control_unit.v": "c9e08451bd3e0a92e63777b7abddb255ded9c31e1157bc28854f51f343fea6c1",
+        "rtl/data_memory.v": "33bfe97b9621d125c95c99df84457fd274673686203be4353ce4529796219178",
+        "rtl/dsd8_cpu.v": "2b87170ad00adc91318b0ca34acfbcb860d4388d6fb3deb8916db52283fc16ae",
+        "rtl/dsd8_interrupt_top.v": "a96375278c5ed6defc14587fef86f1eefb4f19b2cd5d18ca8b885250724258e7",
+        "rtl/dsd8_top.v": "624786d36d70c12861e90d840db31f20e59106b8dc230fa048fe969157b1e980",
+        "rtl/dsd8_uart_top.v": "5d3c0053d3cf29d9440d62fee93ffbb26c42e20db09d6525cf92e4fb3f13bd28",
+        "rtl/flags_reg.v": "4f5bd7168c44b23f28f17e55381ca20e9801511c9b0e1f023991c04d82404801",
+        "rtl/instr_decoder.v": "6d2d6390846b2bf7f019455f1fb8d0becd50207ee97e6b6e2d07955ed5299590",
+        "rtl/instr_memory.v": "21f4f65cccd7e4ace257d08b8de8ebcef357c3ca077da21217cb4fe00881ffb5",
+        "rtl/interrupt_controller.v": "42c8383d2353afa99dd243c2f941bbf70ce72c9bedc435179d9a48c4016fd630",
+        "rtl/io_bus.v": "7310865d9e9768db362c8d99dbb86130dc6fc8c1a14ec837424a5cd80c7c7e91",
+        "rtl/prog_counter.v": "5e5056645e5a17f543cf2916bbfeea4fdc7104d4fa270d246295661b97adee34",
+        "rtl/pwm_controller.v": "c43619a9518fb0b3757fe556c5b39edd014ff81efb2e5e255bc970f208ff04fa",
+        "rtl/register_file.v": "377cf843db4a7d85c500f406f5d82001e3fcf5a05f10346382ea42d3f0feaf45",
+        "rtl/uart.v": "87e756cbf649b741f33a798516f258356a72ea81fdec31b270eb76adfa1eb42f"
+      },
+      "vcd_sha256": "5dec73b7b0c07db5bf412c19652e00bb17da7ed585b033a67268f18cb3e7756d",
+      "archive_sha256": "0867b8901a412a3437803efc307fecf341c3d08dd991c29eae84955f3b50994d",
+      "view": {
+        "capture": "tb_dsd8_top",
+        "title": "SLOW_ECHO: pre-ack waits, accepted input, later writeback",
+        "start_ns": 280,
+        "end_ns": 480,
+        "signals": [
+          "clk",
+          "rst_n",
+          "dut.imem_addr",
+          "dut.u_cpu.instr_reg",
+          "dut.u_cpu.u_ctrl.state",
+          "dut.io_port",
+          "dut.io_wr",
+          "dut.io_rd",
+          "dut.io_ready",
+          "dut.io_rdata",
+          "dut.u_cpu.io_sample",
+          "dut.cpu_retire_rf_data",
+          "dut.cpu_retire",
+          "leds"
+        ],
+        "display_source": "tb_dsd8_top_walkthrough.vcd"
+      },
+      "svg": "docs/assets/screenshots/handshake.svg",
+      "svg_sha256": "890a7ba24d1e6e37ebede2b11b8579978364374d8c27fb6e98f16221984f247e",
+      "screenshot": {
+        "file": "docs/assets/screenshots/handshake-gtkw.png",
+        "sha256": "dfce02529c54c076abe31d368afbea5e100d176620e2bea9bbaadf1289917c55",
+        "pixels": [
+          1434,
+          761
+        ],
+        "signals": [
+          "tb_dsd8_top.clk",
+          "tb_dsd8_top.rst_n",
+          "tb_dsd8_top.dut.imem_addr[8:0]",
+          "tb_dsd8_top.dut.u_cpu.instr_reg[15:0]",
+          "tb_dsd8_top.dut.u_cpu.u_ctrl.state[2:0]",
+          "tb_dsd8_top.dut.io_port[7:0]",
+          "tb_dsd8_top.dut.io_wr",
+          "tb_dsd8_top.dut.io_rd",
+          "tb_dsd8_top.dut.io_ready",
+          "tb_dsd8_top.dut.io_rdata[7:0]",
+          "tb_dsd8_top.dut.u_cpu.io_sample[7:0]",
+          "tb_dsd8_top.dut.cpu_retire_rf_data[7:0]",
+          "tb_dsd8_top.dut.cpu_retire",
+          "tb_dsd8_top.leds[7:0]"
+        ],
+        "detail_file": "docs/assets/screenshots/handshake-detail.png",
+        "detail_sha256": "8d434b646c9e0a71b2711f667745f64fe27c289ae4855fc64003966af10590d4",
+        "crop_box": [
+          0,
+          0,
+          1434,
+          415
+        ]
+      }
+    },
+    "uart": {
+      "source": "docs/evidence/final-session/waves/tb_uart_echo.vcd.gz",
+      "testbench": "tb/tb_uart_echo.v",
+      "command": "python scripts/run_wave.py tb_uart_echo --no-view",
+      "revision": "e8270c1148b10545000003a3fa5884e158136d83",
+      "rtl_sources": {
+        "rtl/alu.v": "b6ef7841736a3637ae8552d48ec2c32c545859d393721d861bced2573ea94322",
+        "rtl/control_unit.v": "c9e08451bd3e0a92e63777b7abddb255ded9c31e1157bc28854f51f343fea6c1",
+        "rtl/data_memory.v": "33bfe97b9621d125c95c99df84457fd274673686203be4353ce4529796219178",
+        "rtl/dsd8_cpu.v": "2b87170ad00adc91318b0ca34acfbcb860d4388d6fb3deb8916db52283fc16ae",
+        "rtl/dsd8_interrupt_top.v": "a96375278c5ed6defc14587fef86f1eefb4f19b2cd5d18ca8b885250724258e7",
+        "rtl/dsd8_top.v": "624786d36d70c12861e90d840db31f20e59106b8dc230fa048fe969157b1e980",
+        "rtl/dsd8_uart_top.v": "5d3c0053d3cf29d9440d62fee93ffbb26c42e20db09d6525cf92e4fb3f13bd28",
+        "rtl/flags_reg.v": "4f5bd7168c44b23f28f17e55381ca20e9801511c9b0e1f023991c04d82404801",
+        "rtl/instr_decoder.v": "6d2d6390846b2bf7f019455f1fb8d0becd50207ee97e6b6e2d07955ed5299590",
+        "rtl/instr_memory.v": "21f4f65cccd7e4ace257d08b8de8ebcef357c3ca077da21217cb4fe00881ffb5",
+        "rtl/interrupt_controller.v": "42c8383d2353afa99dd243c2f941bbf70ce72c9bedc435179d9a48c4016fd630",
+        "rtl/io_bus.v": "7310865d9e9768db362c8d99dbb86130dc6fc8c1a14ec837424a5cd80c7c7e91",
+        "rtl/prog_counter.v": "5e5056645e5a17f543cf2916bbfeea4fdc7104d4fa270d246295661b97adee34",
+        "rtl/pwm_controller.v": "c43619a9518fb0b3757fe556c5b39edd014ff81efb2e5e255bc970f208ff04fa",
+        "rtl/register_file.v": "377cf843db4a7d85c500f406f5d82001e3fcf5a05f10346382ea42d3f0feaf45",
+        "rtl/uart.v": "87e756cbf649b741f33a798516f258356a72ea81fdec31b270eb76adfa1eb42f"
+      },
+      "vcd_sha256": "46d083d6aa4831fc747eda32307a02bed95003539b16b3776a1e66aae675f092",
+      "archive_sha256": "fe688c950995803f31c5c9ed9f6a0789f8d3586753276307a24ef493234243fe",
+      "view": {
+        "capture": "tb_uart_echo",
+        "title": "Serial H: RX valid, accepting read-to-clear, TX busy",
+        "start_ns": 400,
+        "end_ns": 2300,
+        "signals": [
+          "clk",
+          "rst_n",
+          "rx",
+          "tx",
+          "dut.io_rd",
+          "dut.io_wr",
+          "dut.io_port",
+          "dut.io_rdata",
+          "dut.io_ready",
+          "dut.u_io.rx_valid",
+          "dut.u_io.tx_busy",
+          "dut.u_cpu.io_sample",
+          "dut.u_cpu.retire"
+        ],
+        "display_source": "tb_uart_echo.vcd"
+      },
+      "svg": "docs/assets/screenshots/uart.svg",
+      "svg_sha256": "3e805f7074ccfa667896a11891bce0c65089624f535d031ea91d01acfb5f3b08",
+      "screenshot": {
+        "file": "docs/assets/screenshots/uart-gtkw.png",
+        "sha256": "ac5d6751b15881f5b233de064164a3f3ef77d6f333961d5d79de960c6a87bfc7",
+        "pixels": [
+          1434,
+          761
+        ],
+        "signals": [
+          "tb_uart_echo.clk",
+          "tb_uart_echo.rst_n",
+          "tb_uart_echo.rx",
+          "tb_uart_echo.tx",
+          "tb_uart_echo.dut.io_rd",
+          "tb_uart_echo.dut.io_wr",
+          "tb_uart_echo.dut.io_port[7:0]",
+          "tb_uart_echo.dut.io_rdata[7:0]",
+          "tb_uart_echo.dut.io_ready",
+          "tb_uart_echo.dut.u_io.rx_valid",
+          "tb_uart_echo.dut.u_io.tx_busy",
+          "tb_uart_echo.dut.u_cpu.io_sample[7:0]",
+          "tb_uart_echo.dut.u_cpu.retire"
+        ],
+        "detail_file": "docs/assets/screenshots/uart-detail.png",
+        "detail_sha256": "4ded93001e1f4ac32b1421d69f46449e854b0a1d3fecf2e528aa49fd0834b647",
+        "crop_box": [
+          0,
+          0,
+          1434,
+          395
+        ]
+      }
+    },
+    "timer": {
+      "source": "docs/evidence/final-session/waves/tb_standard_io.vcd.gz",
+      "testbench": "tb/tb_standard_io.v",
+      "command": "python scripts/run_wave.py tb_standard_io --no-view",
+      "revision": "e8270c1148b10545000003a3fa5884e158136d83",
+      "rtl_sources": {
+        "rtl/alu.v": "b6ef7841736a3637ae8552d48ec2c32c545859d393721d861bced2573ea94322",
+        "rtl/control_unit.v": "c9e08451bd3e0a92e63777b7abddb255ded9c31e1157bc28854f51f343fea6c1",
+        "rtl/data_memory.v": "33bfe97b9621d125c95c99df84457fd274673686203be4353ce4529796219178",
+        "rtl/dsd8_cpu.v": "2b87170ad00adc91318b0ca34acfbcb860d4388d6fb3deb8916db52283fc16ae",
+        "rtl/dsd8_interrupt_top.v": "a96375278c5ed6defc14587fef86f1eefb4f19b2cd5d18ca8b885250724258e7",
+        "rtl/dsd8_top.v": "624786d36d70c12861e90d840db31f20e59106b8dc230fa048fe969157b1e980",
+        "rtl/dsd8_uart_top.v": "5d3c0053d3cf29d9440d62fee93ffbb26c42e20db09d6525cf92e4fb3f13bd28",
+        "rtl/flags_reg.v": "4f5bd7168c44b23f28f17e55381ca20e9801511c9b0e1f023991c04d82404801",
+        "rtl/instr_decoder.v": "6d2d6390846b2bf7f019455f1fb8d0becd50207ee97e6b6e2d07955ed5299590",
+        "rtl/instr_memory.v": "21f4f65cccd7e4ace257d08b8de8ebcef357c3ca077da21217cb4fe00881ffb5",
+        "rtl/interrupt_controller.v": "42c8383d2353afa99dd243c2f941bbf70ce72c9bedc435179d9a48c4016fd630",
+        "rtl/io_bus.v": "7310865d9e9768db362c8d99dbb86130dc6fc8c1a14ec837424a5cd80c7c7e91",
+        "rtl/prog_counter.v": "5e5056645e5a17f543cf2916bbfeea4fdc7104d4fa270d246295661b97adee34",
+        "rtl/pwm_controller.v": "c43619a9518fb0b3757fe556c5b39edd014ff81efb2e5e255bc970f208ff04fa",
+        "rtl/register_file.v": "377cf843db4a7d85c500f406f5d82001e3fcf5a05f10346382ea42d3f0feaf45",
+        "rtl/uart.v": "87e756cbf649b741f33a798516f258356a72ea81fdec31b270eb76adfa1eb42f"
+      },
+      "vcd_sha256": "eb6c82449aeb191e2b5c36b0d3545407be626383c62a83f27a90e0e8e650b7d2",
+      "archive_sha256": "28b156516107d1d6485dc6588e49988ba4b2557b372d784c3814beac02287a6c",
+      "view": {
+        "capture": "tb_standard_io",
+        "title": "Standard timer: clear+enable, count, then disable",
+        "start_ns": 5135.0,
+        "end_ns": 5290.0,
+        "signals": [
+          "clk",
+          "rst_n",
+          "port",
+          "data",
+          "rd",
+          "wr",
+          "ready",
+          "rdata",
+          "dut.timer_enable",
+          "dut.timer_count"
+        ],
+        "display_source": "tb_standard_io.vcd"
+      },
+      "svg": "docs/assets/screenshots/timer.svg",
+      "svg_sha256": "d0bd86c541b33da4e9c28c847be2b49262f6a4243df0bdb0c890fe1c7840519c",
+      "screenshot": {
+        "file": "docs/assets/screenshots/timer-gtkw.png",
+        "sha256": "728dc38a6ec1a02610e1514a4c05032f8d83d857ec8358f5fe02ee180aacccfb",
+        "pixels": [
+          1434,
+          761
+        ],
+        "signals": [
+          "tb_standard_io.clk",
+          "tb_standard_io.rst_n",
+          "tb_standard_io.port[7:0]",
+          "tb_standard_io.data[7:0]",
+          "tb_standard_io.rd",
+          "tb_standard_io.wr",
+          "tb_standard_io.ready",
+          "tb_standard_io.rdata[7:0]",
+          "tb_standard_io.dut.timer_enable",
+          "tb_standard_io.dut.timer_count[7:0]"
+        ],
+        "detail_file": "docs/assets/screenshots/timer-detail.png",
+        "detail_sha256": "16baacd9036d4b06f126268f231073694b4aa8463deee8a35c70319d12b5f969",
+        "crop_box": [
+          0,
+          0,
+          1434,
+          335
+        ]
+      }
+    },
+    "pwm": {
+      "source": "docs/evidence/final-session/waves/tb_pwm_demo.vcd.gz",
+      "testbench": "tb/tb_pwm_demo.v",
+      "command": "python scripts/run_wave.py tb_pwm_demo --no-view",
+      "revision": "e8270c1148b10545000003a3fa5884e158136d83",
+      "rtl_sources": {
+        "rtl/alu.v": "b6ef7841736a3637ae8552d48ec2c32c545859d393721d861bced2573ea94322",
+        "rtl/control_unit.v": "c9e08451bd3e0a92e63777b7abddb255ded9c31e1157bc28854f51f343fea6c1",
+        "rtl/data_memory.v": "33bfe97b9621d125c95c99df84457fd274673686203be4353ce4529796219178",
+        "rtl/dsd8_cpu.v": "2b87170ad00adc91318b0ca34acfbcb860d4388d6fb3deb8916db52283fc16ae",
+        "rtl/dsd8_interrupt_top.v": "a96375278c5ed6defc14587fef86f1eefb4f19b2cd5d18ca8b885250724258e7",
+        "rtl/dsd8_top.v": "624786d36d70c12861e90d840db31f20e59106b8dc230fa048fe969157b1e980",
+        "rtl/dsd8_uart_top.v": "5d3c0053d3cf29d9440d62fee93ffbb26c42e20db09d6525cf92e4fb3f13bd28",
+        "rtl/flags_reg.v": "4f5bd7168c44b23f28f17e55381ca20e9801511c9b0e1f023991c04d82404801",
+        "rtl/instr_decoder.v": "6d2d6390846b2bf7f019455f1fb8d0becd50207ee97e6b6e2d07955ed5299590",
+        "rtl/instr_memory.v": "21f4f65cccd7e4ace257d08b8de8ebcef357c3ca077da21217cb4fe00881ffb5",
+        "rtl/interrupt_controller.v": "42c8383d2353afa99dd243c2f941bbf70ce72c9bedc435179d9a48c4016fd630",
+        "rtl/io_bus.v": "7310865d9e9768db362c8d99dbb86130dc6fc8c1a14ec837424a5cd80c7c7e91",
+        "rtl/prog_counter.v": "5e5056645e5a17f543cf2916bbfeea4fdc7104d4fa270d246295661b97adee34",
+        "rtl/pwm_controller.v": "c43619a9518fb0b3757fe556c5b39edd014ff81efb2e5e255bc970f208ff04fa",
+        "rtl/register_file.v": "377cf843db4a7d85c500f406f5d82001e3fcf5a05f10346382ea42d3f0feaf45",
+        "rtl/uart.v": "87e756cbf649b741f33a798516f258356a72ea81fdec31b270eb76adfa1eb42f"
+      },
+      "vcd_sha256": "fe9b0256b64c00f1e14ceead335228062e8759bc3f229146c0bb73887dcc20e2",
+      "archive_sha256": "b32beda1bab43c930270d31cd7e9ef0dbdbe6ae280a136c1990ce4a515ae8257",
+      "view": {
+        "capture": "tb_pwm_demo",
+        "title": "Complementary PWM: independent channels and real dead-time",
+        "start_ns": 125,
+        "end_ns": 385,
+        "signals": [
+          "clk",
+          "rst_n",
+          "dut.period_a",
+          "dut.duty_a",
+          "dut.u_pwm_a.phase_count",
+          "pwm_a_high",
+          "pwm_a_low",
+          "dut.period_b",
+          "dut.duty_b",
+          "dut.deadtime_b",
+          "dut.u_pwm_b.deadtime_count",
+          "pwm_b_high",
+          "pwm_b_low"
+        ],
+        "display_source": "tb_pwm_demo.vcd"
+      },
+      "svg": "docs/assets/screenshots/pwm.svg",
+      "svg_sha256": "3e8a81b594a6043d9a209c82aebc34c3ee9f72df560ab2ed9189ed98812a4db9",
+      "screenshot": {
+        "file": "docs/assets/screenshots/pwm-gtkw.png",
+        "sha256": "80afbf1422e5dbf7393b10e1e2856c6424cfc7e12802f42ab26f8325d719391d",
+        "pixels": [
+          1434,
+          761
+        ],
+        "signals": [
+          "tb_pwm_demo.clk",
+          "tb_pwm_demo.rst_n",
+          "tb_pwm_demo.dut.period_a[15:0]",
+          "tb_pwm_demo.dut.duty_a[15:0]",
+          "tb_pwm_demo.dut.u_pwm_a.phase_count[15:0]",
+          "tb_pwm_demo.pwm_a_high",
+          "tb_pwm_demo.pwm_a_low",
+          "tb_pwm_demo.dut.period_b[15:0]",
+          "tb_pwm_demo.dut.duty_b[15:0]",
+          "tb_pwm_demo.dut.deadtime_b[7:0]",
+          "tb_pwm_demo.dut.u_pwm_b.deadtime_count[7:0]",
+          "tb_pwm_demo.pwm_b_high",
+          "tb_pwm_demo.pwm_b_low"
+        ],
+        "detail_file": "docs/assets/screenshots/pwm-detail.png",
+        "detail_sha256": "f8cfefadd8be32a82c17d4593c14ba62498a9447dd597c885b226e2c50407088",
+        "crop_box": [
+          0,
+          0,
+          1434,
+          395
+        ]
+      }
+    },
+    "alu": {
+      "source": "docs/evidence/final-session/waves/tb_alu.vcd.gz",
+      "testbench": "tb/tb_alu.v",
+      "command": "python scripts/run_wave.py tb_alu --no-view",
+      "revision": "e8270c1148b10545000003a3fa5884e158136d83",
+      "rtl_sources": {
+        "rtl/alu.v": "b6ef7841736a3637ae8552d48ec2c32c545859d393721d861bced2573ea94322",
+        "rtl/control_unit.v": "c9e08451bd3e0a92e63777b7abddb255ded9c31e1157bc28854f51f343fea6c1",
+        "rtl/data_memory.v": "33bfe97b9621d125c95c99df84457fd274673686203be4353ce4529796219178",
+        "rtl/dsd8_cpu.v": "2b87170ad00adc91318b0ca34acfbcb860d4388d6fb3deb8916db52283fc16ae",
+        "rtl/dsd8_interrupt_top.v": "a96375278c5ed6defc14587fef86f1eefb4f19b2cd5d18ca8b885250724258e7",
+        "rtl/dsd8_top.v": "624786d36d70c12861e90d840db31f20e59106b8dc230fa048fe969157b1e980",
+        "rtl/dsd8_uart_top.v": "5d3c0053d3cf29d9440d62fee93ffbb26c42e20db09d6525cf92e4fb3f13bd28",
+        "rtl/flags_reg.v": "4f5bd7168c44b23f28f17e55381ca20e9801511c9b0e1f023991c04d82404801",
+        "rtl/instr_decoder.v": "6d2d6390846b2bf7f019455f1fb8d0becd50207ee97e6b6e2d07955ed5299590",
+        "rtl/instr_memory.v": "21f4f65cccd7e4ace257d08b8de8ebcef357c3ca077da21217cb4fe00881ffb5",
+        "rtl/interrupt_controller.v": "42c8383d2353afa99dd243c2f941bbf70ce72c9bedc435179d9a48c4016fd630",
+        "rtl/io_bus.v": "7310865d9e9768db362c8d99dbb86130dc6fc8c1a14ec837424a5cd80c7c7e91",
+        "rtl/prog_counter.v": "5e5056645e5a17f543cf2916bbfeea4fdc7104d4fa270d246295661b97adee34",
+        "rtl/pwm_controller.v": "c43619a9518fb0b3757fe556c5b39edd014ff81efb2e5e255bc970f208ff04fa",
+        "rtl/register_file.v": "377cf843db4a7d85c500f406f5d82001e3fcf5a05f10346382ea42d3f0feaf45",
+        "rtl/uart.v": "87e756cbf649b741f33a798516f258356a72ea81fdec31b270eb76adfa1eb42f"
+      },
+      "vcd_sha256": "6c32b302d853beb2e8b1d4908c405560ca9f7d5802e50e1ca2021b7cd9e2639c",
+      "archive_sha256": "4543ed2f1aecf811f75fdd48222759c29fbc97191a1166df52f3e757f9b17cde",
+      "view": {
+        "capture": "tb_alu",
+        "title": "Combinational ALU \u00b7 carry, overflow and borrow",
+        "start_ns": 0,
+        "end_ns": 14,
+        "signals": [
+          "op",
+          "a",
+          "b",
+          "dut.adder_sum",
+          "result",
+          "flag_z",
+          "flag_n",
+          "flag_c",
+          "flag_v"
+        ],
+        "display_source": "tb_alu.vcd"
+      },
+      "svg": "docs/assets/screenshots/alu.svg",
+      "svg_sha256": "d9695a144c95622460adc79c8f2e47b0e27937f7014453d3e49624a40db87773",
+      "screenshot": {
+        "file": "docs/assets/screenshots/alu-gtkw.png",
+        "sha256": "e4ac8cb6c8e685a1a79fe27590d46e85e2097f8c0c4118314cda0ea2158833e2",
+        "pixels": [
+          1434,
+          761
+        ],
+        "signals": [
+          "tb_alu.op[3:0]",
+          "tb_alu.a[7:0]",
+          "tb_alu.b[7:0]",
+          "tb_alu.dut.adder_sum[8:0]",
+          "tb_alu.result[7:0]",
+          "tb_alu.flag_z",
+          "tb_alu.flag_n",
+          "tb_alu.flag_c",
+          "tb_alu.flag_v"
+        ],
+        "detail_file": "docs/assets/screenshots/alu-detail.png",
+        "detail_sha256": "193184d605800e5629d7725e364275af2cb4d66ead7acdf6926852a63acdbab3",
+        "crop_box": [
+          0,
+          0,
+          1434,
+          315
+        ]
+      }
+    },
+    "pc": {
+      "source": "docs/evidence/final-session/waves/tb_prog_counter.vcd.gz",
+      "testbench": "tb/tb_prog_counter.v",
+      "command": "python scripts/run_wave.py tb_prog_counter --no-view",
+      "revision": "e8270c1148b10545000003a3fa5884e158136d83",
+      "rtl_sources": {
+        "rtl/alu.v": "b6ef7841736a3637ae8552d48ec2c32c545859d393721d861bced2573ea94322",
+        "rtl/control_unit.v": "c9e08451bd3e0a92e63777b7abddb255ded9c31e1157bc28854f51f343fea6c1",
+        "rtl/data_memory.v": "33bfe97b9621d125c95c99df84457fd274673686203be4353ce4529796219178",
+        "rtl/dsd8_cpu.v": "2b87170ad00adc91318b0ca34acfbcb860d4388d6fb3deb8916db52283fc16ae",
+        "rtl/dsd8_interrupt_top.v": "a96375278c5ed6defc14587fef86f1eefb4f19b2cd5d18ca8b885250724258e7",
+        "rtl/dsd8_top.v": "624786d36d70c12861e90d840db31f20e59106b8dc230fa048fe969157b1e980",
+        "rtl/dsd8_uart_top.v": "5d3c0053d3cf29d9440d62fee93ffbb26c42e20db09d6525cf92e4fb3f13bd28",
+        "rtl/flags_reg.v": "4f5bd7168c44b23f28f17e55381ca20e9801511c9b0e1f023991c04d82404801",
+        "rtl/instr_decoder.v": "6d2d6390846b2bf7f019455f1fb8d0becd50207ee97e6b6e2d07955ed5299590",
+        "rtl/instr_memory.v": "21f4f65cccd7e4ace257d08b8de8ebcef357c3ca077da21217cb4fe00881ffb5",
+        "rtl/interrupt_controller.v": "42c8383d2353afa99dd243c2f941bbf70ce72c9bedc435179d9a48c4016fd630",
+        "rtl/io_bus.v": "7310865d9e9768db362c8d99dbb86130dc6fc8c1a14ec837424a5cd80c7c7e91",
+        "rtl/prog_counter.v": "5e5056645e5a17f543cf2916bbfeea4fdc7104d4fa270d246295661b97adee34",
+        "rtl/pwm_controller.v": "c43619a9518fb0b3757fe556c5b39edd014ff81efb2e5e255bc970f208ff04fa",
+        "rtl/register_file.v": "377cf843db4a7d85c500f406f5d82001e3fcf5a05f10346382ea42d3f0feaf45",
+        "rtl/uart.v": "87e756cbf649b741f33a798516f258356a72ea81fdec31b270eb76adfa1eb42f"
+      },
+      "vcd_sha256": "b51657a8528111d9294d17a91950172d2a2d610558e196c9e351141ff6d67ee4",
+      "archive_sha256": "5373b2a87e58e6099b900335eee1e12445dcdfe54806bdf1b8627b0056360f68",
+      "view": {
+        "capture": "tb_prog_counter",
+        "title": "PC \u00b7 enable, branch load and wrap",
+        "start_ns": 20,
+        "end_ns": 96,
+        "signals": [
+          "clk",
+          "rst_n",
+          "pc_en",
+          "pc_load",
+          "branch_addr",
+          "pc"
+        ],
+        "display_source": "tb_prog_counter.vcd"
+      },
+      "svg": "docs/assets/screenshots/pc.svg",
+      "svg_sha256": "164243d8688c77227958d30ff24a99a725cda122955f18658e70487b68358e49",
+      "screenshot": {
+        "file": "docs/assets/screenshots/pc-gtkw.png",
+        "sha256": "2e4624966d039525a98790181dc18c07a0a1aab657142e1595caede94305a8c1",
+        "pixels": [
+          1434,
+          761
+        ],
+        "signals": [
+          "tb_prog_counter.clk",
+          "tb_prog_counter.rst_n",
+          "tb_prog_counter.pc_en",
+          "tb_prog_counter.pc_load",
+          "tb_prog_counter.branch_addr[8:0]",
+          "tb_prog_counter.pc[8:0]"
+        ],
+        "detail_file": "docs/assets/screenshots/pc-detail.png",
+        "detail_sha256": "0b0a0ba8753a8df842f59ac9959a239037e6635d20c793855af682c957892258",
+        "crop_box": [
+          0,
+          0,
+          1434,
+          255
+        ]
+      }
+    },
+    "rom": {
+      "source": "docs/evidence/final-session/waves/tb_instr_memory.vcd.gz",
+      "testbench": "tb/tb_instr_memory.v",
+      "command": "python scripts/run_wave.py tb_instr_memory --no-view",
+      "revision": "e8270c1148b10545000003a3fa5884e158136d83",
+      "rtl_sources": {
+        "rtl/alu.v": "b6ef7841736a3637ae8552d48ec2c32c545859d393721d861bced2573ea94322",
+        "rtl/control_unit.v": "c9e08451bd3e0a92e63777b7abddb255ded9c31e1157bc28854f51f343fea6c1",
+        "rtl/data_memory.v": "33bfe97b9621d125c95c99df84457fd274673686203be4353ce4529796219178",
+        "rtl/dsd8_cpu.v": "2b87170ad00adc91318b0ca34acfbcb860d4388d6fb3deb8916db52283fc16ae",
+        "rtl/dsd8_interrupt_top.v": "a96375278c5ed6defc14587fef86f1eefb4f19b2cd5d18ca8b885250724258e7",
+        "rtl/dsd8_top.v": "624786d36d70c12861e90d840db31f20e59106b8dc230fa048fe969157b1e980",
+        "rtl/dsd8_uart_top.v": "5d3c0053d3cf29d9440d62fee93ffbb26c42e20db09d6525cf92e4fb3f13bd28",
+        "rtl/flags_reg.v": "4f5bd7168c44b23f28f17e55381ca20e9801511c9b0e1f023991c04d82404801",
+        "rtl/instr_decoder.v": "6d2d6390846b2bf7f019455f1fb8d0becd50207ee97e6b6e2d07955ed5299590",
+        "rtl/instr_memory.v": "21f4f65cccd7e4ace257d08b8de8ebcef357c3ca077da21217cb4fe00881ffb5",
+        "rtl/interrupt_controller.v": "42c8383d2353afa99dd243c2f941bbf70ce72c9bedc435179d9a48c4016fd630",
+        "rtl/io_bus.v": "7310865d9e9768db362c8d99dbb86130dc6fc8c1a14ec837424a5cd80c7c7e91",
+        "rtl/prog_counter.v": "5e5056645e5a17f543cf2916bbfeea4fdc7104d4fa270d246295661b97adee34",
+        "rtl/pwm_controller.v": "c43619a9518fb0b3757fe556c5b39edd014ff81efb2e5e255bc970f208ff04fa",
+        "rtl/register_file.v": "377cf843db4a7d85c500f406f5d82001e3fcf5a05f10346382ea42d3f0feaf45",
+        "rtl/uart.v": "87e756cbf649b741f33a798516f258356a72ea81fdec31b270eb76adfa1eb42f"
+      },
+      "vcd_sha256": "3d6144aea426816c0a80d172e5667dbc67705f147a1f198aec9e51d9392b5422",
+      "archive_sha256": "08eb99d36f1b5de8c60e2540234c73b2a1d3502fac3fe431f9a18b3407dcb73e",
+      "view": {
+        "capture": "tb_instr_memory",
+        "title": "ROM \u00b7 addresses change without a clock edge",
+        "start_ns": 0,
+        "end_ns": 20,
+        "signals": [
+          "clk",
+          "addr",
+          "data"
+        ],
+        "display_source": "tb_instr_memory.vcd"
+      },
+      "svg": "docs/assets/screenshots/rom.svg",
+      "svg_sha256": "9acc856c3223053c395a6768b9ad3d5ec803a02b14bebb6fce089e1a8cbbc84d",
+      "screenshot": {
+        "file": "docs/assets/screenshots/rom-gtkw.png",
+        "sha256": "a6e9cecf5b290f258da42ea5ba2773ee807a2b7d6f7a7bac9014906de990af7b",
+        "pixels": [
+          1434,
+          761
+        ],
+        "signals": [
+          "tb_instr_memory.clk",
+          "tb_instr_memory.addr[8:0]",
+          "tb_instr_memory.data[15:0]"
+        ],
+        "detail_file": "docs/assets/screenshots/rom-detail.png",
+        "detail_sha256": "7958f858d924e7f4b4a4b71d2075413fdf8143ecf37ad02362764619dfe6b3c1",
+        "crop_box": [
+          0,
+          0,
+          1434,
+          195
+        ]
+      }
+    },
+    "decode": {
+      "source": "docs/evidence/final-session/waves/tb_instr_decoder.vcd.gz",
+      "testbench": "tb/tb_instr_decoder.v",
+      "command": "python scripts/run_wave.py tb_instr_decoder --no-view",
+      "revision": "e8270c1148b10545000003a3fa5884e158136d83",
+      "rtl_sources": {
+        "rtl/alu.v": "b6ef7841736a3637ae8552d48ec2c32c545859d393721d861bced2573ea94322",
+        "rtl/control_unit.v": "c9e08451bd3e0a92e63777b7abddb255ded9c31e1157bc28854f51f343fea6c1",
+        "rtl/data_memory.v": "33bfe97b9621d125c95c99df84457fd274673686203be4353ce4529796219178",
+        "rtl/dsd8_cpu.v": "2b87170ad00adc91318b0ca34acfbcb860d4388d6fb3deb8916db52283fc16ae",
+        "rtl/dsd8_interrupt_top.v": "a96375278c5ed6defc14587fef86f1eefb4f19b2cd5d18ca8b885250724258e7",
+        "rtl/dsd8_top.v": "624786d36d70c12861e90d840db31f20e59106b8dc230fa048fe969157b1e980",
+        "rtl/dsd8_uart_top.v": "5d3c0053d3cf29d9440d62fee93ffbb26c42e20db09d6525cf92e4fb3f13bd28",
+        "rtl/flags_reg.v": "4f5bd7168c44b23f28f17e55381ca20e9801511c9b0e1f023991c04d82404801",
+        "rtl/instr_decoder.v": "6d2d6390846b2bf7f019455f1fb8d0becd50207ee97e6b6e2d07955ed5299590",
+        "rtl/instr_memory.v": "21f4f65cccd7e4ace257d08b8de8ebcef357c3ca077da21217cb4fe00881ffb5",
+        "rtl/interrupt_controller.v": "42c8383d2353afa99dd243c2f941bbf70ce72c9bedc435179d9a48c4016fd630",
+        "rtl/io_bus.v": "7310865d9e9768db362c8d99dbb86130dc6fc8c1a14ec837424a5cd80c7c7e91",
+        "rtl/prog_counter.v": "5e5056645e5a17f543cf2916bbfeea4fdc7104d4fa270d246295661b97adee34",
+        "rtl/pwm_controller.v": "c43619a9518fb0b3757fe556c5b39edd014ff81efb2e5e255bc970f208ff04fa",
+        "rtl/register_file.v": "377cf843db4a7d85c500f406f5d82001e3fcf5a05f10346382ea42d3f0feaf45",
+        "rtl/uart.v": "87e756cbf649b741f33a798516f258356a72ea81fdec31b270eb76adfa1eb42f"
+      },
+      "vcd_sha256": "29f757d8f3fe2221877c346d29a3ffe98f27456a9f9979fc856ce255cf522f38",
+      "archive_sha256": "d6fdb3fe3e2d629867f99a9ecf944a295dfbdcf3834c32caecb3faaa1eda8f1f",
+      "view": {
+        "capture": "tb_instr_decoder",
+        "title": "Decoder \u00b7 overlapping register, branch and port fields",
+        "start_ns": 0,
+        "end_ns": 7,
+        "signals": [
+          "instr",
+          "opcode",
+          "rd",
+          "rs1",
+          "rs2",
+          "addr9",
+          "imm8",
+          "cond",
+          "port",
+          "io_dir"
+        ],
+        "display_source": "tb_instr_decoder.vcd"
+      },
+      "svg": "docs/assets/screenshots/decode.svg",
+      "svg_sha256": "1e1265beaf1199dd0631c68cda5fbfade92ead5486d79849910d4b09fcfa82d1",
+      "screenshot": {
+        "file": "docs/assets/screenshots/decode-gtkw.png",
+        "sha256": "85eb2c88a4f83679eea564b2ef79af59e15a0c7d305545597235b429cfb6291d",
+        "pixels": [
+          1434,
+          761
+        ],
+        "signals": [
+          "tb_instr_decoder.instr[15:0]",
+          "tb_instr_decoder.opcode[3:0]",
+          "tb_instr_decoder.rd[2:0]",
+          "tb_instr_decoder.rs1[2:0]",
+          "tb_instr_decoder.rs2[2:0]",
+          "tb_instr_decoder.addr9[8:0]",
+          "tb_instr_decoder.imm8[7:0]",
+          "tb_instr_decoder.cond[2:0]",
+          "tb_instr_decoder.port[7:0]",
+          "tb_instr_decoder.io_dir"
+        ],
+        "detail_file": "docs/assets/screenshots/decode-detail.png",
+        "detail_sha256": "a0d8229b5eb788f75fea34c3e3e140b45c69e5141946c65d8d3595b8f20985d4",
+        "crop_box": [
+          0,
+          0,
+          1434,
+          335
+        ]
+      }
+    },
+    "control": {
+      "source": "docs/evidence/final-session/waves/tb_control_unit.vcd.gz",
+      "testbench": "tb/tb_control_unit.v",
+      "command": "python scripts/run_wave.py tb_control_unit --no-view",
+      "revision": "e8270c1148b10545000003a3fa5884e158136d83",
+      "rtl_sources": {
+        "rtl/alu.v": "b6ef7841736a3637ae8552d48ec2c32c545859d393721d861bced2573ea94322",
+        "rtl/control_unit.v": "c9e08451bd3e0a92e63777b7abddb255ded9c31e1157bc28854f51f343fea6c1",
+        "rtl/data_memory.v": "33bfe97b9621d125c95c99df84457fd274673686203be4353ce4529796219178",
+        "rtl/dsd8_cpu.v": "2b87170ad00adc91318b0ca34acfbcb860d4388d6fb3deb8916db52283fc16ae",
+        "rtl/dsd8_interrupt_top.v": "a96375278c5ed6defc14587fef86f1eefb4f19b2cd5d18ca8b885250724258e7",
+        "rtl/dsd8_top.v": "624786d36d70c12861e90d840db31f20e59106b8dc230fa048fe969157b1e980",
+        "rtl/dsd8_uart_top.v": "5d3c0053d3cf29d9440d62fee93ffbb26c42e20db09d6525cf92e4fb3f13bd28",
+        "rtl/flags_reg.v": "4f5bd7168c44b23f28f17e55381ca20e9801511c9b0e1f023991c04d82404801",
+        "rtl/instr_decoder.v": "6d2d6390846b2bf7f019455f1fb8d0becd50207ee97e6b6e2d07955ed5299590",
+        "rtl/instr_memory.v": "21f4f65cccd7e4ace257d08b8de8ebcef357c3ca077da21217cb4fe00881ffb5",
+        "rtl/interrupt_controller.v": "42c8383d2353afa99dd243c2f941bbf70ce72c9bedc435179d9a48c4016fd630",
+        "rtl/io_bus.v": "7310865d9e9768db362c8d99dbb86130dc6fc8c1a14ec837424a5cd80c7c7e91",
+        "rtl/prog_counter.v": "5e5056645e5a17f543cf2916bbfeea4fdc7104d4fa270d246295661b97adee34",
+        "rtl/pwm_controller.v": "c43619a9518fb0b3757fe556c5b39edd014ff81efb2e5e255bc970f208ff04fa",
+        "rtl/register_file.v": "377cf843db4a7d85c500f406f5d82001e3fcf5a05f10346382ea42d3f0feaf45",
+        "rtl/uart.v": "87e756cbf649b741f33a798516f258356a72ea81fdec31b270eb76adfa1eb42f"
+      },
+      "vcd_sha256": "a3952d4111d18d645091b6d490ce48163afd4f7b5f89406809d1e59695560593",
+      "archive_sha256": "f9d0ed3b9a39e24ba86ec21ca1fd3c5c4fecdffcbb77b7d08be884a0eb1fa887",
+      "view": {
+        "capture": "tb_control_unit",
+        "title": "Controller \u00b7 quiet fetch, execute, committing WB",
+        "start_ns": 0,
+        "end_ns": 175,
+        "signals": [
+          "clk",
+          "rst_n",
+          "opcode",
+          "dut.opcode_r",
+          "dut.state",
+          "pc_en",
+          "pc_load",
+          "rf_we",
+          "flags_we",
+          "retire"
+        ],
+        "display_source": "tb_control_unit.vcd"
+      },
+      "svg": "docs/assets/screenshots/control.svg",
+      "svg_sha256": "cf7c549f27f25d71ed253b2df69249418946d576f9107b62d208445632a67703",
+      "screenshot": {
+        "file": "docs/assets/screenshots/control-gtkw.png",
+        "sha256": "a3a3f954de2b4ffbff837c0cefe75e4158b731a291ca575235254a018d66ed14",
+        "pixels": [
+          1434,
+          761
+        ],
+        "signals": [
+          "tb_control_unit.clk",
+          "tb_control_unit.rst_n",
+          "tb_control_unit.opcode[3:0]",
+          "tb_control_unit.dut.opcode_r[3:0]",
+          "tb_control_unit.dut.state[2:0]",
+          "tb_control_unit.pc_en",
+          "tb_control_unit.pc_load",
+          "tb_control_unit.rf_we",
+          "tb_control_unit.flags_we",
+          "tb_control_unit.retire"
+        ],
+        "detail_file": "docs/assets/screenshots/control-detail.png",
+        "detail_sha256": "c872c23e4d263bbd2ec271c5cd3d1fef3daf8b467284f362e53780d0eb0f3f4f",
+        "crop_box": [
+          0,
+          0,
+          1434,
+          335
+        ]
+      }
+    },
+    "rf": {
+      "source": "docs/evidence/final-session/waves/tb_register_file.vcd.gz",
+      "testbench": "tb/tb_register_file.v",
+      "command": "python scripts/run_wave.py tb_register_file --no-view",
+      "revision": "e8270c1148b10545000003a3fa5884e158136d83",
+      "rtl_sources": {
+        "rtl/alu.v": "b6ef7841736a3637ae8552d48ec2c32c545859d393721d861bced2573ea94322",
+        "rtl/control_unit.v": "c9e08451bd3e0a92e63777b7abddb255ded9c31e1157bc28854f51f343fea6c1",
+        "rtl/data_memory.v": "33bfe97b9621d125c95c99df84457fd274673686203be4353ce4529796219178",
+        "rtl/dsd8_cpu.v": "2b87170ad00adc91318b0ca34acfbcb860d4388d6fb3deb8916db52283fc16ae",
+        "rtl/dsd8_interrupt_top.v": "a96375278c5ed6defc14587fef86f1eefb4f19b2cd5d18ca8b885250724258e7",
+        "rtl/dsd8_top.v": "624786d36d70c12861e90d840db31f20e59106b8dc230fa048fe969157b1e980",
+        "rtl/dsd8_uart_top.v": "5d3c0053d3cf29d9440d62fee93ffbb26c42e20db09d6525cf92e4fb3f13bd28",
+        "rtl/flags_reg.v": "4f5bd7168c44b23f28f17e55381ca20e9801511c9b0e1f023991c04d82404801",
+        "rtl/instr_decoder.v": "6d2d6390846b2bf7f019455f1fb8d0becd50207ee97e6b6e2d07955ed5299590",
+        "rtl/instr_memory.v": "21f4f65cccd7e4ace257d08b8de8ebcef357c3ca077da21217cb4fe00881ffb5",
+        "rtl/interrupt_controller.v": "42c8383d2353afa99dd243c2f941bbf70ce72c9bedc435179d9a48c4016fd630",
+        "rtl/io_bus.v": "7310865d9e9768db362c8d99dbb86130dc6fc8c1a14ec837424a5cd80c7c7e91",
+        "rtl/prog_counter.v": "5e5056645e5a17f543cf2916bbfeea4fdc7104d4fa270d246295661b97adee34",
+        "rtl/pwm_controller.v": "c43619a9518fb0b3757fe556c5b39edd014ff81efb2e5e255bc970f208ff04fa",
+        "rtl/register_file.v": "377cf843db4a7d85c500f406f5d82001e3fcf5a05f10346382ea42d3f0feaf45",
+        "rtl/uart.v": "87e756cbf649b741f33a798516f258356a72ea81fdec31b270eb76adfa1eb42f"
+      },
+      "vcd_sha256": "a69a20428ffb4bad44448bd097a0c1fe41eb58eef1944a1dff7070a126b74a94",
+      "archive_sha256": "74711949e3b231b50c2998938041651c3aaedc9cf3acd55f898af607290224df",
+      "view": {
+        "capture": "tb_register_file",
+        "title": "Register file \u00b7 two reads and a same-address write",
+        "start_ns": 110,
+        "end_ns": 146,
+        "signals": [
+          "clk",
+          "rst_n",
+          "we",
+          "wa",
+          "wd",
+          "ra1",
+          "rd1",
+          "ra2",
+          "rd2"
+        ],
+        "display_source": "tb_register_file.vcd"
+      },
+      "svg": "docs/assets/screenshots/rf.svg",
+      "svg_sha256": "7f12f6672fcaa51aa0caec927ebf98d8a4021b5ff7b0cc851ff4db91e353990a",
+      "screenshot": {
+        "file": "docs/assets/screenshots/rf-gtkw.png",
+        "sha256": "75d312263afd46e992453641c24a6871a75340efd2b571bfd8f823c70ac369c5",
+        "pixels": [
+          1434,
+          761
+        ],
+        "signals": [
+          "tb_register_file.clk",
+          "tb_register_file.rst_n",
+          "tb_register_file.we",
+          "tb_register_file.wa[2:0]",
+          "tb_register_file.wd[7:0]",
+          "tb_register_file.ra1[2:0]",
+          "tb_register_file.rd1[7:0]",
+          "tb_register_file.ra2[2:0]",
+          "tb_register_file.rd2[7:0]"
+        ],
+        "detail_file": "docs/assets/screenshots/rf-detail.png",
+        "detail_sha256": "1a342c938697f2635b29546fc09b8eb113e28920e676573ecedc2deb2ddf1962",
+        "crop_box": [
+          0,
+          0,
+          1434,
+          315
+        ]
+      }
+    },
+    "flags": {
+      "source": "docs/evidence/final-session/waves/tb_flags_reg.vcd.gz",
+      "testbench": "tb/tb_flags_reg.v",
+      "command": "python scripts/run_wave.py tb_flags_reg --no-view",
+      "revision": "e8270c1148b10545000003a3fa5884e158136d83",
+      "rtl_sources": {
+        "rtl/alu.v": "b6ef7841736a3637ae8552d48ec2c32c545859d393721d861bced2573ea94322",
+        "rtl/control_unit.v": "c9e08451bd3e0a92e63777b7abddb255ded9c31e1157bc28854f51f343fea6c1",
+        "rtl/data_memory.v": "33bfe97b9621d125c95c99df84457fd274673686203be4353ce4529796219178",
+        "rtl/dsd8_cpu.v": "2b87170ad00adc91318b0ca34acfbcb860d4388d6fb3deb8916db52283fc16ae",
+        "rtl/dsd8_interrupt_top.v": "a96375278c5ed6defc14587fef86f1eefb4f19b2cd5d18ca8b885250724258e7",
+        "rtl/dsd8_top.v": "624786d36d70c12861e90d840db31f20e59106b8dc230fa048fe969157b1e980",
+        "rtl/dsd8_uart_top.v": "5d3c0053d3cf29d9440d62fee93ffbb26c42e20db09d6525cf92e4fb3f13bd28",
+        "rtl/flags_reg.v": "4f5bd7168c44b23f28f17e55381ca20e9801511c9b0e1f023991c04d82404801",
+        "rtl/instr_decoder.v": "6d2d6390846b2bf7f019455f1fb8d0becd50207ee97e6b6e2d07955ed5299590",
+        "rtl/instr_memory.v": "21f4f65cccd7e4ace257d08b8de8ebcef357c3ca077da21217cb4fe00881ffb5",
+        "rtl/interrupt_controller.v": "42c8383d2353afa99dd243c2f941bbf70ce72c9bedc435179d9a48c4016fd630",
+        "rtl/io_bus.v": "7310865d9e9768db362c8d99dbb86130dc6fc8c1a14ec837424a5cd80c7c7e91",
+        "rtl/prog_counter.v": "5e5056645e5a17f543cf2916bbfeea4fdc7104d4fa270d246295661b97adee34",
+        "rtl/pwm_controller.v": "c43619a9518fb0b3757fe556c5b39edd014ff81efb2e5e255bc970f208ff04fa",
+        "rtl/register_file.v": "377cf843db4a7d85c500f406f5d82001e3fcf5a05f10346382ea42d3f0feaf45",
+        "rtl/uart.v": "87e756cbf649b741f33a798516f258356a72ea81fdec31b270eb76adfa1eb42f"
+      },
+      "vcd_sha256": "912cbb077342b863c6bd9c33d7ae6081b9e26b482f77db6d1c240ebe1379890e",
+      "archive_sha256": "9634515f686a445307c2183c2c21423f113baa10a05e274cb1789fd86baf5a67",
+      "view": {
+        "capture": "tb_flags_reg",
+        "title": "Flags \u00b7 hold and capture ZNCV",
+        "start_ns": 0,
+        "end_ns": 56,
+        "signals": [
+          "clk",
+          "rst_n",
+          "flags_we",
+          "flags_in",
+          "flags_out"
+        ],
+        "display_source": "tb_flags_reg.vcd"
+      },
+      "svg": "docs/assets/screenshots/flags.svg",
+      "svg_sha256": "934f0a777de53f72451a694d3b24bb685db26f4576a9561751e06fd5f170e045",
+      "screenshot": {
+        "file": "docs/assets/screenshots/flags-gtkw.png",
+        "sha256": "63b5b18bd7c439293924d1c06d8ecbc2ad1b776873d1f975f6490c8049a2c7d3",
+        "pixels": [
+          1434,
+          761
+        ],
+        "signals": [
+          "tb_flags_reg.clk",
+          "tb_flags_reg.rst_n",
+          "tb_flags_reg.flags_we",
+          "tb_flags_reg.flags_in[3:0]",
+          "tb_flags_reg.flags_out[3:0]"
+        ],
+        "detail_file": "docs/assets/screenshots/flags-detail.png",
+        "detail_sha256": "b5337a382827467135b8b50afa3bfec891c2e92fcaa89b2793c50164e0368a2b",
+        "crop_box": [
+          0,
+          0,
+          1434,
+          235
+        ]
+      }
+    },
+    "unit-ram": {
+      "source": "docs/evidence/final-session/waves/tb_data_memory.vcd.gz",
+      "testbench": "tb/tb_data_memory.v",
+      "command": "python scripts/run_wave.py tb_data_memory --no-view",
+      "revision": "e8270c1148b10545000003a3fa5884e158136d83",
+      "rtl_sources": {
+        "rtl/alu.v": "b6ef7841736a3637ae8552d48ec2c32c545859d393721d861bced2573ea94322",
+        "rtl/control_unit.v": "c9e08451bd3e0a92e63777b7abddb255ded9c31e1157bc28854f51f343fea6c1",
+        "rtl/data_memory.v": "33bfe97b9621d125c95c99df84457fd274673686203be4353ce4529796219178",
+        "rtl/dsd8_cpu.v": "2b87170ad00adc91318b0ca34acfbcb860d4388d6fb3deb8916db52283fc16ae",
+        "rtl/dsd8_interrupt_top.v": "a96375278c5ed6defc14587fef86f1eefb4f19b2cd5d18ca8b885250724258e7",
+        "rtl/dsd8_top.v": "624786d36d70c12861e90d840db31f20e59106b8dc230fa048fe969157b1e980",
+        "rtl/dsd8_uart_top.v": "5d3c0053d3cf29d9440d62fee93ffbb26c42e20db09d6525cf92e4fb3f13bd28",
+        "rtl/flags_reg.v": "4f5bd7168c44b23f28f17e55381ca20e9801511c9b0e1f023991c04d82404801",
+        "rtl/instr_decoder.v": "6d2d6390846b2bf7f019455f1fb8d0becd50207ee97e6b6e2d07955ed5299590",
+        "rtl/instr_memory.v": "21f4f65cccd7e4ace257d08b8de8ebcef357c3ca077da21217cb4fe00881ffb5",
+        "rtl/interrupt_controller.v": "42c8383d2353afa99dd243c2f941bbf70ce72c9bedc435179d9a48c4016fd630",
+        "rtl/io_bus.v": "7310865d9e9768db362c8d99dbb86130dc6fc8c1a14ec837424a5cd80c7c7e91",
+        "rtl/prog_counter.v": "5e5056645e5a17f543cf2916bbfeea4fdc7104d4fa270d246295661b97adee34",
+        "rtl/pwm_controller.v": "c43619a9518fb0b3757fe556c5b39edd014ff81efb2e5e255bc970f208ff04fa",
+        "rtl/register_file.v": "377cf843db4a7d85c500f406f5d82001e3fcf5a05f10346382ea42d3f0feaf45",
+        "rtl/uart.v": "87e756cbf649b741f33a798516f258356a72ea81fdec31b270eb76adfa1eb42f"
+      },
+      "vcd_sha256": "e9aa7589d82b1ef052134a48f41eaf505498999a432aa6284e29bc902df09415",
+      "archive_sha256": "5492bdf8f6bd5c7a47f6af42d46c45361ec23251d67b07ae47476d5aa30c1eec",
+      "view": {
+        "capture": "tb_data_memory",
+        "title": "RAM \u00b7 addressed synchronous byte writes",
+        "start_ns": 275,
+        "end_ns": 365,
+        "signals": [
+          "clk",
+          "rst_n",
+          "we",
+          "addr",
+          "wdata",
+          "rdata"
+        ],
+        "display_source": "tb_data_memory.vcd"
+      },
+      "svg": "docs/assets/screenshots/unit-ram.svg",
+      "svg_sha256": "9d30dd6e7693f1e11d6d400ecd33cdec6523f5216840957894ec05b32b6950a1",
+      "screenshot": {
+        "file": "docs/assets/screenshots/unit-ram-gtkw.png",
+        "sha256": "eb03f88a8455a14563b840a429bdc90a5c4419128b5a42938459484b65529d5d",
+        "pixels": [
+          1434,
+          761
+        ],
+        "signals": [
+          "tb_data_memory.clk",
+          "tb_data_memory.rst_n",
+          "tb_data_memory.we",
+          "tb_data_memory.addr[7:0]",
+          "tb_data_memory.wdata[7:0]",
+          "tb_data_memory.rdata[7:0]"
+        ],
+        "detail_file": "docs/assets/screenshots/unit-ram-detail.png",
+        "detail_sha256": "c9ef6fc66e99ded64b9eff32d552a2422a3e0b0b9aa767e73636757b810c035b",
+        "crop_box": [
+          0,
+          0,
+          1434,
+          255
+        ]
+      }
+    },
+    "response": {
+      "source": "docs/evidence/final-session/waves/tb_cpu_handshake.vcd.gz",
+      "testbench": "tb/tb_cpu_handshake.v",
+      "command": "python scripts/run_wave.py tb_cpu_handshake --no-view",
+      "revision": "e8270c1148b10545000003a3fa5884e158136d83",
+      "rtl_sources": {
+        "rtl/alu.v": "b6ef7841736a3637ae8552d48ec2c32c545859d393721d861bced2573ea94322",
+        "rtl/control_unit.v": "c9e08451bd3e0a92e63777b7abddb255ded9c31e1157bc28854f51f343fea6c1",
+        "rtl/data_memory.v": "33bfe97b9621d125c95c99df84457fd274673686203be4353ce4529796219178",
+        "rtl/dsd8_cpu.v": "2b87170ad00adc91318b0ca34acfbcb860d4388d6fb3deb8916db52283fc16ae",
+        "rtl/dsd8_interrupt_top.v": "a96375278c5ed6defc14587fef86f1eefb4f19b2cd5d18ca8b885250724258e7",
+        "rtl/dsd8_top.v": "624786d36d70c12861e90d840db31f20e59106b8dc230fa048fe969157b1e980",
+        "rtl/dsd8_uart_top.v": "5d3c0053d3cf29d9440d62fee93ffbb26c42e20db09d6525cf92e4fb3f13bd28",
+        "rtl/flags_reg.v": "4f5bd7168c44b23f28f17e55381ca20e9801511c9b0e1f023991c04d82404801",
+        "rtl/instr_decoder.v": "6d2d6390846b2bf7f019455f1fb8d0becd50207ee97e6b6e2d07955ed5299590",
+        "rtl/instr_memory.v": "21f4f65cccd7e4ace257d08b8de8ebcef357c3ca077da21217cb4fe00881ffb5",
+        "rtl/interrupt_controller.v": "42c8383d2353afa99dd243c2f941bbf70ce72c9bedc435179d9a48c4016fd630",
+        "rtl/io_bus.v": "7310865d9e9768db362c8d99dbb86130dc6fc8c1a14ec837424a5cd80c7c7e91",
+        "rtl/prog_counter.v": "5e5056645e5a17f543cf2916bbfeea4fdc7104d4fa270d246295661b97adee34",
+        "rtl/pwm_controller.v": "c43619a9518fb0b3757fe556c5b39edd014ff81efb2e5e255bc970f208ff04fa",
+        "rtl/register_file.v": "377cf843db4a7d85c500f406f5d82001e3fcf5a05f10346382ea42d3f0feaf45",
+        "rtl/uart.v": "87e756cbf649b741f33a798516f258356a72ea81fdec31b270eb76adfa1eb42f"
+      },
+      "vcd_sha256": "fcdc9acbdfd05b3c13ad6114a30159860f608ed3ab08f4790a6c99f4381a8749",
+      "archive_sha256": "b192d39e8a05ab9d756df5072cb4d649466e73853bd8e7e8ef3cc99f5c64581c",
+      "view": {
+        "capture": "tb_cpu_handshake",
+        "title": "CPU \u00b7 data valid only at acknowledge",
+        "start_ns": 20,
+        "end_ns": 110,
+        "signals": [
+          "clk",
+          "rst_n",
+          "pc",
+          "rd",
+          "ready",
+          "response",
+          "dut.io_sample",
+          "wb_data",
+          "retire"
+        ],
+        "display_source": "tb_cpu_handshake.vcd"
+      },
+      "svg": "docs/assets/screenshots/response.svg",
+      "svg_sha256": "70854480ef17accbc5d6861eae65f4713dc499b991b191df88c3c2c558cb5791",
+      "screenshot": {
+        "file": "docs/assets/screenshots/response-gtkw.png",
+        "sha256": "4fbf6f135f9123fd7857456433050409f1bcc17234da131ce3518bae6d264ca0",
+        "pixels": [
+          1434,
+          761
+        ],
+        "signals": [
+          "tb_cpu_handshake.clk",
+          "tb_cpu_handshake.rst_n",
+          "tb_cpu_handshake.pc[8:0]",
+          "tb_cpu_handshake.rd",
+          "tb_cpu_handshake.ready",
+          "tb_cpu_handshake.response[7:0]",
+          "tb_cpu_handshake.dut.io_sample[7:0]",
+          "tb_cpu_handshake.wb_data[7:0]",
+          "tb_cpu_handshake.retire"
+        ],
+        "detail_file": "docs/assets/screenshots/response-detail.png",
+        "detail_sha256": "4ea64e282ab1f59dc257b2d2f10e76579dbfcafd2ecbaefda47e88f0c3f4652d",
+        "crop_box": [
+          0,
+          0,
+          1434,
+          315
+        ]
+      }
+    },
+    "io": {
+      "source": "docs/evidence/final-session/waves/tb_io_bus.vcd.gz",
+      "testbench": "tb/tb_io_bus.v",
+      "command": "python scripts/run_wave.py tb_io_bus --no-view",
+      "revision": "e8270c1148b10545000003a3fa5884e158136d83",
+      "rtl_sources": {
+        "rtl/alu.v": "b6ef7841736a3637ae8552d48ec2c32c545859d393721d861bced2573ea94322",
+        "rtl/control_unit.v": "c9e08451bd3e0a92e63777b7abddb255ded9c31e1157bc28854f51f343fea6c1",
+        "rtl/data_memory.v": "33bfe97b9621d125c95c99df84457fd274673686203be4353ce4529796219178",
+        "rtl/dsd8_cpu.v": "2b87170ad00adc91318b0ca34acfbcb860d4388d6fb3deb8916db52283fc16ae",
+        "rtl/dsd8_interrupt_top.v": "a96375278c5ed6defc14587fef86f1eefb4f19b2cd5d18ca8b885250724258e7",
+        "rtl/dsd8_top.v": "624786d36d70c12861e90d840db31f20e59106b8dc230fa048fe969157b1e980",
+        "rtl/dsd8_uart_top.v": "5d3c0053d3cf29d9440d62fee93ffbb26c42e20db09d6525cf92e4fb3f13bd28",
+        "rtl/flags_reg.v": "4f5bd7168c44b23f28f17e55381ca20e9801511c9b0e1f023991c04d82404801",
+        "rtl/instr_decoder.v": "6d2d6390846b2bf7f019455f1fb8d0becd50207ee97e6b6e2d07955ed5299590",
+        "rtl/instr_memory.v": "21f4f65cccd7e4ace257d08b8de8ebcef357c3ca077da21217cb4fe00881ffb5",
+        "rtl/interrupt_controller.v": "42c8383d2353afa99dd243c2f941bbf70ce72c9bedc435179d9a48c4016fd630",
+        "rtl/io_bus.v": "7310865d9e9768db362c8d99dbb86130dc6fc8c1a14ec837424a5cd80c7c7e91",
+        "rtl/prog_counter.v": "5e5056645e5a17f543cf2916bbfeea4fdc7104d4fa270d246295661b97adee34",
+        "rtl/pwm_controller.v": "c43619a9518fb0b3757fe556c5b39edd014ff81efb2e5e255bc970f208ff04fa",
+        "rtl/register_file.v": "377cf843db4a7d85c500f406f5d82001e3fcf5a05f10346382ea42d3f0feaf45",
+        "rtl/uart.v": "87e756cbf649b741f33a798516f258356a72ea81fdec31b270eb76adfa1eb42f"
+      },
+      "vcd_sha256": "d8c0509d45f573fa4f8794aef173d4348f7fe11b20af09fb489972b344b94271",
+      "archive_sha256": "03cbcc6feede0ac09d45c1374980334269383598e5184a8342b58a6e35d2eba1",
+      "view": {
+        "capture": "tb_io_bus",
+        "title": "I/O bus \u00b7 switch/button reads and latched LED write",
+        "start_ns": 0,
+        "end_ns": 42,
+        "signals": [
+          "clk",
+          "rst_n",
+          "io_port",
+          "io_rd",
+          "io_wr",
+          "io_ready",
+          "io_rdata",
+          "io_wdata",
+          "leds"
+        ],
+        "display_source": "tb_io_bus.vcd"
+      },
+      "svg": "docs/assets/screenshots/io.svg",
+      "svg_sha256": "86d61a73121f1fcaba324a1b9670e35794f6c91feb70f28f99cac8f31fdfa650",
+      "screenshot": {
+        "file": "docs/assets/screenshots/io-gtkw.png",
+        "sha256": "0754be43a9d12fb349b9c3f6e9ea4fb887ec81d529d68f3e1119875e7011541a",
+        "pixels": [
+          1434,
+          761
+        ],
+        "signals": [
+          "tb_io_bus.clk",
+          "tb_io_bus.rst_n",
+          "tb_io_bus.io_port[7:0]",
+          "tb_io_bus.io_rd",
+          "tb_io_bus.io_wr",
+          "tb_io_bus.io_ready",
+          "tb_io_bus.io_rdata[7:0]",
+          "tb_io_bus.io_wdata[7:0]",
+          "tb_io_bus.leds[7:0]"
+        ],
+        "detail_file": "docs/assets/screenshots/io-detail.png",
+        "detail_sha256": "36abb1f78547f7dc659b301fe6cf0dbe7ef28890848d881189b50e08d48c0154",
+        "crop_box": [
+          0,
+          0,
+          1434,
+          315
+        ]
+      }
+    },
+    "timers": {
+      "source": "docs/evidence/final-session/waves/tb_interrupt_controller.vcd.gz",
+      "testbench": "tb/tb_interrupt_controller.v",
+      "command": "python scripts/run_wave.py tb_interrupt_controller --no-view",
+      "revision": "e8270c1148b10545000003a3fa5884e158136d83",
+      "rtl_sources": {
+        "rtl/alu.v": "b6ef7841736a3637ae8552d48ec2c32c545859d393721d861bced2573ea94322",
+        "rtl/control_unit.v": "c9e08451bd3e0a92e63777b7abddb255ded9c31e1157bc28854f51f343fea6c1",
+        "rtl/data_memory.v": "33bfe97b9621d125c95c99df84457fd274673686203be4353ce4529796219178",
+        "rtl/dsd8_cpu.v": "2b87170ad00adc91318b0ca34acfbcb860d4388d6fb3deb8916db52283fc16ae",
+        "rtl/dsd8_interrupt_top.v": "a96375278c5ed6defc14587fef86f1eefb4f19b2cd5d18ca8b885250724258e7",
+        "rtl/dsd8_top.v": "624786d36d70c12861e90d840db31f20e59106b8dc230fa048fe969157b1e980",
+        "rtl/dsd8_uart_top.v": "5d3c0053d3cf29d9440d62fee93ffbb26c42e20db09d6525cf92e4fb3f13bd28",
+        "rtl/flags_reg.v": "4f5bd7168c44b23f28f17e55381ca20e9801511c9b0e1f023991c04d82404801",
+        "rtl/instr_decoder.v": "6d2d6390846b2bf7f019455f1fb8d0becd50207ee97e6b6e2d07955ed5299590",
+        "rtl/instr_memory.v": "21f4f65cccd7e4ace257d08b8de8ebcef357c3ca077da21217cb4fe00881ffb5",
+        "rtl/interrupt_controller.v": "42c8383d2353afa99dd243c2f941bbf70ce72c9bedc435179d9a48c4016fd630",
+        "rtl/io_bus.v": "7310865d9e9768db362c8d99dbb86130dc6fc8c1a14ec837424a5cd80c7c7e91",
+        "rtl/prog_counter.v": "5e5056645e5a17f543cf2916bbfeea4fdc7104d4fa270d246295661b97adee34",
+        "rtl/pwm_controller.v": "c43619a9518fb0b3757fe556c5b39edd014ff81efb2e5e255bc970f208ff04fa",
+        "rtl/register_file.v": "377cf843db4a7d85c500f406f5d82001e3fcf5a05f10346382ea42d3f0feaf45",
+        "rtl/uart.v": "87e756cbf649b741f33a798516f258356a72ea81fdec31b270eb76adfa1eb42f"
+      },
+      "vcd_sha256": "917ae79b41893b5bcf80dea36560fc49c7026509d623abcd6116138eca40470d",
+      "archive_sha256": "eab14f8f9fea905d04f6c75b609c31b9a8903386d901e3157ec9f91d42f4e986",
+      "view": {
+        "capture": "tb_interrupt_controller",
+        "title": "Timer unit \u00b7 up-match, W1C and B countdown",
+        "start_ns": 55,
+        "end_ns": 210,
+        "signals": [
+          "clk",
+          "rst_n",
+          "io_wr",
+          "io_port",
+          "dut.timer_a_threshold",
+          "dut.timer_a_count",
+          "dut.timer_b_threshold",
+          "dut.timer_b_count",
+          "dut.timer_a_irq",
+          "dut.timer_b_irq",
+          "dut.irq_any_pending",
+          "dut.irq_source"
+        ],
+        "display_source": "tb_interrupt_controller.vcd"
+      },
+      "svg": "docs/assets/screenshots/timers.svg",
+      "svg_sha256": "8bcc7efbe9604bb412098e58c21fd1aaf5d62b310aaf24dbdd7232fd038eff53",
+      "screenshot": {
+        "file": "docs/assets/screenshots/timers-gtkw.png",
+        "sha256": "f52964e7617b17bf9a52a89bec6f53be9220835d73646d9d49cd31930fd66458",
+        "pixels": [
+          1434,
+          761
+        ],
+        "signals": [
+          "tb_interrupt_controller.clk",
+          "tb_interrupt_controller.rst_n",
+          "tb_interrupt_controller.io_wr",
+          "tb_interrupt_controller.io_port[7:0]",
+          "tb_interrupt_controller.dut.timer_a_threshold[15:0]",
+          "tb_interrupt_controller.dut.timer_a_count[15:0]",
+          "tb_interrupt_controller.dut.timer_b_threshold[15:0]",
+          "tb_interrupt_controller.dut.timer_b_count[15:0]",
+          "tb_interrupt_controller.dut.timer_a_irq",
+          "tb_interrupt_controller.dut.timer_b_irq",
+          "tb_interrupt_controller.dut.irq_any_pending",
+          "tb_interrupt_controller.dut.irq_source[3:0]"
+        ],
+        "detail_file": "docs/assets/screenshots/timers-detail.png",
+        "detail_sha256": "8b62604813a9d06bee797e39ffe69a04b50fb005e42af051f1db4945562cf685",
+        "crop_box": [
+          0,
+          0,
+          1434,
+          375
+        ]
+      }
+    },
+    "configure": {
+      "source": "docs/evidence/final-session/waves/tb_dsd8_interrupt_top.vcd.gz",
+      "testbench": "tb/tb_dsd8_interrupt_top.v",
+      "command": "python scripts/run_wave.py tb_dsd8_interrupt_top --no-view",
+      "revision": "e8270c1148b10545000003a3fa5884e158136d83",
+      "rtl_sources": {
+        "rtl/alu.v": "b6ef7841736a3637ae8552d48ec2c32c545859d393721d861bced2573ea94322",
+        "rtl/control_unit.v": "c9e08451bd3e0a92e63777b7abddb255ded9c31e1157bc28854f51f343fea6c1",
+        "rtl/data_memory.v": "33bfe97b9621d125c95c99df84457fd274673686203be4353ce4529796219178",
+        "rtl/dsd8_cpu.v": "2b87170ad00adc91318b0ca34acfbcb860d4388d6fb3deb8916db52283fc16ae",
+        "rtl/dsd8_interrupt_top.v": "a96375278c5ed6defc14587fef86f1eefb4f19b2cd5d18ca8b885250724258e7",
+        "rtl/dsd8_top.v": "624786d36d70c12861e90d840db31f20e59106b8dc230fa048fe969157b1e980",
+        "rtl/dsd8_uart_top.v": "5d3c0053d3cf29d9440d62fee93ffbb26c42e20db09d6525cf92e4fb3f13bd28",
+        "rtl/flags_reg.v": "4f5bd7168c44b23f28f17e55381ca20e9801511c9b0e1f023991c04d82404801",
+        "rtl/instr_decoder.v": "6d2d6390846b2bf7f019455f1fb8d0becd50207ee97e6b6e2d07955ed5299590",
+        "rtl/instr_memory.v": "21f4f65cccd7e4ace257d08b8de8ebcef357c3ca077da21217cb4fe00881ffb5",
+        "rtl/interrupt_controller.v": "42c8383d2353afa99dd243c2f941bbf70ce72c9bedc435179d9a48c4016fd630",
+        "rtl/io_bus.v": "7310865d9e9768db362c8d99dbb86130dc6fc8c1a14ec837424a5cd80c7c7e91",
+        "rtl/prog_counter.v": "5e5056645e5a17f543cf2916bbfeea4fdc7104d4fa270d246295661b97adee34",
+        "rtl/pwm_controller.v": "c43619a9518fb0b3757fe556c5b39edd014ff81efb2e5e255bc970f208ff04fa",
+        "rtl/register_file.v": "377cf843db4a7d85c500f406f5d82001e3fcf5a05f10346382ea42d3f0feaf45",
+        "rtl/uart.v": "87e756cbf649b741f33a798516f258356a72ea81fdec31b270eb76adfa1eb42f"
+      },
+      "vcd_sha256": "d8bba4ccfcd9a021ecef717ec8b0b872833f331ccb352b147d6e210d6e592d8b",
+      "archive_sha256": "6a672147958ef38fee109e68c3e1b8ecd99d85a4d089caabc40a9a15c81c8b26",
+      "view": {
+        "capture": "tb_dsd8_interrupt_top",
+        "title": "Software enables PWM, then samples the period register",
+        "start_ns": 550,
+        "end_ns": 740,
+        "signals": [
+          "clk",
+          "rst_n",
+          "dut.u_cpu.instr_reg",
+          "dut.io_wr",
+          "dut.io_rd",
+          "dut.io_ready",
+          "dut.io_port",
+          "dut.io_wdata",
+          "dut.io_rdata",
+          "dut.u_pwm_controller.enable_a",
+          "pwm_a_high",
+          "pwm_b_high",
+          "dut.u_cpu.retire"
+        ],
+        "display_source": "tb_dsd8_interrupt_top.vcd"
+      },
+      "svg": "docs/assets/screenshots/configure.svg",
+      "svg_sha256": "7e269d26fdf9996284b8414adc7e37afa2093848afe2a563ded1afcc86cfbec1",
+      "screenshot": {
+        "file": "docs/assets/screenshots/configure-gtkw.png",
+        "sha256": "07ed010a0c4b2a95275ca5da2f85b3fa7b4c48db256a9535ac45b933a5a9923e",
+        "pixels": [
+          1434,
+          761
+        ],
+        "signals": [
+          "tb_dsd8_interrupt_top.clk",
+          "tb_dsd8_interrupt_top.rst_n",
+          "tb_dsd8_interrupt_top.dut.u_cpu.instr_reg[15:0]",
+          "tb_dsd8_interrupt_top.dut.io_wr",
+          "tb_dsd8_interrupt_top.dut.io_rd",
+          "tb_dsd8_interrupt_top.dut.io_ready",
+          "tb_dsd8_interrupt_top.dut.io_port[7:0]",
+          "tb_dsd8_interrupt_top.dut.io_wdata[7:0]",
+          "tb_dsd8_interrupt_top.dut.io_rdata[7:0]",
+          "tb_dsd8_interrupt_top.dut.u_pwm_controller.enable_a",
+          "tb_dsd8_interrupt_top.pwm_a_high",
+          "tb_dsd8_interrupt_top.pwm_b_high",
+          "tb_dsd8_interrupt_top.dut.u_cpu.retire"
+        ],
+        "detail_file": "docs/assets/screenshots/configure-detail.png",
+        "detail_sha256": "e34fe29d1e7868e9a1f0d31e985680a587dce7336343c7c0364f2d83b06666fb",
+        "crop_box": [
+          0,
+          0,
+          1434,
+          395
+        ]
+      }
+    },
+    "pwm-duty-0": {
+      "source": "docs/evidence/final-session/waves/tb_pwm_duty_sweep.vcd.gz",
+      "testbench": "tb/tb_pwm_duty_sweep.v",
+      "command": "python scripts/run_wave.py tb_pwm_duty_sweep --no-view",
+      "revision": "e8270c1148b10545000003a3fa5884e158136d83",
+      "rtl_sources": {
+        "rtl/alu.v": "b6ef7841736a3637ae8552d48ec2c32c545859d393721d861bced2573ea94322",
+        "rtl/control_unit.v": "c9e08451bd3e0a92e63777b7abddb255ded9c31e1157bc28854f51f343fea6c1",
+        "rtl/data_memory.v": "33bfe97b9621d125c95c99df84457fd274673686203be4353ce4529796219178",
+        "rtl/dsd8_cpu.v": "2b87170ad00adc91318b0ca34acfbcb860d4388d6fb3deb8916db52283fc16ae",
+        "rtl/dsd8_interrupt_top.v": "a96375278c5ed6defc14587fef86f1eefb4f19b2cd5d18ca8b885250724258e7",
+        "rtl/dsd8_top.v": "624786d36d70c12861e90d840db31f20e59106b8dc230fa048fe969157b1e980",
+        "rtl/dsd8_uart_top.v": "5d3c0053d3cf29d9440d62fee93ffbb26c42e20db09d6525cf92e4fb3f13bd28",
+        "rtl/flags_reg.v": "4f5bd7168c44b23f28f17e55381ca20e9801511c9b0e1f023991c04d82404801",
+        "rtl/instr_decoder.v": "6d2d6390846b2bf7f019455f1fb8d0becd50207ee97e6b6e2d07955ed5299590",
+        "rtl/instr_memory.v": "21f4f65cccd7e4ace257d08b8de8ebcef357c3ca077da21217cb4fe00881ffb5",
+        "rtl/interrupt_controller.v": "42c8383d2353afa99dd243c2f941bbf70ce72c9bedc435179d9a48c4016fd630",
+        "rtl/io_bus.v": "7310865d9e9768db362c8d99dbb86130dc6fc8c1a14ec837424a5cd80c7c7e91",
+        "rtl/prog_counter.v": "5e5056645e5a17f543cf2916bbfeea4fdc7104d4fa270d246295661b97adee34",
+        "rtl/pwm_controller.v": "c43619a9518fb0b3757fe556c5b39edd014ff81efb2e5e255bc970f208ff04fa",
+        "rtl/register_file.v": "377cf843db4a7d85c500f406f5d82001e3fcf5a05f10346382ea42d3f0feaf45",
+        "rtl/uart.v": "87e756cbf649b741f33a798516f258356a72ea81fdec31b270eb76adfa1eb42f"
+      },
+      "vcd_sha256": "1f9ed7fc6f45dca1cd6aa0b3def4fc8d828a6c0cd30c00cb274aed98c4d0f0e5",
+      "archive_sha256": "6d3f0cafb8c83514ffb963843ef9ffdee30e811b825449923b6b755e1f16737e",
+      "view": {
+        "capture": "tb_pwm_duty_sweep",
+        "title": "PWM duty sweep \u00b7 period 255, duty 0",
+        "start_ns": 116,
+        "end_ns": 2656,
+        "signals": [
+          "clk",
+          "dut.enable_a",
+          "dut.period_a",
+          "dut.duty_a",
+          "pwm_a_high",
+          "pwm_a_low"
+        ],
+        "display_source": "tb_pwm_duty_sweep.vcd"
+      },
+      "svg": "docs/assets/screenshots/pwm-duty-0.svg",
+      "svg_sha256": "8b21ee959a817c20729b4534b1b9f50a2fa8f7de7296c4f33e97e6db2e7dea24",
+      "screenshot": {
+        "file": "docs/assets/screenshots/pwm-duty-0-gtkw.png",
+        "sha256": "2d9bdc2e1871b088589e334ec5a5d526dbc72853a9d1907d6ca962cd1d27fea4",
+        "pixels": [
+          1434,
+          761
+        ],
+        "signals": [
+          "tb_pwm_duty_sweep.clk",
+          "tb_pwm_duty_sweep.dut.enable_a",
+          "tb_pwm_duty_sweep.dut.period_a[15:0]",
+          "tb_pwm_duty_sweep.dut.duty_a[15:0]",
+          "tb_pwm_duty_sweep.pwm_a_high",
+          "tb_pwm_duty_sweep.pwm_a_low"
+        ],
+        "detail_file": "docs/assets/screenshots/pwm-duty-0-detail.png",
+        "detail_sha256": "56bc2a75ea55c866bf97891e4671021fbf3ebe11cbc2ae7c0c016cfad3b0e7bc",
+        "crop_box": [
+          0,
+          0,
+          1434,
+          255
+        ]
+      }
+    },
+    "pwm-duty-64": {
+      "source": "docs/evidence/final-session/waves/tb_pwm_duty_sweep.vcd.gz",
+      "testbench": "tb/tb_pwm_duty_sweep.v",
+      "command": "python scripts/run_wave.py tb_pwm_duty_sweep --no-view",
+      "revision": "e8270c1148b10545000003a3fa5884e158136d83",
+      "rtl_sources": {
+        "rtl/alu.v": "b6ef7841736a3637ae8552d48ec2c32c545859d393721d861bced2573ea94322",
+        "rtl/control_unit.v": "c9e08451bd3e0a92e63777b7abddb255ded9c31e1157bc28854f51f343fea6c1",
+        "rtl/data_memory.v": "33bfe97b9621d125c95c99df84457fd274673686203be4353ce4529796219178",
+        "rtl/dsd8_cpu.v": "2b87170ad00adc91318b0ca34acfbcb860d4388d6fb3deb8916db52283fc16ae",
+        "rtl/dsd8_interrupt_top.v": "a96375278c5ed6defc14587fef86f1eefb4f19b2cd5d18ca8b885250724258e7",
+        "rtl/dsd8_top.v": "624786d36d70c12861e90d840db31f20e59106b8dc230fa048fe969157b1e980",
+        "rtl/dsd8_uart_top.v": "5d3c0053d3cf29d9440d62fee93ffbb26c42e20db09d6525cf92e4fb3f13bd28",
+        "rtl/flags_reg.v": "4f5bd7168c44b23f28f17e55381ca20e9801511c9b0e1f023991c04d82404801",
+        "rtl/instr_decoder.v": "6d2d6390846b2bf7f019455f1fb8d0becd50207ee97e6b6e2d07955ed5299590",
+        "rtl/instr_memory.v": "21f4f65cccd7e4ace257d08b8de8ebcef357c3ca077da21217cb4fe00881ffb5",
+        "rtl/interrupt_controller.v": "42c8383d2353afa99dd243c2f941bbf70ce72c9bedc435179d9a48c4016fd630",
+        "rtl/io_bus.v": "7310865d9e9768db362c8d99dbb86130dc6fc8c1a14ec837424a5cd80c7c7e91",
+        "rtl/prog_counter.v": "5e5056645e5a17f543cf2916bbfeea4fdc7104d4fa270d246295661b97adee34",
+        "rtl/pwm_controller.v": "c43619a9518fb0b3757fe556c5b39edd014ff81efb2e5e255bc970f208ff04fa",
+        "rtl/register_file.v": "377cf843db4a7d85c500f406f5d82001e3fcf5a05f10346382ea42d3f0feaf45",
+        "rtl/uart.v": "87e756cbf649b741f33a798516f258356a72ea81fdec31b270eb76adfa1eb42f"
+      },
+      "vcd_sha256": "1f9ed7fc6f45dca1cd6aa0b3def4fc8d828a6c0cd30c00cb274aed98c4d0f0e5",
+      "archive_sha256": "6d3f0cafb8c83514ffb963843ef9ffdee30e811b825449923b6b755e1f16737e",
+      "view": {
+        "capture": "tb_pwm_duty_sweep",
+        "title": "PWM duty sweep \u00b7 period 255, duty 64",
+        "start_ns": 2746,
+        "end_ns": 5286,
+        "signals": [
+          "clk",
+          "dut.enable_a",
+          "dut.period_a",
+          "dut.duty_a",
+          "pwm_a_high",
+          "pwm_a_low"
+        ],
+        "display_source": "tb_pwm_duty_sweep.vcd"
+      },
+      "svg": "docs/assets/screenshots/pwm-duty-64.svg",
+      "svg_sha256": "c55eeefc2ad7f68afe2eabc14bfd896cada3eeb5f1cfb483488a182a7797f091",
+      "screenshot": {
+        "file": "docs/assets/screenshots/pwm-duty-64-gtkw.png",
+        "sha256": "b138c5bac53269d5cff5318bf070c2e58e91325ed8e25ebc33922057c1f61b79",
+        "pixels": [
+          1434,
+          761
+        ],
+        "signals": [
+          "tb_pwm_duty_sweep.clk",
+          "tb_pwm_duty_sweep.dut.enable_a",
+          "tb_pwm_duty_sweep.dut.period_a[15:0]",
+          "tb_pwm_duty_sweep.dut.duty_a[15:0]",
+          "tb_pwm_duty_sweep.pwm_a_high",
+          "tb_pwm_duty_sweep.pwm_a_low"
+        ],
+        "detail_file": "docs/assets/screenshots/pwm-duty-64-detail.png",
+        "detail_sha256": "7034ca2fbf6adf2421d3640fccdadb772a319876ef90bafb7958903ca4d5d8be",
+        "crop_box": [
+          0,
+          0,
+          1434,
+          255
+        ]
+      }
+    },
+    "pwm-duty-128": {
+      "source": "docs/evidence/final-session/waves/tb_pwm_duty_sweep.vcd.gz",
+      "testbench": "tb/tb_pwm_duty_sweep.v",
+      "command": "python scripts/run_wave.py tb_pwm_duty_sweep --no-view",
+      "revision": "e8270c1148b10545000003a3fa5884e158136d83",
+      "rtl_sources": {
+        "rtl/alu.v": "b6ef7841736a3637ae8552d48ec2c32c545859d393721d861bced2573ea94322",
+        "rtl/control_unit.v": "c9e08451bd3e0a92e63777b7abddb255ded9c31e1157bc28854f51f343fea6c1",
+        "rtl/data_memory.v": "33bfe97b9621d125c95c99df84457fd274673686203be4353ce4529796219178",
+        "rtl/dsd8_cpu.v": "2b87170ad00adc91318b0ca34acfbcb860d4388d6fb3deb8916db52283fc16ae",
+        "rtl/dsd8_interrupt_top.v": "a96375278c5ed6defc14587fef86f1eefb4f19b2cd5d18ca8b885250724258e7",
+        "rtl/dsd8_top.v": "624786d36d70c12861e90d840db31f20e59106b8dc230fa048fe969157b1e980",
+        "rtl/dsd8_uart_top.v": "5d3c0053d3cf29d9440d62fee93ffbb26c42e20db09d6525cf92e4fb3f13bd28",
+        "rtl/flags_reg.v": "4f5bd7168c44b23f28f17e55381ca20e9801511c9b0e1f023991c04d82404801",
+        "rtl/instr_decoder.v": "6d2d6390846b2bf7f019455f1fb8d0becd50207ee97e6b6e2d07955ed5299590",
+        "rtl/instr_memory.v": "21f4f65cccd7e4ace257d08b8de8ebcef357c3ca077da21217cb4fe00881ffb5",
+        "rtl/interrupt_controller.v": "42c8383d2353afa99dd243c2f941bbf70ce72c9bedc435179d9a48c4016fd630",
+        "rtl/io_bus.v": "7310865d9e9768db362c8d99dbb86130dc6fc8c1a14ec837424a5cd80c7c7e91",
+        "rtl/prog_counter.v": "5e5056645e5a17f543cf2916bbfeea4fdc7104d4fa270d246295661b97adee34",
+        "rtl/pwm_controller.v": "c43619a9518fb0b3757fe556c5b39edd014ff81efb2e5e255bc970f208ff04fa",
+        "rtl/register_file.v": "377cf843db4a7d85c500f406f5d82001e3fcf5a05f10346382ea42d3f0feaf45",
+        "rtl/uart.v": "87e756cbf649b741f33a798516f258356a72ea81fdec31b270eb76adfa1eb42f"
+      },
+      "vcd_sha256": "1f9ed7fc6f45dca1cd6aa0b3def4fc8d828a6c0cd30c00cb274aed98c4d0f0e5",
+      "archive_sha256": "6d3f0cafb8c83514ffb963843ef9ffdee30e811b825449923b6b755e1f16737e",
+      "view": {
+        "capture": "tb_pwm_duty_sweep",
+        "title": "PWM duty sweep \u00b7 period 255, duty 128",
+        "start_ns": 5376,
+        "end_ns": 7916,
+        "signals": [
+          "clk",
+          "dut.enable_a",
+          "dut.period_a",
+          "dut.duty_a",
+          "pwm_a_high",
+          "pwm_a_low"
+        ],
+        "display_source": "tb_pwm_duty_sweep.vcd"
+      },
+      "svg": "docs/assets/screenshots/pwm-duty-128.svg",
+      "svg_sha256": "c55b44b4482d3efd1b28171e6a5345c1bb46216a80f67df962ea38cd15b1dc80",
+      "screenshot": {
+        "file": "docs/assets/screenshots/pwm-duty-128-gtkw.png",
+        "sha256": "5f142d1466db6285f2822fc21f9acf71dd71f59ed5c110781489a3c98eb602ab",
+        "pixels": [
+          1434,
+          761
+        ],
+        "signals": [
+          "tb_pwm_duty_sweep.clk",
+          "tb_pwm_duty_sweep.dut.enable_a",
+          "tb_pwm_duty_sweep.dut.period_a[15:0]",
+          "tb_pwm_duty_sweep.dut.duty_a[15:0]",
+          "tb_pwm_duty_sweep.pwm_a_high",
+          "tb_pwm_duty_sweep.pwm_a_low"
+        ],
+        "detail_file": "docs/assets/screenshots/pwm-duty-128-detail.png",
+        "detail_sha256": "0dc2aeef8316086c6b1873d72da350a79d2f0b30109f99f183883b1cfa9f2e1d",
+        "crop_box": [
+          0,
+          0,
+          1434,
+          255
+        ]
+      }
+    },
+    "pwm-duty-191": {
+      "source": "docs/evidence/final-session/waves/tb_pwm_duty_sweep.vcd.gz",
+      "testbench": "tb/tb_pwm_duty_sweep.v",
+      "command": "python scripts/run_wave.py tb_pwm_duty_sweep --no-view",
+      "revision": "e8270c1148b10545000003a3fa5884e158136d83",
+      "rtl_sources": {
+        "rtl/alu.v": "b6ef7841736a3637ae8552d48ec2c32c545859d393721d861bced2573ea94322",
+        "rtl/control_unit.v": "c9e08451bd3e0a92e63777b7abddb255ded9c31e1157bc28854f51f343fea6c1",
+        "rtl/data_memory.v": "33bfe97b9621d125c95c99df84457fd274673686203be4353ce4529796219178",
+        "rtl/dsd8_cpu.v": "2b87170ad00adc91318b0ca34acfbcb860d4388d6fb3deb8916db52283fc16ae",
+        "rtl/dsd8_interrupt_top.v": "a96375278c5ed6defc14587fef86f1eefb4f19b2cd5d18ca8b885250724258e7",
+        "rtl/dsd8_top.v": "624786d36d70c12861e90d840db31f20e59106b8dc230fa048fe969157b1e980",
+        "rtl/dsd8_uart_top.v": "5d3c0053d3cf29d9440d62fee93ffbb26c42e20db09d6525cf92e4fb3f13bd28",
+        "rtl/flags_reg.v": "4f5bd7168c44b23f28f17e55381ca20e9801511c9b0e1f023991c04d82404801",
+        "rtl/instr_decoder.v": "6d2d6390846b2bf7f019455f1fb8d0becd50207ee97e6b6e2d07955ed5299590",
+        "rtl/instr_memory.v": "21f4f65cccd7e4ace257d08b8de8ebcef357c3ca077da21217cb4fe00881ffb5",
+        "rtl/interrupt_controller.v": "42c8383d2353afa99dd243c2f941bbf70ce72c9bedc435179d9a48c4016fd630",
+        "rtl/io_bus.v": "7310865d9e9768db362c8d99dbb86130dc6fc8c1a14ec837424a5cd80c7c7e91",
+        "rtl/prog_counter.v": "5e5056645e5a17f543cf2916bbfeea4fdc7104d4fa270d246295661b97adee34",
+        "rtl/pwm_controller.v": "c43619a9518fb0b3757fe556c5b39edd014ff81efb2e5e255bc970f208ff04fa",
+        "rtl/register_file.v": "377cf843db4a7d85c500f406f5d82001e3fcf5a05f10346382ea42d3f0feaf45",
+        "rtl/uart.v": "87e756cbf649b741f33a798516f258356a72ea81fdec31b270eb76adfa1eb42f"
+      },
+      "vcd_sha256": "1f9ed7fc6f45dca1cd6aa0b3def4fc8d828a6c0cd30c00cb274aed98c4d0f0e5",
+      "archive_sha256": "6d3f0cafb8c83514ffb963843ef9ffdee30e811b825449923b6b755e1f16737e",
+      "view": {
+        "capture": "tb_pwm_duty_sweep",
+        "title": "PWM duty sweep \u00b7 period 255, duty 191",
+        "start_ns": 8006,
+        "end_ns": 10546,
+        "signals": [
+          "clk",
+          "dut.enable_a",
+          "dut.period_a",
+          "dut.duty_a",
+          "pwm_a_high",
+          "pwm_a_low"
+        ],
+        "display_source": "tb_pwm_duty_sweep.vcd"
+      },
+      "svg": "docs/assets/screenshots/pwm-duty-191.svg",
+      "svg_sha256": "c9be99a2338159be2e22ea2738081acf33d6d062703eb19c4892ea208c752f3d",
+      "screenshot": {
+        "file": "docs/assets/screenshots/pwm-duty-191-gtkw.png",
+        "sha256": "fa796783f6a66a5a5f6f6083febea862fc1b90923d7a5d5ec794098f5cf54d9b",
+        "pixels": [
+          1434,
+          761
+        ],
+        "signals": [
+          "tb_pwm_duty_sweep.clk",
+          "tb_pwm_duty_sweep.dut.enable_a",
+          "tb_pwm_duty_sweep.dut.period_a[15:0]",
+          "tb_pwm_duty_sweep.dut.duty_a[15:0]",
+          "tb_pwm_duty_sweep.pwm_a_high",
+          "tb_pwm_duty_sweep.pwm_a_low"
+        ],
+        "detail_file": "docs/assets/screenshots/pwm-duty-191-detail.png",
+        "detail_sha256": "69a81e3d934b6136d1f4d641b0179c68dd53bbebe9d9b7d163252a70509347b9",
+        "crop_box": [
+          0,
+          0,
+          1434,
+          255
+        ]
+      }
+    },
+    "pwm-duty-255": {
+      "source": "docs/evidence/final-session/waves/tb_pwm_duty_sweep.vcd.gz",
+      "testbench": "tb/tb_pwm_duty_sweep.v",
+      "command": "python scripts/run_wave.py tb_pwm_duty_sweep --no-view",
+      "revision": "e8270c1148b10545000003a3fa5884e158136d83",
+      "rtl_sources": {
+        "rtl/alu.v": "b6ef7841736a3637ae8552d48ec2c32c545859d393721d861bced2573ea94322",
+        "rtl/control_unit.v": "c9e08451bd3e0a92e63777b7abddb255ded9c31e1157bc28854f51f343fea6c1",
+        "rtl/data_memory.v": "33bfe97b9621d125c95c99df84457fd274673686203be4353ce4529796219178",
+        "rtl/dsd8_cpu.v": "2b87170ad00adc91318b0ca34acfbcb860d4388d6fb3deb8916db52283fc16ae",
+        "rtl/dsd8_interrupt_top.v": "a96375278c5ed6defc14587fef86f1eefb4f19b2cd5d18ca8b885250724258e7",
+        "rtl/dsd8_top.v": "624786d36d70c12861e90d840db31f20e59106b8dc230fa048fe969157b1e980",
+        "rtl/dsd8_uart_top.v": "5d3c0053d3cf29d9440d62fee93ffbb26c42e20db09d6525cf92e4fb3f13bd28",
+        "rtl/flags_reg.v": "4f5bd7168c44b23f28f17e55381ca20e9801511c9b0e1f023991c04d82404801",
+        "rtl/instr_decoder.v": "6d2d6390846b2bf7f019455f1fb8d0becd50207ee97e6b6e2d07955ed5299590",
+        "rtl/instr_memory.v": "21f4f65cccd7e4ace257d08b8de8ebcef357c3ca077da21217cb4fe00881ffb5",
+        "rtl/interrupt_controller.v": "42c8383d2353afa99dd243c2f941bbf70ce72c9bedc435179d9a48c4016fd630",
+        "rtl/io_bus.v": "7310865d9e9768db362c8d99dbb86130dc6fc8c1a14ec837424a5cd80c7c7e91",
+        "rtl/prog_counter.v": "5e5056645e5a17f543cf2916bbfeea4fdc7104d4fa270d246295661b97adee34",
+        "rtl/pwm_controller.v": "c43619a9518fb0b3757fe556c5b39edd014ff81efb2e5e255bc970f208ff04fa",
+        "rtl/register_file.v": "377cf843db4a7d85c500f406f5d82001e3fcf5a05f10346382ea42d3f0feaf45",
+        "rtl/uart.v": "87e756cbf649b741f33a798516f258356a72ea81fdec31b270eb76adfa1eb42f"
+      },
+      "vcd_sha256": "1f9ed7fc6f45dca1cd6aa0b3def4fc8d828a6c0cd30c00cb274aed98c4d0f0e5",
+      "archive_sha256": "6d3f0cafb8c83514ffb963843ef9ffdee30e811b825449923b6b755e1f16737e",
+      "view": {
+        "capture": "tb_pwm_duty_sweep",
+        "title": "PWM duty sweep \u00b7 period 255, duty 255",
+        "start_ns": 10636,
+        "end_ns": 13176,
+        "signals": [
+          "clk",
+          "dut.enable_a",
+          "dut.period_a",
+          "dut.duty_a",
+          "pwm_a_high",
+          "pwm_a_low"
+        ],
+        "display_source": "tb_pwm_duty_sweep.vcd"
+      },
+      "svg": "docs/assets/screenshots/pwm-duty-255.svg",
+      "svg_sha256": "8a979c6e9b7f27bf1759ee1373e5639f2733a62d6a1da092b8161e7dcb4820bf",
+      "screenshot": {
+        "file": "docs/assets/screenshots/pwm-duty-255-gtkw.png",
+        "sha256": "afc07d83fa57d66050a98974c3c5e3d80946bc6b66b9b665d519e367a01737e7",
+        "pixels": [
+          1434,
+          761
+        ],
+        "signals": [
+          "tb_pwm_duty_sweep.clk",
+          "tb_pwm_duty_sweep.dut.enable_a",
+          "tb_pwm_duty_sweep.dut.period_a[15:0]",
+          "tb_pwm_duty_sweep.dut.duty_a[15:0]",
+          "tb_pwm_duty_sweep.pwm_a_high",
+          "tb_pwm_duty_sweep.pwm_a_low"
+        ],
+        "detail_file": "docs/assets/screenshots/pwm-duty-255-detail.png",
+        "detail_sha256": "5d464086e970408c804ad09a317441867d3b057597ca179cdd75ec53760a034b",
+        "crop_box": [
+          0,
+          0,
+          1434,
+          255
+        ]
+      }
+    },
+    "system": {
+      "source": "docs/evidence/final-session/waves/tb_dsd8_interrupt_top.vcd.gz",
+      "testbench": "tb/tb_dsd8_interrupt_top.v",
+      "command": "python scripts/run_wave.py tb_dsd8_interrupt_top --no-view",
+      "revision": "e8270c1148b10545000003a3fa5884e158136d83",
+      "rtl_sources": {
+        "rtl/alu.v": "b6ef7841736a3637ae8552d48ec2c32c545859d393721d861bced2573ea94322",
+        "rtl/control_unit.v": "c9e08451bd3e0a92e63777b7abddb255ded9c31e1157bc28854f51f343fea6c1",
+        "rtl/data_memory.v": "33bfe97b9621d125c95c99df84457fd274673686203be4353ce4529796219178",
+        "rtl/dsd8_cpu.v": "2b87170ad00adc91318b0ca34acfbcb860d4388d6fb3deb8916db52283fc16ae",
+        "rtl/dsd8_interrupt_top.v": "a96375278c5ed6defc14587fef86f1eefb4f19b2cd5d18ca8b885250724258e7",
+        "rtl/dsd8_top.v": "624786d36d70c12861e90d840db31f20e59106b8dc230fa048fe969157b1e980",
+        "rtl/dsd8_uart_top.v": "5d3c0053d3cf29d9440d62fee93ffbb26c42e20db09d6525cf92e4fb3f13bd28",
+        "rtl/flags_reg.v": "4f5bd7168c44b23f28f17e55381ca20e9801511c9b0e1f023991c04d82404801",
+        "rtl/instr_decoder.v": "6d2d6390846b2bf7f019455f1fb8d0becd50207ee97e6b6e2d07955ed5299590",
+        "rtl/instr_memory.v": "21f4f65cccd7e4ace257d08b8de8ebcef357c3ca077da21217cb4fe00881ffb5",
+        "rtl/interrupt_controller.v": "42c8383d2353afa99dd243c2f941bbf70ce72c9bedc435179d9a48c4016fd630",
+        "rtl/io_bus.v": "7310865d9e9768db362c8d99dbb86130dc6fc8c1a14ec837424a5cd80c7c7e91",
+        "rtl/prog_counter.v": "5e5056645e5a17f543cf2916bbfeea4fdc7104d4fa270d246295661b97adee34",
+        "rtl/pwm_controller.v": "c43619a9518fb0b3757fe556c5b39edd014ff81efb2e5e255bc970f208ff04fa",
+        "rtl/register_file.v": "377cf843db4a7d85c500f406f5d82001e3fcf5a05f10346382ea42d3f0feaf45",
+        "rtl/uart.v": "87e756cbf649b741f33a798516f258356a72ea81fdec31b270eb76adfa1eb42f"
+      },
+      "vcd_sha256": "d8bba4ccfcd9a021ecef717ec8b0b872833f331ccb352b147d6e210d6e592d8b",
+      "archive_sha256": "6a672147958ef38fee109e68c3e1b8ecd99d85a4d089caabc40a9a15c81c8b26",
+      "view": {
+        "capture": "tb_dsd8_interrupt_top",
+        "title": "Complete system: timer event, LED A5, PWM disable, HLT",
+        "start_ns": 1740,
+        "end_ns": 2276,
+        "signals": [
+          "clk",
+          "rst_n",
+          "dut.imem_addr",
+          "dut.u_cpu.instr_reg",
+          "dut.u_cpu.u_ctrl.state",
+          "dut.io_rd",
+          "dut.io_wr",
+          "dut.io_port",
+          "dut.io_ready",
+          "dut.u_interrupt_controller.timer_a_count",
+          "dut.u_interrupt_controller.timer_a_irq",
+          "leds",
+          "pwm_a_high",
+          "pwm_a_low",
+          "pwm_b_high",
+          "pwm_b_low",
+          "halted"
+        ],
+        "display_source": "tb_dsd8_interrupt_top.vcd"
+      },
+      "svg": "docs/assets/screenshots/system.svg",
+      "svg_sha256": "50702de3c9037622d79794037d6b89c97b08b30e151d708af6be6a990c67a2e3",
+      "screenshot": {
+        "file": "docs/assets/screenshots/system-gtkw.png",
+        "sha256": "c0bb7721bfe4979e307df8112240870909e4f5d598385b2817cb7fd0a8f22a93",
+        "pixels": [
+          1434,
+          761
+        ],
+        "signals": [
+          "tb_dsd8_interrupt_top.clk",
+          "tb_dsd8_interrupt_top.rst_n",
+          "tb_dsd8_interrupt_top.dut.imem_addr[8:0]",
+          "tb_dsd8_interrupt_top.dut.u_cpu.instr_reg[15:0]",
+          "tb_dsd8_interrupt_top.dut.u_cpu.u_ctrl.state[2:0]",
+          "tb_dsd8_interrupt_top.dut.io_rd",
+          "tb_dsd8_interrupt_top.dut.io_wr",
+          "tb_dsd8_interrupt_top.dut.io_port[7:0]",
+          "tb_dsd8_interrupt_top.dut.io_ready",
+          "tb_dsd8_interrupt_top.dut.u_interrupt_controller.timer_a_count[15:0]",
+          "tb_dsd8_interrupt_top.dut.u_interrupt_controller.timer_a_irq",
+          "tb_dsd8_interrupt_top.leds[7:0]",
+          "tb_dsd8_interrupt_top.pwm_a_high",
+          "tb_dsd8_interrupt_top.pwm_a_low",
+          "tb_dsd8_interrupt_top.pwm_b_high",
+          "tb_dsd8_interrupt_top.pwm_b_low",
+          "tb_dsd8_interrupt_top.halted"
+        ],
+        "detail_file": "docs/assets/screenshots/system-detail.png",
+        "detail_sha256": "add69cc57151e8d2de59933fc8ffc07a423b76bc0f2aeb24a383089d290e3942",
+        "crop_box": [
+          0,
+          0,
+          1434,
+          475
+        ]
+      }
+    }
+  }
+}

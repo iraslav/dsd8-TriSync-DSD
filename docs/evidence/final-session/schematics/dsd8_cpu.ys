@@ -1,0 +1,1 @@
+read_verilog -sv -defer rtl/*.v; hierarchy -check -top dsd8_cpu; proc; opt; check -assert; write_json docs/evidence/final-session/schematics/dsd8_cpu.json; show -format dot -prefix docs/evidence/final-session/schematics/dsd8_cpu -notitle dsd8_cpu; stat

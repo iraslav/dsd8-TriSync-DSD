@@ -1,0 +1,4 @@
+VCD info: dumpfile sim/waves/tb_io_bus.vcd opened for output.
+VCD warning: $dumpvars: Package ($unit) is not dumpable with VCD.
+PASS: tb_io_bus passed all checks!
+tb\tb_io_bus.v:112: $finish called at 42000 (1ps)

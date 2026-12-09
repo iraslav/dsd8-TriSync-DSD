@@ -1,0 +1,483 @@
+{
+  "waveforms": {
+    "ldi": {
+      "source": "docs/evidence/spec/tb_dsd8_top_ldi_add.vcd.gz",
+      "archive_sha256": "e525ec17c221715a359865ac44ea13fb1e45130373c85d2a9ef37cb0ea7aebc8",
+      "vcd_sha256": "d4f08f630ed712e5d8f83c3477483edcaeb6f4f243761efba43b092991903a49",
+      "view": {
+        "capture": "tb_dsd8_top",
+        "title": "LDI R1,5: fetch, execute, commit",
+        "start_ns": 25,
+        "end_ns": 65,
+        "signals": [
+          "clk",
+          "rst_n",
+          "dut.imem_addr",
+          "dut.u_cpu.instr_reg",
+          "dut.u_cpu.u_ctrl.state",
+          "dut.u_cpu.wb_sel",
+          "dut.cpu_retire_rf_we",
+          "dut.cpu_retire_rf_addr",
+          "dut.cpu_retire_rf_data",
+          "dut.cpu_retire"
+        ],
+        "display_source": "tb_dsd8_top_ldi_add.vcd"
+      },
+      "svg_sha256": "cf2fd78e603d555457c33e7ee50f13c5229d77159d3ccd2746df7dc7007820ae",
+      "screenshot": {
+        "file": "docs/assets/engineering/ldi-gtkw.png",
+        "sha256": "88c527f137af67f8a7b461e198f5bfa4df40a05db5247cecef5d7d2bc45e7547",
+        "pixels": [
+          1434,
+          761
+        ],
+        "signals": [
+          "tb_dsd8_top.clk",
+          "tb_dsd8_top.rst_n",
+          "tb_dsd8_top.dut.imem_addr[8:0]",
+          "tb_dsd8_top.dut.u_cpu.instr_reg[15:0]",
+          "tb_dsd8_top.dut.u_cpu.u_ctrl.state[2:0]",
+          "tb_dsd8_top.dut.u_cpu.wb_sel[1:0]",
+          "tb_dsd8_top.dut.cpu_retire_rf_we",
+          "tb_dsd8_top.dut.cpu_retire_rf_addr[2:0]",
+          "tb_dsd8_top.dut.cpu_retire_rf_data[7:0]",
+          "tb_dsd8_top.dut.cpu_retire"
+        ],
+        "detail_file": "docs/assets/engineering/ldi-detail.png",
+        "detail_sha256": "cefd48e49efb28be3d0f8995096fbe4b2d8ebc4d57803a148bdaa2e0a7856d87",
+        "crop_box": [
+          0,
+          0,
+          1434,
+          335
+        ]
+      }
+    },
+    "add": {
+      "source": "docs/evidence/spec/tb_dsd8_top_ldi_add.vcd.gz",
+      "archive_sha256": "e525ec17c221715a359865ac44ea13fb1e45130373c85d2a9ef37cb0ea7aebc8",
+      "vcd_sha256": "d4f08f630ed712e5d8f83c3477483edcaeb6f4f243761efba43b092991903a49",
+      "view": {
+        "capture": "tb_dsd8_top",
+        "title": "ADD R3,R1,R2: 05 + 03 = 08",
+        "start_ns": 85,
+        "end_ns": 125,
+        "signals": [
+          "clk",
+          "rst_n",
+          "dut.imem_addr",
+          "dut.u_cpu.instr_reg",
+          "dut.u_cpu.u_ctrl.state",
+          "dut.u_cpu.rf_rd1",
+          "dut.u_cpu.rf_rd2",
+          "dut.u_cpu.alu_result",
+          "dut.cpu_retire_rf_we",
+          "dut.cpu_retire_rf_data",
+          "dut.cpu_retire_flags",
+          "dut.cpu_retire"
+        ],
+        "display_source": "tb_dsd8_top_ldi_add.vcd"
+      },
+      "svg_sha256": "3591168683e00501c61f8194ec628bc62d01c84d55f2634950332457cc6d6f0d",
+      "screenshot": {
+        "file": "docs/assets/engineering/add-gtkw.png",
+        "sha256": "328fcff4bfb4ce4a14d2ec80f4b5bfae39aeaceece8691ab1c5bfe81b06c65d6",
+        "pixels": [
+          1434,
+          761
+        ],
+        "signals": [
+          "tb_dsd8_top.clk",
+          "tb_dsd8_top.rst_n",
+          "tb_dsd8_top.dut.imem_addr[8:0]",
+          "tb_dsd8_top.dut.u_cpu.instr_reg[15:0]",
+          "tb_dsd8_top.dut.u_cpu.u_ctrl.state[2:0]",
+          "tb_dsd8_top.dut.u_cpu.rf_rd1[7:0]",
+          "tb_dsd8_top.dut.u_cpu.rf_rd2[7:0]",
+          "tb_dsd8_top.dut.u_cpu.alu_result[7:0]",
+          "tb_dsd8_top.dut.cpu_retire_rf_we",
+          "tb_dsd8_top.dut.cpu_retire_rf_data[7:0]",
+          "tb_dsd8_top.dut.cpu_retire_flags[3:0]",
+          "tb_dsd8_top.dut.cpu_retire"
+        ],
+        "detail_file": "docs/assets/engineering/add-detail.png",
+        "detail_sha256": "784d7341133b2c8c1d18367465abb2988bcdcb680e6e0dec91de295853026435",
+        "crop_box": [
+          0,
+          0,
+          1434,
+          375
+        ]
+      }
+    },
+    "branch": {
+      "source": "docs/evidence/spec/tb_dsd8_top_compare_loop.vcd.gz",
+      "archive_sha256": "f272ee015fd7d9d2cdb40893215e79740648c29f4b81e77020f79f50334ae8c8",
+      "vcd_sha256": "6d6ca149ffd4a378549fb6721ee5beaddfb613ab02964e80c633198ae857c7d0",
+      "view": {
+        "capture": "tb_dsd8_top",
+        "title": "CMP and BNE: final taken branch and loop exit",
+        "start_ns": 245,
+        "end_ns": 515,
+        "signals": [
+          "clk",
+          "rst_n",
+          "dut.imem_addr",
+          "dut.u_cpu.instr_reg",
+          "dut.u_cpu.u_ctrl.state",
+          "dut.u_cpu.flags_out",
+          "dut.u_cpu.pc_load_w",
+          "dut.cpu_retire",
+          "dut.cpu_retire_pc",
+          "dut.cpu_retire_ir",
+          "dut.cpu_retire_flags"
+        ],
+        "display_source": "tb_dsd8_top_compare_loop.vcd"
+      },
+      "svg_sha256": "fad7523a2b948ccdbeffd833d35e1045066a1ba6ac3d7b457f5b8080aaf3bad0",
+      "screenshot": {
+        "file": "docs/assets/engineering/branch-gtkw.png",
+        "sha256": "1747993d4c1d25e7ec7a24dc4ab80c7ac30f57841ce44e952a05824f74479e7b",
+        "pixels": [
+          1434,
+          761
+        ],
+        "signals": [
+          "tb_dsd8_top.clk",
+          "tb_dsd8_top.rst_n",
+          "tb_dsd8_top.dut.imem_addr[8:0]",
+          "tb_dsd8_top.dut.u_cpu.instr_reg[15:0]",
+          "tb_dsd8_top.dut.u_cpu.u_ctrl.state[2:0]",
+          "tb_dsd8_top.dut.u_cpu.flags_out[3:0]",
+          "tb_dsd8_top.dut.u_cpu.pc_load_w",
+          "tb_dsd8_top.dut.cpu_retire",
+          "tb_dsd8_top.dut.cpu_retire_pc[8:0]",
+          "tb_dsd8_top.dut.cpu_retire_ir[15:0]",
+          "tb_dsd8_top.dut.cpu_retire_flags[3:0]"
+        ],
+        "detail_file": "docs/assets/engineering/branch-detail.png",
+        "detail_sha256": "96f838ea28c554668a62e7efcee93dd7d1ab37b0bd9885e2b3f533cf9a4aa404",
+        "crop_box": [
+          0,
+          0,
+          1434,
+          355
+        ]
+      }
+    },
+    "ram": {
+      "source": "docs/evidence/spec/tb_dsd8_top_walkthrough.vcd.gz",
+      "archive_sha256": "cade5a898da3b3b9b2847df0609963574d49e47a7bd6cf1815831c770cc4414c",
+      "vcd_sha256": "f22ed545927d6754fc15f8346972cea82fc09b1c6c1e0c5cf44870bcd9564986",
+      "view": {
+        "capture": "tb_dsd8_top",
+        "title": "RAM store and load: address 2A, byte 05",
+        "start_ns": 175,
+        "end_ns": 245,
+        "signals": [
+          "clk",
+          "rst_n",
+          "dut.imem_addr",
+          "dut.u_cpu.instr_reg",
+          "dut.u_cpu.u_ctrl.state",
+          "dut.u_cpu.rf_rd1",
+          "dut.u_cpu.rf_rd2",
+          "dut.u_cpu.dmem_rdata",
+          "dut.cpu_retire_mem_we",
+          "dut.cpu_retire_mem_addr",
+          "dut.cpu_retire_mem_data",
+          "dut.cpu_retire_rf_we",
+          "dut.cpu_retire_rf_data"
+        ],
+        "display_source": "tb_dsd8_top_walkthrough.vcd"
+      },
+      "svg_sha256": "2685c1c5fa7f7c00f639c23358d83d99f7d696d8dba99361f6d4529e7fc593c4",
+      "screenshot": {
+        "file": "docs/assets/engineering/ram-gtkw.png",
+        "sha256": "c48b1af4d327dae232d25776372906cf1c334ab06d38ef5098ef5c70e999b082",
+        "pixels": [
+          1434,
+          761
+        ],
+        "signals": [
+          "tb_dsd8_top.clk",
+          "tb_dsd8_top.rst_n",
+          "tb_dsd8_top.dut.imem_addr[8:0]",
+          "tb_dsd8_top.dut.u_cpu.instr_reg[15:0]",
+          "tb_dsd8_top.dut.u_cpu.u_ctrl.state[2:0]",
+          "tb_dsd8_top.dut.u_cpu.rf_rd1[7:0]",
+          "tb_dsd8_top.dut.u_cpu.rf_rd2[7:0]",
+          "tb_dsd8_top.dut.u_cpu.dmem_rdata[7:0]",
+          "tb_dsd8_top.dut.cpu_retire_mem_we",
+          "tb_dsd8_top.dut.cpu_retire_mem_addr[7:0]",
+          "tb_dsd8_top.dut.cpu_retire_mem_data[7:0]",
+          "tb_dsd8_top.dut.cpu_retire_rf_we",
+          "tb_dsd8_top.dut.cpu_retire_rf_data[7:0]"
+        ],
+        "detail_file": "docs/assets/engineering/ram-detail.png",
+        "detail_sha256": "890d94bd264659e8cc8c50816387a65f123a4d629296943095a34e25b644d305",
+        "crop_box": [
+          0,
+          0,
+          1434,
+          395
+        ]
+      }
+    },
+    "handshake": {
+      "source": "docs/evidence/spec/tb_dsd8_top_walkthrough.vcd.gz",
+      "archive_sha256": "cade5a898da3b3b9b2847df0609963574d49e47a7bd6cf1815831c770cc4414c",
+      "vcd_sha256": "f22ed545927d6754fc15f8346972cea82fc09b1c6c1e0c5cf44870bcd9564986",
+      "view": {
+        "capture": "tb_dsd8_top",
+        "title": "SLOW_ECHO: pre-ack waits, accepted input, later writeback",
+        "start_ns": 280,
+        "end_ns": 480,
+        "signals": [
+          "clk",
+          "rst_n",
+          "dut.imem_addr",
+          "dut.u_cpu.instr_reg",
+          "dut.u_cpu.u_ctrl.state",
+          "dut.io_port",
+          "dut.io_wr",
+          "dut.io_rd",
+          "dut.io_ready",
+          "dut.io_rdata",
+          "dut.u_cpu.io_sample",
+          "dut.cpu_retire_rf_data",
+          "dut.cpu_retire",
+          "leds"
+        ],
+        "display_source": "tb_dsd8_top_walkthrough.vcd"
+      },
+      "svg_sha256": "f34f26d4b91701550d2986b6044b3efa405ccbac2ff2585b4c8e77edb38f5964",
+      "screenshot": {
+        "file": "docs/assets/engineering/handshake-gtkw.png",
+        "sha256": "dfce02529c54c076abe31d368afbea5e100d176620e2bea9bbaadf1289917c55",
+        "pixels": [
+          1434,
+          761
+        ],
+        "signals": [
+          "tb_dsd8_top.clk",
+          "tb_dsd8_top.rst_n",
+          "tb_dsd8_top.dut.imem_addr[8:0]",
+          "tb_dsd8_top.dut.u_cpu.instr_reg[15:0]",
+          "tb_dsd8_top.dut.u_cpu.u_ctrl.state[2:0]",
+          "tb_dsd8_top.dut.io_port[7:0]",
+          "tb_dsd8_top.dut.io_wr",
+          "tb_dsd8_top.dut.io_rd",
+          "tb_dsd8_top.dut.io_ready",
+          "tb_dsd8_top.dut.io_rdata[7:0]",
+          "tb_dsd8_top.dut.u_cpu.io_sample[7:0]",
+          "tb_dsd8_top.dut.cpu_retire_rf_data[7:0]",
+          "tb_dsd8_top.dut.cpu_retire",
+          "tb_dsd8_top.leds[7:0]"
+        ],
+        "detail_file": "docs/assets/engineering/handshake-detail.png",
+        "detail_sha256": "8d434b646c9e0a71b2711f667745f64fe27c289ae4855fc64003966af10590d4",
+        "crop_box": [
+          0,
+          0,
+          1434,
+          415
+        ]
+      }
+    },
+    "uart": {
+      "source": "docs/evidence/spec/tb_uart_echo.vcd.gz",
+      "archive_sha256": "0e7e54cfbdb91cf2a040a3a8a06438a16411b959c89d545488b6dca2552e5df9",
+      "vcd_sha256": "f671877c6dd9f02f7343215e787b0fb065b37939a76cad71873703315b86b019",
+      "view": {
+        "capture": "tb_uart_echo",
+        "title": "Serial H: RX valid, accepting read-to-clear, TX busy",
+        "start_ns": 400,
+        "end_ns": 2300,
+        "signals": [
+          "clk",
+          "rst_n",
+          "rx",
+          "tx",
+          "dut.io_rd",
+          "dut.io_wr",
+          "dut.io_port",
+          "dut.io_rdata",
+          "dut.io_ready",
+          "dut.u_io.rx_valid",
+          "dut.u_io.tx_busy",
+          "dut.u_cpu.io_sample",
+          "dut.u_cpu.retire"
+        ],
+        "display_source": "tb_uart_echo.vcd"
+      },
+      "svg_sha256": "da694d98be90956b3135bed88256b00809f7b30a4e280b417564d56e0ff80e9d",
+      "screenshot": {
+        "file": "docs/assets/engineering/uart-gtkw.png",
+        "sha256": "ac5d6751b15881f5b233de064164a3f3ef77d6f333961d5d79de960c6a87bfc7",
+        "pixels": [
+          1434,
+          761
+        ],
+        "signals": [
+          "tb_uart_echo.clk",
+          "tb_uart_echo.rst_n",
+          "tb_uart_echo.rx",
+          "tb_uart_echo.tx",
+          "tb_uart_echo.dut.io_rd",
+          "tb_uart_echo.dut.io_wr",
+          "tb_uart_echo.dut.io_port[7:0]",
+          "tb_uart_echo.dut.io_rdata[7:0]",
+          "tb_uart_echo.dut.io_ready",
+          "tb_uart_echo.dut.u_io.rx_valid",
+          "tb_uart_echo.dut.u_io.tx_busy",
+          "tb_uart_echo.dut.u_cpu.io_sample[7:0]",
+          "tb_uart_echo.dut.u_cpu.retire"
+        ],
+        "detail_file": "docs/assets/engineering/uart-detail.png",
+        "detail_sha256": "4ded93001e1f4ac32b1421d69f46449e854b0a1d3fecf2e528aa49fd0834b647",
+        "crop_box": [
+          0,
+          0,
+          1434,
+          395
+        ]
+      }
+    },
+    "timer": {
+      "source": "docs/evidence/spec/tb_standard_io.vcd.gz",
+      "archive_sha256": "1d399f3f918d0e7c5152d78e981dba1ff15fd1e4550d774e9b928e524d20d88f",
+      "vcd_sha256": "775dd9caa5e3043ab1d438de1b3b8a6a06223e4d65c4df15fb25a151e4e66390",
+      "view": {
+        "capture": "tb_standard_io",
+        "title": "Standard timer: clear+enable, count, then disable",
+        "start_ns": 5135.0,
+        "end_ns": 5290.0,
+        "signals": [
+          "clk",
+          "rst_n",
+          "port",
+          "data",
+          "rd",
+          "wr",
+          "ready",
+          "rdata",
+          "dut.timer_enable",
+          "dut.timer_count"
+        ],
+        "display_source": "tb_standard_io.vcd"
+      },
+      "svg_sha256": "07c82e67407504d39a0db34bcab684f0167d942ef4528387256b106df073eacb",
+      "screenshot": {
+        "file": "docs/assets/engineering/timer-gtkw.png",
+        "sha256": "728dc38a6ec1a02610e1514a4c05032f8d83d857ec8358f5fe02ee180aacccfb",
+        "pixels": [
+          1434,
+          761
+        ],
+        "signals": [
+          "tb_standard_io.clk",
+          "tb_standard_io.rst_n",
+          "tb_standard_io.port[7:0]",
+          "tb_standard_io.data[7:0]",
+          "tb_standard_io.rd",
+          "tb_standard_io.wr",
+          "tb_standard_io.ready",
+          "tb_standard_io.rdata[7:0]",
+          "tb_standard_io.dut.timer_enable",
+          "tb_standard_io.dut.timer_count[7:0]"
+        ],
+        "detail_file": "docs/assets/engineering/timer-detail.png",
+        "detail_sha256": "16baacd9036d4b06f126268f231073694b4aa8463deee8a35c70319d12b5f969",
+        "crop_box": [
+          0,
+          0,
+          1434,
+          335
+        ]
+      }
+    },
+    "pwm": {
+      "source": "docs/evidence/spec/tb_pwm_demo.vcd.gz",
+      "archive_sha256": "c6bf230b2d34b3e35c9d3e47daa47c2b79fd919e4dab36222d3e8d25354ca02b",
+      "vcd_sha256": "d26268b10c61ca0752b1f0c633576c6dcd35dff766111d0b6b766090c6d8d21f",
+      "view": {
+        "capture": "tb_pwm_demo",
+        "title": "Complementary PWM: independent channels and real dead-time",
+        "start_ns": 125,
+        "end_ns": 385,
+        "signals": [
+          "clk",
+          "rst_n",
+          "dut.period_a",
+          "dut.duty_a",
+          "dut.u_pwm_a.phase_count",
+          "pwm_a_high",
+          "pwm_a_low",
+          "dut.period_b",
+          "dut.duty_b",
+          "dut.deadtime_b",
+          "dut.u_pwm_b.deadtime_count",
+          "pwm_b_high",
+          "pwm_b_low"
+        ],
+        "display_source": "tb_pwm_demo.vcd"
+      },
+      "svg_sha256": "4ff0dd5799d0e98233a4ce55a338765457b89ac42556bb33b0fb1ee98fba9ba5",
+      "screenshot": {
+        "file": "docs/assets/engineering/pwm-gtkw.png",
+        "sha256": "80afbf1422e5dbf7393b10e1e2856c6424cfc7e12802f42ab26f8325d719391d",
+        "pixels": [
+          1434,
+          761
+        ],
+        "signals": [
+          "tb_pwm_demo.clk",
+          "tb_pwm_demo.rst_n",
+          "tb_pwm_demo.dut.period_a[15:0]",
+          "tb_pwm_demo.dut.duty_a[15:0]",
+          "tb_pwm_demo.dut.u_pwm_a.phase_count[15:0]",
+          "tb_pwm_demo.pwm_a_high",
+          "tb_pwm_demo.pwm_a_low",
+          "tb_pwm_demo.dut.period_b[15:0]",
+          "tb_pwm_demo.dut.duty_b[15:0]",
+          "tb_pwm_demo.dut.deadtime_b[7:0]",
+          "tb_pwm_demo.dut.u_pwm_b.deadtime_count[7:0]",
+          "tb_pwm_demo.pwm_b_high",
+          "tb_pwm_demo.pwm_b_low"
+        ],
+        "detail_file": "docs/assets/engineering/pwm-detail.png",
+        "detail_sha256": "f8cfefadd8be32a82c17d4593c14ba62498a9447dd597c885b226e2c50407088",
+        "crop_box": [
+          0,
+          0,
+          1434,
+          395
+        ]
+      }
+    }
+  },
+  "explanatory_diagrams": {
+    "architecture-comparison.svg": "ed1ca9ca29e18a86ea9d8734e2cbfa9b0bcfb8e5fa9f67f50a835daacb9b7df1",
+    "integration-log.svg": "095303eb301728618fb7cf4a5472174adedd8fbb2caabbcb4248ed84d834fea8",
+    "io-map.svg": "16ce13808d9daef9dd8b4d62a95f2a07fc5ff2135acae72bbca44afecc246ced",
+    "pwm-map.svg": "2d1b40b1fe7e7a1537f21fcfa813164184ac459e2f0deb9399d3514df19f6179",
+    "system.svg": "c9c18f85e900f15853f2dcc124e46895dcb8a642f9670b2b1ceb33b9ba8afc22",
+    "timeline.svg": "05d9f9a11d36d9479353b015a51167fd58c86185a67d19239cc879495b5de610",
+    "uart-map.svg": "c0892fd547e1a5799096b943eaaeb4838db79378e718fec9d3d661b67a4db86e"
+  },
+  "diagram_sources": {
+    "rtl/dsd8_cpu.v": "2b87170ad00adc91318b0ca34acfbcb860d4388d6fb3deb8916db52283fc16ae",
+    "rtl/instr_memory.v": "2440a541b71a765ad7ed9390c2a92173d19c96737b72791429ca84f415a191d5",
+    "rtl/dsd8_top.v": "5a82f0227dcdd18ae5bc7381da0436aa811d2c897d6b2a1ae47fee518e0c392f",
+    "rtl/dsd8_interrupt_top.v": "1a7170e9395a7e70bd3b9e055abfd47c40be2581e5dc9142e8971fa90efb1310",
+    "rtl/dsd8_uart_top.v": "578266901e7433d555ff5e2fda6c494c0adfc977e6e3bfacf78a12d39f954e3b",
+    "rtl/io_bus.v": "a41740470af08e8a9cec9e3b78aebc5c7b64f13bbd499e20c7af94db47d06b97",
+    "rtl/interrupt_controller.v": "850f3de122e94570055ec419eed089059ec954db67a1274212b6babeffad422c",
+    "rtl/uart.v": "cae41b42232276039cedf9728aacabc30a05d2e6e6e2acdcb88ee043c37f7356",
+    "rtl/pwm_controller.v": "93fb40cb63d547e52694f9fda4f27e54b96917f82aab0289ebc4acd87bd9c070",
+    "docs/evidence/spec/tb_uart_echo.log": "c985f385bd783da6640626b9bc1788069d92baec622c750d33e63373102f19ba",
+    "docs/TEAM.md": "b95a8f2ce895c0c246979250d2a5a2dc324ac5d8e7df83dbb7042ef417d34c75"
+  },
+  "generator": "scripts/build_documentation_assets.py"
+}

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 540" role="img"><title>Recorded delivery timeline</title>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="#286775"/></marker></defs>
+<rect width="1200" height="100%" fill="#f4f8fa"/><g font-family="sans-serif" fill="#173646">
+<text x="30" y="36" font-size="25" font-weight="bold">Recorded delivery timeline</text><text x="30" y="65" font-size="16">Milestone chart from TEAM.md and Git; these points do not establish task durations or individual ownership.</text>
+<rect x="35" y="95" width="1130" height="46" rx="8" fill="white" stroke="#286775" stroke-width="2"/>
+<text x="50" y="122" font-size="18">20 Oct 2026   |   86b8c02   |   Starter interfaces and tools</text>
+<rect x="35" y="150" width="1130" height="46" rx="8" fill="white" stroke="#286775" stroke-width="2"/>
+<text x="50" y="177" font-size="18">27 Oct 2026   |   a684414   |   CPU and event add-on</text>
+<rect x="35" y="205" width="1130" height="46" rx="8" fill="white" stroke="#286775" stroke-width="2"/>
+<text x="50" y="232" font-size="18">03 Nov 2026   |   66f8789   |   Runner / ALU correction</text>
+<rect x="35" y="260" width="1130" height="46" rx="8" fill="white" stroke="#286775" stroke-width="2"/>
+<text x="50" y="287" font-size="18">19 Nov 2026   |   c14e089   |   Unique-case accounting</text>
+<rect x="35" y="315" width="1130" height="46" rx="8" fill="white" stroke="#286775" stroke-width="2"/>
+<text x="50" y="342" font-size="18">01 Dec 2026   |   6328113   |   Accepted-input fix</text>
+<rect x="35" y="370" width="1130" height="46" rx="8" fill="white" stroke="#286775" stroke-width="2"/>
+<text x="50" y="397" font-size="18">03 Dec 2026   |   5978aad   |   ROM/netlist correction</text>
+<rect x="35" y="425" width="1130" height="46" rx="8" fill="white" stroke="#286775" stroke-width="2"/>
+<text x="50" y="452" font-size="18">04 Dec 2026   |   f17de7a   |   Standard I/O completion</text>
+<text x="30" y="520" font-size="15">No retrospective Gantt work intervals are invented. See TEAM.md for sign-off prompts.</text></g></svg>

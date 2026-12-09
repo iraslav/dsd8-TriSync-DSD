@@ -1,0 +1,211 @@
+{
+  "pdf": "docs/reports/TrySync_Engineering_Report.pdf",
+  "pages": 39,
+  "source": "doc/ENGINEERING_REPORT.md",
+  "source_sha256": "8382a0bd5f15e083979d2a864c9e0a75f87ebe7b631a3a431d2610e3ac122f3d",
+  "pdf_sha256": "161cc735cba3eb062be9c4e7f95b933a4cae75a4fa9e288532242c806f73f995",
+  "page_records": [
+    {
+      "page": 1,
+      "text_characters": 1918,
+      "preview": "build/engineering-preview/page-01.png"
+    },
+    {
+      "page": 2,
+      "text_characters": 1193,
+      "preview": "build/engineering-preview/page-02.png"
+    },
+    {
+      "page": 3,
+      "text_characters": 2438,
+      "preview": "build/engineering-preview/page-03.png"
+    },
+    {
+      "page": 4,
+      "text_characters": 2213,
+      "preview": "build/engineering-preview/page-04.png"
+    },
+    {
+      "page": 5,
+      "text_characters": 2081,
+      "preview": "build/engineering-preview/page-05.png"
+    },
+    {
+      "page": 6,
+      "text_characters": 1491,
+      "preview": "build/engineering-preview/page-06.png"
+    },
+    {
+      "page": 7,
+      "text_characters": 2096,
+      "preview": "build/engineering-preview/page-07.png"
+    },
+    {
+      "page": 8,
+      "text_characters": 1935,
+      "preview": "build/engineering-preview/page-08.png"
+    },
+    {
+      "page": 9,
+      "text_characters": 2056,
+      "preview": "build/engineering-preview/page-09.png"
+    },
+    {
+      "page": 10,
+      "text_characters": 1795,
+      "preview": "build/engineering-preview/page-10.png"
+    },
+    {
+      "page": 11,
+      "text_characters": 1557,
+      "preview": "build/engineering-preview/page-11.png"
+    },
+    {
+      "page": 12,
+      "text_characters": 1507,
+      "preview": "build/engineering-preview/page-12.png"
+    },
+    {
+      "page": 13,
+      "text_characters": 2281,
+      "preview": "build/engineering-preview/page-13.png"
+    },
+    {
+      "page": 14,
+      "text_characters": 2199,
+      "preview": "build/engineering-preview/page-14.png"
+    },
+    {
+      "page": 15,
+      "text_characters": 2113,
+      "preview": "build/engineering-preview/page-15.png"
+    },
+    {
+      "page": 16,
+      "text_characters": 1623,
+      "preview": "build/engineering-preview/page-16.png"
+    },
+    {
+      "page": 17,
+      "text_characters": 1911,
+      "preview": "build/engineering-preview/page-17.png"
+    },
+    {
+      "page": 18,
+      "text_characters": 1935,
+      "preview": "build/engineering-preview/page-18.png"
+    },
+    {
+      "page": 19,
+      "text_characters": 1843,
+      "preview": "build/engineering-preview/page-19.png"
+    },
+    {
+      "page": 20,
+      "text_characters": 1811,
+      "preview": "build/engineering-preview/page-20.png"
+    },
+    {
+      "page": 21,
+      "text_characters": 1965,
+      "preview": "build/engineering-preview/page-21.png"
+    },
+    {
+      "page": 22,
+      "text_characters": 2284,
+      "preview": "build/engineering-preview/page-22.png"
+    },
+    {
+      "page": 23,
+      "text_characters": 2181,
+      "preview": "build/engineering-preview/page-23.png"
+    },
+    {
+      "page": 24,
+      "text_characters": 1969,
+      "preview": "build/engineering-preview/page-24.png"
+    },
+    {
+      "page": 25,
+      "text_characters": 1949,
+      "preview": "build/engineering-preview/page-25.png"
+    },
+    {
+      "page": 26,
+      "text_characters": 2190,
+      "preview": "build/engineering-preview/page-26.png"
+    },
+    {
+      "page": 27,
+      "text_characters": 1156,
+      "preview": "build/engineering-preview/page-27.png"
+    },
+    {
+      "page": 28,
+      "text_characters": 1061,
+      "preview": "build/engineering-preview/page-28.png"
+    },
+    {
+      "page": 29,
+      "text_characters": 1098,
+      "preview": "build/engineering-preview/page-29.png"
+    },
+    {
+      "page": 30,
+      "text_characters": 1200,
+      "preview": "build/engineering-preview/page-30.png"
+    },
+    {
+      "page": 31,
+      "text_characters": 1352,
+      "preview": "build/engineering-preview/page-31.png"
+    },
+    {
+      "page": 32,
+      "text_characters": 1636,
+      "preview": "build/engineering-preview/page-32.png"
+    },
+    {
+      "page": 33,
+      "text_characters": 1991,
+      "preview": "build/engineering-preview/page-33.png"
+    },
+    {
+      "page": 34,
+      "text_characters": 2245,
+      "preview": "build/engineering-preview/page-34.png"
+    },
+    {
+      "page": 35,
+      "text_characters": 2119,
+      "preview": "build/engineering-preview/page-35.png"
+    },
+    {
+      "page": 36,
+      "text_characters": 2140,
+      "preview": "build/engineering-preview/page-36.png"
+    },
+    {
+      "page": 37,
+      "text_characters": 1525,
+      "preview": "build/engineering-preview/page-37.png"
+    },
+    {
+      "page": 38,
+      "text_characters": 1693,
+      "preview": "build/engineering-preview/page-38.png"
+    },
+    {
+      "page": 39,
+      "text_characters": 2009,
+      "preview": "build/engineering-preview/page-39.png"
+    }
+  ],
+  "checks": [
+    "30-40 pages",
+    "nonempty text",
+    "no replacement glyph",
+    "text within page bounds",
+    "every page rendered"
+  ]
+}

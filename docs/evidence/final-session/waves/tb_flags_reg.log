@@ -1,0 +1,4 @@
+VCD info: dumpfile sim/waves/tb_flags_reg.vcd opened for output.
+VCD warning: $dumpvars: Package ($unit) is not dumpable with VCD.
+PASS: tb_flags_reg passed all checks!
+tb\tb_flags_reg.v:72: $finish called at 56000 (1ps)

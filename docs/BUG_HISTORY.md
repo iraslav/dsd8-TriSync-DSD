@@ -1,5 +1,26 @@
 # Debug ledger
 
+## Review navigation
+
+The [identified B01–B12 register](../doc/BUG_LOG.md) supplies bug ID, module, symptom, found-by category, root cause, correction, unknown time-to-fix and fixing revision. [Engineering report Chapter 19](engineering.html#19-reported-bugs-and-fixes) explains the closure argument; the [testbench strategy](TESTBENCH_STRATEGY.md) shows which verification layer catches each fault. The historical before/after narratives below retain their original evidence.
+
+| ID / module | Symptom | Cause | Fix / revision | Evidence |
+| --- | --- | --- | --- | --- |
+| B01 / ALU example bench | Icarus compile rejection | Direct bit-select of a function result rejected by parser | Store result in a local byte before selecting; `66f8789` | [Retained failure replay](evidence/negative-controls.txt) |
+| B02 / Windows tooling | Spaced path split in child process | Quoting outer executable did not protect embedded child paths | Compile/run in temporary drive alias; `c14e089` / `073d18b` | [Windows helper](../scripts/windows_path.py), full regression logs |
+| B03 / accounting | Duplicate sample coverage inflated totals | Same canonical image and golden trace counted again | Identify T36/T37 duplicates and separate pipeline counts; `c14e089` | [Current console](evidence/spec/command-1.log), [runner](../scripts/run_all.py) |
+| B04 / timer documentation | Automatic vectoring described for polled block | Proposed architecture treated as implemented | Document no CPU IRQ, gated pending and stored vector; `073d18b` | [Actual port transactions](evidence/smoke-io.tsv), [add-on reference](../doc/interrupt_addon.md) |
+| B05 / CPU input | Accepted A6 became DE at writeback | Live responder sampled after acceptance | Capture `io_sample` on read/ready; `6328113` | [Negative control](evidence/negative-controls.txt), [volatile-input bench](../tb/tb_cpu_handshake.v) |
+| B06 / bus ready | Idle bus acknowledged | Ready reflected availability without active request | Qualify by read/write request; `6328113` | [Failure replay](evidence/negative-controls.txt), [bus bench](../tb/tb_io_bus.v) |
+| B07 / ALU random bench | Only 6,718 valid hits in 12,000 trials | Signed random indices escaped legal arrays; unknowns masked failures | Bounded indices, unknown rejection and exact bin sum; `6328113` | [Actual current coverage](evidence/spec/unit-tb_alu_random.log), [bench](../tb/tb_alu_random.v) |
+| B08 / browser | Canned traces and success after API errors | Literal examples and green catch-handler fallback | Real per-case evidence and explicit error state; engineering report series | Old `a684414:web/app.js`, [current app](../web/app.js) |
+| B09 / ROM synthesis | Unresolved `$fopen` | Simulation file probing in synthesis path | Separate simulation initialization; `5978aad` | [Original diagnostic](evidence/synthesis/rom-before.log), [ROM source](../rtl/instr_memory.v) |
+| B10 / mapped ROM | NOP execution, LED00 after 300 clocks | Zero-fill dominated memory lowering | Synthesis uses padded `$readmemh` only; `5978aad` | [Intermediate failure](evidence/synthesis/rom-zero-init.log), [passing netlist run](SYNTHESIS.md) |
+| B11 / standard I/O | UART/timer missing; display raw segments | Incomplete standard peripheral implementation | Synthesizable UART/counter/hex scan; `f17de7a` | [Standard bench](../tb/tb_standard_io.v), [actual serial log](evidence/spec/tb_uart_echo.log) |
+| B12 / SLOW_ECHO | First transfer not delayed; other ports blocked | Global post-ack busy instead of port-local pre-ack wait | Selected 0–7 wait edges before acceptance; `f17de7a` | [Full contract](STANDARD_IO.md), [current handshake](assets/engineering/handshake-gtkw.png), C34 |
+
+## Historical diagnoses and fixes
+
 **4-Dec follow-up:** the [graded bug log](../doc/BUG_LOG.md) adds explicit found-by categories and confirmed standard-I/O/echo defects B11/B12, fixed by `f17de7a`. Current proofs are in the [standard I/O report](STANDARD_IO.md) and [fresh evidence](evidence/spec/current.json). All historical failures below are retained, with no invented personal finder or duration.
 
 Times-to-fix were not recorded; no retrospective estimates. The first four entries rely on actual history (`git show <hash>`). [Archived negative-control output](evidence/negative-controls.txt) replays the compiler rejection, bad read, idle acknowledge and random-bin accounting with the indicated old sources. Regenerate with `python scripts/replay_bugs.py` on this Icarus version. These intentional failures are not counted in the current regression.

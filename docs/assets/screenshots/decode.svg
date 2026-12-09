@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 418" role="img">
+<title>Decoder · overlapping register, branch and port fields</title>
+<style>text{font:14px monospace;fill:#eff7fb}.bus{font-size:12px;fill:#abf3d9}.note{font-size:12px;fill:#a3c0cd}</style>
+<rect width="100%" height="100%" rx="8" fill="#102732"/>
+<text x="18" y="25">Decoder · overlapping register, branch and port fields</text>
+<text class="note" x="18" y="48">VCD-derived · tb_instr_decoder.vcd · buses in hex · x = unknown · time in ns</text>
+<path d="M235.00 75V406" stroke="#33515f"/>
+<text class="note" x="235.00" y="70" text-anchor="middle">0</text>
+<path d="M424.00 75V406" stroke="#33515f"/>
+<text class="note" x="424.00" y="70" text-anchor="middle">1.4</text>
+<path d="M613.00 75V406" stroke="#33515f"/>
+<text class="note" x="613.00" y="70" text-anchor="middle">2.8</text>
+<path d="M802.00 75V406" stroke="#33515f"/>
+<text class="note" x="802.00" y="70" text-anchor="middle">4.2</text>
+<path d="M991.00 75V406" stroke="#33515f"/>
+<text class="note" x="991.00" y="70" text-anchor="middle">5.6</text>
+<path d="M1180.00 75V406" stroke="#33515f"/>
+<text class="note" x="1180.00" y="70" text-anchor="middle">7</text>
+<g><title>tb_instr_decoder.instr</title><text x="18" y="98">instr[15:0]</text>
+<polygon points="235.00,94 239.00,85 366.00,85 370.00,94 366.00,103 239.00,103" stroke="#73e0bf" fill="#193c49"><title>0 ns: 140D</title></polygon>
+<text class="bus" x="302.50" y="98" text-anchor="middle">140D</text>
+<polygon points="370.00,94 374.00,85 501.00,85 505.00,94 501.00,103 374.00,103" stroke="#73e0bf" fill="#193c49"><title>1 ns: 46C8</title></polygon>
+<text class="bus" x="437.50" y="98" text-anchor="middle">46C8</text>
+<polygon points="505.00,94 509.00,85 636.00,85 640.00,94 636.00,103 509.00,103" stroke="#73e0bf" fill="#193c49"><title>2 ns: 2AC0</title></polygon>
+<text class="bus" x="572.50" y="98" text-anchor="middle">2AC0</text>
+<polygon points="640.00,94 644.00,85 771.00,85 775.00,94 771.00,103 644.00,103" stroke="#73e0bf" fill="#193c49"><title>3 ns: C004</title></polygon>
+<text class="bus" x="707.50" y="98" text-anchor="middle">C004</text>
+<polygon points="775.00,94 779.00,85 906.00,85 910.00,94 906.00,103 779.00,103" stroke="#73e0bf" fill="#193c49"><title>4 ns: D611</title></polygon>
+<text class="bus" x="842.50" y="98" text-anchor="middle">D611</text>
+<polygon points="910.00,94 914.00,85 1041.00,85 1045.00,94 1041.00,103 914.00,103" stroke="#73e0bf" fill="#193c49"><title>5 ns: E222</title></polygon>
+<text class="bus" x="977.50" y="98" text-anchor="middle">E222</text>
+<polygon points="1045.00,94 1049.00,85 1176.00,85 1180.00,94 1176.00,103 1049.00,103" stroke="#73e0bf" fill="#193c49"><title>6 ns: E702</title></polygon>
+<text class="bus" x="1112.50" y="98" text-anchor="middle">E702</text>
+</g>
+<g><title>tb_instr_decoder.opcode</title><text x="18" y="129">opcode[3:0]</text>
+<polygon points="235.00,125 239.00,116 366.00,116 370.00,125 366.00,134 239.00,134" stroke="#73e0bf" fill="#193c49"><title>0 ns: 1</title></polygon>
+<text class="bus" x="302.50" y="129" text-anchor="middle">1</text>
+<polygon points="370.00,125 374.00,116 501.00,116 505.00,125 501.00,134 374.00,134" stroke="#73e0bf" fill="#193c49"><title>1 ns: 4</title></polygon>
+<text class="bus" x="437.50" y="129" text-anchor="middle">4</text>
+<polygon points="505.00,125 509.00,116 636.00,116 640.00,125 636.00,134 509.00,134" stroke="#73e0bf" fill="#193c49"><title>2 ns: 2</title></polygon>
+<text class="bus" x="572.50" y="129" text-anchor="middle">2</text>
+<polygon points="640.00,125 644.00,116 771.00,116 775.00,125 771.00,134 644.00,134" stroke="#73e0bf" fill="#193c49"><title>3 ns: C</title></polygon>
+<text class="bus" x="707.50" y="129" text-anchor="middle">C</text>
+<polygon points="775.00,125 779.00,116 906.00,116 910.00,125 906.00,134 779.00,134" stroke="#73e0bf" fill="#193c49"><title>4 ns: D</title></polygon>
+<text class="bus" x="842.50" y="129" text-anchor="middle">D</text>
+<polygon points="910.00,125 914.00,116 1176.00,116 1180.00,125 1176.00,134 914.00,134" stroke="#73e0bf" fill="#193c49"><title>5 ns: E</title></polygon>
+<text class="bus" x="1045.00" y="129" text-anchor="middle">E</text>
+</g>
+<g><title>tb_instr_decoder.rd</title><text x="18" y="160">rd[2:0]</text>
+<polygon points="235.00,156 239.00,147 366.00,147 370.00,156 366.00,165 239.00,165" stroke="#73e0bf" fill="#193c49"><title>0 ns: 2</title></polygon>
+<text class="bus" x="302.50" y="160" text-anchor="middle">2</text>
+<polygon points="370.00,156 374.00,147 501.00,147 505.00,156 501.00,165 374.00,165" stroke="#73e0bf" fill="#193c49"><title>1 ns: 3</title></polygon>
+<text class="bus" x="437.50" y="160" text-anchor="middle">3</text>
+<polygon points="505.00,156 509.00,147 636.00,147 640.00,156 636.00,165 509.00,165" stroke="#73e0bf" fill="#193c49"><title>2 ns: 5</title></polygon>
+<text class="bus" x="572.50" y="160" text-anchor="middle">5</text>
+<polygon points="640.00,156 644.00,147 771.00,147 775.00,156 771.00,165 644.00,165" stroke="#73e0bf" fill="#193c49"><title>3 ns: 0</title></polygon>
+<text class="bus" x="707.50" y="160" text-anchor="middle">0</text>
+<polygon points="775.00,156 779.00,147 906.00,147 910.00,156 906.00,165 779.00,165" stroke="#73e0bf" fill="#193c49"><title>4 ns: 3</title></polygon>
+<text class="bus" x="842.50" y="160" text-anchor="middle">3</text>
+<polygon points="910.00,156 914.00,147 1041.00,147 1045.00,156 1041.00,165 914.00,165" stroke="#73e0bf" fill="#193c49"><title>5 ns: 1</title></polygon>
+<text class="bus" x="977.50" y="160" text-anchor="middle">1</text>
+<polygon points="1045.00,156 1049.00,147 1176.00,147 1180.00,156 1176.00,165 1049.00,165" stroke="#73e0bf" fill="#193c49"><title>6 ns: 3</title></polygon>
+<text class="bus" x="1112.50" y="160" text-anchor="middle">3</text>
+</g>
+<g><title>tb_instr_decoder.rs1</title><text x="18" y="191">rs1[2:0]</text>
+<polygon points="235.00,187 239.00,178 366.00,178 370.00,187 366.00,196 239.00,196" stroke="#73e0bf" fill="#193c49"><title>0 ns: 0</title></polygon>
+<text class="bus" x="302.50" y="191" text-anchor="middle">0</text>
+<polygon points="370.00,187 374.00,178 636.00,178 640.00,187 636.00,196 374.00,196" stroke="#73e0bf" fill="#193c49"><title>1 ns: 3</title></polygon>
+<text class="bus" x="505.00" y="191" text-anchor="middle">3</text>
+<polygon points="640.00,187 644.00,178 1041.00,178 1045.00,187 1041.00,196 644.00,196" stroke="#73e0bf" fill="#193c49"><title>3 ns: 0</title></polygon>
+<text class="bus" x="842.50" y="191" text-anchor="middle">0</text>
+<polygon points="1045.00,187 1049.00,178 1176.00,178 1180.00,187 1176.00,196 1049.00,196" stroke="#73e0bf" fill="#193c49"><title>6 ns: 4</title></polygon>
+<text class="bus" x="1112.50" y="191" text-anchor="middle">4</text>
+</g>
+<g><title>tb_instr_decoder.rs2</title><text x="18" y="222">rs2[2:0]</text>
+<polygon points="235.00,218 239.00,209 501.00,209 505.00,218 501.00,227 239.00,227" stroke="#73e0bf" fill="#193c49"><title>0 ns: 1</title></polygon>
+<text class="bus" x="370.00" y="222" text-anchor="middle">1</text>
+<polygon points="505.00,218 509.00,209 771.00,209 775.00,218 771.00,227 509.00,227" stroke="#73e0bf" fill="#193c49"><title>2 ns: 0</title></polygon>
+<text class="bus" x="640.00" y="222" text-anchor="middle">0</text>
+<polygon points="775.00,218 779.00,209 906.00,209 910.00,218 906.00,227 779.00,227" stroke="#73e0bf" fill="#193c49"><title>4 ns: 2</title></polygon>
+<text class="bus" x="842.50" y="222" text-anchor="middle">2</text>
+<polygon points="910.00,218 914.00,209 1041.00,209 1045.00,218 1041.00,227 914.00,227" stroke="#73e0bf" fill="#193c49"><title>5 ns: 4</title></polygon>
+<text class="bus" x="977.50" y="222" text-anchor="middle">4</text>
+<polygon points="1045.00,218 1049.00,209 1176.00,209 1180.00,218 1176.00,227 1049.00,227" stroke="#73e0bf" fill="#193c49"><title>6 ns: 0</title></polygon>
+<text class="bus" x="1112.50" y="222" text-anchor="middle">0</text>
+</g>
+<g><title>tb_instr_decoder.addr9</title><text x="18" y="253">addr9[8:0]</text>
+<polygon points="235.00,249 239.00,240 366.00,240 370.00,249 366.00,258 239.00,258" stroke="#73e0bf" fill="#193c49"><title>0 ns: 00D</title></polygon>
+<text class="bus" x="302.50" y="253" text-anchor="middle">00D</text>
+<polygon points="370.00,249 374.00,240 501.00,240 505.00,249 501.00,258 374.00,258" stroke="#73e0bf" fill="#193c49"><title>1 ns: 0C8</title></polygon>
+<text class="bus" x="437.50" y="253" text-anchor="middle">0C8</text>
+<polygon points="505.00,249 509.00,240 636.00,240 640.00,249 636.00,258 509.00,258" stroke="#73e0bf" fill="#193c49"><title>2 ns: 0C0</title></polygon>
+<text class="bus" x="572.50" y="253" text-anchor="middle">0C0</text>
+<polygon points="640.00,249 644.00,240 771.00,240 775.00,249 771.00,258 644.00,258" stroke="#73e0bf" fill="#193c49"><title>3 ns: 004</title></polygon>
+<text class="bus" x="707.50" y="253" text-anchor="middle">004</text>
+<polygon points="775.00,249 779.00,240 906.00,240 910.00,249 906.00,258 779.00,258" stroke="#73e0bf" fill="#193c49"><title>4 ns: 011</title></polygon>
+<text class="bus" x="842.50" y="253" text-anchor="middle">011</text>
+<polygon points="910.00,249 914.00,240 1041.00,240 1045.00,249 1041.00,258 914.00,258" stroke="#73e0bf" fill="#193c49"><title>5 ns: 022</title></polygon>
+<text class="bus" x="977.50" y="253" text-anchor="middle">022</text>
+<polygon points="1045.00,249 1049.00,240 1176.00,240 1180.00,249 1176.00,258 1049.00,258" stroke="#73e0bf" fill="#193c49"><title>6 ns: 102</title></polygon>
+<text class="bus" x="1112.50" y="253" text-anchor="middle">102</text>
+</g>
+<g><title>tb_instr_decoder.imm8</title><text x="18" y="284">imm8[7:0]</text>
+<polygon points="235.00,280 239.00,271 366.00,271 370.00,280 366.00,289 239.00,289" stroke="#73e0bf" fill="#193c49"><title>0 ns: 0D</title></polygon>
+<text class="bus" x="302.50" y="284" text-anchor="middle">0D</text>
+<polygon points="370.00,280 374.00,271 501.00,271 505.00,280 501.00,289 374.00,289" stroke="#73e0bf" fill="#193c49"><title>1 ns: C8</title></polygon>
+<text class="bus" x="437.50" y="284" text-anchor="middle">C8</text>
+<polygon points="505.00,280 509.00,271 636.00,271 640.00,280 636.00,289 509.00,289" stroke="#73e0bf" fill="#193c49"><title>2 ns: C0</title></polygon>
+<text class="bus" x="572.50" y="284" text-anchor="middle">C0</text>
+<polygon points="640.00,280 644.00,271 771.00,271 775.00,280 771.00,289 644.00,289" stroke="#73e0bf" fill="#193c49"><title>3 ns: 04</title></polygon>
+<text class="bus" x="707.50" y="284" text-anchor="middle">04</text>
+<polygon points="775.00,280 779.00,271 906.00,271 910.00,280 906.00,289 779.00,289" stroke="#73e0bf" fill="#193c49"><title>4 ns: 11</title></polygon>
+<text class="bus" x="842.50" y="284" text-anchor="middle">11</text>
+<polygon points="910.00,280 914.00,271 1041.00,271 1045.00,280 1041.00,289 914.00,289" stroke="#73e0bf" fill="#193c49"><title>5 ns: 22</title></polygon>
+<text class="bus" x="977.50" y="284" text-anchor="middle">22</text>
+<polygon points="1045.00,280 1049.00,271 1176.00,271 1180.00,280 1176.00,289 1049.00,289" stroke="#73e0bf" fill="#193c49"><title>6 ns: 02</title></polygon>
+<text class="bus" x="1112.50" y="284" text-anchor="middle">02</text>
+</g>
+<g><title>tb_instr_decoder.cond</title><text x="18" y="315">cond[2:0]</text>
+<polygon points="235.00,311 239.00,302 366.00,302 370.00,311 366.00,320 239.00,320" stroke="#73e0bf" fill="#193c49"><title>0 ns: 2</title></polygon>
+<text class="bus" x="302.50" y="315" text-anchor="middle">2</text>
+<polygon points="370.00,311 374.00,302 501.00,302 505.00,311 501.00,320 374.00,320" stroke="#73e0bf" fill="#193c49"><title>1 ns: 3</title></polygon>
+<text class="bus" x="437.50" y="315" text-anchor="middle">3</text>
+<polygon points="505.00,311 509.00,302 636.00,302 640.00,311 636.00,320 509.00,320" stroke="#73e0bf" fill="#193c49"><title>2 ns: 5</title></polygon>
+<text class="bus" x="572.50" y="315" text-anchor="middle">5</text>
+<polygon points="640.00,311 644.00,302 771.00,302 775.00,311 771.00,320 644.00,320" stroke="#73e0bf" fill="#193c49"><title>3 ns: 0</title></polygon>
+<text class="bus" x="707.50" y="315" text-anchor="middle">0</text>
+<polygon points="775.00,311 779.00,302 906.00,302 910.00,311 906.00,320 779.00,320" stroke="#73e0bf" fill="#193c49"><title>4 ns: 3</title></polygon>
+<text class="bus" x="842.50" y="315" text-anchor="middle">3</text>
+<polygon points="910.00,311 914.00,302 1041.00,302 1045.00,311 1041.00,320 914.00,320" stroke="#73e0bf" fill="#193c49"><title>5 ns: 1</title></polygon>
+<text class="bus" x="977.50" y="315" text-anchor="middle">1</text>
+<polygon points="1045.00,311 1049.00,302 1176.00,302 1180.00,311 1176.00,320 1049.00,320" stroke="#73e0bf" fill="#193c49"><title>6 ns: 3</title></polygon>
+<text class="bus" x="1112.50" y="315" text-anchor="middle">3</text>
+</g>
+<g><title>tb_instr_decoder.port</title><text x="18" y="346">port[7:0]</text>
+<polygon points="235.00,342 239.00,333 366.00,333 370.00,342 366.00,351 239.00,351" stroke="#73e0bf" fill="#193c49"><title>0 ns: 0D</title></polygon>
+<text class="bus" x="302.50" y="346" text-anchor="middle">0D</text>
+<polygon points="370.00,342 374.00,333 501.00,333 505.00,342 501.00,351 374.00,351" stroke="#73e0bf" fill="#193c49"><title>1 ns: C8</title></polygon>
+<text class="bus" x="437.50" y="346" text-anchor="middle">C8</text>
+<polygon points="505.00,342 509.00,333 636.00,333 640.00,342 636.00,351 509.00,351" stroke="#73e0bf" fill="#193c49"><title>2 ns: C0</title></polygon>
+<text class="bus" x="572.50" y="346" text-anchor="middle">C0</text>
+<polygon points="640.00,342 644.00,333 771.00,333 775.00,342 771.00,351 644.00,351" stroke="#73e0bf" fill="#193c49"><title>3 ns: 04</title></polygon>
+<text class="bus" x="707.50" y="346" text-anchor="middle">04</text>
+<polygon points="775.00,342 779.00,333 906.00,333 910.00,342 906.00,351 779.00,351" stroke="#73e0bf" fill="#193c49"><title>4 ns: 11</title></polygon>
+<text class="bus" x="842.50" y="346" text-anchor="middle">11</text>
+<polygon points="910.00,342 914.00,333 1041.00,333 1045.00,342 1041.00,351 914.00,351" stroke="#73e0bf" fill="#193c49"><title>5 ns: 22</title></polygon>
+<text class="bus" x="977.50" y="346" text-anchor="middle">22</text>
+<polygon points="1045.00,342 1049.00,333 1176.00,333 1180.00,342 1176.00,351 1049.00,351" stroke="#73e0bf" fill="#193c49"><title>6 ns: 02</title></polygon>
+<text class="bus" x="1112.50" y="346" text-anchor="middle">02</text>
+</g>
+<g><title>tb_instr_decoder.io_dir</title><text x="18" y="377">io_dir</text>
+<path d="M235.00 380H1045.00" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M1045.00 366H1180.00M1045.00 366v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+</g>
+</svg>

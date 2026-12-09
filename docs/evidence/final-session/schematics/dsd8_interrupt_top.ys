@@ -1,0 +1,1 @@
+read_verilog -sv -defer rtl/*.v; chparam -set IMAGE "sim/interrupt_smoke.hex" dsd8_interrupt_top; hierarchy -check -top dsd8_interrupt_top; proc; opt; check -assert; write_json docs/evidence/final-session/schematics/dsd8_interrupt_top.json; show -format dot -prefix docs/evidence/final-session/schematics/dsd8_interrupt_top -notitle dsd8_interrupt_top; stat

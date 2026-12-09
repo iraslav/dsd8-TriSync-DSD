@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 275" role="img"><title>UART software and serial path</title>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="#286775"/></marker></defs>
+<rect width="1200" height="100%" fill="#f4f8fa"/><g font-family="sans-serif" fill="#173646">
+<text x="30" y="36" font-size="25" font-weight="bold">UART software and serial path</text><text x="30" y="65" font-size="16">Synthesizable 8N1; LSB first; configurable clocks per bit</text>
+<rect x="30" y="100" width="360" height="120" rx="8" fill="white" stroke="#286775" stroke-width="2"/>
+<text x="45" y="127" font-size="18">20 W TX data</text>
+<text x="45" y="151" font-size="16">Idle: start one 10-bit frame</text>
+<text x="45" y="175" font-size="16">Busy write: acknowledge, ignore</text>
+<rect x="420" y="100" width="360" height="120" rx="8" fill="white" stroke="#286775" stroke-width="2"/>
+<text x="435" y="127" font-size="18">21 R RX mailbox</text>
+<text x="435" y="151" font-size="16">Read on accepting edge clears valid</text>
+<text x="435" y="175" font-size="16">Empty read returns 00</text>
+<rect x="810" y="100" width="360" height="120" rx="8" fill="white" stroke="#286775" stroke-width="2"/>
+<text x="825" y="127" font-size="18">22 R status</text>
+<text x="825" y="151" font-size="16">bit0 TX busy / bit1 RX valid</text>
+<text x="825" y="175" font-size="16">RX -&gt; 2 FF sync -&gt; sampler -&gt; mailbox</text>
+<text x="30" y="255" font-size="15">rtl/uart.v; rtl/io_bus.v; serial shell rtl/dsd8_uart_top.v</text></g></svg>

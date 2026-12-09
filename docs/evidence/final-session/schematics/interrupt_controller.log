@@ -1,0 +1,378 @@
+
+-- Running command `read_verilog -sv -defer rtl/*.v; hierarchy -check -top interrupt_controller; proc; opt; check -assert; write_json docs/evidence/final-session/schematics/interrupt_controller.json; show -format dot -prefix docs/evidence/final-session/schematics/interrupt_controller -notitle interrupt_controller; stat' --
+
+1. Executing Verilog-2005 frontend: rtl/alu.v
+Parsing SystemVerilog input from `rtl/alu.v' to AST representation.
+Storing AST representation for module `$abstract\alu'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: rtl/control_unit.v
+Parsing SystemVerilog input from `rtl/control_unit.v' to AST representation.
+Storing AST representation for module `$abstract\control_unit'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: rtl/data_memory.v
+Parsing SystemVerilog input from `rtl/data_memory.v' to AST representation.
+Storing AST representation for module `$abstract\data_memory'.
+Successfully finished Verilog frontend.
+
+4. Executing Verilog-2005 frontend: rtl/dsd8_cpu.v
+Parsing SystemVerilog input from `rtl/dsd8_cpu.v' to AST representation.
+Storing AST representation for module `$abstract\dsd8_cpu'.
+Successfully finished Verilog frontend.
+
+5. Executing Verilog-2005 frontend: rtl/dsd8_interrupt_top.v
+Parsing SystemVerilog input from `rtl/dsd8_interrupt_top.v' to AST representation.
+Storing AST representation for module `$abstract\dsd8_interrupt_top'.
+Successfully finished Verilog frontend.
+
+6. Executing Verilog-2005 frontend: rtl/dsd8_top.v
+Parsing SystemVerilog input from `rtl/dsd8_top.v' to AST representation.
+Storing AST representation for module `$abstract\dsd8_top'.
+Successfully finished Verilog frontend.
+
+7. Executing Verilog-2005 frontend: rtl/dsd8_uart_top.v
+Parsing SystemVerilog input from `rtl/dsd8_uart_top.v' to AST representation.
+Storing AST representation for module `$abstract\dsd8_uart_top'.
+Successfully finished Verilog frontend.
+
+8. Executing Verilog-2005 frontend: rtl/flags_reg.v
+Parsing SystemVerilog input from `rtl/flags_reg.v' to AST representation.
+Storing AST representation for module `$abstract\flags_reg'.
+Successfully finished Verilog frontend.
+
+9. Executing Verilog-2005 frontend: rtl/instr_decoder.v
+Parsing SystemVerilog input from `rtl/instr_decoder.v' to AST representation.
+Storing AST representation for module `$abstract\instr_decoder'.
+Successfully finished Verilog frontend.
+
+10. Executing Verilog-2005 frontend: rtl/instr_memory.v
+Parsing SystemVerilog input from `rtl/instr_memory.v' to AST representation.
+Storing AST representation for module `$abstract\instr_memory'.
+Successfully finished Verilog frontend.
+
+11. Executing Verilog-2005 frontend: rtl/interrupt_controller.v
+Parsing SystemVerilog input from `rtl/interrupt_controller.v' to AST representation.
+Storing AST representation for module `$abstract\interrupt_controller'.
+Successfully finished Verilog frontend.
+
+12. Executing Verilog-2005 frontend: rtl/io_bus.v
+Parsing SystemVerilog input from `rtl/io_bus.v' to AST representation.
+Storing AST representation for module `$abstract\io_bus'.
+Successfully finished Verilog frontend.
+
+13. Executing Verilog-2005 frontend: rtl/prog_counter.v
+Parsing SystemVerilog input from `rtl/prog_counter.v' to AST representation.
+Storing AST representation for module `$abstract\prog_counter'.
+Successfully finished Verilog frontend.
+
+14. Executing Verilog-2005 frontend: rtl/pwm_controller.v
+Parsing SystemVerilog input from `rtl/pwm_controller.v' to AST representation.
+Storing AST representation for module `$abstract\pwm_controller'.
+Storing AST representation for module `$abstract\pwm_channel'.
+Successfully finished Verilog frontend.
+
+15. Executing Verilog-2005 frontend: rtl/register_file.v
+Parsing SystemVerilog input from `rtl/register_file.v' to AST representation.
+Storing AST representation for module `$abstract\register_file'.
+Successfully finished Verilog frontend.
+
+16. Executing Verilog-2005 frontend: rtl/uart.v
+Parsing SystemVerilog input from `rtl/uart.v' to AST representation.
+Storing AST representation for module `$abstract\uart'.
+Successfully finished Verilog frontend.
+
+17. Executing HIERARCHY pass (managing design hierarchy).
+
+18. Executing AST frontend in derive mode using pre-parsed AST for module `\interrupt_controller'.
+Generating RTLIL representation for module `\interrupt_controller'.
+
+18.1. Analyzing design hierarchy..
+Top module:  \interrupt_controller
+
+18.2. Analyzing design hierarchy..
+Top module:  \interrupt_controller
+Removing unused module `$abstract\uart'.
+Removing unused module `$abstract\register_file'.
+Removing unused module `$abstract\pwm_channel'.
+Removing unused module `$abstract\pwm_controller'.
+Removing unused module `$abstract\prog_counter'.
+Removing unused module `$abstract\io_bus'.
+Removing unused module `$abstract\interrupt_controller'.
+Removing unused module `$abstract\instr_memory'.
+Removing unused module `$abstract\instr_decoder'.
+Removing unused module `$abstract\flags_reg'.
+Removing unused module `$abstract\dsd8_uart_top'.
+Removing unused module `$abstract\dsd8_top'.
+Removing unused module `$abstract\dsd8_interrupt_top'.
+Removing unused module `$abstract\dsd8_cpu'.
+Removing unused module `$abstract\data_memory'.
+Removing unused module `$abstract\control_unit'.
+Removing unused module `$abstract\alu'.
+Removed 17 unused modules.
+
+19. Executing PROC pass (convert processes to netlists).
+
+19.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+19.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 7 switch rules as full_case in process $rtl/interrupt_controller.v:68$proc$25 in module interrupt_controller.
+Marked 1 switch rules as full_case in process $rtl/interrupt_controller.v:54$proc$24 in module interrupt_controller.
+Removed a total of 0 dead cases.
+
+19.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 1 assignment to connection.
+
+19.4. Executing PROC_INIT pass (extract init attributes).
+
+19.5. Executing PROC_ARST pass (detect async resets in processes).
+
+19.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~26 debug messages>
+
+19.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\interrupt_controller.$rtl/interrupt_controller.v:68$proc$25'.
+     1/18: $0\timer_b_count[15:0] [15:8]
+     2/18: $0\timer_b_threshold[15:0] [7:0]
+     3/18: $0\timer_a_count[15:0] [15:8]
+     4/18: $0\timer_a_threshold[15:0] [7:0]
+     5/18: $0\timer_b_threshold[15:0] [15:8]
+     6/18: $0\event_irq[0:0]
+     7/18: $0\timer_b_irq[0:0]
+     8/18: $0\timer_a_irq[0:0]
+     9/18: $0\irq_vector_base[7:0]
+    10/18: $0\irq_enable[3:0]
+    11/18: $0\timer_b_mode[0:0]
+    12/18: $0\timer_b_enable[0:0]
+    13/18: $0\timer_b_count[15:0] [7:0]
+    14/18: $0\timer_a_threshold[15:0] [15:8]
+    15/18: $0\timer_a_mode[0:0]
+    16/18: $0\timer_a_enable[0:0]
+    17/18: $0\timer_a_count[15:0] [7:0]
+    18/18: $0\manual_irq[0:0]
+Creating decoders for process `\interrupt_controller.$rtl/interrupt_controller.v:54$proc$24'.
+     1/1: $1\io_rdata[7:0]
+
+19.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\interrupt_controller.\io_rdata' from process `\interrupt_controller.$rtl/interrupt_controller.v:54$proc$24'.
+
+19.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\interrupt_controller.\timer_a_count' using process `\interrupt_controller.$rtl/interrupt_controller.v:68$proc$25'.
+  created $dff cell `$procdff$365' with positive edge clock.
+Creating register for signal `\interrupt_controller.\timer_a_threshold' using process `\interrupt_controller.$rtl/interrupt_controller.v:68$proc$25'.
+  created $dff cell `$procdff$366' with positive edge clock.
+Creating register for signal `\interrupt_controller.\timer_a_enable' using process `\interrupt_controller.$rtl/interrupt_controller.v:68$proc$25'.
+  created $dff cell `$procdff$367' with positive edge clock.
+Creating register for signal `\interrupt_controller.\timer_a_mode' using process `\interrupt_controller.$rtl/interrupt_controller.v:68$proc$25'.
+  created $dff cell `$procdff$368' with positive edge clock.
+Creating register for signal `\interrupt_controller.\timer_b_count' using process `\interrupt_controller.$rtl/interrupt_controller.v:68$proc$25'.
+  created $dff cell `$procdff$369' with positive edge clock.
+Creating register for signal `\interrupt_controller.\timer_b_threshold' using process `\interrupt_controller.$rtl/interrupt_controller.v:68$proc$25'.
+  created $dff cell `$procdff$370' with positive edge clock.
+Creating register for signal `\interrupt_controller.\timer_b_enable' using process `\interrupt_controller.$rtl/interrupt_controller.v:68$proc$25'.
+  created $dff cell `$procdff$371' with positive edge clock.
+Creating register for signal `\interrupt_controller.\timer_b_mode' using process `\interrupt_controller.$rtl/interrupt_controller.v:68$proc$25'.
+  created $dff cell `$procdff$372' with positive edge clock.
+Creating register for signal `\interrupt_controller.\irq_enable' using process `\interrupt_controller.$rtl/interrupt_controller.v:68$proc$25'.
+  created $dff cell `$procdff$373' with positive edge clock.
+Creating register for signal `\interrupt_controller.\irq_vector_base' using process `\interrupt_controller.$rtl/interrupt_controller.v:68$proc$25'.
+  created $dff cell `$procdff$374' with positive edge clock.
+Creating register for signal `\interrupt_controller.\timer_a_irq' using process `\interrupt_controller.$rtl/interrupt_controller.v:68$proc$25'.
+  created $dff cell `$procdff$375' with positive edge clock.
+Creating register for signal `\interrupt_controller.\timer_b_irq' using process `\interrupt_controller.$rtl/interrupt_controller.v:68$proc$25'.
+  created $dff cell `$procdff$376' with positive edge clock.
+Creating register for signal `\interrupt_controller.\event_irq' using process `\interrupt_controller.$rtl/interrupt_controller.v:68$proc$25'.
+  created $dff cell `$procdff$377' with positive edge clock.
+Creating register for signal `\interrupt_controller.\manual_irq' using process `\interrupt_controller.$rtl/interrupt_controller.v:68$proc$25'.
+  created $dff cell `$procdff$378' with positive edge clock.
+
+19.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+19.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 25 empty switches in `\interrupt_controller.$rtl/interrupt_controller.v:68$proc$25'.
+Removing empty process `interrupt_controller.$rtl/interrupt_controller.v:68$proc$25'.
+Found and cleaned up 1 empty switch in `\interrupt_controller.$rtl/interrupt_controller.v:54$proc$24'.
+Removing empty process `interrupt_controller.$rtl/interrupt_controller.v:54$proc$24'.
+Cleaned up 26 empty switches.
+
+19.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module interrupt_controller.
+<suppressed ~20 debug messages>
+
+20. Executing OPT pass (performing simple optimizations).
+
+20.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module interrupt_controller.
+
+20.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\interrupt_controller'.
+Computing hashes of 186 cells of `\interrupt_controller'.
+Finding duplicate cells in `\interrupt_controller'.
+Computing hashes of 162 cells of `\interrupt_controller'.
+Finding duplicate cells in `\interrupt_controller'.
+<suppressed ~72 debug messages>
+Removed a total of 24 cells.
+
+20.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \interrupt_controller..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~240 debug messages>
+
+20.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \interrupt_controller.
+Performed a total of 0 changes.
+
+20.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\interrupt_controller'.
+Computing hashes of 162 cells of `\interrupt_controller'.
+Finding duplicate cells in `\interrupt_controller'.
+Computing hashes of 160 cells of `\interrupt_controller'.
+Finding duplicate cells in `\interrupt_controller'.
+<suppressed ~6 debug messages>
+Removed a total of 2 cells.
+
+20.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $procdff$365 ($dff) from module interrupt_controller (D = { $procmux$97_Y $procmux$339_Y }, Q = \timer_a_count, rval = 16'0000000000000000).
+Adding SRST signal on $procdff$366 ($dff) from module interrupt_controller (D = { $procmux$287_Y $procmux$114_Y }, Q = \timer_a_threshold, rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$380 ($sdff) from module interrupt_controller (D = \io_wdata, Q = \timer_a_threshold [7:0]).
+Adding EN signal on $auto$ff.cc:337:slice$380 ($sdff) from module interrupt_controller (D = \io_wdata, Q = \timer_a_threshold [15:8]).
+Adding SRST signal on $procdff$367 ($dff) from module interrupt_controller (D = $procmux$316_Y, Q = \timer_a_enable, rval = 1'0).
+Adding SRST signal on $procdff$368 ($dff) from module interrupt_controller (D = $procmux$296_Y, Q = \timer_a_mode, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$388 ($sdff) from module interrupt_controller (D = \io_wdata [1], Q = \timer_a_mode).
+Adding SRST signal on $procdff$369 ($dff) from module interrupt_controller (D = { $procmux$61_Y $procmux$271_Y }, Q = \timer_b_count, rval = 16'0000000000000000).
+Adding SRST signal on $procdff$370 ($dff) from module interrupt_controller (D = { $procmux$126_Y $procmux$74_Y }, Q = \timer_b_threshold, rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$393 ($sdff) from module interrupt_controller (D = \io_wdata, Q = \timer_b_threshold [7:0]).
+Adding EN signal on $auto$ff.cc:337:slice$393 ($sdff) from module interrupt_controller (D = \io_wdata, Q = \timer_b_threshold [15:8]).
+Adding SRST signal on $procdff$371 ($dff) from module interrupt_controller (D = $procmux$248_Y, Q = \timer_b_enable, rval = 1'0).
+Adding SRST signal on $procdff$372 ($dff) from module interrupt_controller (D = $procmux$228_Y, Q = \timer_b_mode, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$401 ($sdff) from module interrupt_controller (D = \io_wdata [4], Q = \timer_b_mode).
+Adding SRST signal on $procdff$373 ($dff) from module interrupt_controller (D = $procmux$219_Y, Q = \irq_enable, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:337:slice$405 ($sdff) from module interrupt_controller (D = \io_wdata [3:0], Q = \irq_enable).
+Adding SRST signal on $procdff$374 ($dff) from module interrupt_controller (D = $procmux$209_Y, Q = \irq_vector_base, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:337:slice$409 ($sdff) from module interrupt_controller (D = { \io_wdata [7:4] 4'0000 }, Q = \irq_vector_base).
+Adding SRST signal on $procdff$375 ($dff) from module interrupt_controller (D = $procmux$199_Y, Q = \timer_a_irq, rval = 1'0).
+Adding SRST signal on $procdff$376 ($dff) from module interrupt_controller (D = $procmux$169_Y, Q = \timer_b_irq, rval = 1'0).
+Adding SRST signal on $procdff$377 ($dff) from module interrupt_controller (D = $procmux$139_Y, Q = \event_irq, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$415 ($sdff) from module interrupt_controller (D = $procmux$134_Y, Q = \event_irq).
+Adding SRST signal on $procdff$378 ($dff) from module interrupt_controller (D = $procmux$351_Y, Q = \manual_irq, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$425 ($sdff) from module interrupt_controller (D = $procmux$346_Y, Q = \manual_irq).
+Setting constant 0-bit at position 0 on $auto$ff.cc:337:slice$410 ($sdffe) from module interrupt_controller.
+Setting constant 0-bit at position 1 on $auto$ff.cc:337:slice$410 ($sdffe) from module interrupt_controller.
+Setting constant 0-bit at position 2 on $auto$ff.cc:337:slice$410 ($sdffe) from module interrupt_controller.
+Setting constant 0-bit at position 3 on $auto$ff.cc:337:slice$410 ($sdffe) from module interrupt_controller.
+
+20.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \interrupt_controller..
+Removed 37 unused cells and 169 unused wires.
+<suppressed ~38 debug messages>
+
+20.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module interrupt_controller.
+<suppressed ~2 debug messages>
+
+20.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+20.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \interrupt_controller..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~200 debug messages>
+
+20.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \interrupt_controller.
+Performed a total of 0 changes.
+
+20.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\interrupt_controller'.
+Computing hashes of 141 cells of `\interrupt_controller'.
+Finding duplicate cells in `\interrupt_controller'.
+Computing hashes of 139 cells of `\interrupt_controller'.
+Finding duplicate cells in `\interrupt_controller'.
+<suppressed ~6 debug messages>
+Removed a total of 2 cells.
+
+20.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+20.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \interrupt_controller..
+Removed 0 unused cells and 2 unused wires.
+<suppressed ~1 debug messages>
+
+20.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module interrupt_controller.
+
+20.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+20.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \interrupt_controller..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~200 debug messages>
+
+20.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \interrupt_controller.
+Performed a total of 0 changes.
+
+20.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\interrupt_controller'.
+Computing hashes of 139 cells of `\interrupt_controller'.
+Finding duplicate cells in `\interrupt_controller'.
+Removed a total of 0 cells.
+
+20.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+20.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \interrupt_controller..
+
+20.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module interrupt_controller.
+
+20.23. Finished fast OPT passes. (There is nothing left to do.)
+
+21. Executing CHECK pass (checking for obvious problems).
+Checking module interrupt_controller...
+Found and reported 0 problems.
+
+22. Executing JSON backend.
+
+23. Generating Graphviz representation of design.
+Writing dot description to `docs/evidence/final-session/schematics/interrupt_controller.dot'.
+Dumping module interrupt_controller to page 1.
+
+24. Printing statistics.
+
+=== interrupt_controller ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      144 wires
+      503 wire bits
+       27 public wires
+      121 public wire bits
+        8 ports
+       29 port bits
+      139 cells
+        2   $add
+       19   $eq
+       11   $logic_and
+        3   $logic_not
+       62   $mux
+        4   $ne
+        3   $or
+        7   $pmux
+        8   $reduce_and
+        2   $reduce_bool
+        6   $sdff
+       10   $sdffe
+        2   $sub
+

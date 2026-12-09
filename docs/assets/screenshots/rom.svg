@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 201" role="img">
+<title>ROM · addresses change without a clock edge</title>
+<style>text{font:14px monospace;fill:#eff7fb}.bus{font-size:12px;fill:#abf3d9}.note{font-size:12px;fill:#a3c0cd}</style>
+<rect width="100%" height="100%" rx="8" fill="#102732"/>
+<text x="18" y="25">ROM · addresses change without a clock edge</text>
+<text class="note" x="18" y="48">VCD-derived · tb_instr_memory.vcd · buses in hex · x = unknown · time in ns</text>
+<path d="M235.00 75V189" stroke="#33515f"/>
+<text class="note" x="235.00" y="70" text-anchor="middle">0</text>
+<path d="M424.00 75V189" stroke="#33515f"/>
+<text class="note" x="424.00" y="70" text-anchor="middle">4</text>
+<path d="M613.00 75V189" stroke="#33515f"/>
+<text class="note" x="613.00" y="70" text-anchor="middle">8</text>
+<path d="M802.00 75V189" stroke="#33515f"/>
+<text class="note" x="802.00" y="70" text-anchor="middle">12</text>
+<path d="M991.00 75V189" stroke="#33515f"/>
+<text class="note" x="991.00" y="70" text-anchor="middle">16</text>
+<path d="M1180.00 75V189" stroke="#33515f"/>
+<text class="note" x="1180.00" y="70" text-anchor="middle">20</text>
+<g><title>tb_instr_memory.clk</title><text x="18" y="98">clk</text>
+<path d="M235.00 101H1180.00" fill="none" stroke="#73e0bf" stroke-width="2"/>
+</g>
+<g><title>tb_instr_memory.addr</title><text x="18" y="129">addr[8:0]</text>
+<polygon points="235.00,125 239.00,116 467.25,116 471.25,125 467.25,134 239.00,134" stroke="#73e0bf" fill="#193c49"><title>0 ns: 000</title></polygon>
+<text class="bus" x="353.12" y="129" text-anchor="middle">000</text>
+<polygon points="471.25,125 475.25,116 703.50,116 707.50,125 703.50,134 475.25,134" stroke="#73e0bf" fill="#193c49"><title>5 ns: 001</title></polygon>
+<text class="bus" x="589.38" y="129" text-anchor="middle">001</text>
+<polygon points="707.50,125 711.50,116 939.75,116 943.75,125 939.75,134 711.50,134" stroke="#73e0bf" fill="#193c49"><title>10 ns: 1FF</title></polygon>
+<text class="bus" x="825.62" y="129" text-anchor="middle">1FF</text>
+<polygon points="943.75,125 947.75,116 1176.00,116 1180.00,125 1176.00,134 947.75,134" stroke="#73e0bf" fill="#193c49"><title>15 ns: 000</title></polygon>
+<text class="bus" x="1061.88" y="129" text-anchor="middle">000</text>
+</g>
+<g><title>tb_instr_memory.data</title><text x="18" y="160">data[15:0]</text>
+<polygon points="235.00,156 239.00,147 467.25,147 471.25,156 467.25,165 239.00,165" stroke="#73e0bf" fill="#193c49"><title>0 ns: 120D</title></polygon>
+<text class="bus" x="353.12" y="160" text-anchor="middle">120D</text>
+<polygon points="471.25,156 475.25,147 703.50,147 707.50,156 703.50,165 475.25,165" stroke="#73e0bf" fill="#193c49"><title>5 ns: 0000</title></polygon>
+<text class="bus" x="589.38" y="160" text-anchor="middle">0000</text>
+<polygon points="707.50,156 711.50,147 939.75,147 943.75,156 939.75,165 711.50,165" stroke="#73e0bf" fill="#193c49"><title>10 ns: F000</title></polygon>
+<text class="bus" x="825.62" y="160" text-anchor="middle">F000</text>
+<polygon points="943.75,156 947.75,147 1176.00,147 1180.00,156 1176.00,165 947.75,165" stroke="#73e0bf" fill="#193c49"><title>15 ns: 120D</title></polygon>
+<text class="bus" x="1061.88" y="160" text-anchor="middle">120D</text>
+</g>
+</svg>

@@ -1,0 +1,244 @@
+{
+  "captured_utc": "2026-12-09T09:41:12.079344+00:00",
+  "cases": [
+    {
+      "name": "T01",
+      "status": "PASS",
+      "log": "Simulation completed. Halted=1, Cycles=28, Instructions=9\ntb/tb_dsd8.v:148: $finish called at 335000 (1ps)\n"
+    },
+    {
+      "name": "T02",
+      "status": "PASS",
+      "log": "Simulation completed. Halted=1, Cycles=19, Instructions=6\ntb/tb_dsd8.v:148: $finish called at 245000 (1ps)\n"
+    },
+    {
+      "name": "T03",
+      "status": "PASS",
+      "log": "Simulation completed. Halted=1, Cycles=28, Instructions=9\ntb/tb_dsd8.v:148: $finish called at 335000 (1ps)\n"
+    },
+    {
+      "name": "T04",
+      "status": "PASS",
+      "log": "Simulation completed. Halted=1, Cycles=22, Instructions=7\ntb/tb_dsd8.v:148: $finish called at 275000 (1ps)\n"
+    },
+    {
+      "name": "T05",
+      "status": "PASS",
+      "log": "Simulation completed. Halted=1, Cycles=16, Instructions=5\ntb/tb_dsd8.v:148: $finish called at 215000 (1ps)\n"
+    },
+    {
+      "name": "T06",
+      "status": "PASS",
+      "log": "Simulation completed. Halted=1, Cycles=16, Instructions=5\ntb/tb_dsd8.v:148: $finish called at 215000 (1ps)\n"
+    },
+    {
+      "name": "T07",
+      "status": "PASS",
+      "log": "Simulation completed. Halted=1, Cycles=10, Instructions=3\ntb/tb_dsd8.v:148: $finish called at 155000 (1ps)\n"
+    },
+    {
+      "name": "T08",
+      "status": "PASS",
+      "log": "Simulation completed. Halted=1, Cycles=10, Instructions=3\ntb/tb_dsd8.v:148: $finish called at 155000 (1ps)\n"
+    },
+    {
+      "name": "T09",
+      "status": "PASS",
+      "log": "Simulation completed. Halted=1, Cycles=22, Instructions=7\ntb/tb_dsd8.v:148: $finish called at 275000 (1ps)\n"
+    },
+    {
+      "name": "T10",
+      "status": "PASS",
+      "log": "Simulation completed. Halted=1, Cycles=28, Instructions=9\ntb/tb_dsd8.v:148: $finish called at 335000 (1ps)\n"
+    },
+    {
+      "name": "T11",
+      "status": "PASS",
+      "log": "Simulation completed. Halted=1, Cycles=19, Instructions=6\ntb/tb_dsd8.v:148: $finish called at 245000 (1ps)\n"
+    },
+    {
+      "name": "T12",
+      "status": "PASS",
+      "log": "Simulation completed. Halted=1, Cycles=13, Instructions=4\ntb/tb_dsd8.v:148: $finish called at 185000 (1ps)\n"
+    },
+    {
+      "name": "T13",
+      "status": "PASS",
+      "log": "Simulation completed. Halted=1, Cycles=64, Instructions=21\ntb/tb_dsd8.v:148: $finish called at 695000 (1ps)\n"
+    },
+    {
+      "name": "T14",
+      "status": "PASS",
+      "log": "Simulation completed. Halted=1, Cycles=25, Instructions=8\ntb/tb_dsd8.v:148: $finish called at 305000 (1ps)\n"
+    },
+    {
+      "name": "T15",
+      "status": "PASS",
+      "log": "Simulation completed. Halted=1, Cycles=31, Instructions=10\ntb/tb_dsd8.v:148: $finish called at 365000 (1ps)\n"
+    },
+    {
+      "name": "T16",
+      "status": "PASS",
+      "log": "Simulation completed. Halted=1, Cycles=22, Instructions=7\ntb/tb_dsd8.v:148: $finish called at 275000 (1ps)\n"
+    },
+    {
+      "name": "T17",
+      "status": "PASS",
+      "log": "Simulation completed. Halted=1, Cycles=22, Instructions=7\ntb/tb_dsd8.v:148: $finish called at 275000 (1ps)\n"
+    },
+    {
+      "name": "T18",
+      "status": "PASS",
+      "log": "Simulation completed. Halted=1, Cycles=31, Instructions=10\ntb/tb_dsd8.v:148: $finish called at 365000 (1ps)\n"
+    },
+    {
+      "name": "T19",
+      "status": "PASS",
+      "log": "Simulation completed. Halted=1, Cycles=16, Instructions=5\ntb/tb_dsd8.v:148: $finish called at 215000 (1ps)\n"
+    },
+    {
+      "name": "T20",
+      "status": "PASS",
+      "log": "Simulation completed. Halted=1, Cycles=10, Instructions=3\ntb/tb_dsd8.v:148: $finish called at 155000 (1ps)\n"
+    },
+    {
+      "name": "T21",
+      "status": "PASS",
+      "log": "Simulation completed. Halted=1, Cycles=22, Instructions=7\ntb/tb_dsd8.v:148: $finish called at 275000 (1ps)\n"
+    },
+    {
+      "name": "T22",
+      "status": "PASS",
+      "log": "Simulation completed. Halted=1, Cycles=16, Instructions=5\ntb/tb_dsd8.v:148: $finish called at 215000 (1ps)\n"
+    },
+    {
+      "name": "T23",
+      "status": "PASS",
+      "log": "Simulation completed. Halted=1, Cycles=16, Instructions=5\ntb/tb_dsd8.v:148: $finish called at 215000 (1ps)\n"
+    },
+    {
+      "name": "T24",
+      "status": "PASS",
+      "log": "Simulation completed. Halted=1, Cycles=34, Instructions=11\ntb/tb_dsd8.v:148: $finish called at 395000 (1ps)\n"
+    },
+    {
+      "name": "T25",
+      "status": "PASS",
+      "log": "Simulation completed. Halted=1, Cycles=22, Instructions=7\ntb/tb_dsd8.v:148: $finish called at 275000 (1ps)\n"
+    },
+    {
+      "name": "T26",
+      "status": "PASS",
+      "log": "Simulation completed. Halted=1, Cycles=31, Instructions=10\ntb/tb_dsd8.v:148: $finish called at 365000 (1ps)\n"
+    },
+    {
+      "name": "T27",
+      "status": "PASS",
+      "log": "Simulation completed. Halted=1, Cycles=22, Instructions=7\ntb/tb_dsd8.v:148: $finish called at 275000 (1ps)\n"
+    },
+    {
+      "name": "T28",
+      "status": "PASS",
+      "log": "Simulation completed. Halted=1, Cycles=19, Instructions=6\ntb/tb_dsd8.v:148: $finish called at 245000 (1ps)\n"
+    },
+    {
+      "name": "T29",
+      "status": "PASS",
+      "log": "Simulation completed. Halted=1, Cycles=19, Instructions=6\ntb/tb_dsd8.v:148: $finish called at 245000 (1ps)\n"
+    },
+    {
+      "name": "T30",
+      "status": "PASS",
+      "log": "Simulation completed. Halted=1, Cycles=2317, Instructions=772\ntb/tb_dsd8.v:148: $finish called at 23225000 (1ps)\n"
+    },
+    {
+      "name": "T31",
+      "status": "PASS",
+      "log": "Simulation completed. Halted=1, Cycles=13, Instructions=4\ntb/tb_dsd8.v:148: $finish called at 185000 (1ps)\n"
+    },
+    {
+      "name": "T32",
+      "status": "PASS",
+      "log": "Simulation completed. Halted=1, Cycles=13, Instructions=4\ntb/tb_dsd8.v:148: $finish called at 185000 (1ps)\n"
+    },
+    {
+      "name": "T33",
+      "status": "PASS",
+      "log": "Simulation completed. Halted=1, Cycles=19, Instructions=6\ntb/tb_dsd8.v:148: $finish called at 245000 (1ps)\n"
+    },
+    {
+      "name": "T34",
+      "status": "PASS",
+      "log": "Simulation completed. Halted=1, Cycles=16, Instructions=4\ntb/tb_dsd8.v:148: $finish called at 215000 (1ps)\n"
+    },
+    {
+      "name": "T35",
+      "status": "PASS",
+      "log": "Simulation completed. Halted=1, Cycles=25, Instructions=8\ntb/tb_dsd8.v:148: $finish called at 305000 (1ps)\n"
+    },
+    {
+      "name": "T36",
+      "status": "PASS",
+      "log": "Simulation completed. Halted=1, Cycles=154, Instructions=51\ntb/tb_dsd8.v:148: $finish called at 1595000 (1ps)\n"
+    },
+    {
+      "name": "T37",
+      "status": "PASS",
+      "log": "Simulation completed. Halted=1, Cycles=133, Instructions=44\ntb/tb_dsd8.v:148: $finish called at 1385000 (1ps)\n"
+    },
+    {
+      "name": "T38",
+      "status": "PASS",
+      "log": "Simulation completed. Halted=1, Cycles=1435, Instructions=478\ntb/tb_dsd8.v:148: $finish called at 14405000 (1ps)\n"
+    },
+    {
+      "name": "T39",
+      "status": "PASS",
+      "log": "Simulation completed. Halted=1, Cycles=64, Instructions=21\ntb/tb_dsd8.v:148: $finish called at 695000 (1ps)\n"
+    },
+    {
+      "name": "T40",
+      "status": "PASS",
+      "log": "Simulation completed. Halted=1, Cycles=16, Instructions=5\ntb/tb_dsd8.v:148: $finish called at 215000 (1ps)\n"
+    },
+    {
+      "name": "tb_cpu_handshake",
+      "status": "PASS",
+      "log": "PASS: tb_cpu_handshake\ntb/tb_cpu_handshake.v:44: $finish called at 220000 (1ps)\n"
+    },
+    {
+      "name": "tb_pwm_demo",
+      "status": "PASS",
+      "log": "PASS: tb_pwm_demo\ntb/tb_pwm_demo.v:150: $finish called at 636000 (1ps)\n"
+    },
+    {
+      "name": "tb_pwm_duty_sweep",
+      "status": "PASS",
+      "log": "VCD info: dumpfile sim/waves/tb_pwm_duty_sweep.vcd opened for output.\nPASS: duty=0 period=255 high=0 low=0 blank=255 start=116 end=2656\nPASS: duty=64 period=255 high=64 low=191 blank=0 start=2746 end=5286\nPASS: duty=128 period=255 high=128 low=127 blank=0 start=5376 end=7916\nPASS: duty=191 period=255 high=191 low=64 blank=0 start=8006 end=10546\nPASS: duty=255 period=255 high=255 low=0 blank=0 start=10636 end=13176\nPASS: tb_pwm_duty_sweep\ntb/tb_pwm_duty_sweep.v:140: $finish called at 13186000 (1ps)\n"
+    },
+    {
+      "name": "tb_interrupt_controller",
+      "status": "PASS",
+      "log": "PASS: tb_interrupt_controller\ntb/tb_interrupt_controller.v:161: $finish called at 487000 (1ps)\n"
+    },
+    {
+      "name": "tb_synth_system",
+      "status": "PASS",
+      "log": "PASS: tb_synth_system (225 active clocks, LED=A5)\nsim/tb_synth_system.v:39: $finish called at 2310000 (1ps)\n"
+    },
+    {
+      "name": "tb_uart_gate",
+      "status": "PASS",
+      "log": "PASS: tb_uart_gate independently decoded Hi! on synthesized serial pins\nsim/tb_uart_gate.v:25: $finish called at 11530000 (1ps)\n"
+    }
+  ],
+  "mapped_sources": {
+    "docs/evidence/synthesis/dsd8_cpu.v.gz": "063dac0e32bf517a2efc63e50a945b19f136a37c6436cbc81659a24fbd59adba",
+    "docs/evidence/synthesis/dsd8_interrupt_top.v.gz": "104d9285d006d75def9432109230b0e7a4ad44cc8a632d1eb407e66aa1ab2c98",
+    "docs/evidence/synthesis/dsd8_uart_top.v.gz": "9f49fced20e980d34b4433fa0e8502d763e4bf4c62e9236b091a7171cd596d71",
+    "docs/evidence/synthesis/interrupt_controller.v.gz": "bcfcefe224e910837fe842dd3304d4352a3b81a2d1b3f2184b0d0836052bba42",
+    "docs/evidence/synthesis/io_bus.v.gz": "a8d226c1f733492080589bcae9977392506bdd628e99c38297db1b9390ba1cdb",
+    "docs/evidence/synthesis/pwm_controller.v.gz": "f8e84dea342908a206319289db9dbdab0eeaeb4cc91a5f795621a165fae2549f",
+    "docs/evidence/synthesis/uart.v.gz": "dc5b8a84e0be0670ad799550fff98f70c4a9f55a4dcebe40faf7a66edd7788e6"
+  }
+}

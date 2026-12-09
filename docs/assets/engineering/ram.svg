@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 511" role="img">
+<title>RAM store and load: address 2A, byte 05</title>
+<style>text{font:14px monospace;fill:#eff7fb}.bus{font-size:12px;fill:#abf3d9}.note{font-size:12px;fill:#a3c0cd}</style>
+<rect width="100%" height="100%" rx="8" fill="#102732"/>
+<text x="18" y="25">RAM store and load: address 2A, byte 05</text>
+<text class="note" x="18" y="48">VCD-derived · tb_dsd8_top_walkthrough.vcd · buses in hex · x = unknown · time in ns</text>
+<path d="M235.00 75V499" stroke="#33515f"/>
+<text class="note" x="235.00" y="70" text-anchor="middle">175</text>
+<path d="M424.00 75V499" stroke="#33515f"/>
+<text class="note" x="424.00" y="70" text-anchor="middle">189</text>
+<path d="M613.00 75V499" stroke="#33515f"/>
+<text class="note" x="613.00" y="70" text-anchor="middle">203</text>
+<path d="M802.00 75V499" stroke="#33515f"/>
+<text class="note" x="802.00" y="70" text-anchor="middle">217</text>
+<path d="M991.00 75V499" stroke="#33515f"/>
+<text class="note" x="991.00" y="70" text-anchor="middle">231</text>
+<path d="M1180.00 75V499" stroke="#33515f"/>
+<text class="note" x="1180.00" y="70" text-anchor="middle">245</text>
+<g><title>tb_dsd8_top.clk</title><text x="18" y="98">clk</text>
+<path d="M235.00 87H302.50" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M302.50 101H370.00M302.50 87v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M370.00 87H437.50M370.00 87v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M437.50 101H505.00M437.50 87v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M505.00 87H572.50M505.00 87v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M572.50 101H640.00M572.50 87v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M640.00 87H707.50M640.00 87v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M707.50 101H775.00M707.50 87v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M775.00 87H842.50M775.00 87v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M842.50 101H910.00M842.50 87v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M910.00 87H977.50M910.00 87v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M977.50 101H1045.00M977.50 87v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M1045.00 87H1112.50M1045.00 87v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M1112.50 101H1180.00M1112.50 87v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+</g>
+<g><title>tb_dsd8_top.rst_n</title><text x="18" y="129">rst_n</text>
+<path d="M235.00 118H1180.00" fill="none" stroke="#73e0bf" stroke-width="2"/>
+</g>
+<g><title>tb_dsd8_top.dut.imem_addr</title><text x="18" y="160">imem_addr[8:0]</text>
+<polygon points="235.00,156 239.00,147 636.00,147 640.00,156 636.00,165 239.00,165" stroke="#73e0bf" fill="#193c49"><title>175 ns: 005</title></polygon>
+<text class="bus" x="437.50" y="160" text-anchor="middle">005</text>
+<polygon points="640.00,156 644.00,147 1041.00,147 1045.00,156 1041.00,165 644.00,165" stroke="#73e0bf" fill="#193c49"><title>205 ns: 006</title></polygon>
+<text class="bus" x="842.50" y="160" text-anchor="middle">006</text>
+<polygon points="1045.00,156 1049.00,147 1176.00,147 1180.00,156 1176.00,165 1049.00,165" stroke="#73e0bf" fill="#193c49"><title>235 ns: 007</title></polygon>
+<text class="bus" x="1112.50" y="160" text-anchor="middle">007</text>
+</g>
+<g><title>tb_dsd8_top.dut.u_cpu.instr_reg</title><text x="18" y="191">instr_reg[15:0]</text>
+<polygon points="235.00,187 239.00,178 366.00,178 370.00,187 366.00,196 239.00,196" stroke="#73e0bf" fill="#193c49"><title>175 ns: 58D0</title></polygon>
+<text class="bus" x="302.50" y="191" text-anchor="middle">58D0</text>
+<polygon points="370.00,187 374.00,178 771.00,178 775.00,187 771.00,196 374.00,196" stroke="#73e0bf" fill="#193c49"><title>185 ns: 3800</title></polygon>
+<text class="bus" x="572.50" y="191" text-anchor="middle">3800</text>
+<polygon points="775.00,187 779.00,178 1176.00,178 1180.00,187 1176.00,196 779.00,196" stroke="#73e0bf" fill="#193c49"><title>215 ns: 2A00</title></polygon>
+<text class="bus" x="977.50" y="191" text-anchor="middle">2A00</text>
+</g>
+<g><title>tb_dsd8_top.dut.u_cpu.u_ctrl.state</title><text x="18" y="222">state[2:0]</text>
+<polygon points="235.00,218 239.00,209 366.00,209 370.00,218 366.00,227 239.00,227" stroke="#73e0bf" fill="#193c49"><title>175 ns: 0</title></polygon>
+<text class="bus" x="302.50" y="222" text-anchor="middle">0</text>
+<polygon points="370.00,218 374.00,209 501.00,209 505.00,218 501.00,227 374.00,227" stroke="#73e0bf" fill="#193c49"><title>185 ns: 1</title></polygon>
+<text class="bus" x="437.50" y="222" text-anchor="middle">1</text>
+<polygon points="505.00,218 509.00,209 636.00,209 640.00,218 636.00,227 509.00,227" stroke="#73e0bf" fill="#193c49"><title>195 ns: 3</title></polygon>
+<text class="bus" x="572.50" y="222" text-anchor="middle">3</text>
+<polygon points="640.00,218 644.00,209 771.00,209 775.00,218 771.00,227 644.00,227" stroke="#73e0bf" fill="#193c49"><title>205 ns: 0</title></polygon>
+<text class="bus" x="707.50" y="222" text-anchor="middle">0</text>
+<polygon points="775.00,218 779.00,209 906.00,209 910.00,218 906.00,227 779.00,227" stroke="#73e0bf" fill="#193c49"><title>215 ns: 1</title></polygon>
+<text class="bus" x="842.50" y="222" text-anchor="middle">1</text>
+<polygon points="910.00,218 914.00,209 1041.00,209 1045.00,218 1041.00,227 914.00,227" stroke="#73e0bf" fill="#193c49"><title>225 ns: 3</title></polygon>
+<text class="bus" x="977.50" y="222" text-anchor="middle">3</text>
+<polygon points="1045.00,218 1049.00,209 1176.00,209 1180.00,218 1176.00,227 1049.00,227" stroke="#73e0bf" fill="#193c49"><title>235 ns: 0</title></polygon>
+<text class="bus" x="1112.50" y="222" text-anchor="middle">0</text>
+</g>
+<g><title>tb_dsd8_top.dut.u_cpu.rf_rd1</title><text x="18" y="253">rf_rd1[7:0]</text>
+<polygon points="235.00,249 239.00,240 366.00,240 370.00,249 366.00,258 239.00,258" stroke="#73e0bf" fill="#193c49"><title>175 ns: 08</title></polygon>
+<text class="bus" x="302.50" y="253" text-anchor="middle">08</text>
+<polygon points="370.00,249 374.00,240 1176.00,240 1180.00,249 1176.00,258 374.00,258" stroke="#73e0bf" fill="#193c49"><title>185 ns: 2A</title></polygon>
+<text class="bus" x="775.00" y="253" text-anchor="middle">2A</text>
+</g>
+<g><title>tb_dsd8_top.dut.u_cpu.rf_rd2</title><text x="18" y="284">rf_rd2[7:0]</text>
+<polygon points="235.00,280 239.00,271 366.00,271 370.00,280 366.00,289 239.00,289" stroke="#73e0bf" fill="#193c49"><title>175 ns: 03</title></polygon>
+<text class="bus" x="302.50" y="284" text-anchor="middle">03</text>
+<polygon points="370.00,280 374.00,271 771.00,271 775.00,280 771.00,289 374.00,289" stroke="#73e0bf" fill="#193c49"><title>185 ns: 05</title></polygon>
+<text class="bus" x="572.50" y="284" text-anchor="middle">05</text>
+<polygon points="775.00,280 779.00,271 1176.00,271 1180.00,280 1176.00,289 779.00,289" stroke="#73e0bf" fill="#193c49"><title>215 ns: 2A</title></polygon>
+<text class="bus" x="977.50" y="284" text-anchor="middle">2A</text>
+</g>
+<g><title>tb_dsd8_top.dut.u_cpu.dmem_rdata</title><text x="18" y="315">dmem_rdata[7:0]</text>
+<polygon points="235.00,311 239.00,302 636.00,302 640.00,311 636.00,320 239.00,320" stroke="#73e0bf" fill="#193c49"><title>175 ns: 00</title></polygon>
+<text class="bus" x="437.50" y="315" text-anchor="middle">00</text>
+<polygon points="640.00,311 644.00,302 1176.00,302 1180.00,311 1176.00,320 644.00,320" stroke="#73e0bf" fill="#193c49"><title>205 ns: 05</title></polygon>
+<text class="bus" x="910.00" y="315" text-anchor="middle">05</text>
+</g>
+<g><title>tb_dsd8_top.dut.cpu_retire_mem_we</title><text x="18" y="346">cpu_retire_mem_we</text>
+<path d="M235.00 349H505.00" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M505.00 335H640.00M505.00 335v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M640.00 349H1180.00M640.00 335v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+</g>
+<g><title>tb_dsd8_top.dut.cpu_retire_mem_addr</title><text x="18" y="377">cpu_retire_mem_addr[7:0]</text>
+<polygon points="235.00,373 239.00,364 501.00,364 505.00,373 501.00,382 239.00,382" stroke="#73e0bf" fill="#193c49"><title>175 ns: 00</title></polygon>
+<text class="bus" x="370.00" y="377" text-anchor="middle">00</text>
+<polygon points="505.00,373 509.00,364 636.00,364 640.00,373 636.00,382 509.00,382" stroke="#73e0bf" fill="#193c49"><title>195 ns: 2A</title></polygon>
+<text class="bus" x="572.50" y="377" text-anchor="middle">2A</text>
+<polygon points="640.00,373 644.00,364 1176.00,364 1180.00,373 1176.00,382 644.00,382" stroke="#73e0bf" fill="#193c49"><title>205 ns: 00</title></polygon>
+<text class="bus" x="910.00" y="377" text-anchor="middle">00</text>
+</g>
+<g><title>tb_dsd8_top.dut.cpu_retire_mem_data</title><text x="18" y="408">cpu_retire_mem_data[7:0]</text>
+<polygon points="235.00,404 239.00,395 501.00,395 505.00,404 501.00,413 239.00,413" stroke="#73e0bf" fill="#193c49"><title>175 ns: 00</title></polygon>
+<text class="bus" x="370.00" y="408" text-anchor="middle">00</text>
+<polygon points="505.00,404 509.00,395 636.00,395 640.00,404 636.00,413 509.00,413" stroke="#73e0bf" fill="#193c49"><title>195 ns: 05</title></polygon>
+<text class="bus" x="572.50" y="408" text-anchor="middle">05</text>
+<polygon points="640.00,404 644.00,395 1176.00,395 1180.00,404 1176.00,413 644.00,413" stroke="#73e0bf" fill="#193c49"><title>205 ns: 00</title></polygon>
+<text class="bus" x="910.00" y="408" text-anchor="middle">00</text>
+</g>
+<g><title>tb_dsd8_top.dut.cpu_retire_rf_we</title><text x="18" y="439">cpu_retire_rf_we</text>
+<path d="M235.00 442H910.00" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M910.00 428H1045.00M910.00 428v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M1045.00 442H1180.00M1045.00 428v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+</g>
+<g><title>tb_dsd8_top.dut.cpu_retire_rf_data</title><text x="18" y="470">cpu_retire_rf_data[7:0]</text>
+<polygon points="235.00,466 239.00,457 906.00,457 910.00,466 906.00,475 239.00,475" stroke="#73e0bf" fill="#193c49"><title>175 ns: 00</title></polygon>
+<text class="bus" x="572.50" y="470" text-anchor="middle">00</text>
+<polygon points="910.00,466 914.00,457 1041.00,457 1045.00,466 1041.00,475 914.00,475" stroke="#73e0bf" fill="#193c49"><title>225 ns: 05</title></polygon>
+<text class="bus" x="977.50" y="470" text-anchor="middle">05</text>
+<polygon points="1045.00,466 1049.00,457 1176.00,457 1180.00,466 1176.00,475 1049.00,475" stroke="#73e0bf" fill="#193c49"><title>235 ns: 00</title></polygon>
+<text class="bus" x="1112.50" y="470" text-anchor="middle">00</text>
+</g>
+</svg>

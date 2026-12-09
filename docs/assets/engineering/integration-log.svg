@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" role="img"><title>Integration evidence: actual serial echo log</title>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="#286775"/></marker></defs>
+<rect width="1200" height="100%" fill="#f4f8fa"/><g font-family="sans-serif" fill="#173646">
+<text x="30" y="36" font-size="25" font-weight="bold">Integration evidence: actual serial echo log</text><text x="30" y="65" font-size="16">Verbatim archived console content; this is a log rendering, not a terminal screenshot.</text>
+<rect x="30" y="95" width="1140" height="280" rx="8" fill="white" stroke="#286775" stroke-width="2"/>
+<text x="45" y="122" font-size="18">VCD info: dumpfile sim/waves/tb_uart_echo.vcd opened for output.</text>
+<text x="45" y="146" font-size="16">VCD warning: $dumpvars: Package ($unit) is not dumpable with VCD.</text>
+<text x="45" y="170" font-size="16">TX frame 0 = 48 at 2150000</text>
+<text x="45" y="194" font-size="16">TX frame 1 = 69 at 4160000</text>
+<text x="45" y="218" font-size="16">TX frame 2 = 21 at 6170000</text>
+<text x="45" y="242" font-size="16">UART terminal: Hi!</text>
+<text x="45" y="266" font-size="16">PASS: tb_uart_echo sent=3 RX_reads=3 TX_frames=3 polls=60 retired=246 expected_nonhalting=1</text>
+<text x="45" y="290" font-size="16">tb\tb_uart_echo.v:55: $finish called at 7410000 (1ps)</text>
+<text x="30" y="400" font-size="15">Source: docs/evidence/spec/tb_uart_echo.log | SHA-256: c985f385bd783da6640626b9bc1788069d92baec622c750d33e63373102f19ba</text></g></svg>

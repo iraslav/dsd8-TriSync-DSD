@@ -1,0 +1,4 @@
+VCD info: dumpfile sim/waves/tb_interrupt_controller.vcd opened for output.
+VCD warning: $dumpvars: Package ($unit) is not dumpable with VCD.
+PASS: tb_interrupt_controller
+tb\tb_interrupt_controller.v:161: $finish called at 487000 (1ps)

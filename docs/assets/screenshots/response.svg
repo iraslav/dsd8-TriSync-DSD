@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 387" role="img">
+<title>CPU · data valid only at acknowledge</title>
+<style>text{font:14px monospace;fill:#eff7fb}.bus{font-size:12px;fill:#abf3d9}.note{font-size:12px;fill:#a3c0cd}</style>
+<rect width="100%" height="100%" rx="8" fill="#102732"/>
+<text x="18" y="25">CPU · data valid only at acknowledge</text>
+<text class="note" x="18" y="48">VCD-derived · tb_cpu_handshake.vcd · buses in hex · x = unknown · time in ns</text>
+<path d="M235.00 75V375" stroke="#33515f"/>
+<text class="note" x="235.00" y="70" text-anchor="middle">20</text>
+<path d="M424.00 75V375" stroke="#33515f"/>
+<text class="note" x="424.00" y="70" text-anchor="middle">38</text>
+<path d="M613.00 75V375" stroke="#33515f"/>
+<text class="note" x="613.00" y="70" text-anchor="middle">56</text>
+<path d="M802.00 75V375" stroke="#33515f"/>
+<text class="note" x="802.00" y="70" text-anchor="middle">74</text>
+<path d="M991.00 75V375" stroke="#33515f"/>
+<text class="note" x="991.00" y="70" text-anchor="middle">92</text>
+<path d="M1180.00 75V375" stroke="#33515f"/>
+<text class="note" x="1180.00" y="70" text-anchor="middle">110</text>
+<g><title>tb_cpu_handshake.clk</title><text x="18" y="98">clk</text>
+<path d="M235.00 101H287.50" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M287.50 87H340.00M287.50 87v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M340.00 101H392.50M340.00 87v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M392.50 87H445.00M392.50 87v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M445.00 101H497.50M445.00 87v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M497.50 87H550.00M497.50 87v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M550.00 101H602.50M550.00 87v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M602.50 87H655.00M602.50 87v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M655.00 101H707.50M655.00 87v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M707.50 87H760.00M707.50 87v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M760.00 101H812.50M760.00 87v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M812.50 87H865.00M812.50 87v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M865.00 101H917.50M865.00 87v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M917.50 87H970.00M917.50 87v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M970.00 101H1022.50M970.00 87v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M1022.50 87H1075.00M1022.50 87v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M1075.00 101H1127.50M1075.00 87v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M1127.50 87H1180.00M1127.50 87v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+</g>
+<g><title>tb_cpu_handshake.rst_n</title><text x="18" y="129">rst_n</text>
+<path d="M235.00 132H340.00" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M340.00 118H1180.00M340.00 118v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+</g>
+<g><title>tb_cpu_handshake.pc</title><text x="18" y="160">pc[8:0]</text>
+<polygon points="235.00,156 239.00,147 1018.50,147 1022.50,156 1018.50,165 239.00,165" stroke="#73e0bf" fill="#193c49"><title>20 ns: 000</title></polygon>
+<text class="bus" x="628.75" y="160" text-anchor="middle">000</text>
+<polygon points="1022.50,156 1026.50,147 1176.00,147 1180.00,156 1176.00,165 1026.50,165" stroke="#73e0bf" fill="#193c49"><title>95 ns: 001</title></polygon>
+<text class="bus" x="1101.25" y="160" text-anchor="middle">001</text>
+</g>
+<g><title>tb_cpu_handshake.rd</title><text x="18" y="191">rd</text>
+<path d="M235.00 194H392.50" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M392.50 180H497.50M392.50 180v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M497.50 180H917.50" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M917.50 194H1180.00M917.50 180v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+</g>
+<g><title>tb_cpu_handshake.ready</title><text x="18" y="222">ready</text>
+<path d="M235.00 225H812.50" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M812.50 211H917.50M812.50 211v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M917.50 225H1180.00M917.50 211v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+</g>
+<g><title>tb_cpu_handshake.response</title><text x="18" y="253">response[7:0]</text>
+<polygon points="235.00,249 239.00,240 808.50,240 812.50,249 808.50,258 239.00,258" stroke="#73e0bf" fill="#193c49"><title>20 ns: DE</title></polygon>
+<text class="bus" x="523.75" y="253" text-anchor="middle">DE</text>
+<polygon points="812.50,249 816.50,240 913.50,240 917.50,249 913.50,258 816.50,258" stroke="#73e0bf" fill="#193c49"><title>75 ns: A6</title></polygon>
+<text class="bus" x="865.00" y="253" text-anchor="middle">A6</text>
+<polygon points="917.50,249 921.50,240 1176.00,240 1180.00,249 1176.00,258 921.50,258" stroke="#73e0bf" fill="#193c49"><title>85 ns: DE</title></polygon>
+<text class="bus" x="1048.75" y="253" text-anchor="middle">DE</text>
+</g>
+<g><title>tb_cpu_handshake.dut.io_sample</title><text x="18" y="284">io_sample[7:0]</text>
+<polygon points="235.00,280 239.00,271 913.50,271 917.50,280 913.50,289 239.00,289" stroke="#73e0bf" fill="#193c49"><title>20 ns: 00</title></polygon>
+<text class="bus" x="576.25" y="284" text-anchor="middle">00</text>
+<polygon points="917.50,280 921.50,271 1176.00,271 1180.00,280 1176.00,289 921.50,289" stroke="#73e0bf" fill="#193c49"><title>85 ns: A6</title></polygon>
+<text class="bus" x="1048.75" y="284" text-anchor="middle">A6</text>
+</g>
+<g><title>tb_cpu_handshake.wb_data</title><text x="18" y="315">wb_data[7:0]</text>
+<polygon points="235.00,311 239.00,302 913.50,302 917.50,311 913.50,320 239.00,320" stroke="#73e0bf" fill="#193c49"><title>20 ns: 00</title></polygon>
+<text class="bus" x="576.25" y="315" text-anchor="middle">00</text>
+<polygon points="917.50,311 921.50,302 1018.50,302 1022.50,311 1018.50,320 921.50,320" stroke="#73e0bf" fill="#193c49"><title>85 ns: A6</title></polygon>
+<text class="bus" x="970.00" y="315" text-anchor="middle">A6</text>
+<polygon points="1022.50,311 1026.50,302 1176.00,302 1180.00,311 1176.00,320 1026.50,320" stroke="#73e0bf" fill="#193c49"><title>95 ns: 00</title></polygon>
+<text class="bus" x="1101.25" y="315" text-anchor="middle">00</text>
+</g>
+<g><title>tb_cpu_handshake.retire</title><text x="18" y="346">retire</text>
+<path d="M235.00 349H917.50" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M917.50 335H1022.50M917.50 335v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M1022.50 349H1180.00M1022.50 335v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+</g>
+</svg>

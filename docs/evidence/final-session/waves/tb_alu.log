@@ -1,0 +1,4 @@
+VCD info: dumpfile sim/waves/tb_alu.vcd opened for output.
+VCD warning: $dumpvars: Package ($unit) is not dumpable with VCD.
+PASS: tb_alu passed all unit checks!
+tb\tb_alu.v:99: $finish called at 14000 (1ps)

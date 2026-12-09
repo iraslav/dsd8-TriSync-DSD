@@ -1,0 +1,1 @@
+read_verilog -sv -defer rtl/*.v; hierarchy -check -top alu; proc; opt; check -assert; write_json docs/evidence/final-session/schematics/alu.json; show -format dot -prefix docs/evidence/final-session/schematics/alu -notitle alu; stat

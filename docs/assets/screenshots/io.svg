@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 387" role="img">
+<title>I/O bus · switch/button reads and latched LED write</title>
+<style>text{font:14px monospace;fill:#eff7fb}.bus{font-size:12px;fill:#abf3d9}.note{font-size:12px;fill:#a3c0cd}</style>
+<rect width="100%" height="100%" rx="8" fill="#102732"/>
+<text x="18" y="25">I/O bus · switch/button reads and latched LED write</text>
+<text class="note" x="18" y="48">VCD-derived · tb_io_bus.vcd · buses in hex · x = unknown · time in ns</text>
+<path d="M235.00 75V375" stroke="#33515f"/>
+<text class="note" x="235.00" y="70" text-anchor="middle">0</text>
+<path d="M424.00 75V375" stroke="#33515f"/>
+<text class="note" x="424.00" y="70" text-anchor="middle">8.4</text>
+<path d="M613.00 75V375" stroke="#33515f"/>
+<text class="note" x="613.00" y="70" text-anchor="middle">16.8</text>
+<path d="M802.00 75V375" stroke="#33515f"/>
+<text class="note" x="802.00" y="70" text-anchor="middle">25.2</text>
+<path d="M991.00 75V375" stroke="#33515f"/>
+<text class="note" x="991.00" y="70" text-anchor="middle">33.6</text>
+<path d="M1180.00 75V375" stroke="#33515f"/>
+<text class="note" x="1180.00" y="70" text-anchor="middle">42</text>
+<g><title>tb_io_bus.clk</title><text x="18" y="98">clk</text>
+<path d="M235.00 101H347.50" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M347.50 87H460.00M347.50 87v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M460.00 101H572.50M460.00 87v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M572.50 87H685.00M572.50 87v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M685.00 101H797.50M685.00 87v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M797.50 87H910.00M797.50 87v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M910.00 101H1022.50M910.00 87v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M1022.50 87H1135.00M1022.50 87v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M1135.00 101H1180.00M1135.00 87v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+</g>
+<g><title>tb_io_bus.rst_n</title><text x="18" y="129">rst_n</text>
+<path d="M235.00 132H685.00" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M685.00 118H1180.00M685.00 118v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+</g>
+<g><title>tb_io_bus.io_port</title><text x="18" y="160">io_port[7:0]</text>
+<polygon points="235.00,156 239.00,147 703.50,147 707.50,156 703.50,165 239.00,165" stroke="#73e0bf" fill="#193c49"><title>0 ns: 00</title></polygon>
+<text class="bus" x="471.25" y="160" text-anchor="middle">00</text>
+<polygon points="707.50,156 711.50,147 906.00,147 910.00,156 906.00,165 711.50,165" stroke="#73e0bf" fill="#193c49"><title>21 ns: 01</title></polygon>
+<text class="bus" x="808.75" y="160" text-anchor="middle">01</text>
+<polygon points="910.00,156 914.00,147 1153.50,147 1157.50,156 1153.50,165 914.00,165" stroke="#73e0bf" fill="#193c49"><title>30 ns: 02</title></polygon>
+<text class="bus" x="1033.75" y="160" text-anchor="middle">02</text>
+<polygon points="1157.50,156 1161.50,147 1176.00,147 1180.00,156 1176.00,165 1161.50,165" stroke="#73e0bf" fill="#193c49"><title>41 ns: 88</title></polygon>
+<text class="bus" x="1168.75" y="160" text-anchor="middle">88</text>
+</g>
+<g><title>tb_io_bus.io_rd</title><text x="18" y="191">io_rd</text>
+<path d="M235.00 194H685.00" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M685.00 180H707.50M685.00 180v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M707.50 180H730.00" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M730.00 194H1157.50M730.00 180v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M1157.50 180H1180.00M1157.50 180v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+</g>
+<g><title>tb_io_bus.io_wr</title><text x="18" y="222">io_wr</text>
+<path d="M235.00 225H910.00" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M910.00 211H1135.00M910.00 211v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M1135.00 225H1180.00M1135.00 211v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+</g>
+<g><title>tb_io_bus.io_ready</title><text x="18" y="253">io_ready</text>
+<path d="M235.00 256H685.00" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M685.00 242H730.00M685.00 242v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M730.00 256H910.00M730.00 242v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M910.00 242H1135.00M910.00 242v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M1135.00 256H1157.50M1135.00 242v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+<path d="M1157.50 242H1180.00M1157.50 242v14" fill="none" stroke="#73e0bf" stroke-width="2"/>
+</g>
+<g><title>tb_io_bus.io_rdata</title><text x="18" y="284">io_rdata[7:0]</text>
+<polygon points="235.00,280 239.00,271 681.00,271 685.00,280 681.00,289 239.00,289" stroke="#73e0bf" fill="#193c49"><title>0 ns: 00</title></polygon>
+<text class="bus" x="460.00" y="284" text-anchor="middle">00</text>
+<polygon points="685.00,280 689.00,271 703.50,271 707.50,280 703.50,289 689.00,289" stroke="#73e0bf" fill="#193c49"><title>20 ns: A5</title></polygon>
+<text class="bus" x="696.25" y="284" text-anchor="middle">A5</text>
+<polygon points="707.50,280 711.50,271 726.00,271 730.00,280 726.00,289 711.50,289" stroke="#73e0bf" fill="#193c49"><title>21 ns: 15</title></polygon>
+<text class="bus" x="718.75" y="284" text-anchor="middle">15</text>
+<polygon points="730.00,280 734.00,271 1176.00,271 1180.00,280 1176.00,289 734.00,289" stroke="#73e0bf" fill="#193c49"><title>22 ns: 00</title></polygon>
+<text class="bus" x="955.00" y="284" text-anchor="middle">00</text>
+</g>
+<g><title>tb_io_bus.io_wdata</title><text x="18" y="315">io_wdata[7:0]</text>
+<polygon points="235.00,311 239.00,302 906.00,302 910.00,311 906.00,320 239.00,320" stroke="#73e0bf" fill="#193c49"><title>0 ns: 00</title></polygon>
+<text class="bus" x="572.50" y="315" text-anchor="middle">00</text>
+<polygon points="910.00,311 914.00,302 1176.00,302 1180.00,311 1176.00,320 914.00,320" stroke="#73e0bf" fill="#193c49"><title>30 ns: 5B</title></polygon>
+<text class="bus" x="1045.00" y="315" text-anchor="middle">5B</text>
+</g>
+<g><title>tb_io_bus.leds</title><text x="18" y="346">leds[7:0]</text>
+<polygon points="235.00,342 239.00,333 343.50,333 347.50,342 343.50,351 239.00,351" stroke="#e8a76e" fill="#193c49"><title>0 ns: x</title></polygon>
+<text class="bus" x="291.25" y="346" text-anchor="middle">x</text>
+<polygon points="347.50,342 351.50,333 1018.50,333 1022.50,342 1018.50,351 351.50,351" stroke="#73e0bf" fill="#193c49"><title>5 ns: 00</title></polygon>
+<text class="bus" x="685.00" y="346" text-anchor="middle">00</text>
+<polygon points="1022.50,342 1026.50,333 1176.00,333 1180.00,342 1176.00,351 1026.50,351" stroke="#73e0bf" fill="#193c49"><title>35 ns: 5B</title></polygon>
+<text class="bus" x="1101.25" y="346" text-anchor="middle">5B</text>
+</g>
+</svg>

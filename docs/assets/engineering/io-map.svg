@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 275" role="img"><title>Standard I/O contract</title>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="#286775"/></marker></defs>
+<rect width="1200" height="100%" fill="#f4f8fa"/><g font-family="sans-serif" fill="#173646">
+<text x="30" y="36" font-size="25" font-weight="bold">Standard I/O contract</text><text x="30" y="65" font-size="16">Hexadecimal port addresses; access direction is part of the contract</text>
+<rect x="30" y="100" width="360" height="120" rx="8" fill="white" stroke="#286775" stroke-width="2"/>
+<text x="45" y="127" font-size="18">00 R switches / 01 R buttons</text>
+<text x="45" y="151" font-size="16">02 W LED latch</text>
+<text x="45" y="175" font-size="16">10 W hex byte / 11 W digit enables</text>
+<rect x="420" y="100" width="360" height="120" rx="8" fill="white" stroke="#286775" stroke-width="2"/>
+<text x="435" y="127" font-size="18">20 W UART TX</text>
+<text x="435" y="151" font-size="16">21 R UART RX (read-to-clear)</text>
+<text x="435" y="175" font-size="16">22 R status: bit0 busy, bit1 valid</text>
+<rect x="810" y="100" width="360" height="120" rx="8" fill="white" stroke="#286775" stroke-width="2"/>
+<text x="825" y="127" font-size="18">30 R enabled byte timer</text>
+<text x="825" y="151" font-size="16">31 W: bit0 enable, bit1 clear</text>
+<text x="825" y="175" font-size="16">40 R/W echo: 0-7 wait edges</text>
+<text x="30" y="255" font-size="15">rtl/io_bus.v; docs/STANDARD_IO.md</text></g></svg>

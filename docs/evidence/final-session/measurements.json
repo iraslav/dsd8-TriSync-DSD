@@ -1,0 +1,352 @@
+{
+  "performance": {
+    "multiply": {
+      "program": "multiply",
+      "capture": "tb_dsd8_top_multiply",
+      "reset_edges": 3,
+      "execution": 153,
+      "total_to_halt": 156,
+      "retired": 51,
+      "stalls": 0,
+      "cpi": 3.0,
+      "imem_words": 12,
+      "executed_words": 12,
+      "dmem_read": 0,
+      "dmem_written": 0,
+      "dmem_bytes": 0,
+      "last_store": {},
+      "leds": 91,
+      "halt_ns": 1555.0
+    },
+    "popcount": {
+      "program": "popcount",
+      "capture": "tb_dsd8_top_popcount",
+      "reset_edges": 3,
+      "execution": 132,
+      "total_to_halt": 135,
+      "retired": 44,
+      "stalls": 0,
+      "cpi": 3.0,
+      "imem_words": 11,
+      "executed_words": 11,
+      "dmem_read": 0,
+      "dmem_written": 0,
+      "dmem_bytes": 0,
+      "last_store": {},
+      "leds": 6,
+      "halt_ns": 1345.0
+    },
+    "bubblesort": {
+      "program": "bubblesort",
+      "capture": "tb_dsd8_top_bubblesort",
+      "reset_edges": 3,
+      "execution": 1434,
+      "total_to_halt": 1437,
+      "retired": 478,
+      "stalls": 0,
+      "cpi": 3.0,
+      "imem_words": 46,
+      "executed_words": 46,
+      "dmem_read": 8,
+      "dmem_written": 8,
+      "dmem_bytes": 8,
+      "last_store": {
+        "00": "01",
+        "01": "02",
+        "02": "03",
+        "03": "04",
+        "04": "05",
+        "05": "07",
+        "06": "08",
+        "07": "09"
+      },
+      "leds": 0,
+      "halt_ns": 14365.0
+    },
+    "walkthrough": {
+      "program": "walkthrough",
+      "capture": "tb_dsd8_top",
+      "reset_edges": 3,
+      "execution": 45,
+      "total_to_halt": 48,
+      "retired": 14,
+      "stalls": 3,
+      "cpi": 3.214286,
+      "imem_words": 16,
+      "executed_words": 14,
+      "dmem_read": 1,
+      "dmem_written": 1,
+      "dmem_bytes": 1,
+      "last_store": {
+        "2A": "05"
+      },
+      "leds": 5,
+      "halt_ns": 475.0
+    },
+    "tests/T34": {
+      "program": "tests/T34",
+      "capture": "tb_dsd8_top_T34",
+      "reset_edges": 3,
+      "execution": 15,
+      "total_to_halt": 18,
+      "retired": 4,
+      "stalls": 3,
+      "cpi": 3.75,
+      "imem_words": 4,
+      "executed_words": 4,
+      "dmem_read": 0,
+      "dmem_written": 0,
+      "dmem_bytes": 0,
+      "last_store": {},
+      "leds": 0,
+      "halt_ns": 175.0
+    },
+    "interrupt_smoke": {
+      "program": "interrupt_smoke",
+      "capture": "tb_dsd8_interrupt_top",
+      "reset_edges": 3,
+      "execution": 225,
+      "total_to_halt": 228,
+      "retired": 75,
+      "stalls": 0,
+      "cpi": 3.0,
+      "imem_words": 71,
+      "executed_words": 71,
+      "dmem_read": 0,
+      "dmem_written": 11,
+      "dmem_bytes": 11,
+      "last_store": {
+        "F0": "10",
+        "F1": "00",
+        "F2": "06",
+        "F3": "00",
+        "F4": "01",
+        "F5": "18",
+        "F6": "00",
+        "F7": "09",
+        "F8": "00",
+        "F9": "02",
+        "FA": "03"
+      },
+      "leds": 165,
+      "halt_ns": 2275.0
+    }
+  },
+  "pwm_sweep": {
+    "period": 255,
+    "deadtime": 0,
+    "clock_ns": 10.0,
+    "cases": [
+      {
+        "duty": 0,
+        "high": 0,
+        "low": 0,
+        "both_off": 255,
+        "duty_percent": 0.0,
+        "start_ns": 116,
+        "end_ns": 2656
+      },
+      {
+        "duty": 64,
+        "high": 64,
+        "low": 191,
+        "both_off": 0,
+        "duty_percent": 25.1,
+        "start_ns": 2746,
+        "end_ns": 5286
+      },
+      {
+        "duty": 128,
+        "high": 128,
+        "low": 127,
+        "both_off": 0,
+        "duty_percent": 50.2,
+        "start_ns": 5376,
+        "end_ns": 7916
+      },
+      {
+        "duty": 191,
+        "high": 191,
+        "low": 64,
+        "both_off": 0,
+        "duty_percent": 74.9,
+        "start_ns": 8006,
+        "end_ns": 10546
+      },
+      {
+        "duty": 255,
+        "high": 255,
+        "low": 0,
+        "both_off": 0,
+        "duty_percent": 100.0,
+        "start_ns": 10636,
+        "end_ns": 13176
+      }
+    ]
+  },
+  "pwm": [
+    {
+      "channel": "A",
+      "period": 8,
+      "duty": 3,
+      "deadtime": 0,
+      "start_ns": 225.0,
+      "end_ns": 305.0,
+      "clock_ns": 10.0,
+      "high": 3,
+      "low": 5,
+      "blank": 0,
+      "frequency_MHz": 12.5
+    },
+    {
+      "channel": "B",
+      "period": 12,
+      "duty": 5,
+      "deadtime": 2,
+      "start_ns": 285.0,
+      "end_ns": 405.0,
+      "clock_ns": 10.0,
+      "high": 3,
+      "low": 5,
+      "blank": 4,
+      "frequency_MHz": 8.333333
+    }
+  ],
+  "concurrent": {
+    "start_ns": 1665.0,
+    "end_ns": 2175.0,
+    "active_edges": 52,
+    "timer_enabled_edges": 36,
+    "pwm_configuration_writes": 0,
+    "retirements": [
+      {
+        "ns": 1675.0,
+        "pc": "036",
+        "ir": "E352"
+      },
+      {
+        "ns": 1705.0,
+        "pc": "037",
+        "ir": "1400"
+      },
+      {
+        "ns": 1735.0,
+        "pc": "038",
+        "ir": "E553"
+      },
+      {
+        "ns": 1765.0,
+        "pc": "039",
+        "ir": "1601"
+      },
+      {
+        "ns": 1795.0,
+        "pc": "03A",
+        "ir": "E75A"
+      },
+      {
+        "ns": 1825.0,
+        "pc": "03B",
+        "ir": "E75C"
+      },
+      {
+        "ns": 1855.0,
+        "pc": "03C",
+        "ir": "E858"
+      },
+      {
+        "ns": 1885.0,
+        "pc": "03D",
+        "ir": "1A10"
+      },
+      {
+        "ns": 1915.0,
+        "pc": "03E",
+        "ir": "6D28"
+      },
+      {
+        "ns": 1945.0,
+        "pc": "03F",
+        "ir": "D03C"
+      },
+      {
+        "ns": 1975.0,
+        "pc": "03C",
+        "ir": "E858"
+      },
+      {
+        "ns": 2005.0,
+        "pc": "03D",
+        "ir": "1A10"
+      },
+      {
+        "ns": 2035.0,
+        "pc": "03E",
+        "ir": "6D28"
+      },
+      {
+        "ns": 2065.0,
+        "pc": "03F",
+        "ir": "D03C"
+      },
+      {
+        "ns": 2095.0,
+        "pc": "040",
+        "ir": "1EA5"
+      },
+      {
+        "ns": 2125.0,
+        "pc": "041",
+        "ir": "EF02"
+      },
+      {
+        "ns": 2155.0,
+        "pc": "042",
+        "ir": "1001"
+      }
+    ],
+    "channels": [
+      {
+        "channel": "A",
+        "period_clocks": 16,
+        "deadtime_clocks": 1,
+        "high_rises_ns": [
+          1755.0,
+          1915.0,
+          2075.0
+        ],
+        "periods_ns": [
+          160.0,
+          160.0
+        ],
+        "blank_gaps_clocks": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "channel": "B",
+        "period_clocks": 24,
+        "deadtime_clocks": 2,
+        "high_rises_ns": [
+          1845.0,
+          2085.0
+        ],
+        "periods_ns": [
+          240.0
+        ],
+        "blank_gaps_clocks": [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ]
+      }
+    ]
+  }
+}

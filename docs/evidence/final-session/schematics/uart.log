@@ -1,0 +1,432 @@
+
+-- Running command `read_verilog -sv -defer rtl/*.v; hierarchy -check -top uart; proc; opt; check -assert; write_json docs/evidence/final-session/schematics/uart.json; show -format dot -prefix docs/evidence/final-session/schematics/uart -notitle uart; stat' --
+
+1. Executing Verilog-2005 frontend: rtl/alu.v
+Parsing SystemVerilog input from `rtl/alu.v' to AST representation.
+Storing AST representation for module `$abstract\alu'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: rtl/control_unit.v
+Parsing SystemVerilog input from `rtl/control_unit.v' to AST representation.
+Storing AST representation for module `$abstract\control_unit'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: rtl/data_memory.v
+Parsing SystemVerilog input from `rtl/data_memory.v' to AST representation.
+Storing AST representation for module `$abstract\data_memory'.
+Successfully finished Verilog frontend.
+
+4. Executing Verilog-2005 frontend: rtl/dsd8_cpu.v
+Parsing SystemVerilog input from `rtl/dsd8_cpu.v' to AST representation.
+Storing AST representation for module `$abstract\dsd8_cpu'.
+Successfully finished Verilog frontend.
+
+5. Executing Verilog-2005 frontend: rtl/dsd8_interrupt_top.v
+Parsing SystemVerilog input from `rtl/dsd8_interrupt_top.v' to AST representation.
+Storing AST representation for module `$abstract\dsd8_interrupt_top'.
+Successfully finished Verilog frontend.
+
+6. Executing Verilog-2005 frontend: rtl/dsd8_top.v
+Parsing SystemVerilog input from `rtl/dsd8_top.v' to AST representation.
+Storing AST representation for module `$abstract\dsd8_top'.
+Successfully finished Verilog frontend.
+
+7. Executing Verilog-2005 frontend: rtl/dsd8_uart_top.v
+Parsing SystemVerilog input from `rtl/dsd8_uart_top.v' to AST representation.
+Storing AST representation for module `$abstract\dsd8_uart_top'.
+Successfully finished Verilog frontend.
+
+8. Executing Verilog-2005 frontend: rtl/flags_reg.v
+Parsing SystemVerilog input from `rtl/flags_reg.v' to AST representation.
+Storing AST representation for module `$abstract\flags_reg'.
+Successfully finished Verilog frontend.
+
+9. Executing Verilog-2005 frontend: rtl/instr_decoder.v
+Parsing SystemVerilog input from `rtl/instr_decoder.v' to AST representation.
+Storing AST representation for module `$abstract\instr_decoder'.
+Successfully finished Verilog frontend.
+
+10. Executing Verilog-2005 frontend: rtl/instr_memory.v
+Parsing SystemVerilog input from `rtl/instr_memory.v' to AST representation.
+Storing AST representation for module `$abstract\instr_memory'.
+Successfully finished Verilog frontend.
+
+11. Executing Verilog-2005 frontend: rtl/interrupt_controller.v
+Parsing SystemVerilog input from `rtl/interrupt_controller.v' to AST representation.
+Storing AST representation for module `$abstract\interrupt_controller'.
+Successfully finished Verilog frontend.
+
+12. Executing Verilog-2005 frontend: rtl/io_bus.v
+Parsing SystemVerilog input from `rtl/io_bus.v' to AST representation.
+Storing AST representation for module `$abstract\io_bus'.
+Successfully finished Verilog frontend.
+
+13. Executing Verilog-2005 frontend: rtl/prog_counter.v
+Parsing SystemVerilog input from `rtl/prog_counter.v' to AST representation.
+Storing AST representation for module `$abstract\prog_counter'.
+Successfully finished Verilog frontend.
+
+14. Executing Verilog-2005 frontend: rtl/pwm_controller.v
+Parsing SystemVerilog input from `rtl/pwm_controller.v' to AST representation.
+Storing AST representation for module `$abstract\pwm_controller'.
+Storing AST representation for module `$abstract\pwm_channel'.
+Successfully finished Verilog frontend.
+
+15. Executing Verilog-2005 frontend: rtl/register_file.v
+Parsing SystemVerilog input from `rtl/register_file.v' to AST representation.
+Storing AST representation for module `$abstract\register_file'.
+Successfully finished Verilog frontend.
+
+16. Executing Verilog-2005 frontend: rtl/uart.v
+Parsing SystemVerilog input from `rtl/uart.v' to AST representation.
+Storing AST representation for module `$abstract\uart'.
+Successfully finished Verilog frontend.
+
+17. Executing HIERARCHY pass (managing design hierarchy).
+
+18. Executing AST frontend in derive mode using pre-parsed AST for module `\uart'.
+Generating RTLIL representation for module `\uart'.
+
+18.1. Analyzing design hierarchy..
+Top module:  \uart
+
+18.2. Analyzing design hierarchy..
+Top module:  \uart
+Removing unused module `$abstract\uart'.
+Removing unused module `$abstract\register_file'.
+Removing unused module `$abstract\pwm_channel'.
+Removing unused module `$abstract\pwm_controller'.
+Removing unused module `$abstract\prog_counter'.
+Removing unused module `$abstract\io_bus'.
+Removing unused module `$abstract\interrupt_controller'.
+Removing unused module `$abstract\instr_memory'.
+Removing unused module `$abstract\instr_decoder'.
+Removing unused module `$abstract\flags_reg'.
+Removing unused module `$abstract\dsd8_uart_top'.
+Removing unused module `$abstract\dsd8_top'.
+Removing unused module `$abstract\dsd8_interrupt_top'.
+Removing unused module `$abstract\dsd8_cpu'.
+Removing unused module `$abstract\data_memory'.
+Removing unused module `$abstract\control_unit'.
+Removing unused module `$abstract\alu'.
+Removed 17 unused modules.
+
+19. Executing PROC pass (convert processes to netlists).
+
+19.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+19.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed 1 dead cases from process $rtl/uart.v:22$proc$7 in module uart.
+Marked 9 switch rules as full_case in process $rtl/uart.v:22$proc$7 in module uart.
+Removed a total of 1 dead cases.
+
+19.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 2 redundant assignments.
+Promoted 3 assignments to connections.
+
+19.4. Executing PROC_INIT pass (extract init attributes).
+
+19.5. Executing PROC_ARST pass (detect async resets in processes).
+
+19.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~13 debug messages>
+
+19.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\uart.$rtl/uart.v:22$proc$7'.
+     1/16: $3$lookahead\rx_shift$6[7:0]$23
+     2/16: $3$bitselwrite$pos$rtl/uart.v:50$3[2:0]$22
+     3/16: $2$lookahead\rx_shift$6[7:0]$17
+     4/16: $2$bitselwrite$pos$rtl/uart.v:50$3[2:0]$16
+     5/16: $1$lookahead\rx_shift$6[7:0]$12
+     6/16: $0\rx_sync[0:0]
+     7/16: $0\rx_meta[0:0]
+     8/16: $1$bitselwrite$pos$rtl/uart.v:50$3[2:0]$11
+     9/16: $0\rx_bit[2:0]
+    10/16: $0\rx_state[1:0]
+    11/16: $0\tx_bits[3:0]
+    12/16: $0\tx_shift[9:0]
+    13/16: $0\rx_count[3:0]
+    14/16: $0\tx_count[3:0]
+    15/16: $0\rx_valid[0:0]
+    16/16: $0\rx_data[7:0]
+
+19.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+19.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\uart.\rx_data' using process `\uart.$rtl/uart.v:22$proc$7'.
+  created $dff cell `$procdff$206' with positive edge clock.
+Creating register for signal `\uart.\rx_valid' using process `\uart.$rtl/uart.v:22$proc$7'.
+  created $dff cell `$procdff$207' with positive edge clock.
+Creating register for signal `\uart.\tx_count' using process `\uart.$rtl/uart.v:22$proc$7'.
+  created $dff cell `$procdff$208' with positive edge clock.
+Creating register for signal `\uart.\rx_count' using process `\uart.$rtl/uart.v:22$proc$7'.
+  created $dff cell `$procdff$209' with positive edge clock.
+Creating register for signal `\uart.\tx_shift' using process `\uart.$rtl/uart.v:22$proc$7'.
+  created $dff cell `$procdff$210' with positive edge clock.
+Creating register for signal `\uart.\tx_bits' using process `\uart.$rtl/uart.v:22$proc$7'.
+  created $dff cell `$procdff$211' with positive edge clock.
+Creating register for signal `\uart.\rx_meta' using process `\uart.$rtl/uart.v:22$proc$7'.
+  created $dff cell `$procdff$212' with positive edge clock.
+Creating register for signal `\uart.\rx_sync' using process `\uart.$rtl/uart.v:22$proc$7'.
+  created $dff cell `$procdff$213' with positive edge clock.
+Creating register for signal `\uart.\rx_state' using process `\uart.$rtl/uart.v:22$proc$7'.
+  created $dff cell `$procdff$214' with positive edge clock.
+Creating register for signal `\uart.\rx_bit' using process `\uart.$rtl/uart.v:22$proc$7'.
+  created $dff cell `$procdff$215' with positive edge clock.
+Creating register for signal `\uart.\rx_shift' using process `\uart.$rtl/uart.v:22$proc$7'.
+  created $dff cell `$procdff$216' with positive edge clock.
+Creating register for signal `\uart.$bitselwrite$pos$rtl/uart.v:50$3' using process `\uart.$rtl/uart.v:22$proc$7'.
+  created $dff cell `$procdff$217' with positive edge clock.
+Creating register for signal `\uart.$lookahead\rx_shift$6' using process `\uart.$rtl/uart.v:22$proc$7'.
+  created $dff cell `$procdff$218' with positive edge clock.
+
+19.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+19.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 13 empty switches in `\uart.$rtl/uart.v:22$proc$7'.
+Removing empty process `uart.$rtl/uart.v:22$proc$7'.
+Cleaned up 13 empty switches.
+
+19.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module uart.
+<suppressed ~27 debug messages>
+
+20. Executing OPT pass (performing simple optimizations).
+
+20.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module uart.
+
+20.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\uart'.
+Computing hashes of 116 cells of `\uart'.
+Finding duplicate cells in `\uart'.
+Computing hashes of 93 cells of `\uart'.
+Finding duplicate cells in `\uart'.
+<suppressed ~69 debug messages>
+Removed a total of 23 cells.
+
+20.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \uart..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $procmux$83.
+    dead port 2/2 on $mux $procmux$83.
+    dead port 1/2 on $mux $procmux$71.
+    dead port 2/2 on $mux $procmux$71.
+    dead port 1/5 on $pmux $procmux$65.
+    dead port 2/5 on $pmux $procmux$65.
+    dead port 3/5 on $pmux $procmux$65.
+    dead port 4/5 on $pmux $procmux$65.
+    dead port 5/5 on $pmux $procmux$65.
+    dead port 2/2 on $mux $procmux$63.
+    dead port 1/2 on $mux $procmux$55.
+    dead port 2/2 on $mux $procmux$55.
+    dead port 1/2 on $mux $procmux$52.
+    dead port 2/2 on $mux $procmux$52.
+    dead port 1/2 on $mux $procmux$50.
+    dead port 2/2 on $mux $procmux$50.
+    dead port 2/2 on $mux $procmux$46.
+    dead port 2/2 on $mux $procmux$43.
+Removed 18 multiplexer ports.
+<suppressed ~67 debug messages>
+
+20.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \uart.
+    New ctrl vector for $pmux cell $procmux$57: { $auto$opt_reduce.cc:137:opt_pmux$220 $procmux$159_CMP }
+  Optimizing cells in module \uart.
+Performed a total of 1 changes.
+
+20.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\uart'.
+Computing hashes of 85 cells of `\uart'.
+Finding duplicate cells in `\uart'.
+Removed a total of 0 cells.
+
+20.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $procdff$206 ($dff) from module uart (D = $procmux$201_Y, Q = \rx_data, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:337:slice$221 ($sdff) from module uart (D = \rx_shift, Q = \rx_data).
+Adding SRST signal on $procdff$207 ($dff) from module uart (D = $procmux$191_Y, Q = \rx_valid, rval = 1'0).
+Adding SRST signal on $procdff$208 ($dff) from module uart (D = $procmux$179_Y, Q = \tx_count, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:337:slice$228 ($sdff) from module uart (D = $procmux$179_Y, Q = \tx_count).
+Adding SRST signal on $procdff$209 ($dff) from module uart (D = $procmux$154_Y, Q = \rx_count, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:337:slice$232 ($sdff) from module uart (D = $procmux$154_Y, Q = \rx_count).
+Adding SRST signal on $procdff$210 ($dff) from module uart (D = $procmux$146_Y, Q = \tx_shift, rval = 10'1111111111).
+Adding EN signal on $auto$ff.cc:337:slice$244 ($sdff) from module uart (D = $procmux$146_Y, Q = \tx_shift).
+Adding SRST signal on $procdff$211 ($dff) from module uart (D = $procmux$135_Y, Q = \tx_bits, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:337:slice$252 ($sdff) from module uart (D = $procmux$135_Y, Q = \tx_bits).
+Adding SRST signal on $procdff$212 ($dff) from module uart (D = \rx, Q = \rx_meta, rval = 1'1).
+Adding SRST signal on $procdff$213 ($dff) from module uart (D = \rx_meta, Q = \rx_sync, rval = 1'1).
+Adding SRST signal on $procdff$214 ($dff) from module uart (D = $procmux$107_Y, Q = \rx_state, rval = 2'00).
+Adding EN signal on $auto$ff.cc:337:slice$262 ($sdff) from module uart (D = $procmux$107_Y, Q = \rx_state).
+Adding SRST signal on $procdff$215 ($dff) from module uart (D = $procmux$92_Y, Q = \rx_bit, rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$278 ($sdff) from module uart (D = $procmux$92_Y, Q = \rx_bit).
+Adding SRST signal on $procdff$216 ($dff) from module uart (D = $2$lookahead\rx_shift$6[7:0]$17, Q = \rx_shift, rval = 8'00000000).
+Setting constant 0-bit at position 0 on $procdff$217 ($dff) from module uart.
+Setting constant 0-bit at position 1 on $procdff$217 ($dff) from module uart.
+Setting constant 0-bit at position 2 on $procdff$217 ($dff) from module uart.
+Setting constant 0-bit at position 0 on $procdff$218 ($dff) from module uart.
+Setting constant 0-bit at position 1 on $procdff$218 ($dff) from module uart.
+Setting constant 0-bit at position 2 on $procdff$218 ($dff) from module uart.
+Setting constant 0-bit at position 3 on $procdff$218 ($dff) from module uart.
+Setting constant 0-bit at position 4 on $procdff$218 ($dff) from module uart.
+Setting constant 0-bit at position 5 on $procdff$218 ($dff) from module uart.
+Setting constant 0-bit at position 6 on $procdff$218 ($dff) from module uart.
+Setting constant 0-bit at position 7 on $procdff$218 ($dff) from module uart.
+
+20.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \uart..
+Removed 16 unused cells and 118 unused wires.
+<suppressed ~17 debug messages>
+
+20.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module uart.
+<suppressed ~6 debug messages>
+
+20.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+20.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \uart..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~47 debug messages>
+
+20.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \uart.
+Performed a total of 0 changes.
+
+20.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\uart'.
+Computing hashes of 94 cells of `\uart'.
+Finding duplicate cells in `\uart'.
+Computing hashes of 87 cells of `\uart'.
+Finding duplicate cells in `\uart'.
+Computing hashes of 86 cells of `\uart'.
+Finding duplicate cells in `\uart'.
+<suppressed ~24 debug messages>
+Removed a total of 8 cells.
+
+20.13. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $auto$ff.cc:337:slice$292 ($sdff) from module uart (D = $2$lookahead\rx_shift$6[7:0]$17, Q = \rx_shift).
+
+20.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \uart..
+Removed 0 unused cells and 8 unused wires.
+<suppressed ~1 debug messages>
+
+20.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module uart.
+<suppressed ~1 debug messages>
+
+20.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+20.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \uart..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~47 debug messages>
+
+20.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \uart.
+    New ctrl vector for $pmux cell $procmux$57: $procmux$115_CMP
+  Optimizing cells in module \uart.
+Performed a total of 1 changes.
+
+20.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\uart'.
+Computing hashes of 89 cells of `\uart'.
+Finding duplicate cells in `\uart'.
+Computing hashes of 88 cells of `\uart'.
+Finding duplicate cells in `\uart'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+20.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+20.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \uart..
+Removed 0 unused cells and 1 unused wires.
+<suppressed ~1 debug messages>
+
+20.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module uart.
+
+20.23. Rerunning OPT passes. (Maybe there is more to do..)
+
+20.24. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \uart..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~47 debug messages>
+
+20.25. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \uart.
+Performed a total of 0 changes.
+
+20.26. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\uart'.
+Computing hashes of 88 cells of `\uart'.
+Finding duplicate cells in `\uart'.
+Removed a total of 0 cells.
+
+20.27. Executing OPT_DFF pass (perform DFF optimizations).
+
+20.28. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \uart..
+
+20.29. Executing OPT_EXPR pass (perform const folding).
+Optimizing module uart.
+
+20.30. Finished fast OPT passes. (There is nothing left to do.)
+
+21. Executing CHECK pass (checking for obvious problems).
+Checking module uart...
+Found and reported 0 problems.
+
+22. Executing JSON backend.
+
+23. Generating Graphviz representation of design.
+Writing dot description to `docs/evidence/final-session/schematics/uart.dot'.
+Dumping module uart to page 1.
+
+24. Printing statistics.
+
+=== uart ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       94 wires
+      279 wire bits
+       19 public wires
+       61 public wire bits
+       10 ports
+       24 port bits
+       88 cells
+        1   $add
+        1   $and
+        4   $eq
+        1   $logic_and
+        3   $logic_not
+        1   $logic_or
+       31   $mux
+       10   $ne
+        1   $neg
+        3   $not
+        1   $or
+        3   $pmux
+        6   $reduce_and
+        5   $reduce_bool
+        1   $reduce_or
+        3   $sdff
+        8   $sdffe
+        2   $shift
+        3   $sub
+
