@@ -2,6 +2,8 @@
 
 Local review: **9 December 2026**, repository revision `405a50d` plus working-tree changes.
 
+**10-Dec technical-closure addendum:** Fresh Windows Yosys 0.71 synthesis passed for seven targets with zero inferred latches; 40 netlist trace comparisons and six netlist benches passed. The report was rebuilt with an explicit course-baseline/project-extension boundary and remains 40 pages; the separate Design and Verification PDFs remain 8 and 5 pages. Dashboard/browser captures below retain their original 9-Dec provenance and are not claimed as new captures.
+
 ## Dashboard and browser
 
 **Working: YES.** The requested `python dashboard/server.py` launcher was started;
@@ -88,7 +90,8 @@ and limitations are included without invented measurements or ownership.
 | `python scripts/run_all.py --lint-only` | **PASS**, Icarus syntax/elaboration |
 | `python scripts/run_conformance.py` | **PASS**, both public sample pipelines |
 | `python scripts/run_spec_contracts.py --ci` | **PASS: C01–C40 executions**, C26 qualification retained |
-| `python scripts/run_synthesis.py --check` | **PASS**, seven retained generic targets/source/count/netlist checks |
+| `python scripts/run_synthesis.py --check` | **PASS**, generated netlists, source hashes, counts and traces revalidated |
+| `python scripts/run_synthesis.py --yosys build\yosys-venv\Scripts\yowasp-yosys.exe` | **PASS: Yosys 0.71**, seven tops, zero latches, 40 trace matches + six netlist benches |
 | `python scripts/build_spec_evidence.py --check` | **PASS**, retained current evidence validation |
 | `python scripts/run_partner.py tests/partner/haq_flags.v --top tb_flags_reg` | **PASS**, five directed + 3,000 random cycles |
 | `python scripts/build_final_evidence.py --gate` | **PASS: 46 fresh mapped-netlist executions** |
@@ -144,15 +147,23 @@ build/doc-venv/Scripts/python scripts/validate_final_review.py
 GTKWave capture needs an interactive Windows desktop; browser tests need Node
 22+ and Chrome/Edge. The core regression/server require no pip packages.
 
+## Fresh synthesis update — 10 December 2026
+
+After the 9-December review above, Yosys 0.71 was installed in the ignored
+`build/yosys-venv` and a fresh generic synthesis run regenerated all seven
+configured tops. All passed structural checks with zero inferred latches; 40
+CPU trace comparisons and six post-synthesis benches passed. The generated
+artifacts were then independently rechecked with `--check`. The earlier note
+that no new campaign had run described the 9-December review only.
+
 ## Scope and remaining human items
 
-Generic synthesis artifacts and their source hashes were validated, and mapped
-logic was freshly simulated. A new Yosys synthesis campaign was **not** run;
-the eight signal-connected graphs are retained source-verified Yosys output.
 No board timing/physical test, private grade, recorded video, signed team
 contributions or completed oral defence is inferred. C26 and interface wording
-qualifications remain in the compliance record.
+qualifications remain in the compliance record. The report update is published
+in commit `0387596`; the 10-December synthesis refresh remains local and
+uncommitted.
 
 Existing local guide/layout edits were preserved and extended. CPU RTL,
-instructor remote history and golden traces were not changed. All work stays
-local: no commit, push, merge or PR was performed in this review.
+instructor remote history and golden traces were not changed by this synthesis
+refresh. No physical FPGA implementation or measurement is implied.

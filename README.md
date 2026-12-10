@@ -8,13 +8,15 @@
 
 DSD-8 is an 8-bit, multi-cycle Harvard processor with real Verilog UART, timer/I/O and optional complementary PWM. Instructions, RAM and I/O occupy separate address spaces. Ordinary `IN` and `OUT` instructions configure the peripherals; the frozen course ISA is preserved.
 
+**Provenance boundary:** the instructor-provided course baseline defines the DSD-8 ISA, required processor contract and reference tools; the RTL preserves that contract. Repository-level project extensions add complementary PWM, event/timer integration, serial-capable wrappers and their verification/dashboard tooling. This scope distinction does not assign individual authorship; see the [team record](docs/TEAM.md).
+
 **Central end-to-end demonstration:** [`sim/interrupt_smoke.asm`](sim/interrupt_smoke.asm) follows ordinary CPU instructions into both PWM channels, reads eleven configuration bytes back to RAM F0–FA, then polls the timer while the outputs continue. The integrated VCD and per-edge ledger show the request/acceptance/retirement distinction; the report traces this one example from HEX through the measured pins.
 
 | Verified layer | Actual result | Scope |
 | --- | --- | --- |
 | Local baseline | **62 PASS** | 22 unit/integration benches + T01–T40 |
 | Public bounded contracts | **40 executions PASS** | Overlaps baseline; C26 interpretation remains qualified |
-| Generic synthesis | **7 targets, 0 latches** | Retained netlist/source/count checks |
+| Generic synthesis | **7 targets, 0 latches** | Fresh Yosys 0.71 run; netlist/source/count checks |
 | Fresh mapped-netlist simulation | **46 PASS** | 40 instruction traces + 6 benches, zero delay |
 
 These layers overlap; they are not 148 independent cases. The dashboard replays captured RTL edges and separately offers a real local Icarus regression button. The browser teaching model is identified separately. [Executed command records](docs/evidence/final-session/verification.json).

@@ -115,7 +115,7 @@ def compose():
 
 Muhammad Zuhaib · Farooq Ahmed · Abdul Wasia
 
-Documentation and fresh local verification edition: **9 December 2026**.
+Documentation and fresh local verification edition: **10 December 2026**.
 
 | Submission field | Actual record |
 | --- | --- |
@@ -196,6 +196,8 @@ The project's Icarus “lint” is syntax/elaboration, not Verilator -Wall. Fres
     chapter(4,'Baseline DSD-8 Architecture','''### System requirements and programmer model
 
 Requirements come from the original specification, especially R1–R25 [R1]. The [clause matrix](../docs/FINAL_SPEC_COMPLIANCE_MATRIX.md) retains interface exceptions instead of claiming unconditional compliance.
+
+The instructor-provided course baseline defines the DSD-8 ISA, required processor contract and reference tools; the RTL preserves that contract. Repository-level project extensions add complementary PWM, event/timer integration and serial-capable wrappers. This scope distinction describes repository features, not individual authorship; see the [team record](../docs/TEAM.md).
 
 '''+table(['Property','As-built contract'],[['Data / instruction / PC','8 / 16 / 9 bits'],['Register file','Eight writable 8-bit registers, including R0'],['Instruction memory','512×16 ROM, word addresses000–1FF'],['Data RAM','256×8 bytes, addresses00–FF'],['I/O','Separate 256-port byte address space, request/ready acceptance'],['Flags','Z,N,C,V; subtraction carry1 means no borrow'],['Controller/reset','FETCH,EXECUTE,IO_WAIT,WRITEBACK,HALTED; synchronous active-low reset']])+'''
 

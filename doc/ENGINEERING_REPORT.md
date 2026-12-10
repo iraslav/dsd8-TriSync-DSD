@@ -8,12 +8,12 @@
 
 Muhammad Zuhaib · Farooq Ahmed · Abdul Wasia
 
-Documentation and fresh local verification edition: **9 December 2026**.
+Documentation and fresh local verification edition: **10 December 2026**.
 
 | Submission field | Actual record |
 | --- | --- |
 | Student IDs / section / instructor details | To be confirmed by team |
-| Authoritative repository | iraslav/dsd8-TriSync-DSD; local main, 0 ccde0 f plus source-hashed working changes |
+| Authoritative repository | iraslav/dsd8-TriSync-DSD; local main, 0387596 plus source-hashed working changes |
 | Scope | RTL simulation, generic synthesis and functional netlist simulation |
 | Editable source | doc/ENGINEERING_REPORT.md |
 | Browser edition | [Engineering website](../docs/engineering.html) |
@@ -224,6 +224,8 @@ The project's Icarus “lint” is syntax/elaboration, not Verilator -Wall. Reta
 ### System requirements and programmer model
 
 Requirements come from the original specification, especially R1–R25 [R1]. The [clause matrix](../docs/FINAL_SPEC_COMPLIANCE_MATRIX.md) retains interface exceptions instead of claiming unconditional compliance.
+
+The instructor-provided course baseline defines the DSD-8 ISA, required processor contract and reference tools; the RTL preserves that contract. Repository-level project extensions add complementary PWM, event/timer integration and serial-capable wrappers. This scope distinction describes repository features, not individual authorship; see the [team record](../docs/TEAM.md).
 
 **Table 4.1 — As-built processor and programmer model.**
 | Property | As-built contract |

@@ -2,8 +2,8 @@
   "pdf": "docs/reports/TrySync_Engineering_Report.pdf",
   "pages": 40,
   "source": "doc/ENGINEERING_REPORT.md",
-  "source_sha256": "72786314cb094a636d4af9de3b0257e6743029f98d5363d9b0aca55618176f20",
-  "pdf_sha256": "74676032354411541f5e0082e4909c0eb122652c83d70816b0960a481d68be48",
+  "source_sha256": "56d78e31661b0dc51a1182b5e4eb94ba26900f8a78cc6ec88ff693e58143520c",
+  "pdf_sha256": "0c0abbe0aaefb36d31a8f91e4a1a943e0b13c272ed16d7434c1200407f127b20",
   "figure_assets": {
     "docs/assets/engineering/timeline.svg": "70dbc31b22fc54b9d41d9eccc2ed2482612c88fe8d9e7062d1c91126ef18c910",
     "docs/assets/engineering/system.svg": "c57394ca46261b5ebfd7e2f66501ddf886bf79648abe0559b9341aa6a5f34799",
@@ -42,7 +42,7 @@
   "page_records": [
     {
       "page": 1,
-      "text_characters": 1592,
+      "text_characters": 1591,
       "preview": "build/engineering-preview/page-01.png"
     },
     {
@@ -77,7 +77,7 @@
     },
     {
       "page": 8,
-      "text_characters": 1808,
+      "text_characters": 2167,
       "preview": "build/engineering-preview/page-08.png"
     },
     {

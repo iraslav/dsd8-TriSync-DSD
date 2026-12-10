@@ -1,8 +1,10 @@
 # Generic synthesis and post-synthesis verification
 
-**Tool:** Yosys 0.71, git `b4c586fd3`, provided by optional `yowasp-yosys==0.71.0.0.post1285`. The package and dependencies were installed in an isolated Windows temporary virtual environment, outside the project. Tool distributions are not submission artifacts.
+**Tool:** Yosys 0.71, git `b4c586fd3`, provided by `yowasp-yosys==0.71.0.0.post1285`. It is installed in the isolated, Git-ignored Windows environment `build/yosys-venv`; the environment and tool caches are not submission artifacts.
 
-**4-Dec result:** seven real generic netlists, zero inferred latch cells, successful structural checks, and **46 separately reported post-synthesis checks**. These are unplaced generic bit cells from `synth -noabc`, not FPGA LUTs, BRAM blocks, maximum clock frequency, timing closure, ASIC area or measured power. The unchanged CPU and add-ons are retained; standard-I/O completion changes the extended-system counts and adds UART/bus/serial-system targets.
+**Fresh local rerun (10-Dec-2026):** all seven configured tops synthesized successfully; every top passed structural checks with zero inferred latches. The 40 CPU golden-trace comparisons and six post-synthesis benches passed. `python scripts/run_synthesis.py --check` then revalidated the generated counts, netlists, traces and artifacts.
+
+**Retained 4-Dec baseline:** seven real generic netlists, zero inferred latch cells, successful structural checks, and **46 separately reported post-synthesis checks**. These are unplaced generic bit cells from `synth -noabc`, not FPGA LUTs, BRAM blocks, maximum clock frequency, timing closure, ASIC area or measured power. The unchanged CPU and add-ons are retained; standard-I/O completion changes the extended-system counts and adds UART/bus/serial-system targets.
 
 ## Measured resources
 

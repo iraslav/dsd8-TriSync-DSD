@@ -13,23 +13,24 @@ Complete project tree except Git internals, caches and bundled third-party tool 
 | `.gtkw` | 118 |
 | `.hex` | 93 |
 | `.html` | 13 |
-| `.json` | 67 |
+| `.json` | 69 |
 | `.json.gz` | 7 |
 | `.log` | 168 |
 | `.log.gz` | 7 |
-| `.md` | 65 |
+| `.md` | 68 |
 | `.mjs` | 4 |
 | `.pdf` | 5 |
-| `.png` | 174 |
+| `.png` | 175 |
 | `.pptx` | 4 |
-| `.py` | 43 |
+| `.ps1` | 1 |
+| `.py` | 537 |
 | `.sh` | 2 |
-| `.svg` | 97 |
+| `.svg` | 98 |
 | `.tcl` | 32 |
 | `.trace` | 253 |
 | `.tsv` | 1 |
-| `.txt` | 15 |
-| `.v` | 63 |
+| `.txt` | 67 |
+| `.v` | 267 |
 | `.v.gz` | 7 |
 | `.vcd` | 151 |
 | `.vcd.gz` | 81 |
@@ -99,13 +100,13 @@ Use `evidence/spec/` for current standard-I/O/echo timing, `evidence/synthesis/`
 | `build/conformance/T38/T38.dut.trace` | 16252 | local or newly generated |
 | `build/conformance/T39/T39.dut.trace` | 714 | local or newly generated |
 | `build/conformance/T40/T40.dut.trace` | 170 | local or newly generated |
-| `build/documentation-browser/engineering-1440.png` | 116644 | local or newly generated |
-| `build/documentation-browser/engineering-390.png` | 40644 | local or newly generated |
+| `build/documentation-browser/engineering-1440.png` | 117241 | local or newly generated |
+| `build/documentation-browser/engineering-390.png` | 40187 | local or newly generated |
 | `build/documentation-browser/results.json` | 837 | local or newly generated |
-| `build/documentation-browser/review-1440.png` | 95365 | local or newly generated |
+| `build/documentation-browser/review-1440.png` | 96554 | local or newly generated |
 | `build/documentation-browser/review-390.png` | 43539 | local or newly generated |
-| `build/documentation-browser/waveforms-1440.png` | 174680 | local or newly generated |
-| `build/documentation-browser/waveforms-390.png` | 55073 | local or newly generated |
+| `build/documentation-browser/waveforms-1440.png` | 176105 | local or newly generated |
+| `build/documentation-browser/waveforms-390.png` | 55362 | local or newly generated |
 | `build/documentation-viewer/add.gtkw` | 440 | local or newly generated |
 | `build/documentation-viewer/add.tcl` | 40 | local or newly generated |
 | `build/documentation-viewer/add.vcd` | 15307 | local or newly generated |
@@ -184,49 +185,50 @@ Use `evidence/spec/` for current standard-I/O/echo timing, `evidence/synthesis/`
 | `build/documentation-viewer/unit-ram.gtkw` | 188 | local or newly generated |
 | `build/documentation-viewer/unit-ram.tcl` | 41 | local or newly generated |
 | `build/documentation-viewer/unit-ram.vcd` | 59196 | local or newly generated |
-| `build/engineering-preview/contact-1.png` | 614810 | local or newly generated |
-| `build/engineering-preview/contact-2.png` | 651353 | local or newly generated |
-| `build/engineering-preview/contact-3.png` | 604408 | local or newly generated |
-| `build/engineering-preview/contact-4.png` | 124231 | local or newly generated |
-| `build/engineering-preview/page-01.png` | 88076 | local or newly generated |
-| `build/engineering-preview/page-02.png` | 84527 | local or newly generated |
-| `build/engineering-preview/page-03.png` | 91547 | local or newly generated |
-| `build/engineering-preview/page-04.png` | 114573 | local or newly generated |
-| `build/engineering-preview/page-05.png` | 104552 | local or newly generated |
-| `build/engineering-preview/page-06.png` | 110390 | local or newly generated |
-| `build/engineering-preview/page-07.png` | 87262 | local or newly generated |
-| `build/engineering-preview/page-08.png` | 112470 | local or newly generated |
-| `build/engineering-preview/page-09.png` | 129132 | local or newly generated |
-| `build/engineering-preview/page-10.png` | 117287 | local or newly generated |
-| `build/engineering-preview/page-11.png` | 108618 | local or newly generated |
-| `build/engineering-preview/page-12.png` | 115466 | local or newly generated |
-| `build/engineering-preview/page-13.png` | 113713 | local or newly generated |
-| `build/engineering-preview/page-14.png` | 111792 | local or newly generated |
-| `build/engineering-preview/page-15.png` | 111791 | local or newly generated |
-| `build/engineering-preview/page-16.png` | 129943 | local or newly generated |
-| `build/engineering-preview/page-17.png` | 107656 | local or newly generated |
-| `build/engineering-preview/page-18.png` | 113683 | local or newly generated |
-| `build/engineering-preview/page-19.png` | 100224 | local or newly generated |
-| `build/engineering-preview/page-20.png` | 116462 | local or newly generated |
-| `build/engineering-preview/page-21.png` | 105601 | local or newly generated |
-| `build/engineering-preview/page-22.png` | 92775 | local or newly generated |
-| `build/engineering-preview/page-23.png` | 90198 | local or newly generated |
-| `build/engineering-preview/page-24.png` | 154403 | local or newly generated |
-| `build/engineering-preview/page-25.png` | 140395 | local or newly generated |
-| `build/engineering-preview/page-26.png` | 110346 | local or newly generated |
-| `build/engineering-preview/page-27.png` | 133790 | local or newly generated |
-| `build/engineering-preview/page-28.png` | 156718 | local or newly generated |
-| `build/engineering-preview/page-29.png` | 80845 | local or newly generated |
-| `build/engineering-preview/page-30.png` | 102105 | local or newly generated |
-| `build/engineering-preview/page-31.png` | 80965 | local or newly generated |
-| `build/engineering-preview/page-32.png` | 93344 | local or newly generated |
-| `build/engineering-preview/page-33.png` | 95002 | local or newly generated |
-| `build/engineering-preview/page-34.png` | 85135 | local or newly generated |
-| `build/engineering-preview/page-35.png` | 69675 | local or newly generated |
-| `build/engineering-preview/page-36.png` | 76136 | local or newly generated |
-| `build/engineering-preview/page-37.png` | 67158 | local or newly generated |
-| `build/engineering-preview/page-38.png` | 84056 | local or newly generated |
-| `build/engineering-preview/page-39.png` | 83413 | local or newly generated |
+| `build/engineering-preview/contact-1.png` | 587828 | local or newly generated |
+| `build/engineering-preview/contact-2.png` | 619994 | local or newly generated |
+| `build/engineering-preview/contact-3.png` | 669109 | local or newly generated |
+| `build/engineering-preview/contact-4.png` | 176325 | local or newly generated |
+| `build/engineering-preview/page-01.png` | 77671 | local or newly generated |
+| `build/engineering-preview/page-02.png` | 84560 | local or newly generated |
+| `build/engineering-preview/page-03.png` | 84728 | local or newly generated |
+| `build/engineering-preview/page-04.png` | 63404 | local or newly generated |
+| `build/engineering-preview/page-05.png` | 91544 | local or newly generated |
+| `build/engineering-preview/page-06.png` | 116696 | local or newly generated |
+| `build/engineering-preview/page-07.png` | 107230 | local or newly generated |
+| `build/engineering-preview/page-08.png` | 125753 | local or newly generated |
+| `build/engineering-preview/page-09.png` | 94294 | local or newly generated |
+| `build/engineering-preview/page-10.png` | 115061 | local or newly generated |
+| `build/engineering-preview/page-11.png` | 131160 | local or newly generated |
+| `build/engineering-preview/page-12.png` | 120263 | local or newly generated |
+| `build/engineering-preview/page-13.png` | 108683 | local or newly generated |
+| `build/engineering-preview/page-14.png` | 115440 | local or newly generated |
+| `build/engineering-preview/page-15.png` | 113703 | local or newly generated |
+| `build/engineering-preview/page-16.png` | 111821 | local or newly generated |
+| `build/engineering-preview/page-17.png` | 111602 | local or newly generated |
+| `build/engineering-preview/page-18.png` | 122692 | local or newly generated |
+| `build/engineering-preview/page-19.png` | 114284 | local or newly generated |
+| `build/engineering-preview/page-20.png` | 42283 | local or newly generated |
+| `build/engineering-preview/page-21.png` | 131459 | local or newly generated |
+| `build/engineering-preview/page-22.png` | 116368 | local or newly generated |
+| `build/engineering-preview/page-23.png` | 100247 | local or newly generated |
+| `build/engineering-preview/page-24.png` | 116418 | local or newly generated |
+| `build/engineering-preview/page-25.png` | 108164 | local or newly generated |
+| `build/engineering-preview/page-26.png` | 95005 | local or newly generated |
+| `build/engineering-preview/page-27.png` | 92749 | local or newly generated |
+| `build/engineering-preview/page-28.png` | 154440 | local or newly generated |
+| `build/engineering-preview/page-29.png` | 140623 | local or newly generated |
+| `build/engineering-preview/page-30.png` | 110243 | local or newly generated |
+| `build/engineering-preview/page-31.png` | 133755 | local or newly generated |
+| `build/engineering-preview/page-32.png` | 156698 | local or newly generated |
+| `build/engineering-preview/page-33.png` | 87768 | local or newly generated |
+| `build/engineering-preview/page-34.png` | 102888 | local or newly generated |
+| `build/engineering-preview/page-35.png` | 88232 | local or newly generated |
+| `build/engineering-preview/page-36.png` | 94598 | local or newly generated |
+| `build/engineering-preview/page-37.png` | 94984 | local or newly generated |
+| `build/engineering-preview/page-38.png` | 85170 | local or newly generated |
+| `build/engineering-preview/page-39.png` | 72277 | local or newly generated |
+| `build/engineering-preview/page-40.png` | 79077 | local or newly generated |
 | `build/final-dashboard-server-error.log` | 0 | local or newly generated |
 | `build/final-dashboard-server.log` | 42 | local or newly generated |
 | `build/final-gate/dsd8_cpu.v` | 486545 | local or newly generated |
@@ -427,12 +429,12 @@ Use `evidence/spec/` for current standard-I/O/echo timing, `evidence/synthesis/`
 | `build/spec-ci/C24.vcd.gz` | 8192 | local or newly generated |
 | `build/spec-ci/C25.vcd.gz` | 7962 | local or newly generated |
 | `build/spec-ci/C29.vcd.gz` | 26528 | local or newly generated |
-| `build/spec-ci/C34.vcd.gz` | 136948 | local or newly generated |
-| `build/spec-ci/C35.vcd.gz` | 5382 | local or newly generated |
-| `build/spec-ci/C36.vcd.gz` | 8135 | local or newly generated |
-| `build/spec-ci/C37.vcd.gz` | 7956 | local or newly generated |
-| `build/spec-ci/C39.vcd.gz` | 14534 | local or newly generated |
-| `build/spec-ci/C40.vcd.gz` | 17165 | local or newly generated |
+| `build/spec-ci/C34.vcd.gz` | 136950 | local or newly generated |
+| `build/spec-ci/C35.vcd.gz` | 5384 | local or newly generated |
+| `build/spec-ci/C36.vcd.gz` | 8136 | local or newly generated |
+| `build/spec-ci/C37.vcd.gz` | 7957 | local or newly generated |
+| `build/spec-ci/C39.vcd.gz` | 14535 | local or newly generated |
+| `build/spec-ci/C40.vcd.gz` | 17166 | local or newly generated |
 | `build/spec-ci/CONFORMANCE_REPORT.md` | 5131 | local or newly generated |
 | `build/spec-ci/contracts.zip` | 115234 | local or newly generated |
 | `build/spec-ci/results.json` | 21659 | local or newly generated |
@@ -571,14 +573,769 @@ Use `evidence/spec/` for current standard-I/O/echo timing, `evidence/synthesis/`
 | `build/visual-review/waveforms-3.png` | 260751 | local or newly generated |
 | `build/visual-review/waveforms-4.png` | 223689 | local or newly generated |
 | `build/visual-review/waveforms-5.png` | 160587 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/click/__init__.py` | 5145 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/click/_compat.py` | 17939 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/click/_termui_impl.py` | 32697 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/click/_textwrap.py` | 6270 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/click/_utils.py` | 1259 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/click/_winconsole.py` | 8413 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/click/core.py` | 149005 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/click/decorators.py` | 21744 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/click/exceptions.py` | 11862 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/click/formatting.py` | 10444 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/click/globals.py` | 1923 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/click/parser.py` | 19052 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/click/shell_completion.py` | 26058 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/click/termui.py` | 35883 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/click/testing.py` | 27625 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/click/types.py` | 47335 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/click/utils.py` | 21421 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/click-8.5.1.dist-info/licenses/LICENSE.txt` | 1475 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/__init__.py` | 355 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/__main__.py` | 874 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/__pip-runner__.py` | 1451 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/__init__.py` | 511 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/build_env/__init__.py` | 788 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/build_env/base.py` | 3440 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/build_env/installer.py` | 13046 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/build_env/noop.py` | 1001 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/build_env/venv.py` | 5692 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/build_env/virtual.py` | 4858 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/cache.py` | 10457 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/cli/__init__.py` | 131 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/cli/autocompletion.py` | 7353 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/cli/base_command.py` | 9431 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/cli/cmdoptions.py` | 41180 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/cli/command_context.py` | 817 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/cli/index_command.py` | 7504 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/cli/main.py` | 3209 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/cli/main_parser.py` | 4368 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/cli/parser.py` | 14147 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/cli/progress_bars.py` | 4706 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/cli/req_command.py` | 18952 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/cli/spinners.py` | 7362 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/cli/status_codes.py` | 136 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/commands/__init__.py` | 4026 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/commands/cache.py` | 9251 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/commands/check.py` | 2244 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/commands/completion.py` | 4565 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/commands/configuration.py` | 10132 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/commands/debug.py` | 6556 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/commands/download.py` | 5404 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/commands/freeze.py` | 3100 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/commands/hash.py` | 1679 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/commands/help.py` | 1108 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/commands/index.py` | 5608 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/commands/inspect.py` | 3185 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/commands/install.py` | 33761 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/commands/list.py` | 13908 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/commands/lock.py` | 5987 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/commands/search.py` | 5782 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/commands/show.py` | 8247 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/commands/uninstall.py` | 3868 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/commands/wheel.py` | 6187 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/configuration.py` | 14562 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/distributions/__init__.py` | 858 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/distributions/base.py` | 1907 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/distributions/installed.py` | 994 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/distributions/sdist.py` | 7783 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/distributions/wheel.py` | 1429 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/exceptions.py` | 38302 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/index/__init__.py` | 29 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/index/collector.py` | 16578 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/index/package_finder.py` | 43149 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/index/sources.py` | 8621 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/locations/__init__.py` | 14022 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/locations/_distutils.py` | 5975 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/locations/_sysconfig.py` | 7788 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/locations/base.py` | 2548 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/main.py` | 338 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/metadata/__init__.py` | 5824 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/metadata/_json.py` | 2711 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/metadata/base.py` | 25642 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/metadata/importlib/__init__.py` | 135 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/metadata/importlib/_compat.py` | 2804 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/metadata/importlib/_dists.py` | 8717 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/metadata/importlib/_envs.py` | 5590 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/metadata/pkg_resources.py` | 10544 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/models/__init__.py` | 62 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/models/candidate.py` | 824 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/models/direct_url.py` | 944 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/models/format_control.py` | 2471 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/models/index.py` | 1030 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/models/installation_report.py` | 2846 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/models/link.py` | 23474 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/models/release_control.py` | 3365 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/models/scheme.py` | 558 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/models/search_scope.py` | 4461 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/models/selection_prefs.py` | 1503 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/models/target_python.py` | 4243 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/models/wheel.py` | 2920 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/network/__init__.py` | 49 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/network/auth.py` | 21545 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/network/cache.py` | 4862 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/network/download.py` | 14618 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/network/lazy_wheel.py` | 7646 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/network/session.py` | 19924 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/network/utils.py` | 8128 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/network/xmlrpc.py` | 1830 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/operations/__init__.py` | 0 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/operations/build/__init__.py` | 0 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/operations/build/build_tracker.py` | 4771 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/operations/build/metadata.py` | 1421 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/operations/build/metadata_editable.py` | 1509 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/operations/build/wheel.py` | 1136 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/operations/build/wheel_editable.py` | 1478 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/operations/check.py` | 5891 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/operations/freeze.py` | 9854 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/operations/install/__init__.py` | 50 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/operations/install/wheel.py` | 29078 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/operations/prepare.py` | 35030 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/pyproject.py` | 4555 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/req/__init__.py` | 3140 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/req/constructors.py` | 22276 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/req/pep723.py` | 1242 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/req/req_dependency_group.py` | 3145 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/req/req_file.py` | 20644 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/req/req_install.py` | 32173 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/req/req_set.py` | 2828 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/req/req_uninstall.py` | 24276 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/resolution/__init__.py` | 0 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/resolution/base.py` | 573 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/resolution/legacy/__init__.py` | 0 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/resolution/legacy/resolver.py` | 24110 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/resolution/resolvelib/__init__.py` | 0 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/resolution/resolvelib/base.py` | 5900 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/resolution/resolvelib/candidates.py` | 20848 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/resolution/resolvelib/factory.py` | 36162 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/resolution/resolvelib/found_candidates.py` | 6005 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/resolution/resolvelib/provider.py` | 12310 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/resolution/resolvelib/reporter.py` | 3918 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/resolution/resolvelib/requirements.py` | 8239 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/resolution/resolvelib/resolver.py` | 13849 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/self_outdated_check.py` | 8097 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/utils/__init__.py` | 0 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/utils/_jaraco_text.py` | 3350 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/utils/_log.py` | 1015 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/utils/appdirs.py` | 1681 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/utils/compat.py` | 2601 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/utils/compatibility_tags.py` | 6630 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/utils/datetime.py` | 868 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/utils/deprecation.py` | 4537 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/utils/direct_url_helpers.py` | 3363 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/utils/egg_link.py` | 2459 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/utils/entrypoints.py` | 3324 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/utils/filesystem.py` | 6812 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/utils/filetypes.py` | 689 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/utils/glibc.py` | 3726 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/utils/hashes.py` | 5040 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/utils/logging.py` | 13919 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/utils/misc.py` | 25408 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/utils/packaging.py` | 1601 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/utils/pylock.py` | 10290 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/utils/retry.py` | 1488 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/utils/subprocess.py` | 9001 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/utils/temp_dir.py` | 9303 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/utils/unpacking.py` | 14789 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/utils/urls.py` | 1647 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/utils/virtualenv.py` | 2272 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/utils/wheel.py` | 4468 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/vcs/__init__.py` | 596 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/vcs/bazaar.py` | 3734 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/vcs/git.py` | 19273 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/vcs/mercurial.py` | 5575 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/vcs/subversion.py` | 11787 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/vcs/versioncontrol.py` | 22579 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_internal/wheel_builder.py` | 9146 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/__init__.py` | 4907 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/bom.cdx.json` | 5319 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/cachecontrol/__init__.py` | 820 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/cachecontrol/_cmd.py` | 1737 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/cachecontrol/adapter.py` | 6586 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/cachecontrol/cache.py` | 1953 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/cachecontrol/caches/__init__.py` | 303 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/cachecontrol/caches/file_cache.py` | 4117 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/cachecontrol/caches/redis_cache.py` | 1386 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/cachecontrol/controller.py` | 19102 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/cachecontrol/filewrapper.py` | 4354 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/cachecontrol/heuristics.py` | 4881 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/cachecontrol/LICENSE.txt` | 558 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/cachecontrol/serialize.py` | 5163 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/cachecontrol/wrapper.py` | 1417 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/certifi/__init__.py` | 94 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/certifi/__main__.py` | 255 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/certifi/core.py` | 3442 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/distlib/__init__.py` | 625 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/distlib/compat.py` | 40605 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/distlib/LICENSE.txt` | 14531 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/distlib/resources.py` | 11350 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/distlib/scripts.py` | 18835 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/distlib/util.py` | 68167 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/distro/__init__.py` | 981 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/distro/__main__.py` | 64 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/distro/distro.py` | 49430 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/idna/__init__.py` | 868 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/idna/__main__.py` | 83 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/idna/cli.py` | 4139 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/idna/codec.py` | 5040 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/idna/compat.py` | 1353 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/idna/core.py` | 24685 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/idna/idnadata.py` | 44862 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/idna/intranges.py` | 1851 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/idna/LICENSE.md` | 1541 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/idna/package_data.py` | 21 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/idna/uts46data.py` | 234325 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/msgpack/__init__.py` | 1109 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/msgpack/exceptions.py` | 1081 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/msgpack/ext.py` | 5726 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/msgpack/fallback.py` | 32390 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/packaging/__init__.py` | 494 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/packaging/_elffile.py` | 3211 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/packaging/_manylinux.py` | 9559 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/packaging/_musllinux.py` | 2707 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/packaging/_parser.py` | 11698 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/packaging/_structures.py` | 1109 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/packaging/_tokenizer.py` | 5391 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/packaging/dependency_groups.py` | 10218 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/packaging/direct_url.py` | 10917 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/packaging/errors.py` | 2680 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/packaging/licenses/__init__.py` | 7293 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/packaging/licenses/_spdx.py` | 51122 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/packaging/markers.py` | 17067 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/packaging/metadata.py` | 38770 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/packaging/pylock.py` | 33890 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/packaging/requirements.py` | 4395 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/packaging/specifiers.py` | 71550 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/packaging/tags.py` | 34236 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/packaging/utils.py` | 9848 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/packaging/version.py` | 38393 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/pkg_resources/__init__.py` | 124451 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/platformdirs/__init__.py` | 32389 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/platformdirs/__main__.py` | 1773 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/platformdirs/_xdg.py` | 7894 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/platformdirs/android.py` | 11566 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/platformdirs/api.py` | 14887 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/platformdirs/macos.py` | 9538 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/platformdirs/unix.py` | 13317 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/platformdirs/version.py` | 522 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/platformdirs/windows.py` | 15798 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/pygments/__init__.py` | 2986 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/pygments/__main__.py` | 356 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/pygments/console.py` | 1721 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/pygments/filter.py` | 1913 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/pygments/filters/__init__.py` | 40397 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/pygments/formatter.py` | 4393 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/pygments/formatters/__init__.py` | 5388 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/pygments/formatters/_mapping.py` | 4176 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/pygments/lexer.py` | 35394 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/pygments/lexers/__init__.py` | 12118 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/pygments/lexers/_mapping.py` | 77934 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/pygments/lexers/python.py` | 54250 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/pygments/modeline.py` | 1008 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/pygments/plugin.py` | 1928 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/pygments/regexopt.py` | 3308 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/pygments/scanner.py` | 3095 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/pygments/sphinxext.py` | 7984 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/pygments/style.py` | 6423 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/pygments/styles/__init__.py` | 2045 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/pygments/styles/_mapping.py` | 3312 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/pygments/token.py` | 6229 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/pygments/unistring.py` | 63211 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/pygments/util.py` | 10046 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/pyproject_hooks/__init__.py` | 691 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/pyproject_hooks/_impl.py` | 14936 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/pyproject_hooks/_in_process/__init__.py` | 557 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/pyproject_hooks/_in_process/_in_process.py` | 12216 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/requests/__init__.py` | 5873 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/requests/__version__.py` | 435 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/requests/_internal_utils.py` | 1542 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/requests/_types.py` | 5838 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/requests/adapters.py` | 28208 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/requests/api.py` | 7152 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/requests/auth.py` | 12233 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/requests/certs.py` | 442 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/requests/compat.py` | 2035 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/requests/cookies.py` | 21549 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/requests/exceptions.py` | 4576 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/requests/help.py` | 4114 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/requests/hooks.py` | 1138 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/requests/models.py` | 41848 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/requests/packages.py` | 1057 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/requests/sessions.py` | 34248 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/requests/status_codes.py` | 4351 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/requests/structures.py` | 4134 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/requests/utils.py` | 36334 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/resolvelib/__init__.py` | 541 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/resolvelib/providers.py` | 8914 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/resolvelib/reporters.py` | 2037 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/resolvelib/resolvers/__init__.py` | 640 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/resolvelib/resolvers/abstract.py` | 1543 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/resolvelib/resolvers/criterion.py` | 1768 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/resolvelib/resolvers/exceptions.py` | 1768 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/resolvelib/resolvers/resolution.py` | 24212 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/resolvelib/structs.py` | 6420 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/rich/__init__.py` | 6090 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/rich/__main__.py` | 7896 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/rich/_cell_widths.py` | 10209 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/rich/_emoji_codes.py` | 140235 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/rich/_emoji_replace.py` | 1064 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/rich/_export_format.py` | 2128 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/rich/_extension.py` | 265 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/rich/_fileno.py` | 799 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/rich/_inspect.py` | 9656 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/rich/_log_render.py` | 3225 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/rich/_loop.py` | 1236 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/rich/_null_file.py` | 1394 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/rich/_palettes.py` | 7063 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/rich/_pick.py` | 423 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/rich/_ratio.py` | 5325 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/rich/_spinners.py` | 19919 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/rich/_stack.py` | 351 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/rich/_timer.py` | 417 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/rich/_win32_console.py` | 22755 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/rich/_windows.py` | 1925 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/rich/_windows_renderer.py` | 2783 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/rich/_wrap.py` | 3404 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/rich/abc.py` | 890 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/rich/align.py` | 10324 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/rich/ansi.py` | 6921 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/rich/bar.py` | 3263 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/rich/box.py` | 10686 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/rich/cells.py` | 5130 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/rich/color.py` | 18211 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/rich/color_triplet.py` | 1054 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/rich/columns.py` | 7131 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/rich/console.py` | 100849 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/rich/constrain.py` | 1288 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/rich/containers.py` | 5502 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/rich/control.py` | 6487 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/rich/default_styles.py` | 8257 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/rich/diagnose.py` | 1025 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/rich/emoji.py` | 2367 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/rich/errors.py` | 642 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/rich/file_proxy.py` | 1683 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/rich/filesize.py` | 2484 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/rich/highlighter.py` | 9586 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/rich/json.py` | 5031 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/rich/jupyter.py` | 3252 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/rich/layout.py` | 14004 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/rich/live.py` | 15180 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/rich/live_render.py` | 3521 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/rich/logging.py` | 12468 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/rich/markup.py` | 8451 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/rich/measure.py` | 5305 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/rich/padding.py` | 4908 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/rich/pager.py` | 828 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/rich/palette.py` | 3396 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/rich/panel.py` | 11157 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/rich/pretty.py` | 36391 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/rich/progress.py` | 60408 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/rich/progress_bar.py` | 8162 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/rich/prompt.py` | 12447 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/rich/protocol.py` | 1391 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/rich/region.py` | 166 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/rich/repr.py` | 4431 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/rich/rule.py` | 4602 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/rich/scope.py` | 2843 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/rich/screen.py` | 1591 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/rich/segment.py` | 24743 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/rich/spinner.py` | 4214 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/rich/status.py` | 4424 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/rich/style.py` | 26990 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/rich/styled.py` | 1258 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/rich/syntax.py` | 36371 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/rich/table.py` | 40049 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/rich/terminal_theme.py` | 3370 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/rich/text.py` | 47552 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/rich/theme.py` | 3771 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/rich/themes.py` | 102 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/rich/traceback.py` | 35861 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/rich/tree.py` | 9451 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/tomli/__init__.py` | 314 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/tomli/_parser.py` | 26440 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/tomli/_re.py` | 3396 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/tomli/_types.py` | 254 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/tomli_w/__init__.py` | 169 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/tomli_w/_writer.py` | 6961 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/truststore/__init__.py` | 1320 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/truststore/_api.py` | 11413 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/truststore/_macos.py` | 20503 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/truststore/_openssl.py` | 2412 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/truststore/_ssl_constants.py` | 1130 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/truststore/_windows.py` | 17993 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/urllib3/__init__.py` | 6979 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/urllib3/_base_connection.py` | 5580 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/urllib3/_collections.py` | 17522 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/urllib3/_request_methods.py` | 9931 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/urllib3/_version.py` | 520 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/urllib3/connection.py` | 42786 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/urllib3/connectionpool.py` | 44164 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/urllib3/contrib/__init__.py` | 0 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/urllib3/contrib/emscripten/__init__.py` | 870 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/urllib3/contrib/emscripten/connection.py` | 8960 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/urllib3/contrib/emscripten/fetch.py` | 23520 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/urllib3/contrib/emscripten/request.py` | 566 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/urllib3/contrib/emscripten/response.py` | 9719 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/urllib3/contrib/pyopenssl.py` | 19760 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/urllib3/contrib/socks.py` | 7639 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/urllib3/exceptions.py` | 9945 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/urllib3/fields.py` | 10801 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/urllib3/filepost.py` | 2388 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/urllib3/http2/__init__.py` | 1741 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/urllib3/http2/connection.py` | 12578 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/urllib3/http2/probe.py` | 3014 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/urllib3/LICENSE.txt` | 1093 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/urllib3/poolmanager.py` | 23929 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/urllib3/response.py` | 53031 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/urllib3/util/__init__.py` | 1001 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/urllib3/util/connection.py` | 4444 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/urllib3/util/proxy.py` | 1148 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/urllib3/util/request.py` | 8086 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/urllib3/util/response.py` | 3374 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/urllib3/util/retry.py` | 19577 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/urllib3/util/ssl_.py` | 17742 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/urllib3/util/ssl_match_hostname.py` | 5479 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/urllib3/util/ssltransport.py` | 8847 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/urllib3/util/timeout.py` | 10363 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/urllib3/util/url.py` | 15256 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/urllib3/util/util.py` | 1146 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/urllib3/util/wait.py` | 4423 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip/_vendor/vendor.txt` | 317 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip-26.2.1.dist-info/entry_points.txt` | 84 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip-26.2.1.dist-info/licenses/AUTHORS.txt` | 12139 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip-26.2.1.dist-info/licenses/LICENSE.txt` | 1093 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip-26.2.1.dist-info/licenses/src/pip/_vendor/cachecontrol/LICENSE.txt` | 558 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip-26.2.1.dist-info/licenses/src/pip/_vendor/distlib/LICENSE.txt` | 14531 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip-26.2.1.dist-info/licenses/src/pip/_vendor/idna/LICENSE.md` | 1541 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/pip-26.2.1.dist-info/licenses/src/pip/_vendor/urllib3/LICENSE.txt` | 1093 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/platformdirs/__init__.py` | 51672 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/platformdirs/__main__.py` | 2157 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/platformdirs/_android.py` | 2359 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/platformdirs/_paths.py` | 4860 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/platformdirs/_runtime.py` | 3031 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/platformdirs/_xdg.py` | 10456 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/platformdirs/android.py` | 8219 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/platformdirs/api.py` | 31439 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/platformdirs/ios.py` | 6195 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/platformdirs/macos.py` | 13041 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/platformdirs/pytest_plugin.py` | 1010 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/platformdirs/testing.py` | 4882 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/platformdirs/unix.py` | 22571 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/platformdirs/version.py` | 524 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/platformdirs/windows.py` | 18976 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/platformdirs-4.14.10.dist-info/entry_points.txt` | 53 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/platformdirs-4.14.10.dist-info/sboms/platformdirs.cdx.json` | 495916 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/wasmtime/__init__.py` | 1926 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/wasmtime/_bindings.py` | 313636 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/wasmtime/_config.py` | 20753 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/wasmtime/_engine.py` | 821 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/wasmtime/_error.py` | 2115 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/wasmtime/_exportable.py` | 318 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/wasmtime/_extern.py` | 1801 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/wasmtime/_ffi.py` | 7054 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/wasmtime/_func.py` | 8334 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/wasmtime/_globals.py` | 2257 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/wasmtime/_instance.py` | 3400 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/wasmtime/_instance_pre.py` | 1912 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/wasmtime/_linker.py` | 10873 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/wasmtime/_managed.py` | 2574 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/wasmtime/_memory.py` | 6115 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/wasmtime/_module.py` | 5898 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/wasmtime/_sharedmemory.py` | 2748 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/wasmtime/_slab.py` | 671 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/wasmtime/_store.py` | 6021 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/wasmtime/_table.py` | 3850 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/wasmtime/_tag.py` | 1812 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/wasmtime/_trap.py` | 12495 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/wasmtime/_types.py` | 17626 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/wasmtime/_value.py` | 9509 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/wasmtime/_wasi.py` | 8112 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/wasmtime/_wat2wasm.py` | 1802 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/wasmtime/component/__init__.py` | 1303 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/wasmtime/component/_component.py` | 5796 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/wasmtime/component/_enter.py` | 1165 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/wasmtime/component/_func.py` | 2797 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/wasmtime/component/_instance.py` | 2198 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/wasmtime/component/_linker.py` | 10495 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/wasmtime/component/_resource_type.py` | 1327 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/wasmtime/component/_resources.py` | 4568 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/wasmtime/component/_types.py` | 50684 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/wasmtime-47.0.1.dist-info/top_level.txt` | 9 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_runtime/__init__.py` | 6682 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_runtime-1.96.dist-info/licenses/LICENSE.txt` | 763 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_runtime-1.96.dist-info/top_level.txt` | 15 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/__init__.py` | 1189 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/sby.py` | 19752 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/abc9_map.v` | 1206 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/abc9_model.v` | 764 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/abc9_unmap.v` | 751 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/achronix/speedster22i/cells_map.v` | 2628 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/achronix/speedster22i/cells_sim.v` | 2340 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/adff2dff.v` | 575 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/analogdevices/abc9_model.v` | 1504 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/analogdevices/arith_map.v` | 4049 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/analogdevices/brams.txt` | 5225 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/analogdevices/brams_map.v` | 5688 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/analogdevices/cells_map.v` | 16248 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/analogdevices/cells_sim.v` | 28805 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/analogdevices/dsp_map.v` | 1110 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/analogdevices/ff_map.v` | 2364 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/analogdevices/lut_map.v` | 2546 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/analogdevices/lutrams.txt` | 353 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/analogdevices/lutrams_map.v` | 2510 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/analogdevices/mux_map.v` | 2505 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/anlogic/arith_map.v` | 2467 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/anlogic/brams.txt` | 1137 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/anlogic/brams_map.v` | 12152 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/anlogic/cells_map.v` | 3928 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/anlogic/cells_sim.v` | 3204 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/anlogic/eagle_bb.v` | 33554 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/anlogic/lutrams.txt` | 151 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/anlogic/lutrams_map.v` | 661 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/choices/han-carlson.v` | 1188 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/choices/kogge-stone.v` | 1583 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/choices/sklansky.v` | 781 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/cmp2lcu.v` | 5260 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/cmp2lut.v` | 2644 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/cmp2softlogic.v` | 2716 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/dff2ff.v` | 299 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/ecp5/cells_bb.v` | 62108 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/ecp5/cells_sim.v` | 11868 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/efinix/arith_map.v` | 2427 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/efinix/brams.txt` | 296 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/efinix/brams_map.v` | 3601 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/efinix/cells_map.v` | 2693 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/efinix/cells_sim.v` | 5361 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/efinix/gbuf_map.v` | 131 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/fabulous/cells_bb.v` | 449 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/gate2lut.v` | 1447 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/gatemate/arith_map.v` | 1947 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/gatemate/brams.txt` | 1210 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/gatemate/brams_map.v` | 29096 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/gatemate/cells_bb.v` | 11626 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/gatemate/cells_sim.v` | 64076 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/gatemate/inv_map.v` | 180 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/gatemate/lut_map.v` | 1513 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/gatemate/lut_tree_map.v` | 19119 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/gatemate/mul_map.v` | 2029 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/gatemate/mux_map.v` | 1437 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/gatemate/reg_map.v` | 1820 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/gowin/arith_map.v` | 2103 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/gowin/brams.txt` | 1201 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/gowin/brams_map.v` | 8961 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/gowin/brams_map_gw5a.v` | 8925 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/gowin/cells_latch.v` | 1228 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/gowin/cells_map.v` | 6100 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/gowin/cells_sim.v` | 49381 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/gowin/cells_xtra_gw1n.v` | 65241 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/gowin/cells_xtra_gw2a.v` | 64153 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/gowin/cells_xtra_gw5a.v` | 146647 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/gowin/dsp_map.v` | 1357 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/gowin/lutrams.txt` | 160 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/gowin/lutrams_map.v` | 1122 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/ice40/abc9_model.v` | 3612 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/ice40/arith_map.v` | 2171 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/ice40/brams.txt` | 300 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/ice40/brams_map.v` | 4318 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/ice40/cells_map.v` | 1087 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/ice40/cells_sim.v` | 153943 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/ice40/dsp_map.v` | 789 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/ice40/ff_map.v` | 3043 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/ice40/latches_map.v` | 258 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/ice40/spram.txt` | 153 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/ice40/spram_map.v` | 475 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/include/backends/cxxrtl/runtime/README.txt` | 1195 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/intel/common/altpll_bb.v` | 14302 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/intel/common/brams_m9k.txt` | 518 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/intel/common/brams_map_m9k.v` | 4318 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/intel/common/ff_map.v` | 630 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/intel/common/m9k_bb.v` | 3076 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/intel/cyclone10lp/cells_map.v` | 3440 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/intel/cyclone10lp/cells_sim.v` | 4373 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/intel/cycloneiv/cells_map.v` | 2300 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/intel/cycloneiv/cells_sim.v` | 9688 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/intel/cycloneive/cells_map.v` | 3435 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/intel/cycloneive/cells_sim.v` | 9839 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/intel/max10/cells_map.v` | 2316 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/intel/max10/cells_sim.v` | 10812 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/intel/max10/dsp_map.v` | 2070 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/intel_alm/common/abc9_map.v` | 630 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/intel_alm/common/abc9_model.v` | 342 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/intel_alm/common/abc9_unmap.v` | 352 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/intel_alm/common/alm_map.v` | 1504 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/intel_alm/common/alm_sim.v` | 6106 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/intel_alm/common/arith_alm_map.v` | 2096 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/intel_alm/common/bram_m10k.txt` | 578 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/intel_alm/common/bram_m10k_map.v` | 746 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/intel_alm/common/dff_map.v` | 579 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/intel_alm/common/dff_sim.v` | 3656 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/intel_alm/common/dsp_map.v` | 891 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/intel_alm/common/dsp_sim.v` | 2238 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/intel_alm/common/lutram_mlab.txt` | 317 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/intel_alm/common/megafunction_bb.v` | 23485 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/intel_alm/common/mem_sim.v` | 3709 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/intel_alm/common/misc_sim.v` | 563 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/intel_alm/cyclonev/cells_sim.v` | 5522 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/lattice/arith_map_ccu2c.v` | 2592 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/lattice/arith_map_ccu2d.v` | 2596 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/lattice/arith_map_nexus.v` | 2804 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/lattice/brams_16kd.txt` | 812 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/lattice/brams_8kc.txt` | 917 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/lattice/brams_map_16kd.v` | 11907 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/lattice/brams_map_8kc.v` | 8100 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/lattice/brams_map_nexus.v` | 15615 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/lattice/brams_nexus.txt` | 882 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/lattice/cells_bb_ecp5.v` | 62108 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/lattice/cells_bb_nexus.v` | 1204704 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/lattice/cells_bb_xo2.v` | 22342 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/lattice/cells_bb_xo3.v` | 22342 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/lattice/cells_bb_xo3d.v` | 22369 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/lattice/cells_map_nexus.v` | 3947 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/lattice/cells_map_trellis.v` | 15010 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/lattice/cells_sim_ecp5.v` | 11868 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/lattice/cells_sim_nexus.v` | 25103 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/lattice/cells_sim_xo2.v` | 49 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/lattice/cells_sim_xo3.v` | 49 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/lattice/cells_sim_xo3d.v` | 49 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/lattice/dsp_map_18x18.v` | 1436 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/lattice/dsp_map_nexus.v` | 4852 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/lattice/latches_map.v` | 258 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/lattice/lrams_map_nexus.v` | 8557 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/lattice/lrams_nexus.txt` | 324 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/lattice/lutrams_map_nexus.v` | 429 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/lattice/lutrams_map_trellis.v` | 519 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/lattice/lutrams_nexus.txt` | 148 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/lattice/lutrams_trellis.txt` | 145 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/microchip/arith_map.v` | 2823 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/microchip/cells_map.v` | 3260 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/microchip/cells_sim.v` | 11825 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/microchip/LSRAM.txt` | 4763 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/microchip/LSRAM_map.v` | 9348 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/microchip/polarfire_dsp_map.v` | 2207 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/microchip/uSRAM.txt` | 1596 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/microchip/uSRAM_map.v` | 2886 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/mul2dsp.v` | 9201 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/nanoxplore/arith_map.v` | 2095 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/nanoxplore/brams.txt` | 832 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/nanoxplore/brams_map.v` | 2514 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/nanoxplore/cells_bb.v` | 2925 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/nanoxplore/cells_bb_l.v` | 53764 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/nanoxplore/cells_bb_m.v` | 35018 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/nanoxplore/cells_bb_u.v` | 70764 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/nanoxplore/cells_map.v` | 4402 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/nanoxplore/cells_sim.v` | 10418 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/nanoxplore/cells_sim_l.v` | 0 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/nanoxplore/cells_sim_m.v` | 0 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/nanoxplore/cells_sim_u.v` | 7926 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/nanoxplore/cells_wrap.v` | 3853 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/nanoxplore/cells_wrap_l.v` | 45791 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/nanoxplore/cells_wrap_m.v` | 30155 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/nanoxplore/cells_wrap_u.v` | 87726 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/nanoxplore/io_map.v` | 483 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/nanoxplore/latches_map.v` | 258 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/nanoxplore/rf_rams_l.txt` | 216 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/nanoxplore/rf_rams_m.txt` | 216 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/nanoxplore/rf_rams_map_l.v` | 662 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/nanoxplore/rf_rams_map_m.v` | 662 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/nanoxplore/rf_rams_map_u.v` | 8390 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/nanoxplore/rf_rams_u.txt` | 1050 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/nexus/cells_sim.v` | 25103 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/nexus/cells_xtra.v` | 1204704 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/pmux2mux.v` | 342 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/python3/sby_autotune.py` | 25325 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/python3/sby_cmdline.py` | 6470 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/python3/sby_core.py` | 66243 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/python3/sby_design.py` | 9150 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/python3/sby_engine_abc.py` | 9976 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/python3/sby_engine_aiger.py` | 11980 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/python3/sby_engine_btor.py` | 14948 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/python3/sby_engine_itp.py` | 4252 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/python3/sby_engine_smtbmc.py` | 12827 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/python3/sby_jobserver.py` | 12200 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/python3/sby_mode_bmc.py` | 2040 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/python3/sby_mode_cover.py` | 1598 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/python3/sby_mode_live.py` | 1491 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/python3/sby_mode_prove.py` | 2212 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/python3/sby_sim.py` | 4532 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/python3/sby_status.py` | 21065 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/python3/smtio.py` | 49883 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/python3/ywio.py` | 12434 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/quicklogic/common/cells_sim.v` | 366 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/quicklogic/pp3/abc9_map.v` | 769 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/quicklogic/pp3/abc9_model.v` | 197 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/quicklogic/pp3/abc9_unmap.v` | 384 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/quicklogic/pp3/cells_map.v` | 499 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/quicklogic/pp3/cells_sim.v` | 7927 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/quicklogic/pp3/ffs_map.v` | 194 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/quicklogic/pp3/latches_map.v` | 258 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/quicklogic/pp3/lut_map.v` | 928 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/quicklogic/qlf_k6n10f/arith_map.v` | 2559 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/quicklogic/qlf_k6n10f/bram_types_sim.v` | 2551705 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/quicklogic/qlf_k6n10f/brams_map.v` | 103559 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/quicklogic/qlf_k6n10f/brams_sim.v` | 339635 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/quicklogic/qlf_k6n10f/cells_sim.v` | 7346 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/quicklogic/qlf_k6n10f/dsp_final_map.v` | 7383 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/quicklogic/qlf_k6n10f/dsp_map.v` | 3086 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/quicklogic/qlf_k6n10f/dsp_sim.v` | 107262 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/quicklogic/qlf_k6n10f/ffs_map.v` | 3132 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/quicklogic/qlf_k6n10f/libmap_brams.txt` | 352 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/quicklogic/qlf_k6n10f/libmap_brams_map.v` | 14120 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/quicklogic/qlf_k6n10f/sram1024x18_mem.v` | 1127 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/quicklogic/qlf_k6n10f/TDP18K_FIFO.v` | 10404 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/quicklogic/qlf_k6n10f/ufifo_ctl.v` | 19068 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/sf2/arith_map.v` | 1941 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/sf2/cells_map.v` | 1745 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/sf2/cells_sim.v` | 8449 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/simcells.v` | 91313 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/simlib.v` | 79219 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/smtmap.v` | 654 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/techmap.v` | 16627 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/xilinx/abc9_model.v` | 1497 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/xilinx/arith_map.v` | 4592 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/xilinx/brams_xc2v.txt` | 665 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/xilinx/brams_xc2v_map.v` | 11752 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/xilinx/brams_xc3sda.txt` | 2357 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/xilinx/brams_xc3sda_map.v` | 5618 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/xilinx/brams_xc4v.txt` | 3268 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/xilinx/brams_xc4v_map.v` | 3501 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/xilinx/brams_xc5v_map.v` | 5590 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/xilinx/brams_xc6v_map.v` | 7211 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/xilinx/brams_xcu_map.v` | 5948 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/xilinx/brams_xcv.txt` | 302 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/xilinx/brams_xcv_map.v` | 5210 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/xilinx/cells_map.v` | 16083 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/xilinx/cells_sim.v` | 161292 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/xilinx/cells_xtra.v` | 1632201 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/xilinx/ff_map.v` | 4942 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/xilinx/lut_map.v` | 3502 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/xilinx/lutrams_xc5v.txt` | 1364 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/xilinx/lutrams_xc5v_map.v` | 19522 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/xilinx/lutrams_xcu.txt` | 2165 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/xilinx/lutrams_xcv.txt` | 797 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/xilinx/lutrams_xcv_map.v` | 3209 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/xilinx/mux_map.v` | 2498 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/xilinx/urams.txt` | 972 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/xilinx/urams_map.v` | 6890 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/xilinx/xc3s_mult_map.v` | 265 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/xilinx/xc3sda_dsp_map.v` | 559 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/xilinx/xc4v_dsp_map.v` | 661 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/xilinx/xc5v_dsp_map.v` | 784 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/xilinx/xc6s_dsp_map.v` | 560 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/xilinx/xc7_dsp_map.v` | 884 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/share/xilinx/xcu_dsp_map.v` | 881 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/smtbmc.py` | 75360 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys/witness.py` | 17399 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys-0.71.0.0.post1285.dist-info/entry_points.txt` | 220 | local or newly generated |
+| `build/yosys-venv/Lib/site-packages/yowasp_yosys-0.71.0.0.post1285.dist-info/top_level.txt` | 13 | local or newly generated |
+| `build/yosys-venv/Scripts/Activate.ps1` | 28473 | local or newly generated |
 | [CONTRIBUTING.md](../CONTRIBUTING.md) | 1388 | tracked |
 | `conversation_log.md` | 87732 | local or newly generated |
 | [dashboard/__init__.py](../dashboard/__init__.py) | 82 | tracked |
 | [dashboard/assets/replay.json](../dashboard/assets/replay.json) | 336399 | tracked |
 | [dashboard/build_data.py](../dashboard/build_data.py) | 1130 | tracked |
 | [dashboard/guide.html](../dashboard/guide.html) | 3165 | tracked |
-| [dashboard/index.html](../dashboard/index.html) | 9685 | tracked |
-| [dashboard/README.md](../dashboard/README.md) | 7881 | tracked |
+| [dashboard/index.html](../dashboard/index.html) | 9870 | tracked |
+| [dashboard/README.md](../dashboard/README.md) | 8064 | tracked |
 | [dashboard/screenshots/add-writeback-datapath.png](../dashboard/screenshots/add-writeback-datapath.png) | 112701 | tracked |
 | [dashboard/screenshots/manifest.json](../dashboard/screenshots/manifest.json) | 38126 | tracked |
 | [dashboard/screenshots/memory-io-desktop-full.png](../dashboard/screenshots/memory-io-desktop-full.png) | 177275 | tracked |
@@ -598,14 +1355,14 @@ Use `evidence/spec/` for current standard-I/O/echo timing, `evidence/synthesis/`
 | [dashboard/static/dashboard.css](../dashboard/static/dashboard.css) | 8198 | tracked |
 | [dashboard/static/favicon.svg](../dashboard/static/favicon.svg) | 366 | tracked |
 | [dashboard/tests/browser.mjs](../dashboard/tests/browser.mjs) | 15291 | tracked |
-| [dashboard/tests/test_server.py](../dashboard/tests/test_server.py) | 6060 | tracked |
+| [dashboard/tests/test_server.py](../dashboard/tests/test_server.py) | 6411 | tracked |
 | [DELIVERABLES_SUMMARY.md](../DELIVERABLES_SUMMARY.md) | 4367 | tracked |
 | [doc/ASSESSMENT_EVIDENCE_PLAN.md](../doc/ASSESSMENT_EVIDENCE_PLAN.md) | 9639 | tracked |
 | [doc/BUG_LOG.md](../doc/BUG_LOG.md) | 3857 | tracked |
 | [doc/bug_log_template.md](../doc/bug_log_template.md) | 768 | tracked |
 | [doc/DESIGN_REPORT.md](../doc/DESIGN_REPORT.md) | 18411 | tracked |
 | [doc/design_report_template.md](../doc/design_report_template.md) | 1765 | tracked |
-| [doc/ENGINEERING_REPORT.md](../doc/ENGINEERING_REPORT.md) | 83366 | tracked |
+| [doc/ENGINEERING_REPORT.md](../doc/ENGINEERING_REPORT.md) | 92259 | tracked |
 | [doc/ENGINEERING_REPORT_DRAFT_32_CHAPTERS.md](../doc/ENGINEERING_REPORT_DRAFT_32_CHAPTERS.md) | 77067 | tracked |
 | [doc/interrupt_addon.md](../doc/interrupt_addon.md) | 9104 | tracked |
 | [doc/VERIFICATION_REPORT.md](../doc/VERIFICATION_REPORT.md) | 13247 | tracked |
@@ -626,10 +1383,11 @@ Use `evidence/spec/` for current standard-I/O/echo timing, `evidence/synthesis/`
 | [docs/assets/engineering/ldi-detail.png](../docs/assets/engineering/ldi-detail.png) | 27053 | tracked |
 | [docs/assets/engineering/ldi-gtkw.png](../docs/assets/engineering/ldi-gtkw.png) | 31029 | tracked |
 | [docs/assets/engineering/ldi.svg](../docs/assets/engineering/ldi.svg) | 7225 | tracked |
-| [docs/assets/engineering/manifest.json](../docs/assets/engineering/manifest.json) | 17462 | tracked |
+| [docs/assets/engineering/manifest.json](../docs/assets/engineering/manifest.json) | 17649 | tracked |
 | [docs/assets/engineering/pwm-detail.png](../docs/assets/engineering/pwm-detail.png) | 30773 | tracked |
 | [docs/assets/engineering/pwm-gtkw.png](../docs/assets/engineering/pwm-gtkw.png) | 34296 | tracked |
 | [docs/assets/engineering/pwm-map.svg](../docs/assets/engineering/pwm-map.svg) | 1560 | tracked |
+| [docs/assets/engineering/pwm-model.svg](../docs/assets/engineering/pwm-model.svg) | 3763 | tracked |
 | [docs/assets/engineering/pwm.svg](../docs/assets/engineering/pwm.svg) | 16994 | tracked |
 | [docs/assets/engineering/ram-detail.png](../docs/assets/engineering/ram-detail.png) | 33340 | tracked |
 | [docs/assets/engineering/ram-gtkw.png](../docs/assets/engineering/ram-gtkw.png) | 36902 | tracked |
@@ -820,11 +1578,11 @@ Use `evidence/spec/` for current standard-I/O/echo timing, `evidence/synthesis/`
 | [docs/CONFORMANCE_REPORT.md](../docs/CONFORMANCE_REPORT.md) | 5131 | tracked |
 | [docs/CROSS_TEAM.md](../docs/CROSS_TEAM.md) | 2958 | tracked |
 | [docs/cycles.html](../docs/cycles.html) | 66666 | tracked |
-| [docs/DEMONSTRATIONS.md](../docs/DEMONSTRATIONS.md) | 3551 | tracked |
-| [docs/DOCUMENTATION_BUILD.md](../docs/DOCUMENTATION_BUILD.md) | 5734 | tracked |
+| [docs/DEMONSTRATIONS.md](../docs/DEMONSTRATIONS.md) | 5309 | tracked |
+| [docs/DOCUMENTATION_BUILD.md](../docs/DOCUMENTATION_BUILD.md) | 5761 | tracked |
 | [docs/DOCUMENTATION_PLAN.md](../docs/DOCUMENTATION_PLAN.md) | 3753 | tracked |
 | [docs/DOCUMENTATION_UPDATE_SUMMARY.md](../docs/DOCUMENTATION_UPDATE_SUMMARY.md) | 7228 | tracked |
-| [docs/engineering.html](../docs/engineering.html) | 106741 | tracked |
+| [docs/engineering.html](../docs/engineering.html) | 112808 | tracked |
 | [docs/evidence/alu-coverage.txt](../docs/evidence/alu-coverage.txt) | 1043 | tracked |
 | [docs/evidence/baseline-traces.zip](../docs/evidence/baseline-traces.zip) | 13426 | tracked |
 | [docs/evidence/clock-cycles.md](../docs/evidence/clock-cycles.md) | 41214 | tracked |
@@ -851,7 +1609,7 @@ Use `evidence/spec/` for current standard-I/O/echo timing, `evidence/synthesis/`
 | [docs/evidence/final-session/final-review.json](../docs/evidence/final-session/final-review.json) | 10957 | tracked |
 | [docs/evidence/final-session/gate-rerun.json](../docs/evidence/final-session/gate-rerun.json) | 9785 | tracked |
 | [docs/evidence/final-session/measurements.json](../docs/evidence/final-session/measurements.json) | 6781 | tracked |
-| [docs/evidence/final-session/report-figures.json](../docs/evidence/final-session/report-figures.json) | 13433 | tracked |
+| [docs/evidence/final-session/report-figures.json](../docs/evidence/final-session/report-figures.json) | 13607 | tracked |
 | [docs/evidence/final-session/review-check-1.log](../docs/evidence/final-session/review-check-1.log) | 2373 | tracked |
 | [docs/evidence/final-session/review-check-2.log](../docs/evidence/final-session/review-check-2.log) | 842 | tracked |
 | [docs/evidence/final-session/review-check-3.log](../docs/evidence/final-session/review-check-3.log) | 349 | tracked |
@@ -1049,21 +1807,22 @@ Use `evidence/spec/` for current standard-I/O/echo timing, `evidence/synthesis/`
 | [docs/evidence/synthesis/uart.v.gz](../docs/evidence/synthesis/uart.v.gz) | 3147 | tracked |
 | [docs/evidence/walkthrough.trace](../docs/evidence/walkthrough.trace) | 476 | tracked |
 | [docs/execution.html](../docs/execution.html) | 11656 | tracked |
-| [docs/FINAL_FIGURE_INVENTORY.md](../docs/FINAL_FIGURE_INVENTORY.md) | 12157 | tracked |
-| [docs/FINAL_HANDOFF.md](../docs/FINAL_HANDOFF.md) | 7912 | tracked |
+| [docs/FINAL_FIGURE_INVENTORY.md](../docs/FINAL_FIGURE_INVENTORY.md) | 12329 | tracked |
+| [docs/FINAL_HANDOFF.md](../docs/FINAL_HANDOFF.md) | 7926 | tracked |
 | [docs/FINAL_MASTER_AUDIT.md](../docs/FINAL_MASTER_AUDIT.md) | 3843 | tracked |
 | [docs/FINAL_PRESENTATION_NOTES.md](../docs/FINAL_PRESENTATION_NOTES.md) | 16987 | tracked |
 | [docs/FINAL_PROJECT_AUDIT.md](../docs/FINAL_PROJECT_AUDIT.md) | 12928 | tracked |
 | [docs/FINAL_SPEC_COMPLIANCE_MATRIX.md](../docs/FINAL_SPEC_COMPLIANCE_MATRIX.md) | 25830 | tracked |
 | [docs/FINAL_SUBMISSION_CHECKLIST.md](../docs/FINAL_SUBMISSION_CHECKLIST.md) | 5485 | tracked |
-| [docs/FINAL_VISUAL_VERIFICATION.md](../docs/FINAL_VISUAL_VERIFICATION.md) | 9142 | tracked |
+| [docs/FINAL_VISUAL_VERIFICATION.md](../docs/FINAL_VISUAL_VERIFICATION.md) | 10209 | tracked |
 | [docs/GROUP_COMPARISON.md](../docs/GROUP_COMPARISON.md) | 6522 | tracked |
-| [docs/handoff.html](../docs/handoff.html) | 13729 | tracked |
+| [docs/handoff.html](../docs/handoff.html) | 15397 | tracked |
 | [docs/IMPLEMENTATION_AUDIT.md](../docs/IMPLEMENTATION_AUDIT.md) | 15297 | tracked |
 | [docs/index.html](../docs/index.html) | 22588 | tracked |
 | [docs/modules.html](../docs/modules.html) | 28543 | tracked |
 | [docs/PARTNER_REVIEW_PACKET.md](../docs/PARTNER_REVIEW_PACKET.md) | 2475 | tracked |
 | [docs/PROFESSOR_AUDIO_REQUIREMENTS.md](../docs/PROFESSOR_AUDIO_REQUIREMENTS.md) | 3516 | tracked |
+| [docs/PROFESSOR_FEEDBACK_COMPLIANCE.md](../docs/PROFESSOR_FEEDBACK_COMPLIANCE.md) | 4022 | tracked |
 | [docs/PUBLICATION.md](../docs/PUBLICATION.md) | 10097 | tracked |
 | [docs/PULL_REQUEST_BODY.md](../docs/PULL_REQUEST_BODY.md) | 4394 | tracked |
 | [docs/reference/DSD-8_Processor_Interrupt_System.pptx](../docs/reference/DSD-8_Processor_Interrupt_System.pptx) | 138635 | tracked |
@@ -1082,22 +1841,22 @@ Use `evidence/spec/` for current standard-I/O/echo timing, `evidence/synthesis/`
 | `docs/reference/spec_text.txt` | 59179 | local or newly generated |
 | [docs/reference/START_HERE_Interrupt_Addon.md](../docs/reference/START_HERE_Interrupt_Addon.md) | 11468 | tracked |
 | [docs/reference/Timer_Counter_Interrupt_Specification.md](../docs/reference/Timer_Counter_Interrupt_Specification.md) | 42081 | tracked |
-| [docs/reports/engineering-validation.json](../docs/reports/engineering-validation.json) | 10180 | tracked |
+| [docs/reports/engineering-validation.json](../docs/reports/engineering-validation.json) | 10681 | tracked |
 | [docs/reports/TrySync_Design_Report.pdf](../docs/reports/TrySync_Design_Report.pdf) | 283774 | tracked |
-| [docs/reports/TrySync_Engineering_Report.pdf](../docs/reports/TrySync_Engineering_Report.pdf) | 1801633 | tracked |
+| [docs/reports/TrySync_Engineering_Report.pdf](../docs/reports/TrySync_Engineering_Report.pdf) | 1871079 | tracked |
 | [docs/reports/TrySync_Verification_Report.pdf](../docs/reports/TrySync_Verification_Report.pdf) | 15595 | tracked |
 | [docs/reports/validation.json](../docs/reports/validation.json) | 2532 | tracked |
 | [docs/results.html](../docs/results.html) | 16686 | tracked |
-| [docs/review.html](../docs/review.html) | 6698 | tracked |
+| [docs/review.html](../docs/review.html) | 6778 | tracked |
 | [docs/STANDARD_IO.md](../docs/STANDARD_IO.md) | 5807 | tracked |
-| [docs/SYNTHESIS.md](../docs/SYNTHESIS.md) | 8663 | tracked |
-| [docs/TEAM.md](../docs/TEAM.md) | 3784 | tracked |
+| [docs/SYNTHESIS.md](../docs/SYNTHESIS.md) | 8985 | tracked |
+| [docs/TEAM.md](../docs/TEAM.md) | 4446 | tracked |
 | [docs/TESTBENCH_STRATEGY.md](../docs/TESTBENCH_STRATEGY.md) | 3887 | tracked |
-| [docs/VIDEO.md](../docs/VIDEO.md) | 9158 | tracked |
-| [docs/viva/ABDUL_WASIA.md](../docs/viva/ABDUL_WASIA.md) | 1692 | tracked |
-| [docs/viva/FAROOQ_AHMED.md](../docs/viva/FAROOQ_AHMED.md) | 1492 | tracked |
-| [docs/viva/MUHAMMAD_ZUHAIB.md](../docs/viva/MUHAMMAD_ZUHAIB.md) | 1569 | tracked |
-| [docs/viva/SYSTEM_ANSWERS.md](../docs/viva/SYSTEM_ANSWERS.md) | 5422 | tracked |
+| [docs/VIDEO.md](../docs/VIDEO.md) | 7761 | tracked |
+| [docs/viva/ABDUL_WASIA.md](../docs/viva/ABDUL_WASIA.md) | 2453 | tracked |
+| [docs/viva/FAROOQ_AHMED.md](../docs/viva/FAROOQ_AHMED.md) | 2182 | tracked |
+| [docs/viva/MUHAMMAD_ZUHAIB.md](../docs/viva/MUHAMMAD_ZUHAIB.md) | 2216 | tracked |
+| [docs/viva/SYSTEM_ANSWERS.md](../docs/viva/SYSTEM_ANSWERS.md) | 6475 | tracked |
 | [DSD-8 Processor Project Kickoff.pdf](../DSD-8%20Processor%20Project%20Kickoff.pdf) | 10801519 | tracked |
 | [DSD8-Processor-Project-Specification.pdf](../DSD8-Processor-Project-Specification.pdf) | 296252 | tracked |
 | [DSD8_Interactive_Processor_Simulator.html](../DSD8_Interactive_Processor_Simulator.html) | 81190 | tracked |
@@ -1105,7 +1864,7 @@ Use `evidence/spec/` for current standard-I/O/echo timing, `evidence/synthesis/`
 | [dsd8sim.py](../dsd8sim.py) | 7712 | tracked |
 | [extract_pdfs.py](../extract_pdfs.py) | 1028 | tracked |
 | [final.md](../final.md) | 47765 | tracked |
-| [README.md](../README.md) | 19736 | tracked |
+| [README.md](../README.md) | 21286 | tracked |
 | [rtl/alu.v](../rtl/alu.v) | 3113 | tracked |
 | [rtl/control_unit.v](../rtl/control_unit.v) | 7425 | tracked |
 | [rtl/data_memory.v](../rtl/data_memory.v) | 988 | tracked |
@@ -1127,8 +1886,8 @@ Use `evidence/spec/` for current standard-I/O/echo timing, `evidence/synthesis/`
 | [scripts/audit_external.py](../scripts/audit_external.py) | 3323 | tracked |
 | [scripts/build_academic_reports.py](../scripts/build_academic_reports.py) | 9065 | tracked |
 | [scripts/build_clock_evidence.py](../scripts/build_clock_evidence.py) | 12194 | tracked |
-| [scripts/build_documentation_assets.py](../scripts/build_documentation_assets.py) | 22805 | tracked |
-| [scripts/build_engineering_report.py](../scripts/build_engineering_report.py) | 18648 | tracked |
+| [scripts/build_documentation_assets.py](../scripts/build_documentation_assets.py) | 24056 | tracked |
+| [scripts/build_engineering_report.py](../scripts/build_engineering_report.py) | 20176 | tracked |
 | [scripts/build_evidence.py](../scripts/build_evidence.py) | 13647 | tracked |
 | [scripts/build_final_evidence.py](../scripts/build_final_evidence.py) | 11922 | tracked |
 | [scripts/build_schematic_details.py](../scripts/build_schematic_details.py) | 2115 | tracked |
@@ -1137,7 +1896,7 @@ Use `evidence/spec/` for current standard-I/O/echo timing, `evidence/synthesis/`
 | [scripts/capture_gtkw.py](../scripts/capture_gtkw.py) | 2979 | tracked |
 | [scripts/check_browser.mjs](../scripts/check_browser.mjs) | 4621 | tracked |
 | [scripts/check_documentation_browser.mjs](../scripts/check_documentation_browser.mjs) | 4694 | tracked |
-| [scripts/compose_final_report.py](../scripts/compose_final_report.py) | 68124 | tracked |
+| [scripts/compose_final_report.py](../scripts/compose_final_report.py) | 75554 | tracked |
 | [scripts/generate_conformance.py](../scripts/generate_conformance.py) | 9380 | tracked |
 | [scripts/install_hooks.sh](../scripts/install_hooks.sh) | 620 | tracked |
 | [scripts/lint.sh](../scripts/lint.sh) | 811 | tracked |
@@ -1149,11 +1908,11 @@ Use `evidence/spec/` for current standard-I/O/echo timing, `evidence/synthesis/`
 | [scripts/run_all.py](../scripts/run_all.py) | 8503 | tracked |
 | [scripts/run_conformance.py](../scripts/run_conformance.py) | 12116 | tracked |
 | [scripts/run_partner.py](../scripts/run_partner.py) | 1889 | tracked |
-| [scripts/run_spec_contracts.py](../scripts/run_spec_contracts.py) | 13445 | tracked |
+| [scripts/run_spec_contracts.py](../scripts/run_spec_contracts.py) | 13497 | tracked |
 | [scripts/run_synthesis.py](../scripts/run_synthesis.py) | 14550 | tracked |
 | [scripts/run_unit_tests.py](../scripts/run_unit_tests.py) | 4328 | tracked |
 | [scripts/run_wave.py](../scripts/run_wave.py) | 4142 | tracked |
-| [scripts/validate_documentation.py](../scripts/validate_documentation.py) | 8701 | tracked |
+| [scripts/validate_documentation.py](../scripts/validate_documentation.py) | 12597 | tracked |
 | [scripts/validate_final_review.py](../scripts/validate_final_review.py) | 4012 | tracked |
 | [scripts/validate_report.py](../scripts/validate_report.py) | 11289 | tracked |
 | [scripts/validate_spec.py](../scripts/validate_spec.py) | 3496 | tracked |

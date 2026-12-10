@@ -52,8 +52,8 @@ Use the existing [shot-by-shot storyboard and narration](VIDEO.md), [slide notes
 | 2:35–3:20 | Farooq Ahmed | Real GTKWave transfer capture: accept IN data at 385 ns, writeback at 395 ns; explain the accepted-read fix. |
 | 3:20–4:40 | Abdul Wasia | Smoke ASM/HEX and configuration capture; A/B periods/duties/dead-time; P12/D5/T2 yields high/low/off 3/5/4; show period-255 five-duty sweep. |
 | 4:40–5:30 | Abdul Wasia | `cycles.html#concurrent`: 52 edges, 17 retirements, zero PWM writes; A/B 160/240 ns periods, 1/2-clock gaps; timer status `00`→`11`, LED `A5`. |
-| 5:30–6:35 | Farooq Ahmed | Run regression and show 58/58; explain duplicate samples; CPI multiply 153/51=3.00, T34 14/4=3.50. |
-| 6:35–7:30 | Muhammad Zuhaib | HAQ result, synthesis hierarchies and ROM failure/fix; 45 netlist checks, zero latches; show actual PR and pending human items. |
+| 5:30–6:35 | Farooq Ahmed | Run regression and show 62 unique PASS; explain the two sample pipelines overlap T36/T37; CPI multiply 153/51=3.00, corrected T34 15/4=3.75. |
+| 6:35–7:30 | Muhammad Zuhaib | HAQ result, synthesis hierarchies and ROM failure/fix; 46 netlist checks, zero latches; show actual PR and pending human items. |
 
 **Timing discipline:** the exact standalone four-instruction ADD capture writes R3 at 115 ns; the longer walkthrough writes it at 145 ns. State which capture is on screen. PWM unit-demo and integrated-smoke settings also differ. The scripted timer concurrent window is 1665–2175 ns.
 

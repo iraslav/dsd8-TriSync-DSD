@@ -87,6 +87,7 @@ def links():
     assert [int(n) for n in re.findall(r'^## (\d+)\. ',readme,re.M)]==list(range(1,17))
     assert [int(n) for n in re.findall(r'^\*\*Figure (\d+) ',readme,re.M)]==list(range(1,15))
     print(f'PASS: {total} local documentation links/anchors, 20 report chapters, 33 report figures, 23 captioned tables and 14 README captions.')
+    return table_captions, table_rows, figure_rows
 
 
 def provenance():
@@ -154,7 +155,7 @@ def provenance():
     print('PASS: eight real VCD sources, exact SVG re-renders, GTKWave hashes/signal lists, crop pixels and instruction-edge witnesses.')
 
 
-def pdf():
+def pdf(table_captions,table_rows,figure_rows):
     record=json.loads((ROOT/'docs/reports/engineering-validation.json').read_text())
     assert sha(ROOT/record['source'])==record['source_sha256'] and sha(ROOT/record['pdf'])==record['pdf_sha256']
     assert len(record['figure_assets'])==33
@@ -198,4 +199,6 @@ def pdf():
 
 
 if __name__=='__main__':
-    links(); provenance(); pdf()
+    table_captions,table_rows,figure_rows=links()
+    provenance()
+    pdf(table_captions,table_rows,figure_rows)
