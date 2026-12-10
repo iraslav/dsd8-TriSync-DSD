@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Measured results and FSM guide | TrySync DSD-8</title>
+<link rel="stylesheet" href="static/dashboard.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to project guide</a>
+<header>
+  <div><span class="eyebrow">Evidence guide · Sukkur IBA University</span><h1>Measured results <em>/</em> FSM guide</h1></div>
+  <nav aria-label="Project"><a href="index.html">Live dashboard</a><a href="../docs/engineering.html">Engineering report</a><a href="guide.html">Dashboard guide</a></nav>
+</header>
+<main id="main" class="analysis-page">
+  <p class="guide-lead">A source-linked companion to the interactive dashboard. Graphs are derived from recorded RTL VCDs or checked Yosys evidence. FSM diagrams follow the actual RTL; counter-based sequential logic is not mislabeled as an enum FSM.</p>
+  <nav class="section-nav" aria-label="15 project sections">
+    <a href="#overview">01 · Overview</a>
+    <a href="#baseline-extensions">02 · Baseline and extensions</a>
+    <a href="#instruction-execution">03 · Instruction execution</a>
+    <a href="#registers-flags">04 · Registers and flags</a>
+    <a href="#memory-io">05 · Memory and I/O</a>
+    <a href="#pwm-controller">06 · PWM controller</a>
+    <a href="#timer-echo">07 · Timer and SLOW_ECHO</a>
+    <a href="#uart">08 · UART RX and TX</a>
+    <a href="#moore-mealy">09 · Moore and Mealy</a>
+    <a href="#cpu-rx-fsm">10 · CPU and RX FSMs</a>
+    <a href="#sequential-control">11 · Sequential control</a>
+    <a href="#pwm-results">12 · Measured PWM</a>
+    <a href="#synthesis-results">13 · Yosys synthesis</a>
+    <a href="#performance-results">14 · Performance</a>
+    <a href="#reports-conclusion">15 · Reports and next steps</a>
+  </nav>
+
+  <section id="overview" class="guide-card analysis-section">
+    <h2>01 · Project overview</h2>
+    <p>TrySync / TriSync DSD-8 is an 8-bit multi-cycle Harvard processor project. Its central integration example executes ordinary IN/OUT instructions to configure independent PWM channels and poll the optional timer/event block.</p>
+    <p>Team members listed in the repository are Muhammad Zuhaib, Farooq Ahmed and Abdul Wasia. Individual responsibilities, hours, reflections and sign-offs remain to be confirmed by the team; Git authorship is not treated as proof of sole ownership.</p>
+    <p><a href="../docs/TEAM.md">Team evidence and pending confirmations</a> · <a href="../docs/FINAL_SPEC_COMPLIANCE_MATRIX.md">Specification compliance matrix</a></p>
+  </section>
+
+  <section id="baseline-extensions" class="guide-card analysis-section">
+    <h2>02 · Instructor baseline versus project extensions</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>Layer</th><th>Evidence-backed scope</th></tr></thead>
+      <tbody>
+        <tr><td>Instructor-provided baseline</td><td>DSD-8 specification, fixed ISA, original processor contract, course tools and reference traces. The processor programmer model and golden traces remain unchanged.</td></tr>
+        <tr><td>Project extensions</td><td>Optional complementary PWM, polling timer/event controller, UART/standard-I/O wrapper, verification automation, evidence site and dashboard. These add no opcode or automatic CPU interrupt entry.</td></tr>
+      </tbody>
+    </table></div>
+    <p>These are repository-level boundaries, not claims about which individual completed a feature.</p>
+    <p><a href="../rtl/dsd8_cpu.v">Baseline CPU RTL</a> · <a href="../rtl/pwm_controller.v">PWM RTL</a> · <a href="../rtl/interrupt_controller.v">Event/timer RTL</a> · <a href="../rtl/uart.v">UART RTL</a></p>
+  </section>
+
+  <section id="instruction-execution" class="guide-card analysis-section">
+    <h2>03 · Instruction execution</h2>
+    <p>The minimal LDI/ADD program is four instructions and twelve active clock edges. FETCH captures the instruction, EXECUTE selects operations, and WRITEBACK commits once; I/O may add IO_WAIT edges. An ALU value is not architectural state until its write enable is sampled.</p>
+    <p><a href="../sim/ldi_add.asm">Program source</a> · <a href="../docs/evidence/final-session/clock-level.json">Per-edge ledger</a> · <a href="../docs/assets/fsm.svg">CPU state transition source diagram</a></p>
+  </section>
+
+  <section id="registers-flags" class="guide-card analysis-section">
+    <h2>04 · Registers and flags</h2>
+    <p>The register file contains eight writable 8-bit registers. Flags are Z, N, C and V; subtraction carry means no borrow. CMP updates flags without writing a destination register. The condition decoder uses committed flags for the next branch decision.</p>
+    <p><a href="../rtl/register_file.v">Register file RTL</a> · <a href="../rtl/flags_reg.v">Flag register RTL</a> · <a href="../rtl/control_unit.v">Branch/control RTL</a></p>
+  </section>
+
+  <section id="memory-io" class="guide-card analysis-section">
+    <h2>05 · Memory and I/O</h2>
+    <p>Instruction ROM, byte RAM and the 8-bit port space are separate. The 256×8 RAM is inside the core. Port transactions use request/ready acceptance; the CPU captures an accepted read byte so a changing live bus cannot corrupt later writeback.</p>
+    <p><a href="../rtl/data_memory.v">RAM RTL</a> · <a href="../rtl/io_bus.v">Standard I/O RTL</a> · <a href="../docs/STANDARD_IO.md">Port contract</a></p>
+  </section>
+
+  <section id="pwm-controller" class="guide-card analysis-section">
+    <h2>06 · Complementary PWM controller</h2>
+    <p>Two independent channels use 16-bit period/duty and 8-bit dead-time. Port 60 enables A/B; A maps to 61–65 and B to 66–6A. For stable 0&lt;D&lt;P and T&lt;min(D,P−D), active widths are D−T and P−D−T, with two T-clock both-off intervals.</p>
+    <p>Reset, disabled, zero-period and zero-duty conditions hold both outputs low. These are digital RTL pins, not an inverter, gate-driver or physical measurement.</p>
+    <p><a href="../rtl/pwm_controller.v">PWM controller and channel RTL</a> · <a href="../doc/interrupt_addon.md">Register map</a> · <a href="../tb/tb_pwm_demo.v">PWM bench</a></p>
+  </section>
+
+  <section id="timer-echo" class="guide-card analysis-section">
+    <h2>07 · Timer/event controller and SLOW_ECHO</h2>
+    <p>The optional event controller contains independent up/down counters, threshold/zero detection, sticky source flags, write-one-to-clear handling and mask/priority readback. The CPU polls the status; there is no CPU interrupt entry.</p>
+    <p>SLOW_ECHO uses a PRNG-selected 0–7 pre-acknowledgment delay isolated to port 40. Other ports remain available while its busy flag and delay counter run.</p>
+    <p><a href="../rtl/interrupt_controller.v">Event/timer RTL</a> · <a href="../rtl/io_bus.v">SLOW_ECHO RTL</a> · <a href="../tb/tb_standard_io.v">Standard I/O bench</a></p>
+  </section>
+
+  <section id="uart" class="guide-card analysis-section">
+    <h2>08 · UART receiver and transmitter</h2>
+    <p>UART uses 8N1 with a synchronized RX path and a one-byte mailbox. RX has explicit idle/start/data/stop states. TX is a 10-bit shift-register serializer controlled by a bit count and divider; it has no separate TX enum state register.</p>
+    <p>Reset returns RX to idle, clears mailbox validity, and leaves TX idle-high. Busy TX writes do not replace the current frame; an accepted RX read clears valid.</p>
+    <p><a href="../rtl/uart.v">UART RTL</a> · <a href="../tb/tb_uart_echo.v">Serial echo bench</a> · <a href="../docs/evidence/final-session/waves/tb_uart_echo.log">Actual decoded run log</a></p>
+  </section>
+
+  <section id="moore-mealy" class="guide-card analysis-section">
+    <h2>09 · Moore versus Mealy outputs</h2>
+    <p>A Moore output is a function of registered state; a Mealy output can also depend on current input. This teaching comparison is not an extra hardware block. In the DSD-8 controller, outputs are combinationally decoded from state and latched instruction fields; branch control also uses flags. Classify each output from its RTL dependencies.</p>
+    <figure><img src="../docs/assets/fsm/moore-mealy.svg" alt="Conceptual Moore output depends on state; Mealy output depends on state and input"><figcaption><strong>Conceptual comparison.</strong> Not a measured FSM or RTL block. <a href="../rtl/control_unit.v">Control-unit source used for context</a>.</figcaption></figure>
+  </section>
+
+  <section id="cpu-rx-fsm" class="guide-card analysis-section">
+    <h2>10 · Explicit CPU and UART RX FSMs</h2>
+    <div class="fsm-grid">
+      <figure class="fsm-card"><img src="../docs/assets/fsm/cpu-controller.svg" alt="Five CPU controller states and ready/HLT transitions"><figcaption><strong>CPU control unit.</strong> Explicit five-state FSM; synchronous active-low reset returns to FETCH. <a href="../rtl/control_unit.v">RTL source</a>.</figcaption></figure>
+      <figure class="fsm-card"><img src="../docs/assets/fsm/uart-rx.svg" alt="UART RX idle, start, data, stop and mailbox sequence"><figcaption><strong>UART RX.</strong> Explicit four-state sampler with start validation, eight data samples and stop check. <a href="../rtl/uart.v">RTL source</a>.</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="sequential-control" class="guide-card analysis-section">
+    <h2>11 · Serializer, PWM, timer and echo sequencing</h2>
+    <p>The following diagrams show the control behavior represented by counters and registers. They are source-derived sequences, not claims that each peripheral contains a formal state enumeration.</p>
+    <div class="fsm-grid">
+      <figure class="fsm-card"><img src="../docs/assets/fsm/uart-tx.svg" alt="UART TX bit-counted shift serializer sequence"><figcaption><strong>UART TX.</strong> Derived phases from tx_bits/tx_count/tx_shift, not a TX state register. <a href="../rtl/uart.v">RTL source</a>.</figcaption></figure>
+      <figure class="fsm-card"><img src="../docs/assets/fsm/pwm-phase.svg" alt="PWM phase counter wraps at period and compares to duty"><figcaption><strong>PWM phase.</strong> Counter and duty comparator; not an enum FSM. <a href="../rtl/pwm_controller.v">RTL source</a>.</figcaption></figure>
+      <figure class="fsm-card"><img src="../docs/assets/fsm/pwm-deadtime.svg" alt="PWM output change forces both off before enabling the pending side"><figcaption><strong>PWM dead-time.</strong> Pending side and countdown drive registered complementary outputs. <a href="../rtl/pwm_controller.v">RTL source</a>.</figcaption></figure>
+      <figure class="fsm-card"><img src="../docs/assets/fsm/event-timers.svg" alt="Two event counters feed sticky flags and mask/priority readback"><figcaption><strong>Event timers.</strong> Independent counters and sticky flags; polled status only. <a href="../rtl/interrupt_controller.v">RTL source</a>.</figcaption></figure>
+      <figure class="fsm-card"><img src="../docs/assets/fsm/slow-echo.svg" alt="SLOW_ECHO waits before acknowledging port 40 and updates on acceptance"><figcaption><strong>SLOW_ECHO.</strong> Busy/countdown pre-ack handshake; other ports are not blocked. <a href="../rtl/io_bus.v">RTL source</a>.</figcaption></figure>
+    </div>
+    <p>Reset is synchronous and active-low across the documented blocks: CPU returns to FETCH; UART RX synchronizer/mailbox resets and TX becomes idle-high; PWM outputs and counters clear; event flags/counters clear; SLOW_ECHO clears busy/data/delay and seeds its PRNG.</p>
+  </section>
+
+  <section id="pwm-results" class="guide-card analysis-section">
+    <h2>12 · Measured PWM graphs</h2>
+    <div class="analysis-grid">
+      <figure class="results-chart"><img src="../docs/assets/results/pwm-duty-sweep.svg" alt="Five measured PWM high-time values across a period-255 duty sweep"><figcaption><strong>Period-255 duty sweep.</strong> VCD-measured high clocks: 0, 64, 128, 191 and 255; measured high fractions: 0.00%, 25.10%, 50.20%, 74.90% and 100.00%. <a href="../docs/evidence/final-session/waves/tb_pwm_duty_sweep.vcd.gz">Source VCD</a> · <a href="../docs/evidence/visual-evidence.json">Hash/measurement manifest</a>.</figcaption></figure>
+      <figure class="results-chart"><img src="../docs/assets/results/integrated-pwm-periods.svg" alt="Measured high, low and both-off interval counts for integrated PWM channels A and B"><figcaption><strong>Integrated channel intervals.</strong> A measures high/low/off 5/9/2 of 16 clocks; B measures 7/13/4 of 24. <a href="../docs/evidence/final-session/waves/tb_dsd8_interrupt_top.vcd.gz">Source VCD</a> · <a href="../docs/evidence/visual-evidence.json">Hash/measurement manifest</a>.</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="synthesis-results" class="guide-card analysis-section">
+    <h2>13 · Generic Yosys synthesis</h2>
+    <figure class="results-chart"><img src="../docs/assets/results/yosys-generic-resources.svg" alt="Seven Yosys generic synthesis targets with cell count, FF bits and zero latches"><figcaption><strong>Seven generic targets.</strong> Yosys 0.71 synth-noabc counts; zero inferred latches in all targets. Generic cells and FF bits are not FPGA LUT/BRAM utilization or timing closure. <a href="../docs/evidence/synthesis/summary.json">Verified synthesis summary</a> · <a href="../docs/evidence/visual-evidence.json">Source hashes</a>.</figcaption></figure>
+  </section>
+
+  <section id="performance-results" class="guide-card analysis-section">
+    <h2>14 · Measured processor performance</h2>
+    <figure class="results-chart"><img src="../docs/assets/results/processor-performance.svg" alt="VCD-measured multiply and popcount instructions, clocks, CPI and LED outputs"><figcaption><strong>Multiply and popcount.</strong> Multiply: 51 retired/153 active clocks, CPI 3.00, LED 0x5B. Popcount: 44/132, CPI 3.00, LED 0x06. Reset and drain are excluded; these are simulated outputs. <a href="../docs/evidence/final-session/waves/tb_dsd8_top_multiply.vcd.gz">Multiply VCD</a> · <a href="../docs/evidence/final-session/waves/tb_dsd8_top_popcount.vcd.gz">Popcount VCD</a> · <a href="../docs/evidence/visual-evidence.json">Source hashes</a>.</figcaption></figure>
+  </section>
+
+  <section id="reports-conclusion" class="guide-card analysis-section">
+    <h2>15 · Reports, presentation status and conclusion</h2>
+    <p>The report, README, engineering site and dashboard share the checked RTL measurements. The repository PowerPoint is a 31-slide snapshot; the matching deck for the separately supplied 34-slide speaking script was not found. Exact slide-by-slide parity is therefore unverified.</p>
+    <p>No playable project video URL is available; the storyboard is preparation, not a recording. Team hours and individual responsibilities, physical board measurements and professor approval require authentic evidence.</p>
+    <ul>
+      <li><a href="../README.md">Project README and measured graphs</a></li>
+      <li><a href="../docs/engineering.html">Engineering website</a> · <a href="../docs/reports/TrySync_Engineering_Report.pdf">40-page report</a></li>
+      <li><a href="../docs/assets/presentation/TriSync_DSD8_Final_Viva.pptx">Current 31-slide repository deck</a> · <a href="../docs/FINAL_PRESENTATION_NOTES.md">Existing speaker notes</a></li>
+      <li><a href="../docs/VIDEO.md">Video storyboard/status</a> · <a href="../docs/PROFESSOR_FEEDBACK_COMPLIANCE.md">Feedback compliance and remaining evidence</a></li>
+    </ul>
+    <p>Conclusion: the CPU ISA remains unchanged; optional peripherals are verified through simulation and generic synthesis evidence. No physical inverter operation, FPGA timing closure or unrecorded human contribution is claimed.</p>
+  </section>
+</main>
+<footer>Source-linked RTL evidence · 4 measured graphs · 8 FSM/sequential-control diagrams · no physical measurements inferred</footer>
+</body>
+</html>

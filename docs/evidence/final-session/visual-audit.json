@@ -1,8 +1,8 @@
 {
-  "checked_utc": "2026-12-09T16:23:10.713554+00:00",
+  "checked_utc": "2026-12-10T05:27:38.498874+00:00",
   "waveform_views": 26,
   "waveform_pngs": 52,
-  "browser_pngs": 14,
+  "browser_pngs": 16,
   "schematic_crops": 5,
   "waveforms": [
     {
@@ -641,7 +641,7 @@
       "file": "dashboard/screenshots/pwm-timer-uart-desktop-full.png",
       "pixels": [
         1585,
-        1645
+        1679
       ],
       "status": "PASS"
     },
@@ -670,6 +670,22 @@
       "status": "PASS"
     },
     {
+      "file": "dashboard/screenshots/analysis-results-desktop.png",
+      "pixels": [
+        1585,
+        6856
+      ],
+      "status": "PASS"
+    },
+    {
+      "file": "dashboard/screenshots/analysis-results-mobile.png",
+      "pixels": [
+        390,
+        7984
+      ],
+      "status": "PASS"
+    },
+    {
       "file": "dashboard/screenshots/mobile-peripherals.png",
       "pixels": [
         390,
@@ -681,7 +697,7 @@
       "file": "dashboard/screenshots/pwm-timer-uart-mobile-full.png",
       "pixels": [
         390,
-        2361
+        2435
       ],
       "status": "PASS"
     },

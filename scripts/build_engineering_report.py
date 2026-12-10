@@ -59,7 +59,7 @@ def html_page():
 <title>DSD-8 comprehensive engineering report | TrySync / TriSync</title><link rel="stylesheet" href="assets/engineering.css"></head>
 <body><a class="skip" href="#main">Skip to report</a><header class="masthead"><a class="brand" href="engineering.html">TrySync <span>/</span> TriSync DSD-8</a><nav aria-label="Project"><a href="index.html">Original notebook</a><a href="review.html">Evidence summary</a><a href="modules.html">RTL atlas</a><a href="ASSET_INVENTORY.md">Assets</a><a href="../README.md">README</a></nav></header>
 <div class="layout"><aside><p class="eyebrow">Report contents</p><ol>{toc}</ol><a href="#video">Video status</a><br><a href="#downloads">Downloads</a></aside>
-<main id="main"><section class="hero"><p class="eyebrow">Sukkur IBA University · Digital System Design</p><h1>A processor project you can inspect.</h1><p class="lead">Follow sim/interrupt_smoke.asm from PC001/E161 through bus acceptance, eleven register reads and measured complementary outputs while timer events are polled. Every result links to recorded project evidence.</p><div class="actions"><a class="button" href="reports/TrySync_Engineering_Report.pdf">Download engineering report</a><a href="../doc/ENGINEERING_REPORT.md">Editable Markdown</a></div>
+<main id="main"><section class="hero"><p class="eyebrow">Sukkur IBA University · Digital System Design</p><h1>A processor project you can inspect.</h1><p class="lead">Follow sim/interrupt_smoke.asm from PC001/E161 through bus acceptance, eleven register reads and measured complementary outputs while timer events are polled. Every result links to recorded project evidence.</p><div class="actions"><a class="button" href="reports/TrySync_Engineering_Report.pdf">Download engineering report</a><a href="../doc/ENGINEERING_REPORT.md">Editable Markdown</a><a href="../dashboard/analysis.html">Measured graphs and FSM guide</a></div>
 <div class="metrics"><div><strong>62/62</strong>local baseline</div><div><strong>40/40</strong>public bounded runs</div><div><strong>7</strong>generic targets</div><div><strong>46</strong>netlist checks</div></div><p class="note">These layers overlap. No private score, physical FPGA result, completed defence or recorded video is inferred. Documentation edition: 9 December 2026; original capture provenance is retained.</p></section>
 <section class="reader"><h2>Choose a review path</h2><div class="cards"><div><h3>New to processors?</h3><p>Start with the overview and architecture, then inspect LDI and ADD in Chapter24. A clock edge, an instruction retirement and an I/O acknowledgment are different events.</p><a href="#7-dsd-8-overview">Read the overview</a></div><div><h3>Professor review</h3><p>Requirements, module behavior, gradual integration, bugs, test strategy and limitations are explicit. Contribution fields remain pending genuine team confirmation.</p><a href="#8-system-requirements">Inspect requirements</a></div><div><h3>Engineering review</h3><p>Accepted-data timing, random-bin integrity and the synthesized ROM defect explain the decisions behind the pass counts.</p><a href="#19-reported-bugs-and-fixes">Inspect bugs and fixes</a></div></div></section>
 <article aria-label="Comprehensive engineering report">{content}</article>
@@ -101,6 +101,9 @@ def pdf_report():
     styles.add(ParagraphStyle(name='BodyDoc',fontName=font,fontSize=9.5,leading=13,spaceAfter=7))
     styles.add(ParagraphStyle(name='CellDoc',fontName=font,fontSize=8.4,leading=11,spaceAfter=0))
     styles.add(ParagraphStyle(name='CaptionDoc',fontName=font,fontSize=8.5,leading=11.5,spaceAfter=9,textColor=colors.HexColor('#315569')))
+    styles.add(ParagraphStyle(name='PairBodyDoc',fontName=font,fontSize=8.5,leading=10,spaceAfter=2))
+    styles.add(ParagraphStyle(name='PairCaptionDoc',fontName=font,fontSize=8,leading=9.5,spaceAfter=2,textColor=colors.HexColor('#315569')))
+    styles.add(ParagraphStyle(name='PairSourceDoc',fontName=font,fontSize=8,leading=9,spaceAfter=1))
     for key,size in [('Title',22),('Heading2',16),('Heading3',12)]:
         styles[key].fontName=bold; styles[key].fontSize=size; styles[key].leading=size*1.25
     width=A4[0]-92
@@ -115,7 +118,7 @@ def pdf_report():
                 target='https://github.com/iraslav/dsd8-TriSync-DSD/blob/main/'+rel+('#'+u.fragment if u.fragment else '')
             return f'<a href="{target}" color="#1c5e77">{m[1]}</a>'
         return re.sub(r'\[([^\]]+)\]\(([^)]+)\)',link,t)
-    def image(path):
+    def image(path,max_width=width,max_height=175):
         if path.suffix=='.svg':
             tree=ET.fromstring(path.read_bytes())
             css=' '.join(el.text or '' for el in tree.iter() if el.tag.endswith('style'))
@@ -136,12 +139,33 @@ def pdf_report():
         else:
             data=path.read_bytes()
             with PILImage.open(BytesIO(data)) as im: iw,ih=im.size
-        h=min(175,width*ih/iw); w=h*iw/ih
+        h=min(max_height,max_width*ih/iw); w=h*iw/ih
         return Image(BytesIO(data),width=w,height=h)
     lines=SOURCE.read_text(encoding='utf-8').splitlines(); story=[]; i=0
     while i<len(lines):
         line=lines[i].strip()
         if not line: i+=1; continue
+        if line=='<!-- figure-pair:start -->':
+            i+=1; groups=[[],[]]; current=0
+            while i<len(lines) and lines[i].strip()!='<!-- figure-pair:end -->':
+                item=lines[i].strip()
+                if item=='<!-- figure-pair:second -->':
+                    current=1
+                elif item.startswith('As shown in Figure '):
+                    groups[current].append(Paragraph(inline(item),styles['PairBodyDoc']))
+                elif item.startswith('!['):
+                    _,path=re.match(r'!\[([^]]*)\]\(([^)]+)\)',item).groups()
+                    groups[current].append(image((SOURCE.parent/path).resolve(),(width-18)/2,110))
+                elif item.startswith('**Figure '):
+                    groups[current].append(Paragraph(inline(item),styles['PairCaptionDoc']))
+                elif item.startswith('**Source:**'):
+                    groups[current].append(Paragraph(inline(item),styles['PairSourceDoc']))
+                i+=1
+            assert i<len(lines), 'Unclosed report figure pair'
+            assert all(groups), 'A report figure pair must contain two figures'
+            pair=Table([groups],colWidths=[(width-18)/2]*2,hAlign='LEFT')
+            pair.setStyle(TableStyle([('VALIGN',(0,0),(-1,-1),'TOP'),('LEFTPADDING',(0,0),(-1,-1),0),('RIGHTPADDING',(0,0),(-1,-1),9),('TOPPADDING',(0,0),(-1,-1),0),('BOTTOMPADDING',(0,0),(-1,-1),0)]))
+            story.append(pair); i+=1; continue
         if line=='<!-- pagebreak -->':
             if story and isinstance(story[-1],Spacer): story.pop()
             story.append(PageBreak()); i+=1; continue
@@ -166,8 +190,10 @@ def pdf_report():
                 if not all(re.fullmatch(r'\s*:?-+:?\s*',c) for c in cells): rows.append([Paragraph(inline(c.strip()),styles['CellDoc']) for c in cells])
                 i+=1
             cols=len(rows[0]); assert all(len(row)==cols for row in rows)
+            compact_figure_list=rows[0][0].getPlainText()=='Figure'
             table=Table(rows,colWidths=[width/cols]*cols,repeatRows=1,hAlign='LEFT')
-            table.setStyle(TableStyle([('BACKGROUND',(0,0),(-1,0),colors.HexColor('#dcebee')),('VALIGN',(0,0),(-1,-1),'TOP'),('LINEBELOW',(0,0),(-1,0),.6,colors.HexColor('#286775')),('ROWBACKGROUNDS',(0,1),(-1,-1),[colors.white,colors.HexColor('#f5f8fa')]),('LEFTPADDING',(0,0),(-1,-1),5),('RIGHTPADDING',(0,0),(-1,-1),5),('TOPPADDING',(0,0),(-1,-1),4),('BOTTOMPADDING',(0,0),(-1,-1),4)]))
+            vertical_padding=2 if compact_figure_list else 4
+            table.setStyle(TableStyle([('BACKGROUND',(0,0),(-1,0),colors.HexColor('#dcebee')),('VALIGN',(0,0),(-1,-1),'TOP'),('LINEBELOW',(0,0),(-1,0),.6,colors.HexColor('#286775')),('ROWBACKGROUNDS',(0,1),(-1,-1),[colors.white,colors.HexColor('#f5f8fa')]),('LEFTPADDING',(0,0),(-1,-1),5),('RIGHTPADDING',(0,0),(-1,-1),5),('TOPPADDING',(0,0),(-1,-1),vertical_padding),('BOTTOMPADDING',(0,0),(-1,-1),vertical_padding)]))
             story += [table,Spacer(1,9)]; continue
         paragraph=[line]; i+=1
         while i<len(lines) and lines[i].strip() and not lines[i].strip().startswith(('#','|','![','<!--','```')):

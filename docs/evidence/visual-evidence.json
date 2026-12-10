@@ -1,0 +1,365 @@
+{
+  "generator": "scripts/build_visual_evidence.py",
+  "scope": "VCD-derived RTL measurements and source-derived control diagrams; no physical measurements",
+  "graphs": {
+    "pwm-duty-sweep.svg": {
+      "file": "docs/assets/results/pwm-duty-sweep.svg",
+      "sha256": "22bc3ac6c3cf1c786e718073d06471621215ea6b6800d7fb1ab2b7c508e98469",
+      "sources": {
+        "docs/evidence/final-session/measurements.json": "8624c1e1bc8e781ccc5f2e0fa661d4e3431611a370b3261dde543d88a41732c4",
+        "docs/evidence/final-session/waves/tb_pwm_duty_sweep.vcd.gz": "52af9a21c488e693a96cc90371d26a4f9e7482152356283df4e204328ab2126b",
+        "rtl/pwm_controller.v": "c43619a9518fb0b3757fe556c5b39edd014ff81efb2e5e255bc970f208ff04fa",
+        "scripts/build_evidence.py": "78a023a2e41562df4133ed1b4dc50a60e92c05721b7483f0072c08aca9ebe2c5",
+        "scripts/build_visual_evidence.py": "d8b80491b556483e3959223a63d679b271d6c40bdb479c899c27e53f5a560747",
+        "tb/tb_pwm_duty_sweep.v": "b221dac3c9d2f1c0af67cf98fde41b1e87c16001441e47230fa1ac295efa1038"
+      },
+      "measurements": {
+        "period": 255,
+        "deadtime": 0,
+        "clock_ns": 10.0,
+        "cases": [
+          {
+            "duty": 0,
+            "high": 0,
+            "low": 0,
+            "both_off": 255,
+            "duty_percent": 0.0,
+            "start_ns": 116,
+            "end_ns": 2656
+          },
+          {
+            "duty": 64,
+            "high": 64,
+            "low": 191,
+            "both_off": 0,
+            "duty_percent": 25.1,
+            "start_ns": 2746,
+            "end_ns": 5286
+          },
+          {
+            "duty": 128,
+            "high": 128,
+            "low": 127,
+            "both_off": 0,
+            "duty_percent": 50.2,
+            "start_ns": 5376,
+            "end_ns": 7916
+          },
+          {
+            "duty": 191,
+            "high": 191,
+            "low": 64,
+            "both_off": 0,
+            "duty_percent": 74.9,
+            "start_ns": 8006,
+            "end_ns": 10546
+          },
+          {
+            "duty": 255,
+            "high": 255,
+            "low": 0,
+            "both_off": 0,
+            "duty_percent": 100.0,
+            "start_ns": 10636,
+            "end_ns": 13176
+          }
+        ]
+      }
+    },
+    "integrated-pwm-periods.svg": {
+      "file": "docs/assets/results/integrated-pwm-periods.svg",
+      "sha256": "1740b0efa78e5cbf27426c1181cb49c59dace668dc9e2771ddaa379a8b80552e",
+      "sources": {
+        "docs/evidence/final-session/waves/tb_dsd8_interrupt_top.vcd.gz": "0ce8086a0704a887f0a5c8c5e5803a9c4cb867f7631bd96d1d49abeccb4da40c",
+        "rtl/pwm_controller.v": "c43619a9518fb0b3757fe556c5b39edd014ff81efb2e5e255bc970f208ff04fa",
+        "scripts/build_evidence.py": "78a023a2e41562df4133ed1b4dc50a60e92c05721b7483f0072c08aca9ebe2c5",
+        "scripts/build_visual_evidence.py": "d8b80491b556483e3959223a63d679b271d6c40bdb479c899c27e53f5a560747",
+        "tb/tb_dsd8_interrupt_top.v": "c2e8a2cdd80d4211d0e74c26ff175325859575e3516bb628c2bf408c8a8697b0"
+      },
+      "measurements": {
+        "a": {
+          "high": 5,
+          "low": 9,
+          "both_off": 2,
+          "period": 16
+        },
+        "b": {
+          "high": 7,
+          "low": 13,
+          "both_off": 4,
+          "period": 24
+        }
+      }
+    },
+    "yosys-generic-resources.svg": {
+      "file": "docs/assets/results/yosys-generic-resources.svg",
+      "sha256": "a986968f07cd8dd33b2c9fa36006ff225bc6e945e1e54bdb618957bb5276fcf0",
+      "sources": {
+        "docs/SYNTHESIS.md": "48b1f5cf84d72b373d4775b2ab9573bcfca979a24d47520d923743b3fdf66a96",
+        "docs/evidence/synthesis/dsd8_cpu-stat.json": "fddc5cfea92e8d96a3a1b67a9ba2cdcf54b910d3b64c389c077e41679487c273",
+        "docs/evidence/synthesis/dsd8_interrupt_top-stat.json": "29658e6e0946493a573382efb31b34da2f7d5bb44315450f7996736074c9e242",
+        "docs/evidence/synthesis/dsd8_uart_top-stat.json": "db75d9fb771a13c992c2a2c0fe61483e8ce27462564a68b1826fd36c3e694fcd",
+        "docs/evidence/synthesis/interrupt_controller-stat.json": "16ff75bf7f82faa1e0f45db148708209f3a4086467d0339d5cb473c0e6554ef3",
+        "docs/evidence/synthesis/io_bus-stat.json": "3598784ad98c0e20b0167393108bf1f363c9128ea5d7ed64a04d4be28f1a8e48",
+        "docs/evidence/synthesis/pwm_controller-stat.json": "eed776827010dae85bdd75a5dca10be7df0763cda2d6636d144cbf2ddec64b63",
+        "docs/evidence/synthesis/summary.json": "759302dd87f34680ec58033beeb9b5b85584b68233af99467dc76a4d86faec7b",
+        "docs/evidence/synthesis/uart-stat.json": "93423351fa5e4666a8d2dc2646fc8b04e26ebaf3a0b6afbf719d3b82da13c282",
+        "scripts/build_visual_evidence.py": "d8b80491b556483e3959223a63d679b271d6c40bdb479c899c27e53f5a560747",
+        "scripts/run_synthesis.py": "d68e9ca8c44440169acb69998808e4627324d85b396f783eb78a75320986577d"
+      },
+      "measurements": {
+        "dsd8_cpu": {
+          "cells": {
+            "$_AND_": 702,
+            "$_MUX_": 2261,
+            "$_NOT_": 90,
+            "$_OR_": 458,
+            "$_SDFFCE_PN0P_": 2112,
+            "$_SDFFE_PN0P_": 53,
+            "$_SDFF_PN0_": 3,
+            "$_SDFF_PN1_": 1,
+            "$_XOR_": 33
+          },
+          "combinational_cells": 3544,
+          "flip_flop_bits": 2169,
+          "latch_cells": 0,
+          "module_definitions": 8,
+          "total_cells": 5713
+        },
+        "dsd8_interrupt_top": {
+          "cells": {
+            "$_AND_": 1623,
+            "$_MUX_": 3005,
+            "$_NOT_": 395,
+            "$_OR_": 1239,
+            "$_SDFFCE_PN0P_": 2112,
+            "$_SDFFE_PN0P_": 255,
+            "$_SDFFE_PN1P_": 10,
+            "$_SDFFE_PP0P_": 22,
+            "$_SDFF_PN0_": 64,
+            "$_SDFF_PN1_": 3,
+            "$_SDFF_PP0_": 33,
+            "$_XOR_": 340
+          },
+          "combinational_cells": 6602,
+          "flip_flop_bits": 2499,
+          "latch_cells": 0,
+          "module_definitions": 15,
+          "total_cells": 9101
+        },
+        "dsd8_uart_top": {
+          "cells": {
+            "$_AND_": 838,
+            "$_MUX_": 2539,
+            "$_NOT_": 167,
+            "$_OR_": 596,
+            "$_SDFFCE_PN0P_": 2112,
+            "$_SDFFE_PN0P_": 125,
+            "$_SDFFE_PN1P_": 10,
+            "$_SDFF_PN0_": 28,
+            "$_SDFF_PN1_": 3,
+            "$_SDFF_PP0_": 1,
+            "$_XOR_": 74
+          },
+          "combinational_cells": 4214,
+          "flip_flop_bits": 2279,
+          "latch_cells": 0,
+          "module_definitions": 12,
+          "total_cells": 6493
+        },
+        "interrupt_controller": {
+          "cells": {
+            "$_AND_": 249,
+            "$_MUX_": 264,
+            "$_NOT_": 56,
+            "$_OR_": 239,
+            "$_SDFFE_PN0P_": 44,
+            "$_SDFF_PN0_": 36,
+            "$_XOR_": 92
+          },
+          "combinational_cells": 900,
+          "flip_flop_bits": 80,
+          "latch_cells": 0,
+          "module_definitions": 1,
+          "total_cells": 980
+        },
+        "io_bus": {
+          "cells": {
+            "$_AND_": 136,
+            "$_MUX_": 187,
+            "$_NOT_": 75,
+            "$_OR_": 138,
+            "$_SDFFE_PN0P_": 72,
+            "$_SDFFE_PN1P_": 10,
+            "$_SDFF_PN0_": 25,
+            "$_SDFF_PN1_": 2,
+            "$_SDFF_PP0_": 1,
+            "$_XOR_": 41
+          },
+          "combinational_cells": 577,
+          "flip_flop_bits": 110,
+          "latch_cells": 0,
+          "module_definitions": 2,
+          "total_cells": 687
+        },
+        "pwm_controller": {
+          "cells": {
+            "$_AND_": 513,
+            "$_MUX_": 46,
+            "$_NOT_": 161,
+            "$_OR_": 392,
+            "$_SDFFE_PN0P_": 86,
+            "$_SDFFE_PP0P_": 22,
+            "$_SDFF_PP0_": 32,
+            "$_XOR_": 174
+          },
+          "combinational_cells": 1286,
+          "flip_flop_bits": 140,
+          "latch_cells": 0,
+          "module_definitions": 2,
+          "total_cells": 1426
+        },
+        "uart": {
+          "cells": {
+            "$_AND_": 43,
+            "$_MUX_": 72,
+            "$_NOT_": 37,
+            "$_OR_": 56,
+            "$_SDFFE_PN0P_": 33,
+            "$_SDFFE_PN1P_": 9,
+            "$_SDFF_PN0_": 1,
+            "$_SDFF_PN1_": 2,
+            "$_XOR_": 13
+          },
+          "combinational_cells": 221,
+          "flip_flop_bits": 45,
+          "latch_cells": 0,
+          "module_definitions": 1,
+          "total_cells": 266
+        }
+      }
+    },
+    "processor-performance.svg": {
+      "file": "docs/assets/results/processor-performance.svg",
+      "sha256": "14d5d22f56381e411ff1d343e7a3668308d5d4b5da0bef800bca9cb2e8ebccc8",
+      "sources": {
+        "docs/evidence/final-session/measurements.json": "8624c1e1bc8e781ccc5f2e0fa661d4e3431611a370b3261dde543d88a41732c4",
+        "docs/evidence/final-session/waves/tb_dsd8_top_multiply.vcd.gz": "48cd33aee44204f4bf6be8f1b79f1ff77f848e74c61a77f8d25567ab0eec0a03",
+        "docs/evidence/final-session/waves/tb_dsd8_top_popcount.vcd.gz": "7b99c2c4bb74f786e3a9b54a0f51a4776ba03254d131f38250e707fca6651b9f",
+        "rtl/dsd8_cpu.v": "2b87170ad00adc91318b0ca34acfbcb860d4388d6fb3deb8916db52283fc16ae",
+        "scripts/build_evidence.py": "78a023a2e41562df4133ed1b4dc50a60e92c05721b7483f0072c08aca9ebe2c5",
+        "scripts/build_visual_evidence.py": "d8b80491b556483e3959223a63d679b271d6c40bdb479c899c27e53f5a560747",
+        "sim/multiply.asm": "2b1173935319e4fe470bf8f1f7ddca2788518cc353d211f073de1fcc7e21b248",
+        "sim/multiply.hex": "ee7c3fbbec7f5369c54b1f42f5fcbf3be20dfa8301bf414db7f342745731c1f4",
+        "sim/popcount.asm": "54f54f5c731784f1e3e52a34f7eaea9c788ef2175afe73e13964093f0b9146c3",
+        "sim/popcount.hex": "a1796097dd6e38e276f7080dab1dbc984bc6a6d4985baee38414605aa7e261ff",
+        "tb/tb_dsd8_top.v": "9bf22729ed5ca79a03e96ca8734335a8016ba7da54d230b7e1d1d01a9f5f8685"
+      },
+      "measurements": {
+        "multiply": {
+          "program": "multiply",
+          "capture": "tb_dsd8_top_multiply",
+          "reset_edges": 3,
+          "execution": 153,
+          "total_to_halt": 156,
+          "retired": 51,
+          "stalls": 0,
+          "cpi": 3.0,
+          "imem_words": 12,
+          "executed_words": 12,
+          "dmem_read": 0,
+          "dmem_written": 0,
+          "dmem_bytes": 0,
+          "last_store": {},
+          "leds": 91,
+          "halt_ns": 1555.0
+        },
+        "popcount": {
+          "program": "popcount",
+          "capture": "tb_dsd8_top_popcount",
+          "reset_edges": 3,
+          "execution": 132,
+          "total_to_halt": 135,
+          "retired": 44,
+          "stalls": 0,
+          "cpi": 3.0,
+          "imem_words": 11,
+          "executed_words": 11,
+          "dmem_read": 0,
+          "dmem_written": 0,
+          "dmem_bytes": 0,
+          "last_store": {},
+          "leds": 6,
+          "halt_ns": 1345.0
+        }
+      }
+    }
+  },
+  "fsm_diagrams": {
+    "moore-mealy.svg": {
+      "file": "docs/assets/fsm/moore-mealy.svg",
+      "sha256": "f191e6cba80517b374ac6cc1db4aba2961c9498a1499740ef4e92ea2353b93b9",
+      "sources": {
+        "rtl/control_unit.v": "c9e08451bd3e0a92e63777b7abddb255ded9c31e1157bc28854f51f343fea6c1",
+        "rtl/uart.v": "87e756cbf649b741f33a798516f258356a72ea81fdec31b270eb76adfa1eb42f",
+        "scripts/build_visual_evidence.py": "d8b80491b556483e3959223a63d679b271d6c40bdb479c899c27e53f5a560747"
+      }
+    },
+    "cpu-controller.svg": {
+      "file": "docs/assets/fsm/cpu-controller.svg",
+      "sha256": "a48437c32bd018415abe60c14fe8e90de95c2e8d6b1de161730cd803e970c68c",
+      "sources": {
+        "rtl/control_unit.v": "c9e08451bd3e0a92e63777b7abddb255ded9c31e1157bc28854f51f343fea6c1",
+        "scripts/build_visual_evidence.py": "d8b80491b556483e3959223a63d679b271d6c40bdb479c899c27e53f5a560747"
+      }
+    },
+    "uart-rx.svg": {
+      "file": "docs/assets/fsm/uart-rx.svg",
+      "sha256": "3b7676daa0c7ce605cc61821c296f0f58dd773d6b34af300ce73d4de369efe6c",
+      "sources": {
+        "rtl/uart.v": "87e756cbf649b741f33a798516f258356a72ea81fdec31b270eb76adfa1eb42f",
+        "scripts/build_visual_evidence.py": "d8b80491b556483e3959223a63d679b271d6c40bdb479c899c27e53f5a560747"
+      }
+    },
+    "uart-tx.svg": {
+      "file": "docs/assets/fsm/uart-tx.svg",
+      "sha256": "ffc4ee4cc1e705b4b7b7d0dacb5d2aecbc0c3b9aee7636fd83e90786e5557eea",
+      "sources": {
+        "rtl/uart.v": "87e756cbf649b741f33a798516f258356a72ea81fdec31b270eb76adfa1eb42f",
+        "scripts/build_visual_evidence.py": "d8b80491b556483e3959223a63d679b271d6c40bdb479c899c27e53f5a560747"
+      }
+    },
+    "pwm-phase.svg": {
+      "file": "docs/assets/fsm/pwm-phase.svg",
+      "sha256": "bf6dba8a6a3d03036eab4bd107b8df34fa3491f6e609efad641af18ad397e289",
+      "sources": {
+        "rtl/pwm_controller.v": "c43619a9518fb0b3757fe556c5b39edd014ff81efb2e5e255bc970f208ff04fa",
+        "scripts/build_visual_evidence.py": "d8b80491b556483e3959223a63d679b271d6c40bdb479c899c27e53f5a560747"
+      }
+    },
+    "pwm-deadtime.svg": {
+      "file": "docs/assets/fsm/pwm-deadtime.svg",
+      "sha256": "8a10deb2159f40bb80d46310cc8cd6f370e5daab02f327f0ccb9514e0d82de04",
+      "sources": {
+        "rtl/pwm_controller.v": "c43619a9518fb0b3757fe556c5b39edd014ff81efb2e5e255bc970f208ff04fa",
+        "scripts/build_visual_evidence.py": "d8b80491b556483e3959223a63d679b271d6c40bdb479c899c27e53f5a560747"
+      }
+    },
+    "event-timers.svg": {
+      "file": "docs/assets/fsm/event-timers.svg",
+      "sha256": "66a7c89ff23c0fb5c7d0b2d8e5751bb2144a2513adbdd54657aaaf208182a824",
+      "sources": {
+        "rtl/interrupt_controller.v": "42c8383d2353afa99dd243c2f941bbf70ce72c9bedc435179d9a48c4016fd630",
+        "scripts/build_visual_evidence.py": "d8b80491b556483e3959223a63d679b271d6c40bdb479c899c27e53f5a560747"
+      }
+    },
+    "slow-echo.svg": {
+      "file": "docs/assets/fsm/slow-echo.svg",
+      "sha256": "a4b5c87464750ca4e2218fa3b1e38830aaef942a2326aa66bd39c9f964a2aacd",
+      "sources": {
+        "rtl/io_bus.v": "7310865d9e9768db362c8d99dbb86130dc6fc8c1a14ec837424a5cd80c7c7e91",
+        "scripts/build_visual_evidence.py": "d8b80491b556483e3959223a63d679b271d6c40bdb479c899c27e53f5a560747"
+      }
+    }
+  }
+}

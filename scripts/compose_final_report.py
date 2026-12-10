@@ -90,10 +90,17 @@ def fig(ch,key,title,explanation,kind='wave'):
         path=f'dashboard/screenshots/{key}.png';source='[actual browser URL/state/source hashes](../dashboard/screenshots/manifest.json) · [dashboard source and launch](../dashboard/README.md)'
     elif kind=='concept':
         path=key;source='[author-drawn conventional digital model](../docs/assets/engineering/pwm-model.svg) · [implemented RTL for comparison](../rtl/pwm_controller.v) · [diagram source/hash provenance](../docs/assets/engineering/manifest.json); explanatory only, not simulation evidence'
+    elif kind=='measured':
+        path=VISUAL['graphs'][key+'.svg']['file']
+        source='[measured source files, values and hashes](../docs/evidence/visual-evidence.json)'
+        if key=='yosys-generic-resources':
+            source='[Yosys summary](../docs/evidence/synthesis/summary.json) · '+source
     else:
         path=key;source='[source-derived architecture and diagram provenance](../docs/assets/engineering/manifest.json) · [RTL](../rtl/dsd8_cpu.v)'
     FIGURES.append(dict(number=num,title=title,file=path,source=source,kind=kind))
     return f'As shown in Figure {num}, {explanation}.\n\n![{title}](../{path})\n\n**Figure {num} — {title}.** {explanation}.\n\n**Source:** {source}.\n\n'
+def figure_pair(first,second):
+    return '<!-- figure-pair:start -->\n'+first+'<!-- figure-pair:second -->\n'+second+'<!-- figure-pair:end -->'
 def cycles(name,select=None):
     rows=CLOCK[name]['cycles'];rows=rows if select is None else [r for r in rows if select(r)]
     return table(['Clock / ns','PC / HEX','FSM','Register / flags','Memory or I/O','Observed result'],[
@@ -103,8 +110,8 @@ def module(title,file,start,end,description,bench,wave):
 
 
 def compose():
-    global CLOCK,WAVES,SCHEM
-    CLOCK=json.loads((DATA/'clock-level.json').read_text());WAVES=json.loads((ROOT/'docs/assets/screenshots/manifest.json').read_text());SCHEM=json.loads((ROOT/'docs/assets/schematics/manifest.json').read_text());M=json.loads((DATA/'measurements.json').read_text())
+    global CLOCK,WAVES,SCHEM,VISUAL
+    CLOCK=json.loads((DATA/'clock-level.json').read_text());WAVES=json.loads((ROOT/'docs/assets/screenshots/manifest.json').read_text());SCHEM=json.loads((ROOT/'docs/assets/schematics/manifest.json').read_text());VISUAL=json.loads((ROOT/'docs/evidence/visual-evidence.json').read_text());M=json.loads((DATA/'measurements.json').read_text())
     page('''# TrySync / TriSync DSD-8
 
 ## Final engineering project report
@@ -266,7 +273,13 @@ The bus takes address/write data/requests and returns read data/ready; physical-
 
 ### Top-level contracts
 
-The core exposes instruction address/data and I/O plus an ordered retirement interface. Baseline/serial/extended wrappers reset synchronously but instantiate different peripherals/pins. A low request gap is not required by the bus. Leaf optional blocks advertise readiness; wrapper selection prevents unrelated leaf data from becoming an acknowledgment. None of the wrappers adds a CPU interrupt pin or changes the ISA.''')
+The core exposes instruction address/data and I/O plus an ordered retirement interface. Baseline/serial/extended wrappers reset synchronously but instantiate different peripherals/pins. A low request gap is not required by the bus. Leaf optional blocks advertise readiness; wrapper selection prevents unrelated leaf data from becoming an acknowledgment. None of the wrappers adds a CPU interrupt pin or changes the ISA.
+
+### State machines and sequential control
+
+The CPU and UART RX have explicit five-state and four-state FSMs. UART TX, PWM phase/dead-time, event timers and SLOW_ECHO use counters, shift registers or flags, not additional enum FSMs. Moore outputs depend on state; Mealy outputs may also depend on inputs. CPU outputs decode state and latched instruction fields, with branch control also using flags.
+
+The eight [source-linked diagrams](../dashboard/analysis.html#moore-mealy) distinguish these controls and document transitions/resets: [Moore/Mealy](../docs/assets/fsm/moore-mealy.svg), [CPU](../docs/assets/fsm/cpu-controller.svg), [UART RX](../docs/assets/fsm/uart-rx.svg), [UART TX](../docs/assets/fsm/uart-tx.svg), [PWM phase](../docs/assets/fsm/pwm-phase.svg), [PWM dead-time](../docs/assets/fsm/pwm-deadtime.svg), [event timers](../docs/assets/fsm/event-timers.svg), and [SLOW_ECHO](../docs/assets/fsm/slow-echo.svg). Synchronous active-low reset returns the CPU to FETCH, resets serial/peripheral outputs and counters, clears event state, and seeds the echo PRNG to 1.''')
     chapter(8,'PWM Add-On: From ISA Instruction to Two Timed Outputs','''The end-to-end question is simple: how does the unchanged DSD-8 execute a short program that configures two independent complementary PWM outputs? The path is visible at each layer: source assembly, checked-in HEX, the `OUT` request/acceptance edge, decoded port registers, the two phase counters, comparator decisions, dead-time blanking and the resulting pins. No new CPU instruction is introduced.
 
 The block diagram below is a conventional explanatory model, not a waveform, synthesis graph or power-stage design. It defines the counter/comparator vocabulary used to explain the measured implementation.
@@ -326,11 +339,13 @@ The selected period is 255 counter clocks, not 256. The bench measures a full se
 
 '''+fig(8,'pwm-duty-191','P255,D191,T0: approximately 75 percent','191 high and 64 low clocks give 74.902 percent, not an exact 75 percent fraction')+fig(8,'pwm-duty-255','P255,D255,T0: full high-side request','D≥P produces 255 high clocks and no low/blank clocks in the selected settled interval')+'''
 
-The five GUI screenshots show the actual setting, clock and output, not a generic square wave. Their complete VCD source, bench/run command and hashes are recorded. The exact measured fractions are 0, 25.098, 50.196, 74.902 and 100 percent. Quantization is intrinsic to an integer period 255.
+The five GUI screenshots show actual signals; the settled VCD measurements are 0, 25.098, 50.196, 74.902 and 100 percent. These T=0 fractions do not describe nonzero-dead-time operation; the separate P12/D5/T2 and integrated P16/D6/T1, P24/D9/T2 runs verify blanking. Simulation clocks do not establish FPGA frequency. Fresh values and source hashes are in [measurements.json](../docs/evidence/final-session/measurements.json); RTL and benches are unchanged.
 
-Zero-dead-time sweep results must not be used to claim the active fractions of nonzero-dead-time operation. The separate P12,D5,T2 example and integrated P16/D6/T1, P24/D9/T2 examples establish blanking behavior. At a hypothetical clock f, absolute period is P/f; simulation nanoseconds do not establish an achieved FPGA frequency.
+### 8.4. Measured sweep and integrated channel intervals
 
-Fresh expected-versus-measured data are in [measurements.json](../docs/evidence/final-session/measurements.json). The PWM controller's current code and bench remain unchanged by this documentation work. No “improved” duty result is fabricated by altering counter semantics.''')
+'''+figure_pair(
+    fig(8,'pwm-duty-sweep','Measured P255 duty sweep','measured high-time follows all five requested settings, including zero and full-high boundaries',kind='measured'),
+    fig(8,'integrated-pwm-periods','Integrated A/B interval counts','VCD-measured high, low and both-off cycles sum to each channel period; complementary pins do not overlap',kind='measured')))
     chapter(9,'Standard I/O Hardware','''### UART transmitter, receiver and CPU integration
 
 UART uses 8N1: idle high, start low, eight LSB-first data bits, stop high. CLKS_PER_BIT sets an integer clock division, minimum 4; no board/baud is assumed. TX loads a 10-bit frame and shifts at bit intervals. Busy writes acknowledge but do not overwrite an active frame. RX uses two synchronization registers, start-center validation, eight samples and a stop check.
@@ -426,15 +441,21 @@ Two genuine ROM failures motivate post-synthesis execution: unresolved $fopen pr
 This is functional zero-delay post-synthesis verification, not SDFtiming. The original diagnostics are preserved, not counted as current failures. Reproduction uses `python scripts/run_synthesis.py --check` for hashes/counts and `python scripts/build_final_evidence.py --gate` for fresh functional execution.''')
     chapter(14,'Performance','''CPI is active execution edges/retired instructions. It includes stalls and retiringHLTbut excludes reset/drain. Polling instructions count as executed work, not I/Ostallcycles. Fresh VCD measurement reproduces the retained current numbers.
 
-'''+table(['Program','Retired','Clocks','Stalls','CPI','Image words / RAM bytes touched'],[[name,m['retired'],m['execution'],m['stalls'],f'{m["cpi"]:.6f}',f'{m["imem_words"]} / {m["dmem_bytes"]}'] for name,m in M['performance'].items()])+'''
+    '''+table(['Program','Retired','Clocks','Stalls','CPI','Image words / RAM bytes touched'],[[name,m['retired'],m['execution'],m['stalls'],f'{m["cpi"]:.6f}',f'{m["imem_words"]} / {m["dmem_bytes"]}'] for name,m in M['performance'].items()])+'''
 
-Walkthrough satisfies3×14+3=45;T34satisfies3×4+3=15. Ready-only programs observeCPI3because fetch,execute,writeback are serialized. The odd period255quantizesPWMfractions; nonzero dead-time reduces active width. Absolute simulatednanoseconds do not establish an FPGAclock orFmax.
+
+Walkthrough satisfies 3×14+3=45; T34 satisfies 3×4+3=15. Ready-only programs observe CPI 3 because fetch, execute and writeback are serialized. Integer period quantizes PWM fractions, while nonzero dead-time reduces active width. Simulated nanoseconds do not establish FPGA frequency or Fmax.
 
 '''+table(['Generic target','Cells','FFbits','Latches'],[[name,v['counts']['total_cells'],v['counts']['flip_flop_bits'],v['counts']['latch_cells']] for name,v in json.loads((ROOT/'docs/evidence/synthesis/summary.json').read_text())['tops'].items()])+'''
 
-Seven targets have zero inferred latches. These are generic `synth -noabc` counts, not LUT/BRAM utilization, routed timing or power. Extended counts increased540cells/79FFbits after standard-I/Ocompletion; fixed-ROM image changes can alter optimized resources.
 
-Sort includes 24 preload + 454 algorithm instructions. No ADDI means a constant register; no multiply opcode means repeated addition. Single-byte UART and software polling limit throughput. PWM runs autonomously after programming; no CPU work per output transition is required. Proposed pipeline, FIFO, shadow PWM or IRQ changes are not measured improvements.''')
+Seven targets have zero inferred latches. These generic `synth -noabc` counts are not LUT/BRAM utilization, routed timing or power. Extended counts increased 540 cells / 79 FF bits after standard-I/O completion; fixed-ROM image changes can alter optimized resources.
+
+Sort needs 24 preload plus 454 algorithm instructions; polling limits throughput.
+
+'''+figure_pair(
+    fig(14,'processor-performance','Multiply and popcount results','multiply: 51 retirements/153 clocks, CPI 3.00, LED 5B; popcount: 44/132, CPI 3.00, LED 06',kind='measured'),
+    fig(14,'yosys-generic-resources','Yosys 0.71 resources','Seven generic targets; zero inferred latches. Counts are not FPGA utilization.',kind='measured')))
     chapter(15,'Bugs and Resolutions','''The identified register links real symptoms to causes, fixes and verification. Unknown discovery identities and historical durations remain unknown. Full before/after narratives and negative controls are preserved in the [bug history](../docs/BUG_HISTORY.md).
 
 '''+table(['ID / module','Observed symptom / cause','Correction / evidence / revision','Lesson'],[
@@ -562,7 +583,7 @@ Do not regenerate expected gold to repair a DUT failure. Do not sum overlapping 
     text=text.replace('Fresh Yosys show graphs','Retained source-verified Yosys show graphs')
     text=text.replace('New Yosys signal graphs','Retained source-verified Yosys signal graphs')
     text=text.replace('[current review presentation](../docs/assets/presentation/TriSync_DSD8_Engineering_Review.pptx)','[31-slide viva presentation](../docs/assets/presentation/TriSync_DSD8_Final_Viva.pptx)')
-    text=text.replace('The new report, README, dashboard, website and current review presentation share the fresh session dataset.', 'The rebuilt report, README, dashboard and website use this verified session dataset. The viva presentation retains its original dated evidence.')
+    text=text.replace('The new report, README, dashboard, website and current review presentation share the fresh session dataset.', 'The rebuilt report, README, dashboard and website use this verified session dataset. The repository presentation remains a 31-slide snapshot; the matching PowerPoint for the separate 34-slide speaking script was not found, so exact slide-by-slide parity is unverified. Team contribution/hours, physical hardware results, video and professor approval remain subject to authentic evidence.')
     text=text.replace('captured the visible page, then shut server/browser down.', 'captured the visible page and closed the automated browser. The final review server remains running at the URL in the manifest.')
     # Readable typography in authored prose only; quoted code/HEX is preserved.
     terms={'word addresses000':'word addresses 000','addresses00':'addresses 00','carry1':'carry 1','words16bits':'words 16 bits','one of16values':'one of 16 values','encoded1205':'encoded 1205','PC000':'PC 000','selects1205':'selects 1205','opcode1,rd1,imm05':'opcode 1, rd 1, imm 05','operands05/03':'operands 05/03','result08':'result 08','ZNCV0000':'ZNCV 0000','at55ns':'at 55 ns','at85ns':'at 85 ns','at115ns':'at 115 ns','at145ns':'at 145 ns','at235ns':'at 235 ns','at205ns':'at 205 ns','before the115ns':'before the 115 ns','makes08':'makes 08','12clocks/4retirements=CPI3':'12 clocks / 4 retirements = CPI 3','R1=3,R2=0,R3=1':'R1=3, R2=0, R3=1','BNE003':'BNE 003','at003–006':'at 003–006','are4498,5258,B040,D203':'are 4498, 5258, B040, D203','loads003':'loads 003','advances007':'advances 007','follows16retirements/48edges':'follows 16 retirements / 48 edges','word3800':'word 3800','R0=2A':'R0=2A','The205ns':'The 205 ns','RAM2A':'RAM 2A','Word2A00':'Word 2A00','LD R5,[R0]':'LD R5,[R0]','commits05':'commits 05','OpcodeE':'Opcode E','is0':'is 0','45edges/14retirements/3stalls':'45 edges / 14 retirements / 3 stalls','historical47/5capture':'historical 47/5 capture','ZNCV0000':'ZNCV 0000','Period255':'Period 255','period255':'period 255','actualROM/CPU/I/O':'actual ROM/CPU/I/O','noSDF':'no SDF','SDFtiming':'SDF timing','RFgraph':'RF graph','the20-chaptereditable':'the 20-chapter editable'}

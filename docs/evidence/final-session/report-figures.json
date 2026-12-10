@@ -154,6 +154,20 @@
     "kind": "wave"
   },
   {
+    "number": "8.9",
+    "title": "Measured P255 duty sweep",
+    "file": "docs/assets/results/pwm-duty-sweep.svg",
+    "source": "[measured source files, values and hashes](../docs/evidence/visual-evidence.json)",
+    "kind": "measured"
+  },
+  {
+    "number": "8.10",
+    "title": "Integrated A/B interval counts",
+    "file": "docs/assets/results/integrated-pwm-periods.svg",
+    "source": "[measured source files, values and hashes](../docs/evidence/visual-evidence.json)",
+    "kind": "measured"
+  },
+  {
     "number": "9.1",
     "title": "Real RX-valid/read-clear/TX-busy sequence",
     "file": "docs/assets/screenshots/uart-detail.png",
@@ -229,5 +243,19 @@
     "file": "docs/assets/schematics/print/uart-detail.png",
     "source": "Yosys uart: [full signal-connected SVG](../docs/assets/schematics/uart.svg) \u00b7 [actual DOT](../docs/evidence/final-session/schematics/uart.dot) \u00b7 [JSON](../docs/evidence/final-session/schematics/uart.json) \u00b7 [executed script](../docs/evidence/final-session/schematics/uart.ys) \u00b7 [log](../docs/evidence/final-session/schematics/uart.log) \u00b7 [exact crop provenance](../docs/assets/schematics/print/manifest.json)",
     "kind": "schematic"
+  },
+  {
+    "number": "14.1",
+    "title": "Multiply and popcount results",
+    "file": "docs/assets/results/processor-performance.svg",
+    "source": "[measured source files, values and hashes](../docs/evidence/visual-evidence.json)",
+    "kind": "measured"
+  },
+  {
+    "number": "14.2",
+    "title": "Yosys 0.71 resources",
+    "file": "docs/assets/results/yosys-generic-resources.svg",
+    "source": "[Yosys summary](../docs/evidence/synthesis/summary.json) \u00b7 [measured source files, values and hashes](../docs/evidence/visual-evidence.json)",
+    "kind": "measured"
   }
 ]

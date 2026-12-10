@@ -70,7 +70,7 @@ The expanded final report is now restored as:
 
 - [Editable 20-chapter source](../doc/ENGINEERING_REPORT.md).
 - [Final engineering PDF](reports/TrySync_Engineering_Report.pdf): **40 actual A4 pages**.
-- [Browser edition](engineering.html), with **33 sourced figures**.
+- [Browser edition](engineering.html), with **37 sourced figures**.
 - [Figure inventory](FINAL_FIGURE_INVENTORY.md).
 - [Page/source/PDF hash and bookmark record](reports/engineering-validation.json).
 
@@ -98,7 +98,7 @@ and limitations are included without invented measurements or ownership.
 | `python scripts/build_final_evidence.py --waves` | **PASS: fresh simulations and 26 actual GTKWave view captures** |
 | `python -m unittest discover -s dashboard/tests -v` | **PASS: seven HTTP/failure/concurrency/launch checks** |
 | `node dashboard/tests/browser.mjs <Chrome path>` | **PASS**, real interactions/API/mobile/network/console checks, 14 PNGs |
-| `python scripts/verify_visual_evidence.py` | **PASS**, 52 waveform + 14 browser PNGs |
+| `python scripts/verify_visual_evidence.py` | **PASS**, 52 waveform + 16 browser PNGs |
 | PDF build/render | **PASS: 40 pages**, every page rendered, bounded text, and converged contents/figure/table page references |
 | `build/doc-venv/Scripts/python scripts/validate_documentation.py` | **PASS**, README/site/source links, 20 chapters, 33 figures, 22 actual contents references, PDF bounds/captions |
 | `python scripts/validate_report.py` | **PASS**, historical and current evidence/site/Markdown checks |

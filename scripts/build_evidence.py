@@ -122,6 +122,36 @@ def pwm_counts(v, top, ctrl):
     return measurements
 
 
+def pwm_period_counts(v, top, channel, start_ns):
+    prefix = top+'.'
+    high_path = prefix+f'pwm_{channel}_high'
+    low_path = prefix+f'pwm_{channel}_low'
+    edges = v.rises(prefix+'clk')
+    periods = {b-a for a,b in zip(edges,edges[1:])}
+    require(len(periods)==1,'PWM source clock is not periodic')
+    clock_period = periods.pop()
+    start = round(start_ns*1000/v.tick_ps)
+    rises = [t for t in v.rises(high_path) if t>=start]
+    require(len(rises)>=2,f'{channel}: fewer than two settled high-side rises')
+    first,last = rises[:2]
+    points = {first,last}
+    for path in (high_path,low_path):
+        points.update(t for t,value in zip(*v.events(path)) if first<t<last)
+    counts = {'high':0,'low':0,'both_off':0}
+    points = sorted(points)
+    for left,right in zip(points,points[1:]):
+        duration = right-left
+        require(duration%clock_period==0,f'{channel}: output transition is not clock-aligned')
+        high,low = v.number(high_path,left),v.number(low_path,left)
+        require(not (high and low),f'{channel}: complementary outputs overlap')
+        counts['high' if high else 'low' if low else 'both_off'] += duration//clock_period
+    require((last-first)%clock_period==0,f'{channel}: period is not clock-aligned')
+    counts['period'] = (last-first)//clock_period
+    require(sum(counts[key] for key in ('high','low','both_off'))==counts['period'],
+            f'{channel}: measured intervals do not cover one complete period')
+    return counts
+
+
 def pwm_duty_sweep_counts(v):
     top = 'tb_pwm_duty_sweep'
     edges = v.rises(top+'.clk')

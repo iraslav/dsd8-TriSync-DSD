@@ -55,6 +55,15 @@ The [team record](docs/TEAM.md) separates recorded authorship, speaking order an
 
 `dsd8_top` has the frozen baseline pins and holds UART RX idle. [dsd8_uart_top](rtl/dsd8_uart_top.v) exposes actual RX/TX; [dsd8_interrupt_top](rtl/dsd8_interrupt_top.v) adds events/PWM. No combined serial-plus-PWM board shell or automatic CPU interrupt entry is implied.
 
+### Instructor baseline versus project extensions
+
+| Layer | Scope |
+| --- | --- |
+| Instructor-provided baseline | DSD-8 ISA/specification, baseline processor contract and course reference tools/traces; the processor programmer model and golden traces remain unchanged. |
+| Project extensions | Optional two-channel PWM, polling timer/event controller, standard-I/O/UART wrapper, focused RTL benches, reproducible evidence, dashboard and documentation. These use port I/O and do not add opcodes or CPU interrupt entry. |
+
+This boundary describes the repository, not personal ownership. The [team record](docs/TEAM.md) identifies which member-specific contributions still need confirmation; no hours or unverified roles are assigned.
+
 ## 5. ISA cheat sheet
 
 The opcode is `[15:12]`; `rd/cond=[11:9]`, `rs1=[8:6]`, `rs2=[5:3]`, `imm8/port=[7:0]`, `addr9=[8:0]`, I/O direction `[8]`. Fields overlap; the opcode determines their meaning.
@@ -115,6 +124,12 @@ The run uses 12 active edges for four instructions. Numeric control states 0/1/2
 
 The operand mux selects `rd` for ST/OUT and `rs2` for register ALU operations. Writeback selects ALU, RAM, immediate or accepted I/O data. [Module atlas](docs/modules.html) · [Bench catalog](tb/README.md) · [Report Chapter 7](docs/engineering.html#7-cpu-hardware-modules).
 
+### FSMs and related sequential behavior
+
+The CPU control unit and UART receiver contain explicit FSM state registers. UART TX is a bit-counted shift serializer; PWM phase/dead-time and timer/event logic are counter/register datapaths; SLOW_ECHO is a busy/countdown handshake. Those are stateful, but not all are separate enum FSMs. Moore outputs depend on state alone; Mealy outputs also depend on current inputs. The CPU's combinational outputs use state and latched instruction fields, with branch control using flags, so classify individual outputs from their actual dependencies.
+
+The dashboard's [eight diagrams](dashboard/analysis.html#moore-mealy) distinguish explicit FSMs from sequential control, show reset behavior, and link each view to its RTL. The Moore/Mealy comparison is conceptual, not an additional implemented block.
+
 ## 8. PWM add-on
 
 Two independent channels have 16-bit period/duty and 8-bit dead-time. Port `60` enables A/B; A uses `61–65`, B uses `66–6A`. Configure while disabled: low/high writes are live and non-atomic. [Complete map](doc/interrupt_addon.md).
@@ -128,6 +143,14 @@ In the integrated `interrupt_smoke` capture, A is P16/D6/T1 and measures 5 high,
 **Figure 7 — Measured complementary PWM.** A uses P8/D3/T0. B uses P12/D5/T2 and measures **3 high, 5 low, 4 both-off clocks**. These are digital RTL outputs. **Source:** [PWM RTL](rtl/pwm_controller.v), [bench](tb/tb_pwm_demo.v), [VCD](docs/evidence/final-session/waves/tb_pwm_demo.vcd.gz), [provenance](docs/assets/screenshots/manifest.json).
 
 The P=255/T=0 sweep measures high counts **0,64,128,191,255**. Zero/full duty correctly show constant outputs across a measured period; intermediate cases show real transitions. CPU-programmed readbacks are `10 00 06 00 01 18 00 09 00 02 03` at RAM F0–FA. [Measured data](docs/evidence/final-session/measurements.json).
+
+![VCD-measured high-time across the five P255 duty settings](docs/assets/results/pwm-duty-sweep.svg)
+
+**Figure 8 — Measured P255 duty sweep across five settings.** Bars are actual high-output counts; annotations give measured high fraction for each 255-clock window. **Source:** [duty-sweep bench](tb/tb_pwm_duty_sweep.v), [raw VCD](docs/evidence/final-session/waves/tb_pwm_duty_sweep.vcd.gz), [PWM RTL](rtl/pwm_controller.v), [hashed measurements](docs/evidence/visual-evidence.json).
+
+![Measured integrated PWM high, low and both-off intervals for channels A and B](docs/assets/results/integrated-pwm-periods.svg)
+
+**Figure 9 — Integrated A/B PWM intervals from the raw VCD.** A measures 5/9/2 clocks in period 16; B measures 7/13/4 clocks in period 24. The both-off count is the combined interval per period, not an analog dead-time guarantee. **Source:** [integrated bench](tb/tb_dsd8_interrupt_top.v), [raw VCD](docs/evidence/final-session/waves/tb_dsd8_interrupt_top.vcd.gz), [hashed measurements](docs/evidence/visual-evidence.json).
 
 ## 9. UART, Timer, Display and I/O
 
@@ -144,11 +167,11 @@ The UART implements 8N1 with a synchronized RX sampler and one-byte mailbox. Bus
 
 ![Actual serial RX and TX](docs/assets/screenshots/uart-detail.png)
 
-**Figure 8 — UART mailbox acceptance and echo.** Real serial H sets valid, an accepted `21` read consumes it, then `20` starts TX. The independent decoder verifies all three `Hi!` frames. **Source:** [UART RTL](rtl/uart.v), [serial bench](tb/tb_uart_echo.v), [VCD](docs/evidence/final-session/waves/tb_uart_echo.vcd.gz), [provenance](docs/assets/screenshots/manifest.json).
+**Figure 10 — UART mailbox acceptance and echo.** Real serial H sets valid, an accepted `21` read consumes it, then `20` starts TX. The independent decoder verifies all three `Hi!` frames. **Source:** [UART RTL](rtl/uart.v), [serial bench](tb/tb_uart_echo.v), [VCD](docs/evidence/final-session/waves/tb_uart_echo.vcd.gz), [provenance](docs/assets/screenshots/manifest.json).
 
 ![Standard timer enable, count and disable](docs/assets/screenshots/timer-detail.png)
 
-**Figure 9 — Byte timer at clock level.** Accepted `31 ← 03` clears/enables; increments follow, and later disable preserves the count. This is distinct from the optional polled event timers. **Source:** [standard bench](tb/tb_standard_io.v), [VCD](docs/evidence/final-session/waves/tb_standard_io.vcd.gz), [provenance](docs/assets/screenshots/manifest.json).
+**Figure 11 — Byte timer at clock level.** Accepted `31 ← 03` clears/enables; increments follow, and later disable preserves the count. This is distinct from the optional polled event timers. **Source:** [standard bench](tb/tb_standard_io.v), [VCD](docs/evidence/final-session/waves/tb_standard_io.vcd.gz), [provenance](docs/assets/screenshots/manifest.json).
 
 ## 10. Yosys RTL synthesis
 
@@ -164,7 +187,7 @@ show -format dot -prefix <target> -notitle dsd8_cpu
 
 ![Actual Yosys CPU ALU instance detail](docs/assets/schematics/print/dsd8_cpu-detail.png)
 
-**Figure 10 — Readable detail from the actual Yosys CPU graph.** The exact `u_alu` region exposes real operand/result/flag ports. It is a crop of synthesis output. **Source:** [full connected SVG](docs/assets/schematics/dsd8_cpu.svg), [DOT/JSON/logs](docs/assets/schematics/manifest.json), [crop coordinates/hashes](docs/assets/schematics/print/manifest.json).
+**Figure 12 — Readable detail from the actual Yosys CPU graph.** The exact `u_alu` region exposes real operand/result/flag ports. It is a crop of synthesis output. **Source:** [full connected SVG](docs/assets/schematics/dsd8_cpu.svg), [DOT/JSON/logs](docs/assets/schematics/manifest.json), [crop coordinates/hashes](docs/assets/schematics/print/manifest.json).
 
 | Generic target | Cells | FF bits | Latches |
 | --- | ---: | ---: | ---: |
@@ -176,6 +199,10 @@ show -format dot -prefix <target> -notitle dsd8_cpu
 | UART | 266 | 45 | 0 |
 | Serial system | 6,493 | 2,279 | 0 |
 
+![Yosys generic cell and flip-flop counts for seven synthesis targets](docs/assets/results/yosys-generic-resources.svg)
+
+**Figure 13 — Yosys generic resources for seven targets.** The dual bars compare generic cells and FF state bits; all targets have zero inferred latches. They are not FPGA LUT/BRAM utilization or timing results. **Source:** [Yosys summary](docs/evidence/synthesis/summary.json), [synthesis report](docs/SYNTHESIS.md), [hashed graph inputs](docs/evidence/visual-evidence.json).
+
 These are generic cells, not FPGA LUT/BRAM utilization or Fmax. This review checked retained source/netlist artifacts and freshly executed 46 mapped-netlist cases. [Synthesis report](docs/SYNTHESIS.md) · [Fresh gate results](docs/evidence/final-session/gate-rerun.json).
 
 ## 11. Testing and verification
@@ -186,23 +213,23 @@ The 22 self-checking benches plus T01–T40 yield 62 unique baseline cases. Two 
 
 ## 12. Dashboard screenshots
 
-The dashboard uses plain HTML/CSS/JS and a standard-library Python loopback service. Real Chrome automation exercises controls, verifies expected states, runs the actual regression/GTKWave buttons, rejects console/network errors and checks mobile overflow. **14 fresh browser PNGs** and **52 genuine GTKWave PNGs (26 full-window/crop pairs)** are retained.
+The dashboard uses plain HTML/CSS/JS and a standard-library Python loopback service. Real Chrome automation exercises controls, verifies expected states, runs the actual regression/GTKWave buttons, rejects console/network errors and checks mobile overflow. **16 fresh browser PNGs** and **52 genuine GTKWave PNGs (26 full-window/crop pairs)** are retained.
 
 ![Live dashboard processor overview](dashboard/screenshots/processor-overview-desktop.png)
 
-**Figure 11 — Desktop processor overview.** The initial recorded edge displays the fetched program, PC/FSM, registers, flags, RAM and trace. **Source:** [browser URL/state/source hashes](dashboard/screenshots/manifest.json), [browser test](dashboard/tests/browser.mjs).
+**Figure 14 — Desktop processor overview.** The initial recorded edge displays the fetched program, PC/FSM, registers, flags, RAM and trace. **Source:** [browser URL/state/source hashes](dashboard/screenshots/manifest.json), [browser test](dashboard/tests/browser.mjs).
 
 ![ADD writeback in the real dashboard](dashboard/screenshots/add-writeback-datapath.png)
 
-**Figure 12 — ADD datapath at the committing edge.** Actual replay edge 9 / 115 ns shows IR `4650`, operands `05`/`03`, result/R3 `08`, and ZNCV `0000`. **Source:** [browser provenance](dashboard/screenshots/manifest.json), [raw edge ledger](docs/evidence/final-session/clock-level.json).
+**Figure 15 — ADD datapath at the committing edge.** Actual replay edge 9 / 115 ns shows IR `4650`, operands `05`/`03`, result/R3 `08`, and ZNCV `0000`. **Source:** [browser provenance](dashboard/screenshots/manifest.json), [raw edge ledger](docs/evidence/final-session/clock-level.json).
 
 ![Full desktop PWM, UART and timer view](dashboard/screenshots/pwm-timer-uart-desktop-full.png)
 
-**Figure 13 — Complete peripheral evidence view.** The actual browser renders the measured duty table, GTKWave previews, UART decoder log and timer explanation. **Source:** [browser provenance](dashboard/screenshots/manifest.json), [waveform provenance](docs/assets/screenshots/manifest.json).
+**Figure 16 — Complete peripheral evidence view.** The actual browser renders the measured duty table, GTKWave previews, UART decoder log and timer explanation. **Source:** [browser provenance](dashboard/screenshots/manifest.json), [waveform provenance](docs/assets/screenshots/manifest.json).
 
 ![Mobile dashboard controls](dashboard/screenshots/mobile.png)
 
-**Figure 14 — Mobile processor layout at 390 pixels.** Controls wrap and remain functional without horizontal page overflow. The full-page mobile views are linked in the manifest. **Source:** [browser checks/captures](dashboard/screenshots/manifest.json).
+**Figure 17 — Mobile processor layout at 390 pixels.** Controls wrap and remain functional without horizontal page overflow. The full-page mobile views are linked in the manifest. **Source:** [browser checks/captures](dashboard/screenshots/manifest.json).
 
 ## 13. Performance results
 
@@ -216,6 +243,10 @@ The dashboard uses plain HTML/CSS/JS and a standard-library Python loopback serv
 | PWM/event smoke | F0–FA readback, event clear, LED `A5` | 75 / 225 / 0 | 3.000 |
 
 CPI = active execution edges / retired instructions, including waits and retiring HLT but excluding reset/drain. [Fresh VCD-derived measurements](docs/evidence/final-session/measurements.json) · [Demonstrations](docs/DEMONSTRATIONS.md). Historical walkthrough 47-clock/5-stall captures describe the earlier echo implementation, not this run.
+
+![VCD-measured retired instructions and active cycles for multiply and popcount](docs/assets/results/processor-performance.svg)
+
+**Figure 18 — Measured multiply and popcount performance.** Multiply: 51 retired, 153 active clocks, CPI 3.00, LED `5B`; popcount: 44 retired, 132 clocks, CPI 3.00, LED `06`. Reset/drain are excluded; LEDs are simulated architectural outputs, not board measurements. **Source:** [multiply VCD](docs/evidence/final-session/waves/tb_dsd8_top_multiply.vcd.gz), [popcount VCD](docs/evidence/final-session/waves/tb_dsd8_top_popcount.vcd.gz), [programs](sim/), [source hashes](docs/evidence/visual-evidence.json).
 
 ## 14. How to run
 
@@ -247,12 +278,13 @@ GTKWave is needed for the launch button and GUI captures; Node 22+ and Chrome/Ed
 | --- | --- |
 | Expanded final report | [40-page PDF](docs/reports/TrySync_Engineering_Report.pdf), [20-chapter editable source](doc/ENGINEERING_REPORT.md), [browser edition](docs/engineering.html) |
 | PDF audit | [Page counts, bounds, source/PDF hashes and bookmarks](docs/reports/engineering-validation.json) |
-| Figure register | [33 sourced report figures](docs/FINAL_FIGURE_INVENTORY.md) |
+| Figure register | [37 sourced report figures](docs/FINAL_FIGURE_INVENTORY.md) |
 | Professor feedback | [Requirement-by-requirement compliance and remaining limitations](docs/PROFESSOR_FEEDBACK_COMPLIANCE.md) |
 | Final live/visual verification | [Review results and reproduction](docs/FINAL_VISUAL_VERIFICATION.md) |
 | Original focused deliverables | [Design](doc/DESIGN_REPORT.md) / [8-page PDF](docs/reports/TrySync_Design_Report.pdf); [Verification](doc/VERIFICATION_REPORT.md) / [5-page PDF](docs/reports/TrySync_Verification_Report.pdf) |
 | Assessment and delivery | [Compliance matrix](docs/FINAL_SPEC_COMPLIANCE_MATRIX.md), [handoff](docs/FINAL_HANDOFF.md), [video status](docs/VIDEO.md) |
-| Viva | [31-slide presentation](docs/assets/presentation/TriSync_DSD8_Final_Viva.pptx), [speaking notes](docs/FINAL_PRESENTATION_NOTES.md), [individual preparation](docs/viva/SYSTEM_ANSWERS.md) |
+| Viva | [31-slide repository presentation](docs/assets/presentation/TriSync_DSD8_Final_Viva.pptx), [speaking notes](docs/FINAL_PRESENTATION_NOTES.md), [individual preparation](docs/viva/SYSTEM_ANSWERS.md) |
+| Presentation alignment | The matching PowerPoint for the separately supplied 34-slide speaking script was not found; slide-by-slide parity remains pending. |
 
 Repository map: `rtl/` hardware; `tb/` benches; `sim/` programs/images/traces; `tests/` public/partner cases; `dashboard/` local UI/service/tests/screenshots; `scripts/` reproducible tools; `doc/` editable reports; `docs/` offline site and evidence.
 

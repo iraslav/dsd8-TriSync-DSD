@@ -2971,7 +2971,7 @@
     "scripts/audit_external.py": "a9dfff818a7fb8343d68d0b9f7436deddeabf0029fc36baf639220edd8984f57",
     "scripts/build_academic_reports.py": "dc1ccd52a7a64cf2fb2ff1bdd3fa230485990635a5b412703f96eaedd59248f5",
     "scripts/build_clock_evidence.py": "a77a70ea517ab3c9b894a7672367f64655b0b8c0f8ec854f8dc3c894d3c7dc16",
-    "scripts/build_evidence.py": "9af5ba93ffbd8945341075815d3ed20d2073f85f5eb4167611b453bf45bedfec",
+    "scripts/build_evidence.py": "78a023a2e41562df4133ed1b4dc50a60e92c05721b7483f0072c08aca9ebe2c5",
     "scripts/build_spec_evidence.py": "d21017527aa0588e056469f1dbae8b84d884f193d14f61bdf8749207859055ce",
     "scripts/build_viva_presentation.py": "e668bf62972874c23a2ad2678f3b7df0c6384bffd5299cca1ac9456b1e68604c",
     "scripts/capture_gtkw.py": "0f43bbc1cec3393c28095af82dcc5d2f04905a87bd5b816dc6b32154acfc10bf",

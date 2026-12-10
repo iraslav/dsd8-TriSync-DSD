@@ -2,8 +2,8 @@
   "pdf": "docs/reports/TrySync_Engineering_Report.pdf",
   "pages": 40,
   "source": "doc/ENGINEERING_REPORT.md",
-  "source_sha256": "56d78e31661b0dc51a1182b5e4eb94ba26900f8a78cc6ec88ff693e58143520c",
-  "pdf_sha256": "0c0abbe0aaefb36d31a8f91e4a1a943e0b13c272ed16d7434c1200407f127b20",
+  "source_sha256": "51449b882412e69b4782c959e212408f8c74a9c2313e1cd462d35f806c70fb0a",
+  "pdf_sha256": "d74c4b0b201331904c0b1fc0b4508dfb55b9d58d2e21ea92a994807d1a4bd375",
   "figure_assets": {
     "docs/assets/engineering/timeline.svg": "70dbc31b22fc54b9d41d9eccc2ed2482612c88fe8d9e7062d1c91126ef18c910",
     "docs/assets/engineering/system.svg": "c57394ca46261b5ebfd7e2f66501ddf886bf79648abe0559b9341aa6a5f34799",
@@ -27,22 +27,26 @@
     "docs/assets/screenshots/pwm-duty-128-detail.png": "0dc2aeef8316086c6b1873d72da350a79d2f0b30109f99f183883b1cfa9f2e1d",
     "docs/assets/screenshots/pwm-duty-191-detail.png": "69a81e3d934b6136d1f4d641b0179c68dd53bbebe9d9b7d163252a70509347b9",
     "docs/assets/screenshots/pwm-duty-255-detail.png": "5d464086e970408c804ad09a317441867d3b057597ca179cdd75ec53760a034b",
+    "docs/assets/results/pwm-duty-sweep.svg": "22bc3ac6c3cf1c786e718073d06471621215ea6b6800d7fb1ab2b7c508e98469",
+    "docs/assets/results/integrated-pwm-periods.svg": "1740b0efa78e5cbf27426c1181cb49c59dace668dc9e2771ddaa379a8b80552e",
     "docs/assets/screenshots/uart-detail.png": "4ded93001e1f4ac32b1421d69f46449e854b0a1d3fecf2e528aa49fd0834b647",
     "docs/assets/screenshots/timer-detail.png": "16baacd9036d4b06f126268f231073694b4aa8463deee8a35c70319d12b5f969",
     "docs/assets/screenshots/ram-detail.png": "890d94bd264659e8cc8c50816387a65f123a4d629296943095a34e25b644d305",
     "docs/assets/screenshots/system-detail.png": "add69cc57151e8d2de59933fc8ffc07a423b76bc0f2aeb24a383089d290e3942",
-    "dashboard/screenshots/processor-add.png": "8ef91525792a2921f18eab5d938a2ce911946dd6da4395bb8b72ed99d858b00e",
-    "dashboard/screenshots/peripherals.png": "6582ab566f54fc3f2ed83cdc608f417dd638871e97ab46adbacfa0d9c3298198",
+    "dashboard/screenshots/processor-add.png": "155374b107405e2f60e23a30d72122a536755f0149869d8c9fccf2cd9b65ebd3",
+    "dashboard/screenshots/peripherals.png": "3b7f35e245222c52116788bd5af0702324ad11e0b031692caf5e80eac75add23",
     "docs/assets/schematics/print/dsd8_cpu-detail.png": "4e8ed35428e8a852abe4c396946aadcb18969002efc4827be870b4d653de1527",
     "docs/assets/schematics/print/alu-detail.png": "f36f5bf67f2f1af6ea50550259e51886d09a387ea55ae593681ceac498f6cf29",
     "docs/assets/schematics/print/register_file-detail.png": "bfdca9e3980d243663f4c5e701f5999e16f1daca95c09cb5e6144a6474bb0b56",
     "docs/assets/schematics/print/pwm_controller-detail.png": "ab7736ca5f983849bf2cb24d9fa210e4044818a31e769f911bdef8188898a395",
-    "docs/assets/schematics/print/uart-detail.png": "bd1f687b62a89d6a52458d50f75b0e443feac86a18ecf02f4414402b5d84a346"
+    "docs/assets/schematics/print/uart-detail.png": "bd1f687b62a89d6a52458d50f75b0e443feac86a18ecf02f4414402b5d84a346",
+    "docs/assets/results/processor-performance.svg": "14d5d22f56381e411ff1d343e7a3668308d5d4b5da0bef800bca9cb2e8ebccc8",
+    "docs/assets/results/yosys-generic-resources.svg": "a986968f07cd8dd33b2c9fa36006ff225bc6e945e1e54bdb618957bb5276fcf0"
   },
   "page_records": [
     {
       "page": 1,
-      "text_characters": 1591,
+      "text_characters": 1592,
       "preview": "build/engineering-preview/page-01.png"
     },
     {
@@ -52,7 +56,7 @@
     },
     {
       "page": 3,
-      "text_characters": 1560,
+      "text_characters": 1698,
       "preview": "build/engineering-preview/page-03.png"
     },
     {
@@ -122,7 +126,7 @@
     },
     {
       "page": 17,
-      "text_characters": 2190,
+      "text_characters": 2920,
       "preview": "build/engineering-preview/page-17.png"
     },
     {
@@ -152,7 +156,7 @@
     },
     {
       "page": 23,
-      "text_characters": 1569,
+      "text_characters": 1822,
       "preview": "build/engineering-preview/page-23.png"
     },
     {
@@ -202,7 +206,7 @@
     },
     {
       "page": 33,
-      "text_characters": 1820,
+      "text_characters": 2141,
       "preview": "build/engineering-preview/page-33.png"
     },
     {
@@ -217,7 +221,7 @@
     },
     {
       "page": 36,
-      "text_characters": 2395,
+      "text_characters": 2639,
       "preview": "build/engineering-preview/page-36.png"
     },
     {

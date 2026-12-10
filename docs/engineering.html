@@ -3,7 +3,7 @@
 <title>DSD-8 comprehensive engineering report | TrySync / TriSync</title><link rel="stylesheet" href="assets/engineering.css"></head>
 <body><a class="skip" href="#main">Skip to report</a><header class="masthead"><a class="brand" href="engineering.html">TrySync <span>/</span> TriSync DSD-8</a><nav aria-label="Project"><a href="index.html">Original notebook</a><a href="review.html">Evidence summary</a><a href="modules.html">RTL atlas</a><a href="ASSET_INVENTORY.md">Assets</a><a href="../README.md">README</a></nav></header>
 <div class="layout"><aside><p class="eyebrow">Report contents</p><ol><li><a href="#final-engineering-project-report">Final engineering project report</a></li><li><a href="#report-contents">Report contents</a></li><li><a href="#1-introduction">1. Introduction</a></li><li><a href="#2-team-and-project-planning">2. Team and Project Planning</a></li><li><a href="#3-tools-and-development-platforms">3. Tools and Development Platforms</a></li><li><a href="#4-baseline-dsd-8-architecture">4. Baseline DSD-8 Architecture</a></li><li><a href="#5-instruction-set-architecture">5. Instruction Set Architecture</a></li><li><a href="#6-clock-level-instruction-execution">6. Clock-Level Instruction Execution</a></li><li><a href="#7-cpu-hardware-modules">7. CPU Hardware Modules</a></li><li><a href="#8-pwm-add-on-from-isa-instruction-to-two-timed-outputs">8. PWM Add-On: From ISA Instruction to Two Timed Outputs</a></li><li><a href="#9-standard-io-hardware">9. Standard I/O Hardware</a></li><li><a href="#10-development-process-and-gradual-integration">10. Development Process and Gradual Integration</a></li><li><a href="#11-testbench-design">11. Testbench Design</a></li><li><a href="#12-simulation-and-waveform-analysis">12. Simulation and Waveform Analysis</a></li><li><a href="#13-yosys-rtl-synthesis">13. Yosys RTL Synthesis</a></li><li><a href="#14-performance">14. Performance</a></li><li><a href="#15-bugs-and-resolutions">15. Bugs and Resolutions</a></li><li><a href="#16-final-demonstrations">16. Final Demonstrations</a></li><li><a href="#17-results-and-discussion">17. Results and Discussion</a></li><li><a href="#18-limitations-and-future-work">18. Limitations and Future Work</a></li><li><a href="#19-conclusion">19. Conclusion</a></li><li><a href="#20-references-and-appendices">20. References and Appendices</a></li></ol><a href="#video">Video status</a><br><a href="#downloads">Downloads</a></aside>
-<main id="main"><section class="hero"><p class="eyebrow">Sukkur IBA University · Digital System Design</p><h1>A processor project you can inspect.</h1><p class="lead">Follow sim/interrupt_smoke.asm from PC001/E161 through bus acceptance, eleven register reads and measured complementary outputs while timer events are polled. Every result links to recorded project evidence.</p><div class="actions"><a class="button" href="reports/TrySync_Engineering_Report.pdf">Download engineering report</a><a href="../doc/ENGINEERING_REPORT.md">Editable Markdown</a></div>
+<main id="main"><section class="hero"><p class="eyebrow">Sukkur IBA University · Digital System Design</p><h1>A processor project you can inspect.</h1><p class="lead">Follow sim/interrupt_smoke.asm from PC001/E161 through bus acceptance, eleven register reads and measured complementary outputs while timer events are polled. Every result links to recorded project evidence.</p><div class="actions"><a class="button" href="reports/TrySync_Engineering_Report.pdf">Download engineering report</a><a href="../doc/ENGINEERING_REPORT.md">Editable Markdown</a><a href="../dashboard/analysis.html">Measured graphs and FSM guide</a></div>
 <div class="metrics"><div><strong>62/62</strong>local baseline</div><div><strong>40/40</strong>public bounded runs</div><div><strong>7</strong>generic targets</div><div><strong>46</strong>netlist checks</div></div><p class="note">These layers overlap. No private score, physical FPGA result, completed defence or recorded video is inferred. Documentation edition: 9 December 2026; 20 chapters / 40 actual PDF pages; full capture provenance is retained.</p></section>
 <section class="reader"><h2>Choose a review path</h2><div class="cards"><div><h3>New to processors?</h3><p>Start with the overview and architecture, then inspect LDI and ADD in Chapter 6. A clock edge, an instruction retirement and an I/O acknowledgment are different events.</p><a href="#4-baseline-dsd-8-architecture">Read the overview</a></div><div><h3>Professor review</h3><p>Requirements, module behavior, gradual integration, bugs, test strategy and limitations are explicit. Contribution fields remain pending genuine team confirmation.</p><a href="#5-instruction-set-architecture">Inspect requirements</a></div><div><h3>Engineering review</h3><p>Accepted-data timing, random-bin integrity and the synthesized ROM defect explain the decisions behind the pass counts.</p><a href="#15-bugs-and-resolutions">Inspect bugs and fixes</a></div></div></section>
 <article aria-label="Comprehensive engineering report"><h1 id="trysync-trisync-dsd-8">TrySync / TriSync DSD-8</h1>
@@ -26,7 +26,7 @@
 </tr>
 <tr>
 <td>Authoritative repository</td>
-<td>iraslav/dsd8-TriSync-DSD; local main, 0387596 plus source-hashed working changes</td>
+<td>iraslav/dsd8-TriSync-DSD; local main, ab0 ce07 plus source-hashed working changes</td>
 </tr>
 <tr>
 <td>Scope</td>
@@ -306,6 +306,16 @@
 <td style="text-align: right;">23</td>
 </tr>
 <tr>
+<td>8.9</td>
+<td>Measured P255 duty sweep</td>
+<td style="text-align: right;">23</td>
+</tr>
+<tr>
+<td>8.10</td>
+<td>Integrated A/B interval counts</td>
+<td style="text-align: right;">23</td>
+</tr>
+<tr>
 <td>9.1</td>
 <td>Real RX-valid/read-clear/TX-busy sequence</td>
 <td style="text-align: right;">24</td>
@@ -359,6 +369,16 @@
 <td>13.5</td>
 <td>Yosys UART: TX-busy net detail</td>
 <td style="text-align: right;">32</td>
+</tr>
+<tr>
+<td>14.1</td>
+<td>Multiply and popcount results</td>
+<td style="text-align: right;">33</td>
+</tr>
+<tr>
+<td>14.2</td>
+<td>Yosys 0.71 resources</td>
+<td style="text-align: right;">33</td>
 </tr>
 </tbody>
 </table>
@@ -811,6 +831,9 @@
 <p><strong>Checks:</strong> <a href="../tb/tb_io_bus.v">bus bench</a>, <a href="../tb/tb_standard_io.v">standard bench</a>, <a href="../tb/tb_dsd8_top.v">top bench</a>. <a href="assets/screenshots/io-detail.png">Actual bus waveform</a> and Chapter6 demonstrate request/response timing.</p>
 <h3 id="top-level-contracts">Top-level contracts</h3>
 <p>The core exposes instruction address/data and I/O plus an ordered retirement interface. Baseline/serial/extended wrappers reset synchronously but instantiate different peripherals/pins. A low request gap is not required by the bus. Leaf optional blocks advertise readiness; wrapper selection prevents unrelated leaf data from becoming an acknowledgment. None of the wrappers adds a CPU interrupt pin or changes the ISA.</p>
+<h3 id="state-machines-and-sequential-control">State machines and sequential control</h3>
+<p>The CPU and UART RX have explicit five-state and four-state FSMs. UART TX, PWM phase/dead-time, event timers and SLOW_ECHO use counters, shift registers or flags, not additional enum FSMs. Moore outputs depend on state; Mealy outputs may also depend on inputs. CPU outputs decode state and latched instruction fields, with branch control also using flags.</p>
+<p>The eight <a href="../dashboard/analysis.html#moore-mealy">source-linked diagrams</a> distinguish these controls and document transitions/resets: <a href="assets/fsm/moore-mealy.svg">Moore/Mealy</a>, <a href="assets/fsm/cpu-controller.svg">CPU</a>, <a href="assets/fsm/uart-rx.svg">UART RX</a>, <a href="assets/fsm/uart-tx.svg">UART TX</a>, <a href="assets/fsm/pwm-phase.svg">PWM phase</a>, <a href="assets/fsm/pwm-deadtime.svg">PWM dead-time</a>, <a href="assets/fsm/event-timers.svg">event timers</a>, and <a href="assets/fsm/slow-echo.svg">SLOW_ECHO</a>. Synchronous active-low reset returns the CPU to FETCH, resets serial/peripheral outputs and counters, clears event state, and seeds the echo PRNG to 1.</p>
 <!-- pagebreak -->
 
 <h2 id="8-pwm-add-on-from-isa-instruction-to-two-timed-outputs">8. PWM Add-On: From ISA Instruction to Two Timed Outputs</h2>
@@ -922,9 +945,18 @@
 <p>As shown in Figure 8.8, D≥P produces 255 high clocks and no low/blank clocks in the selected settled interval.</p>
 <figure><img loading="lazy" alt="P255,D255,T0: full high-side request" src="assets/screenshots/pwm-duty-255-detail.png" /><figcaption><strong>Figure 8.8 — P255,D255,T0: full high-side request.</strong> D≥P produces 255 high clocks and no low/blank clocks in the selected settled interval.</figcaption></figure>
 <p><strong>Source:</strong> <a href="../tb/tb_pwm_duty_sweep.v">tb/tb_pwm_duty_sweep.v</a> · <a href="evidence/final-session/waves/tb_pwm_duty_sweep.vcd.gz">actual VCD</a> · <a href="assets/screenshots/manifest.json">run/signals/hashes</a>.</p>
-<p>The five GUI screenshots show the actual setting, clock and output, not a generic square wave. Their complete VCD source, bench/run command and hashes are recorded. The exact measured fractions are 0, 25.098, 50.196, 74.902 and 100 percent. Quantization is intrinsic to an integer period 255.</p>
-<p>Zero-dead-time sweep results must not be used to claim the active fractions of nonzero-dead-time operation. The separate P12,D5,T2 example and integrated P16/D6/T1, P24/D9/T2 examples establish blanking behavior. At a hypothetical clock f, absolute period is P/f; simulation nanoseconds do not establish an achieved FPGA frequency.</p>
-<p>Fresh expected-versus-measured data are in <a href="evidence/final-session/measurements.json">measurements.json</a>. The PWM controller's current code and bench remain unchanged by this documentation work. No “improved” duty result is fabricated by altering counter semantics.</p>
+<p>The five GUI screenshots show actual signals; the settled VCD measurements are 0, 25.098, 50.196, 74.902 and 100 percent. These T=0 fractions do not describe nonzero-dead-time operation; the separate P12/D5/T2 and integrated P16/D6/T1, P24/D9/T2 runs verify blanking. Simulation clocks do not establish FPGA frequency. Fresh values and source hashes are in <a href="evidence/final-session/measurements.json">measurements.json</a>; RTL and benches are unchanged.</p>
+<h3 id="84-measured-sweep-and-integrated-channel-intervals">8.4. Measured sweep and integrated channel intervals</h3>
+<!-- figure-pair:start -->
+<p>As shown in Figure 8.9, measured high-time follows all five requested settings, including zero and full-high boundaries.</p>
+<figure><img loading="lazy" alt="Measured P255 duty sweep" src="assets/results/pwm-duty-sweep.svg" /><figcaption><strong>Figure 8.9 — Measured P255 duty sweep.</strong> measured high-time follows all five requested settings, including zero and full-high boundaries.</figcaption></figure>
+<p><strong>Source:</strong> <a href="evidence/visual-evidence.json">measured source files, values and hashes</a>.</p>
+<!-- figure-pair:second -->
+<p>As shown in Figure 8.10, VCD-measured high, low and both-off cycles sum to each channel period; complementary pins do not overlap.</p>
+<figure><img loading="lazy" alt="Integrated A/B interval counts" src="assets/results/integrated-pwm-periods.svg" /><figcaption><strong>Figure 8.10 — Integrated A/B interval counts.</strong> VCD-measured high, low and both-off cycles sum to each channel period; complementary pins do not overlap.</figcaption></figure>
+<p><strong>Source:</strong> <a href="evidence/visual-evidence.json">measured source files, values and hashes</a>.</p>
+<!-- figure-pair:end -->
+
 <!-- pagebreak -->
 
 <h2 id="9-standard-io-hardware">9. Standard I/O Hardware</h2>
@@ -1073,8 +1105,9 @@ show -format dot -prefix &lt;target&gt; -notitle dsd8_cpu
 
 <h2 id="14-performance">14. Performance</h2>
 <p>CPI is active execution edges/retired instructions. It includes stalls and retiring HLT but excludes reset/drain. Polling instructions count as executed work, not I/Ostallcycles. Fresh VCD measurement reproduces the retained current numbers.</p>
+<pre><code>| Program | Retired | Clocks | Stalls | CPI | Image words / RAM bytes touched |
+</code></pre>
 <p><strong>Table 14.1 — Measured processor execution performance.</strong>
-| Program | Retired | Clocks | Stalls | CPI | Image words / RAM bytes touched |
 | --- | --- | --- | --- | --- | --- |
 | multiply | 51 | 153 | 0 | 3.000000 | 12 / 0 |
 | popcount | 44 | 132 | 0 | 3.000000 | 11 / 0 |
@@ -1082,7 +1115,7 @@ show -format dot -prefix &lt;target&gt; -notitle dsd8_cpu
 | walkthrough | 14 | 45 | 3 | 3.214286 | 16 / 1 |
 | tests/T34 | 4 | 15 | 3 | 3.750000 | 4 / 0 |
 | interrupt_smoke | 75 | 225 | 0 | 3.000000 | 71 / 11 |</p>
-<p>Walkthrough satisfies3×14+3=45;T34 satisfies3×4+3=15. Ready-only programs observeCPI3 because fetch,execute,writeback are serialized. The odd period 255 quantizes PWM fractions; nonzero dead-time reduces active width. Absolute simulatednanoseconds do not establish an FPGA clock orFmax.</p>
+<p>Walkthrough satisfies 3×14+3=45; T34 satisfies 3×4+3=15. Ready-only programs observe CPI 3 because fetch, execute and writeback are serialized. Integer period quantizes PWM fractions, while nonzero dead-time reduces active width. Simulated nanoseconds do not establish FPGA frequency or Fmax.</p>
 <p><strong>Table 14.2 — Generic synthesis resources, not FPGA utilization.</strong>
 | Generic target | Cells | FF bits | Latches |
 | --- | --- | --- | --- |
@@ -1093,8 +1126,18 @@ show -format dot -prefix &lt;target&gt; -notitle dsd8_cpu
 | io_bus | 687 | 110 | 0 |
 | pwm_controller | 1426 | 140 | 0 |
 | uart | 266 | 45 | 0 |</p>
-<p>Seven targets have zero inferred latches. These are generic <code>synth -noabc</code> counts, not LUT/BRAM utilization, routed timing or power. Extended counts increased540 cells/79FF bits after standard-I/Ocompletion; fixed-ROM image changes can alter optimized resources.</p>
-<p>Sort includes 24 preload + 454 algorithm instructions. No ADDI means a constant register; no multiply opcode means repeated addition. Single-byte UART and software polling limit throughput. PWM runs autonomously after programming; no CPU work per output transition is required. Proposed pipeline, FIFO, shadow PWM or IRQ changes are not measured improvements.</p>
+<p>Seven targets have zero inferred latches. These generic <code>synth -noabc</code> counts are not LUT/BRAM utilization, routed timing or power. Extended counts increased 540 cells / 79 FF bits after standard-I/O completion; fixed-ROM image changes can alter optimized resources.</p>
+<p>Sort needs 24 preload plus 454 algorithm instructions; polling limits throughput.</p>
+<!-- figure-pair:start -->
+<p>As shown in Figure 14.1, multiply: 51 retirements/153 clocks, CPI 3.00, LED 5B; popcount: 44/132, CPI 3.00, LED 06.</p>
+<figure><img loading="lazy" alt="Multiply and popcount results" src="assets/results/processor-performance.svg" /><figcaption><strong>Figure 14.1 — Multiply and popcount results.</strong> multiply: 51 retirements/153 clocks, CPI 3.00, LED 5B; popcount: 44/132, CPI 3.00, LED 06.</figcaption></figure>
+<p><strong>Source:</strong> <a href="evidence/visual-evidence.json">measured source files, values and hashes</a>.</p>
+<!-- figure-pair:second -->
+<p>As shown in Figure 14.2, Seven generic targets; zero inferred latches. Counts are not FPGA utilization..</p>
+<figure><img loading="lazy" alt="Yosys 0.71 resources" src="assets/results/yosys-generic-resources.svg" /><figcaption><strong>Figure 14.2 — Yosys 0.71 resources.</strong> Seven generic targets; zero inferred latches. Counts are not FPGA utilization..</figcaption></figure>
+<p><strong>Source:</strong> <a href="evidence/synthesis/summary.json">Yosys summary</a> · <a href="evidence/visual-evidence.json">measured source files, values and hashes</a>.</p>
+<!-- figure-pair:end -->
+
 <!-- pagebreak -->
 
 <h2 id="15-bugs-and-resolutions">15. Bugs and Resolutions</h2>
@@ -1157,7 +1200,7 @@ python run_dashboard.py --no-browser --port 8080
 | Human/private/physical | Not available | No approval/grade/board claim |</p>
 <p>Lessons are engineering conclusions, not invented personal reflections. Sampling must name an edge; random stimulus must be accounted; side effects need more than traces; synthesis needs functional validation; documentation must preserve historic/current distinctions. Requested PWM duty is not necessarily active width, and a module called interrupt_controller is not necessarily a CPU interrupt architecture.</p>
 <p>The actual external HAQ flags bench supplies useful module-level comparison, not reciprocal signed review. The public ISA model has no wall-clock UART, so C40's accepted-input adapter is explicit and wire decoding is independent. These qualifications prevent model convenience from becoming an unsupported assertion.</p>
-<p>The rebuilt report, README, dashboard and website use this verified session dataset. The viva presentation retains its original dated evidence. Old reports/decks remain inspectable snapshots with their dates. This avoids rewriting history while giving the professor one coherent current review path.</p>
+<p>The rebuilt report, README, dashboard and website use this verified session dataset. The repository presentation remains a 31-slide snapshot; the matching PowerPoint for the separate 34-slide speaking script was not found, so exact slide-by-slide parity is unverified. Team contribution/hours, physical hardware results, video and professor approval remain subject to authentic evidence. Old reports/decks remain inspectable snapshots with their dates. This avoids rewriting history while giving the professor one coherent current review path.</p>
 <!-- pagebreak -->
 
 <h2 id="18-limitations-and-future-work">18. Limitations and Future Work</h2>

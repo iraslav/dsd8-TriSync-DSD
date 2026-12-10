@@ -13,7 +13,7 @@ Documentation and fresh local verification edition: **10 December 2026**.
 | Submission field | Actual record |
 | --- | --- |
 | Student IDs / section / instructor details | To be confirmed by team |
-| Authoritative repository | iraslav/dsd8-TriSync-DSD; local main, 0387596 plus source-hashed working changes |
+| Authoritative repository | iraslav/dsd8-TriSync-DSD; local main, ab0 ce07 plus source-hashed working changes |
 | Scope | RTL simulation, generic synthesis and functional netlist simulation |
 | Editable source | doc/ENGINEERING_REPORT.md |
 | Browser edition | [Engineering website](../docs/engineering.html) |
@@ -97,6 +97,8 @@ The original specification and kickoff define the course contract [R1–R2]. RTL
 | 8.6 | P255,D128,T0: approximately 50 percent | 22 |
 | 8.7 | P255,D191,T0: approximately 75 percent | 23 |
 | 8.8 | P255,D255,T0: full high-side request | 23 |
+| 8.9 | Measured P255 duty sweep | 23 |
+| 8.10 | Integrated A/B interval counts | 23 |
 | 9.1 | Real RX-valid/read-clear/TX-busy sequence | 24 |
 | 9.2 | Standard timer clear/enable/count/disable | 25 |
 | 12.1 | Memory store/readback at the real top | 28 |
@@ -108,6 +110,8 @@ The original specification and kickoff define the course contract [R1–R2]. RTL
 | 13.3 | Yosys RF: asynchronous memory-read port detail | 31 |
 | 13.4 | Yosys PWM: channel-A instance detail | 32 |
 | 13.5 | Yosys UART: TX-busy net detail | 32 |
+| 14.1 | Multiply and popcount results | 33 |
+| 14.2 | Yosys 0.71 resources | 33 |
 <!-- figure-list:end -->
 
 <!-- pagebreak -->
@@ -635,6 +639,12 @@ The bus takes address/write data/requests and returns read data/ready; physical-
 
 The core exposes instruction address/data and I/O plus an ordered retirement interface. Baseline/serial/extended wrappers reset synchronously but instantiate different peripherals/pins. A low request gap is not required by the bus. Leaf optional blocks advertise readiness; wrapper selection prevents unrelated leaf data from becoming an acknowledgment. None of the wrappers adds a CPU interrupt pin or changes the ISA.
 
+### State machines and sequential control
+
+The CPU and UART RX have explicit five-state and four-state FSMs. UART TX, PWM phase/dead-time, event timers and SLOW_ECHO use counters, shift registers or flags, not additional enum FSMs. Moore outputs depend on state; Mealy outputs may also depend on inputs. CPU outputs decode state and latched instruction fields, with branch control also using flags.
+
+The eight [source-linked diagrams](../dashboard/analysis.html#moore-mealy) distinguish these controls and document transitions/resets: [Moore/Mealy](../docs/assets/fsm/moore-mealy.svg), [CPU](../docs/assets/fsm/cpu-controller.svg), [UART RX](../docs/assets/fsm/uart-rx.svg), [UART TX](../docs/assets/fsm/uart-tx.svg), [PWM phase](../docs/assets/fsm/pwm-phase.svg), [PWM dead-time](../docs/assets/fsm/pwm-deadtime.svg), [event timers](../docs/assets/fsm/event-timers.svg), and [SLOW_ECHO](../docs/assets/fsm/slow-echo.svg). Synchronous active-low reset returns the CPU to FETCH, resets serial/peripheral outputs and counters, clears event state, and seeds the echo PRNG to 1.
+
 <!-- pagebreak -->
 
 ## 8. PWM Add-On: From ISA Instruction to Two Timed Outputs
@@ -822,11 +832,29 @@ As shown in Figure 8.8, D≥P produces 255 high clocks and no low/blank clocks i
 
 
 
-The five GUI screenshots show the actual setting, clock and output, not a generic square wave. Their complete VCD source, bench/run command and hashes are recorded. The exact measured fractions are 0, 25.098, 50.196, 74.902 and 100 percent. Quantization is intrinsic to an integer period 255.
+The five GUI screenshots show actual signals; the settled VCD measurements are 0, 25.098, 50.196, 74.902 and 100 percent. These T=0 fractions do not describe nonzero-dead-time operation; the separate P12/D5/T2 and integrated P16/D6/T1, P24/D9/T2 runs verify blanking. Simulation clocks do not establish FPGA frequency. Fresh values and source hashes are in [measurements.json](../docs/evidence/final-session/measurements.json); RTL and benches are unchanged.
 
-Zero-dead-time sweep results must not be used to claim the active fractions of nonzero-dead-time operation. The separate P12,D5,T2 example and integrated P16/D6/T1, P24/D9/T2 examples establish blanking behavior. At a hypothetical clock f, absolute period is P/f; simulation nanoseconds do not establish an achieved FPGA frequency.
+### 8.4. Measured sweep and integrated channel intervals
 
-Fresh expected-versus-measured data are in [measurements.json](../docs/evidence/final-session/measurements.json). The PWM controller's current code and bench remain unchanged by this documentation work. No “improved” duty result is fabricated by altering counter semantics.
+<!-- figure-pair:start -->
+As shown in Figure 8.9, measured high-time follows all five requested settings, including zero and full-high boundaries.
+
+![Measured P255 duty sweep](../docs/assets/results/pwm-duty-sweep.svg)
+
+**Figure 8.9 — Measured P255 duty sweep.** measured high-time follows all five requested settings, including zero and full-high boundaries.
+
+**Source:** [measured source files, values and hashes](../docs/evidence/visual-evidence.json).
+
+<!-- figure-pair:second -->
+As shown in Figure 8.10, VCD-measured high, low and both-off cycles sum to each channel period; complementary pins do not overlap.
+
+![Integrated A/B interval counts](../docs/assets/results/integrated-pwm-periods.svg)
+
+**Figure 8.10 — Integrated A/B interval counts.** VCD-measured high, low and both-off cycles sum to each channel period; complementary pins do not overlap.
+
+**Source:** [measured source files, values and hashes](../docs/evidence/visual-evidence.json).
+
+<!-- figure-pair:end -->
 
 <!-- pagebreak -->
 
@@ -1096,8 +1124,8 @@ This is functional zero-delay post-synthesis verification, not SDF timing. The o
 
 CPI is active execution edges/retired instructions. It includes stalls and retiring HLT but excludes reset/drain. Polling instructions count as executed work, not I/Ostallcycles. Fresh VCD measurement reproduces the retained current numbers.
 
+    | Program | Retired | Clocks | Stalls | CPI | Image words / RAM bytes touched |
 **Table 14.1 — Measured processor execution performance.**
-| Program | Retired | Clocks | Stalls | CPI | Image words / RAM bytes touched |
 | --- | --- | --- | --- | --- | --- |
 | multiply | 51 | 153 | 0 | 3.000000 | 12 / 0 |
 | popcount | 44 | 132 | 0 | 3.000000 | 11 / 0 |
@@ -1106,7 +1134,8 @@ CPI is active execution edges/retired instructions. It includes stalls and retir
 | tests/T34 | 4 | 15 | 3 | 3.750000 | 4 / 0 |
 | interrupt_smoke | 75 | 225 | 0 | 3.000000 | 71 / 11 |
 
-Walkthrough satisfies3×14+3=45;T34 satisfies3×4+3=15. Ready-only programs observeCPI3 because fetch,execute,writeback are serialized. The odd period 255 quantizes PWM fractions; nonzero dead-time reduces active width. Absolute simulatednanoseconds do not establish an FPGA clock orFmax.
+
+Walkthrough satisfies 3×14+3=45; T34 satisfies 3×4+3=15. Ready-only programs observe CPI 3 because fetch, execute and writeback are serialized. Integer period quantizes PWM fractions, while nonzero dead-time reduces active width. Simulated nanoseconds do not establish FPGA frequency or Fmax.
 
 **Table 14.2 — Generic synthesis resources, not FPGA utilization.**
 | Generic target | Cells | FF bits | Latches |
@@ -1119,9 +1148,30 @@ Walkthrough satisfies3×14+3=45;T34 satisfies3×4+3=15. Ready-only programs obse
 | pwm_controller | 1426 | 140 | 0 |
 | uart | 266 | 45 | 0 |
 
-Seven targets have zero inferred latches. These are generic `synth -noabc` counts, not LUT/BRAM utilization, routed timing or power. Extended counts increased540 cells/79FF bits after standard-I/Ocompletion; fixed-ROM image changes can alter optimized resources.
 
-Sort includes 24 preload + 454 algorithm instructions. No ADDI means a constant register; no multiply opcode means repeated addition. Single-byte UART and software polling limit throughput. PWM runs autonomously after programming; no CPU work per output transition is required. Proposed pipeline, FIFO, shadow PWM or IRQ changes are not measured improvements.
+Seven targets have zero inferred latches. These generic `synth -noabc` counts are not LUT/BRAM utilization, routed timing or power. Extended counts increased 540 cells / 79 FF bits after standard-I/O completion; fixed-ROM image changes can alter optimized resources.
+
+Sort needs 24 preload plus 454 algorithm instructions; polling limits throughput.
+
+<!-- figure-pair:start -->
+As shown in Figure 14.1, multiply: 51 retirements/153 clocks, CPI 3.00, LED 5B; popcount: 44/132, CPI 3.00, LED 06.
+
+![Multiply and popcount results](../docs/assets/results/processor-performance.svg)
+
+**Figure 14.1 — Multiply and popcount results.** multiply: 51 retirements/153 clocks, CPI 3.00, LED 5B; popcount: 44/132, CPI 3.00, LED 06.
+
+**Source:** [measured source files, values and hashes](../docs/evidence/visual-evidence.json).
+
+<!-- figure-pair:second -->
+As shown in Figure 14.2, Seven generic targets; zero inferred latches. Counts are not FPGA utilization..
+
+![Yosys 0.71 resources](../docs/assets/results/yosys-generic-resources.svg)
+
+**Figure 14.2 — Yosys 0.71 resources.** Seven generic targets; zero inferred latches. Counts are not FPGA utilization..
+
+**Source:** [Yosys summary](../docs/evidence/synthesis/summary.json) · [measured source files, values and hashes](../docs/evidence/visual-evidence.json).
+
+<!-- figure-pair:end -->
 
 <!-- pagebreak -->
 
@@ -1203,7 +1253,7 @@ Lessons are engineering conclusions, not invented personal reflections. Sampling
 
 The actual external HAQ flags bench supplies useful module-level comparison, not reciprocal signed review. The public ISA model has no wall-clock UART, so C40's accepted-input adapter is explicit and wire decoding is independent. These qualifications prevent model convenience from becoming an unsupported assertion.
 
-The rebuilt report, README, dashboard and website use this verified session dataset. The viva presentation retains its original dated evidence. Old reports/decks remain inspectable snapshots with their dates. This avoids rewriting history while giving the professor one coherent current review path.
+The rebuilt report, README, dashboard and website use this verified session dataset. The repository presentation remains a 31-slide snapshot; the matching PowerPoint for the separate 34-slide speaking script was not found, so exact slide-by-slide parity is unverified. Team contribution/hours, physical hardware results, video and professor approval remain subject to authentic evidence. Old reports/decks remain inspectable snapshots with their dates. This avoids rewriting history while giving the professor one coherent current review path.
 
 <!-- pagebreak -->
 

@@ -2,7 +2,7 @@
 
 Actual stack: **plain HTML/CSS/JavaScript + Python standard-library HTTP service**. No Streamlit, npm runtime or external service is required.
 
-For browser instructions, open the [Dashboard guide](guide.html) from the running local site.
+For browser instructions, open the [Dashboard guide](guide.html) from the running local site. The linked [15-section measured-results and FSM guide](analysis.html) provides four source-checked graphs and eight RTL-grounded control diagrams.
 
 ## Requirements and installation
 
@@ -56,19 +56,19 @@ commands do not accept arbitrary paths or shell text.
 
 Latest peripheral captures: [desktop (1600px)](./screenshots/peripherals.png) and [mobile (390px)](./screenshots/mobile-peripherals.png).
 
-The final browser session captures **14 PNGs**, including the overview,
+The final browser session captures **16 PNGs**, including the overview,
 [ADD at its 115 ns writeback edge](screenshots/add-writeback-datapath.png),
 [full memory/I/O view](screenshots/memory-io-desktop-full.png),
 [full PWM/UART/timer view](screenshots/pwm-timer-uart-desktop-full.png),
-[UART/timer detail](screenshots/uart-timer-evidence.png), synthesis and full-page
-390-pixel mobile views. Every file has URL, observed state and SHA-256 in
+[UART/timer detail](screenshots/uart-timer-evidence.png), synthesis, the full
+15-section evidence guide and full-page 390-pixel mobile views. Every file has URL, observed state and SHA-256 in
 [manifest.json](screenshots/manifest.json). Full-page browser images may exclude
 the desktop scrollbar; viewport width and client width are recorded separately.
 
 | Path | Role |
 | --- | --- |
 | `server.py`, `__init__.py` | Loopback HTTP service and importable package |
-| `index.html`, `static/app.js`, `static/dashboard.css` | Primary evidence replay UI |
+| `index.html`, `analysis.html`, `static/app.js`, `static/dashboard.css` | Primary replay UI and measured-results/FSM guide |
 | `static/teaching.js` | Existing legacy teaching implementation, reorganized from web/app.js |
 | `assets/replay.json`, `build_data.py` | Fresh edge-ledger data and reproducible generator |
 | `screenshots/` | Genuine browser captures, URL/state/source-hash manifest |
@@ -81,6 +81,8 @@ the desktop scrollbar; viewport width and client width are recorded separately.
 ```powershell
 python scripts/build_final_evidence.py --waves
 python -m dashboard.build_data
+python scripts/build_visual_evidence.py
+python scripts/build_visual_evidence.py --check
 python -m unittest discover -s dashboard/tests -v
 node dashboard/tests/browser.mjs "C:\Program Files\Google\Chrome\Application\chrome.exe"
 python scripts/verify_visual_evidence.py
@@ -97,7 +99,8 @@ node dashboard/tests/browser.mjs "C:\Program Files\Google\Chrome\Application\chr
 The test checks console/runtime errors and failed network requests, decodes all
 images, exercises clock/retirement/reset/slider/program controls, checks ADD
 operands and flags, the CMP branch result, RAM/LED/PWM readback, the actual live
-regression and GTKWave buttons, navigation and mobile controls. It opens a real
+regression and GTKWave buttons, 15 evidence-guide sections, four charts, eight
+diagrams, navigation and mobile controls. It opens a real
 GTKWave window; close that viewer after review if desired. Keep interactive
 desktop capture separate from other desktop activity.
 
