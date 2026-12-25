@@ -10642,8 +10642,8 @@
     },
     {
       "path": "docs/evidence/final-session/final-review.json",
-      "bytes": 8944,
-      "sha256": "6b38db6d2c656410d1313fb1bd8a1685103ddb79f8c94b9ef19f63c7921f9ef1",
+      "bytes": 5912,
+      "sha256": "aa714ba0c00abba0d398bb97d2d8dca74fb12cea8ae62a742c49fa97eaff7929",
       "publication": "tracked"
     },
     {
@@ -10667,19 +10667,19 @@
     {
       "path": "docs/evidence/final-session/review-check-1.log",
       "bytes": 3537,
-      "sha256": "f6023de6846f4aac5e5d01c2812ebe2045c0c47f0689df57d26bf5cf4aa6685a",
+      "sha256": "41fa87b78cc203787a52846cd62a91f731f80b5f6cd019879a69b0d500de7d2e",
       "publication": "tracked"
     },
     {
       "path": "docs/evidence/final-session/review-check-2.log",
       "bytes": 842,
-      "sha256": "1bdef5e2d07f33b4eb4959c6c969cb1a066fcc1af045d89b255288ccf6a48355",
+      "sha256": "0bb91904f2b59a92167db2b5d72875031cb3115e0329bcb45643688cc56183d6",
       "publication": "tracked"
     },
     {
       "path": "docs/evidence/final-session/review-check-3.log",
       "bytes": 448,
-      "sha256": "c8ce0ad3a135f65c696d6c56dad02c33e3f7b1c43a1509a9e1b05c71611f5cb1",
+      "sha256": "438a06a953c34182939553b5c56333ffb24fac2bde3ea3fa0a6168f998cfaa3d",
       "publication": "tracked"
     },
     {
@@ -10696,8 +10696,8 @@
     },
     {
       "path": "docs/evidence/final-session/review-check-6.log",
-      "bytes": 2321,
-      "sha256": "bb3d8d353bc7f63ca9e9831d6924f18cf25d21e46af4a555f565451d7629a027",
+      "bytes": 971,
+      "sha256": "85bc10d4a1c0055723037395cd554a784321bdf41a6f61bf7563c5ea74b63a9e",
       "publication": "tracked"
     },
     {
@@ -10859,7 +10859,7 @@
     {
       "path": "docs/evidence/final-session/visual-audit.json",
       "bytes": 21507,
-      "sha256": "79e67c0919f517b682ed4f2fc59b5e4c2d49de3a2ccaa902c6a5968e62c036bd",
+      "sha256": "9316f25114582f5abf10c5d117401179ad38f00be621444159f0186d6ad16510",
       "publication": "tracked"
     },
     {
@@ -12024,8 +12024,8 @@
     },
     {
       "path": "docs/JANUARY_01_FINAL_REVIEW.md",
-      "bytes": 10508,
-      "sha256": "c40fae26b088035d464d4739bf977905b48bb49193994e2097570cf3d4827cc4",
+      "bytes": 10855,
+      "sha256": "610238f90ff7f8783689d3c729ad568392a8c629c6fabb0cb8c9163f1db438c2",
       "publication": "tracked"
     },
     {

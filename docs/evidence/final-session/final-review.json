@@ -1,6 +1,6 @@
 {
-  "checked_utc": "2026-12-25T14:15:30.357473+00:00",
-  "revision": "23a3553df2101a99bc1314cbe84973ff86aa2769",
+  "checked_utc": "2026-12-25T14:21:03.665543+00:00",
+  "revision": "077e8abe7a168f780a3ba7aaa450cdbb1d5093d1",
   "checks": [
     {
       "command": [
@@ -15,7 +15,7 @@
       "returncode": 0,
       "status": "PASS",
       "log": "docs/evidence/final-session/review-check-1.log",
-      "sha256": "be42381bd0b1940570d867d9b4045203a33d16e1497b66a074a8cfad88b674b9"
+      "sha256": "e124885ff3a7d27c1e3a0e823720c96fc97d0417b595f275922c3df88fc4ad76"
     },
     {
       "command": [
@@ -25,7 +25,7 @@
       "returncode": 0,
       "status": "PASS",
       "log": "docs/evidence/final-session/review-check-2.log",
-      "sha256": "c621e4345e662d449c3b005e51462735b767b6fb74862715941b5f6d66203e5c"
+      "sha256": "a3a297654b313f3fb115caa57123f98c7603753fdffbb9ff4b6d8c73071d7ec8"
     },
     {
       "command": [
@@ -35,7 +35,7 @@
       "returncode": 0,
       "status": "PASS",
       "log": "docs/evidence/final-session/review-check-3.log",
-      "sha256": "e17a7dc1ea7b45243d74ddd5bfecb05b96b4094ea7e691ee7cd660233406266e"
+      "sha256": "14f09259fb717914a121922ed85d5f42de2cf1f4670565d6acc18aa15afe3f88"
     },
     {
       "command": [
@@ -67,7 +67,7 @@
       "returncode": 0,
       "status": "PASS",
       "log": "docs/evidence/final-session/review-check-6.log",
-      "sha256": "4578015d5a112fd5323fece3db97d7a0d4ac4e8e40bccbd8528eecfdcaa2d6cb"
+      "sha256": "34f2b0c24b1dfbd259715572e07136110e64bc6a0f220de821a92fbafb039880"
     },
     {
       "command": [
@@ -159,79 +159,13 @@
   },
   "scope": "Local review only. Existing hardware/browser sessions are referenced with timestamps/hashes; this invocation freshly executes the seven checks listed above. No new Yosys synthesis run is claimed.",
   "modified_files": [
-    " M README.md",
-    " M dashboard/README.md",
-    " M dashboard/analysis.html",
-    " M dashboard/guide.html",
-    " M dashboard/index.html",
-    " M dashboard/screenshots/add-writeback-datapath.png",
-    " M dashboard/screenshots/analysis-results-desktop.png",
-    " M dashboard/screenshots/analysis-results-mobile.png",
-    " M dashboard/screenshots/manifest.json",
-    " M dashboard/screenshots/memory-io-desktop-full.png",
-    " M dashboard/screenshots/memory-io.png",
-    " M dashboard/screenshots/mobile-peripherals.png",
-    " M dashboard/screenshots/mobile.png",
-    " M dashboard/screenshots/peripherals.png",
-    " M dashboard/screenshots/processor-add.png",
-    " M dashboard/screenshots/processor-mobile-full.png",
-    " M dashboard/screenshots/processor-overview-desktop.png",
-    " M dashboard/screenshots/pwm-timer-uart-desktop-full.png",
-    " M dashboard/screenshots/pwm-timer-uart-mobile-full.png",
-    " M dashboard/screenshots/uart-timer-evidence.png",
-    " M dashboard/screenshots/verification-synthesis-desktop-full.png",
-    " M dashboard/screenshots/verification-synthesis.png",
-    " M dashboard/server.py",
-    " M dashboard/static/app.js",
-    " M dashboard/static/dashboard.css",
-    " M dashboard/tests/browser.mjs",
-    " M dashboard/tests/test_server.py",
-    " M doc/ASSESSMENT_EVIDENCE_PLAN.md",
-    " M doc/ENGINEERING_REPORT.md",
-    " M docs/ASSET_INVENTORY.md",
-    " M docs/DOCUMENTATION_PLAN.md",
-    " M docs/DOCUMENTATION_UPDATE_SUMMARY.md",
-    " M docs/FINAL_HANDOFF.md",
-    " M docs/FINAL_PRESENTATION_NOTES.md",
-    " M docs/FINAL_SPEC_COMPLIANCE_MATRIX.md",
-    " M docs/FINAL_SUBMISSION_CHECKLIST.md",
-    " M docs/FINAL_VISUAL_VERIFICATION.md",
-    " M docs/IMPLEMENTATION_AUDIT.md",
-    " M docs/PROFESSOR_AUDIO_REQUIREMENTS.md",
-    " M docs/PROFESSOR_FEEDBACK_COMPLIANCE.md",
-    " M docs/SYNTHESIS.md",
-    " M docs/VIDEO.md",
-    " M docs/assets/engineering.css",
-    " M docs/assets/presentation/TriSync_DSD8_Final_Viva.pptx",
-    " M docs/engineering.html",
-    " M docs/evidence/documentation/asset-inventory.json",
-    " M docs/evidence/documentation/docs-assets-presentation-TriSync_DSD8_Final_Viva.md",
+    " M docs/JANUARY_01_FINAL_REVIEW.md",
     " M docs/evidence/final-session/final-review.json",
     " M docs/evidence/final-session/review-check-1.log",
     " M docs/evidence/final-session/review-check-2.log",
     " M docs/evidence/final-session/review-check-3.log",
-    " M docs/evidence/final-session/review-check-4.log",
-    " M docs/evidence/final-session/review-check-5.log",
     " M docs/evidence/final-session/review-check-6.log",
-    " M docs/evidence/final-session/visual-audit.json",
-    " M docs/evidence/spec/current.json",
-    " M docs/evidence/synthesis/gate-traces.zip",
-    " M docs/evidence/synthesis/summary.json",
-    " M docs/evidence/synthesis/system-gate.vcd.gz",
-    " M docs/evidence/visual-evidence.json",
-    " M docs/handoff.html",
-    " M docs/reports/TrySync_Engineering_Report.pdf",
-    " M docs/reports/engineering-validation.json",
-    " M docs/review.html",
-    " M scripts/build_engineering_report.py",
-    " M scripts/build_viva_presentation.py",
-    " M scripts/check_documentation_browser.mjs",
-    " M scripts/render_report.py",
-    "?? dashboard/screenshots/live-execution-edge.png",
-    "?? dashboard/screenshots/live-waveforms.png",
-    "?? docs/JANUARY_01_FINAL_REVIEW.md",
-    "?? scripts/run_live_dashboard.py",
-    "?? tb/dashboard_live.v"
+    " M docs/evidence/final-session/visual-audit.json"
   ],
   "status": "PASS"
 }

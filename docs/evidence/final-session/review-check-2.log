@@ -5,4 +5,4 @@ Generic synthesis: seven tops, netlist/stat recount, zero latches, 40 trace matc
 Submission: pinned external bench, nine-group survey, 31-slide deck with notes, 315 local Markdown targets.
 HTML: 11 pages, 681 local link/image targets & fragments, 6 external URLs.
 PASS: current sources/artifacts, 40 public contracts, six remeasured profiles, UART/I/O views, five duty cases and autonomous PWM.
-PASS: current reports (8/5 pages), 40 expected/actual traces, current website, 1857 Markdown targets and 28 fragments.
+PASS: current reports (8/5 pages), 40 expected/actual traces, current website, 1862 Markdown targets and 28 fragments.

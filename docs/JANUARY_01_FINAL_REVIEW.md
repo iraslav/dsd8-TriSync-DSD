@@ -23,7 +23,7 @@ This is an evidence-based preparation record, not an instructor grade or a claim
 | Yosys results | [Synthesis summary](evidence/synthesis/summary.json) | `dsd8_cpu` 5713 cells / 2169 FF bits; `pwm_controller` 1426 / 140; `interrupt_controller` 980 / 80; `dsd8_interrupt_top` 9101 / 2499; `io_bus` 687 / 110; `uart` 266 / 45; `dsd8_uart_top` 6493 / 2279 | **PASS**, fresh run and source/count checks completed. |
 | Post-synthesis checks | [Gate trace archive](evidence/synthesis/gate-traces.zip), [system VCD](evidence/synthesis/system-gate.vcd.gz) | **40** netlist trace comparisons + **6** netlist benches = **46 PASS**, including serial `Hi!` | **PASS**; zero-delay functional evidence only. |
 | Report and figures | [Editable report](../doc/ENGINEERING_REPORT.md), [PDF](reports/TrySync_Engineering_Report.pdf), [validation record](reports/engineering-validation.json) | Comprehensive report **40 pages**, **20 chapters**, **37 figures**, **23 captioned tables**; every page rendered and bounds checked. Separate Design Report **8 pages** and Verification Report **5 pages**. | **PASS**. |
-| Documentation and provenance | `python scripts/validate_documentation.py`; `python scripts/validate_report.py` | **1840** local documentation links/anchors, 37 report figures, 23 tables, eight real VCD sources, graph/FSM provenance, PDF page references and text bounds validated | **PASS**. |
+| Documentation and provenance | `python scripts/validate_documentation.py`; `python scripts/validate_report.py` | **1845** local documentation links/anchors, 37 report figures, 23 tables, eight real VCD sources, graph/FSM provenance, PDF page references and text bounds validated | **PASS**. |
 | Browser and dashboard | `node scripts/check_documentation_browser.mjs`; `node dashboard/tests/browser.mjs`; `python -m unittest discover -s dashboard/tests -v` | Engineering/review pages checked at 390/1440 px. Dashboard browser test includes real Icarus streaming, VCD plots/downloads, video link/status, mobile layout, and its 62-case regression action. Dashboard API suite **10/10 PASS**. | **PASS** locally. The dashboard is a local app, not a published hosted service. |
 | GTKWave / FSM / charts | [Visual audit](evidence/final-session/visual-audit.json), [visual evidence manifest](evidence/visual-evidence.json) | **26** genuine GTKWave views / **52** PNGs, **18** browser captures, **5** schematic crops; four measured charts and eight source-derived FSM/sequential-control diagrams | **PASS**; explanatory diagrams are distinct from measured waveforms. |
 | Presentation | [31-slide viva deck](assets/presentation/TriSync_DSD8_Final_Viva.pptx), [speaker notes](FINAL_PRESENTATION_NOTES.md) | Existing deck/notes retained; its cover now has a clickable team-video URL and pending-review status. The separate matching 34-slide deck referenced in prior records was not found. | **PARTIAL**; team should reconcile slide/script parity and confirm speaking roles. |
@@ -33,7 +33,7 @@ This is an evidence-based preparation record, not an instructor grade or a claim
 | FPGA / physical hardware | Tool discovery and hardware evidence | Vivado was not found; no Artix-7 board, part, clock, or constraints were evidenced in this checkout. | **NOT PERFORMED**. No physical utilization, timing, programming, waveform, or measurement claim. |
 | Instructor feedback provenance | [Feedback compliance matrix](PROFESSOR_FEEDBACK_COMPLIANCE.md) and this task's supplied requirements | The requested report, evidence, baseline/extension, video, website, and limitation items were checked against repository artifacts. Original authenticated messages dated 18/24 December were not present in the repository for independent provenance verification. | **PARTIAL**; retain the originals or a permitted authenticated record for a direct date-by-date audit. |
 | Original-spec ambiguities / private assessment | [Original specification matrix](FINAL_SPEC_COMPLIANCE_MATRIX.md) | RAM reset interface, frozen serial pins, C26 taken-self-loop stimulus, and instructor-only test/grade remain explicitly qualified | **BLOCKED** on instructor clarification or private assessment; no completion or grade is fabricated. |
-| Clean checkout and publication | This record; PR and CI metadata below | To be filled only after the independent checkout, verified branch, pull request, and CI are complete. | **PENDING**. |
+| Clean checkout and publication | This record; PR and CI metadata below | Independent temporary clone began with no `build/` or ignored Icarus/GTKWave bundle; full 62-case regression, 40 public contracts, 40 baseline traces, synthesis check, final-review audit, and live-dashboard browser test passed using external tools. | **PASS** for the clean checkout; publication/CI remains pending. |
 
 ## Reproduction commands
 
@@ -59,7 +59,8 @@ git diff --check
 ## Publication record
 
 - Student account: `Abdul-Wasia`; instructor repository: `iraslav/dsd8-TriSync-DSD`.
-- Review branch, commits, pull request, and latest passing GitHub Actions run: pending publication and verification.
+- Review branch: `submission/january-01-final-review`; initial commit: `077e8abe7a168f780a3ba7aaa450cdbb1d5093d1`. Independent clean-clone checks passed before publication.
+- Pull request and latest passing GitHub Actions run: pending publication and verification.
 - No direct update to instructor `main` and no merge is authorized by this record.
 
 ## Human-dependent work still required
