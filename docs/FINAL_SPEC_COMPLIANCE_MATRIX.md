@@ -2,7 +2,7 @@
 
 **Authority:** [original specification v1.0](../DSD8-Processor-Project-Specification.pdf), read all 32 pages; [kickoff](../DSD-8%20Processor%20Project%20Kickoff.pdf), all 34 slides. Audit base: instructor `main` `1338f029` (PRs #2 and #3 merged). Work branch: `fix/final-spec-compliance-2026-12-04`.
 
-Statuses describe bounded, reproducible evidence, not an instructor grade. VERIFIED COMPLETE is local engineering closure for the stated contract; PARTIAL retains a named limitation. Private test files, signed ownership, oral examination, reciprocal review, the original e-learning announcement and the audio are unavailable. The retained 18-item checklist is user-supplied, not an authenticated verbatim announcement. No recording/transcript is invented.
+Statuses describe bounded, reproducible evidence, not an instructor grade. VERIFIED COMPLETE is local engineering closure for the stated contract; PARTIAL retains a named limitation. Private test files, signed ownership, oral examination, reciprocal review, the original e-learning announcement and the audio are unavailable. The retained 18-item checklist is user-supplied, not an authenticated verbatim announcement. The team has supplied a video URL; signed-out access and its technical content have not been reviewed, and no transcript is invented.
 
 ## R1–R25 (PDF pages 6–26)
 
@@ -106,7 +106,7 @@ Absolute milestone dates were not supplied. Relative deadlines are authoritative
 | Retained EL15 | Improvements | ShadowPWM/pipeline/IRQ as proposals | Reports | VERIFIED COMPLETE | No speedup invented | None | Limits explained |
 | Retained EL16 | Lessons | Evidence-grounded group lessons | Reports/bug log | PARTIAL | Individual testimony unavailable | Students write own reflections | Signed reflections |
 | Retained EL17 | References | OriginalPDF,tools,pinned peer | Reports/site | VERIFIED COMPLETE | Personal use not inferred | Students confirm | Links |
-| Retained EL18 | 5–10-minute video | 7:30 script and recording checklist | VIDEO.md | BLOCKED | No media found locally | Record/review/upload/test access | Real recording URL |
+| Retained EL18 | 5–10-minute video | 7:30 script and recording checklist; team-provided [YouTube URL](https://youtu.be/VkzEDX9iVrg) | VIDEO.md | BLOCKED | Team-provided URL received; signed-out playback and technical-content review pending. Duration and access remain unverified. | Test playback from a signed-out session; review technical claims against actual evidence | Review record with verified access/content; do not mark complete before review |
 | Spoken feedback | Authenticated timestamped original-language transcript | No audio/media found | Filename searches and prior audio record | BLOCKED | Recording not supplied | Provide AAC/MP3 and reviewed STT | No invented transcript |
 | Original e-learning | Verify exact18-item wording/later physical requirement | Retained user checklist only | Prior audit provenance | BLOCKED | Original announcement absent | Supply LMS export/screenshot | Reconcile original when supplied |
 
@@ -123,6 +123,6 @@ Neither original PDF mandates PCB manufacture, FPGA pin mapping or placement/rou
 | M3 / end W13 |27Oct2026 core upload;3Nov trace-runner record;4Dec fresh C01/C05/C23 and unchanged legacy trace matches | Current fetch/writeback/JMP/trace evidence VERIFIED COMPLETE | Original milestone timestamp/tag unavailable; current pass is not an on-time claim |
 | M4 / end W14 |27Oct2026 local suite;1Dec accepted-read/coverage audit (`6328113`);4Dec stronger public T1–T4 contracts | Public contract coverage and real bug log prepared | Earlier local names did not cover all stated contracts; original tagged assessment remains unknown |
 | M5 / end W15 |3Dec2026 pinned external HAQ module result;4Dec forty public runs and5-page verification report | PARTIAL: technical public package prepared | Official private stimulus and signed reciprocal review/written partner approval absent |
-| M6 / W16 |3Dec PR #2 merge;4Dec PR #3 merge (`1338f029`), formal reports and real T6 output captures | PARTIAL: engineering artifacts ready for assessment | Individual oral defences and actual human recording/approvals remain outstanding |
+| M6 / W16 |3Dec PR #2 merge;4Dec PR #3 merge (`1338f029`), formal reports and real T6 output captures | PARTIAL: engineering artifacts ready for assessment | Individual oral defences, signed-out video playback/content review and human approvals remain outstanding |
 
 Dates are repository author/publication dates or actual current evidence dates, not reconstructed labour durations. The [team record](TEAM.md) retains their provenance. No original grading tags exist in the inspected repository, and none is backdated or invented here.

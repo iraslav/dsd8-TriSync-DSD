@@ -95,14 +95,14 @@
       "file": "docs/assets/results/yosys-generic-resources.svg",
       "sha256": "a986968f07cd8dd33b2c9fa36006ff225bc6e945e1e54bdb618957bb5276fcf0",
       "sources": {
-        "docs/SYNTHESIS.md": "48b1f5cf84d72b373d4775b2ab9573bcfca979a24d47520d923743b3fdf66a96",
+        "docs/SYNTHESIS.md": "73db6d5fac5188b85a7f1d04306413b214a66dff614f4fe96edcf7277a3329ca",
         "docs/evidence/synthesis/dsd8_cpu-stat.json": "fddc5cfea92e8d96a3a1b67a9ba2cdcf54b910d3b64c389c077e41679487c273",
         "docs/evidence/synthesis/dsd8_interrupt_top-stat.json": "29658e6e0946493a573382efb31b34da2f7d5bb44315450f7996736074c9e242",
         "docs/evidence/synthesis/dsd8_uart_top-stat.json": "db75d9fb771a13c992c2a2c0fe61483e8ce27462564a68b1826fd36c3e694fcd",
         "docs/evidence/synthesis/interrupt_controller-stat.json": "16ff75bf7f82faa1e0f45db148708209f3a4086467d0339d5cb473c0e6554ef3",
         "docs/evidence/synthesis/io_bus-stat.json": "3598784ad98c0e20b0167393108bf1f363c9128ea5d7ed64a04d4be28f1a8e48",
         "docs/evidence/synthesis/pwm_controller-stat.json": "eed776827010dae85bdd75a5dca10be7df0763cda2d6636d144cbf2ddec64b63",
-        "docs/evidence/synthesis/summary.json": "759302dd87f34680ec58033beeb9b5b85584b68233af99467dc76a4d86faec7b",
+        "docs/evidence/synthesis/summary.json": "e1ea9f9d55aaf3e005f4c39188b1b6b209181b92162c68d60f8ec719969ce531",
         "docs/evidence/synthesis/uart-stat.json": "93423351fa5e4666a8d2dc2646fc8b04e26ebaf3a0b6afbf719d3b82da13c282",
         "scripts/build_visual_evidence.py": "d8b80491b556483e3959223a63d679b271d6c40bdb479c899c27e53f5a560747",
         "scripts/run_synthesis.py": "d68e9ca8c44440169acb69998808e4627324d85b396f783eb78a75320986577d"

@@ -10,7 +10,7 @@ Documentation review: 9 December 2026. Engineering measurements retain their ori
 4. `evidence/synthesis/summary.json`, netlists and logs establish generic synthesis results.
 5. Earlier `assets/waveforms/` captures remain dated evidence. In particular, their old echo latency must not be quoted as current.
 
-The initial working tree already contained changes to `CONFORMANCE_REPORT.md` and multiple specification evidence archives/manifests. These are retained. No personal contribution, private grade, oral-defence attendance, video recording or physical FPGA result is inferred from an artifact's existence.
+The initial working tree already contained changes to `CONFORMANCE_REPORT.md` and multiple specification evidence archives/manifests. These are retained. No personal contribution, private grade, oral-defence attendance, video review or physical FPGA result is inferred from an artifact's existence; the team-provided video URL still needs access and content review.
 
 ## Figure gap assessment before generation
 
@@ -39,4 +39,4 @@ The initial working tree already contained changes to `CONFORMANCE_REPORT.md` an
 - `engineering.html`: offline browser edition of the complete report, navigable chapters, screenshots, reports and honest video status.
 - `TESTBENCH_STRATEGY.md`: test layers, oracles, scope, results and gaps.
 
-Human confirmation remains necessary for student IDs, instructor/section details, signed delegation/reflections, reciprocal review, video URL and actual oral-defence completion. Physical hardware results require actual board evidence.
+Human confirmation remains necessary for student IDs, instructor/section details, signed delegation/reflections, reciprocal review, signed-out playback and technical-content review of the supplied video URL, and actual oral-defence completion. Physical hardware results require actual board evidence.

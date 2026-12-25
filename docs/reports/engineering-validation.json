@@ -2,8 +2,8 @@
   "pdf": "docs/reports/TrySync_Engineering_Report.pdf",
   "pages": 40,
   "source": "doc/ENGINEERING_REPORT.md",
-  "source_sha256": "51449b882412e69b4782c959e212408f8c74a9c2313e1cd462d35f806c70fb0a",
-  "pdf_sha256": "d74c4b0b201331904c0b1fc0b4508dfb55b9d58d2e21ea92a994807d1a4bd375",
+  "source_sha256": "0cc8000404326d72479e63a8aaf2425145cb9a3d3b74437dbabe93c6101be368",
+  "pdf_sha256": "775793d9f8413e21dbec9e09ba069c2cf9491231e0cdea8979176898ad4e0ddd",
   "figure_assets": {
     "docs/assets/engineering/timeline.svg": "70dbc31b22fc54b9d41d9eccc2ed2482612c88fe8d9e7062d1c91126ef18c910",
     "docs/assets/engineering/system.svg": "c57394ca46261b5ebfd7e2f66501ddf886bf79648abe0559b9341aa6a5f34799",
@@ -33,8 +33,8 @@
     "docs/assets/screenshots/timer-detail.png": "16baacd9036d4b06f126268f231073694b4aa8463deee8a35c70319d12b5f969",
     "docs/assets/screenshots/ram-detail.png": "890d94bd264659e8cc8c50816387a65f123a4d629296943095a34e25b644d305",
     "docs/assets/screenshots/system-detail.png": "add69cc57151e8d2de59933fc8ffc07a423b76bc0f2aeb24a383089d290e3942",
-    "dashboard/screenshots/processor-add.png": "155374b107405e2f60e23a30d72122a536755f0149869d8c9fccf2cd9b65ebd3",
-    "dashboard/screenshots/peripherals.png": "3b7f35e245222c52116788bd5af0702324ad11e0b031692caf5e80eac75add23",
+    "dashboard/screenshots/processor-add.png": "e392aecd495a9f7c9d4f8e9ef06457a717191bef77704c7cf4b830cbc0773f7a",
+    "dashboard/screenshots/peripherals.png": "95c51db1769502ad65b3e00a7d5bfe22e8b130ef95fb7c06651f7f7d080e052e",
     "docs/assets/schematics/print/dsd8_cpu-detail.png": "4e8ed35428e8a852abe4c396946aadcb18969002efc4827be870b4d653de1527",
     "docs/assets/schematics/print/alu-detail.png": "f36f5bf67f2f1af6ea50550259e51886d09a387ea55ae593681ceac498f6cf29",
     "docs/assets/schematics/print/register_file-detail.png": "bfdca9e3980d243663f4c5e701f5999e16f1daca95c09cb5e6144a6474bb0b56",
@@ -216,7 +216,7 @@
     },
     {
       "page": 35,
-      "text_characters": 2028,
+      "text_characters": 2252,
       "preview": "build/engineering-preview/page-35.png"
     },
     {
@@ -241,7 +241,7 @@
     },
     {
       "page": 40,
-      "text_characters": 2033,
+      "text_characters": 2090,
       "preview": "build/engineering-preview/page-40.png"
     }
   ],

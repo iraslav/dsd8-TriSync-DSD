@@ -4,6 +4,10 @@ The implementation and technical evidence are ready for review. This sheet recor
 
 **4-Dec update:** use the [current recording script](VIDEO.md#timed-script), [fresh results and PDFs](compliance.html), [individual10-minuteviva packets](viva/SYSTEM_ANSWERS.md) and [partner-review form](PARTNER_REVIEW_PACKET.md). The old allocation/timestamps below retain their3-Decscope. PRs #2/#3 are merged; the new compliance PR has its own publication status. Each named checklist below remains the actual unsigned contribution-confirmation form.
 
+**25-Dec video update:** the team supplied [the YouTube URL](https://youtu.be/VkzEDX9iVrg). Signed-out playback and technical-content review remain pending; do not treat the URL alone as verified video evidence.
+
+**25-Dec publication update:** the final-review branch is [published](https://github.com/iraslav/dsd8-TriSync-DSD/tree/submission/january-01-final-review) with [PR #5](https://github.com/iraslav/dsd8-TriSync-DSD/pull/5) open against `main`. Both GitHub Actions runs passed; no merge has occurred. See the [January review record](JANUARY_01_FINAL_REVIEW.md) for exact commit and run details.
+
 ## Individual contribution confirmation
 
 Complete the corresponding row and reflection in [TEAM.md](TEAM.md). A review, testing, integration or documentation contribution can be recorded with its actual evidence; do not infer ownership from a presentation assignment.
@@ -75,17 +79,17 @@ python scripts/run_wave.py tb_pwm_demo
 
 - [ ] Record the existing storyboard in 5–10 minutes, with each student speaking and demonstrating a concrete technical point.
 - [ ] Review audio, legibility, timing and numerical claims together; keep the original video file.
-- [ ] Upload the real recording with instructor-viewable permissions; test playback from a separate viewer session.
-- [ ] Add the verified recording URL and duration to the README, VIDEO.md and report handoff; update the checklist only after verification.
+- [ ] Confirm the supplied video is team-approved and available to the instructor; retain the original recording and test playback from a separate viewer session.
+- [ ] Verify the [team-provided video URL](https://youtu.be/VkzEDX9iVrg) from a signed-out/separate session and review its technical content against the cited RTL, simulation and waveform evidence. Record duration/date only after checking them; do not mark the video requirement verified beforehand.
 
-**Video file, viewing URL, recording date and team approval: pending.**
+**Video status: Team-provided URL received; signed-out playback and technical-content review pending.** Recording date, duration and team approval have not been confirmed.
 
 ## Shared delivery follow-up
 
 - [ ] Complete the reciprocal partner-team review and written response to findings; the passing public HAQ bench is already archived separately.
 - [ ] Ask the instructor to run/confirm private grading and clarify whether a physical board demonstration is required.
 - [ ] Supply the original e-learning announcement and missing audio, then verify any additional requirements against those sources.
-- [ ] If a live website is required, enable GitHub Pages from `main:/docs` after merge and verify its actual URL. The full offline site is already in the submission.
+- [ ] GitHub Pages is not currently enabled (Pages API and public site return 404). If a live site is required, a repository administrator must open **Settings → Pages → Build and deployment**, select **Deploy from a branch**, choose branch **main** and folder **/(root)**, then save. Root publishing preserves the engineering page's relative links to the reports, RTL, dashboard and evidence. Wait for the Pages deployment to succeed, then verify `https://iraslav.github.io/dsd8-TriSync-DSD/docs/engineering.html`; do not call the offline file a live site before that check.
 - [ ] Follow the [publication record](PUBLICATION.md) to review the final PR, passing checks and merge result.
 
 ## Requested audio search

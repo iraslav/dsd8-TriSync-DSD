@@ -4,6 +4,8 @@
 
 **Fresh local rerun (10-Dec-2026):** all seven configured tops synthesized successfully; every top passed structural checks with zero inferred latches. The 40 CPU golden-trace comparisons and six post-synthesis benches passed. `python scripts/run_synthesis.py --check` then revalidated the generated counts, netlists, traces and artifacts.
 
+**Fresh local rerun (25-Dec-2026):** `python scripts/run_synthesis.py --yosys yowasp-yosys` repeated the seven-top synthesis on this Windows host. The resource counts below were reproduced, all seven targets again had zero inferred latches, and 40 netlist trace comparisons plus six netlist benches passed. The synthesis summary and affected gate evidence were refreshed and then passed `python scripts/run_synthesis.py --check`.
+
 **Retained 4-Dec baseline:** seven real generic netlists, zero inferred latch cells, successful structural checks, and **46 separately reported post-synthesis checks**. These are unplaced generic bit cells from `synth -noabc`, not FPGA LUTs, BRAM blocks, maximum clock frequency, timing closure, ASIC area or measured power. The unchanged CPU and add-ons are retained; standard-I/O completion changes the extended-system counts and adds UART/bus/serial-system targets.
 
 ## Measured resources

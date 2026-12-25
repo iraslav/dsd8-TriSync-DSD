@@ -16,6 +16,7 @@ R1 = 05 at commit
 REAL VCD · EXACT HEX · PASS LOG
 28 main slides
 + 3 backup slides
+Team-provided demo: youtu.be/VkzEDX9iVrg (review pending)
 
 ## ppt/slides/slide2.xml
 01 · ROADMAP
@@ -96,7 +97,7 @@ Nov 3 / Nov 19 — test runner and case accounting
 Dec 1 — PWM, evidence audit and presentation preparation
 Dates come from Git author dates
 No original calendar schedule or time log was found
-Video recording and member sign-off remain pending
+Supplied video link awaits access/content review; member sign-off pending
 
 ## ppt/slides/slide7.xml
 06 · TOOLS
@@ -518,7 +519,7 @@ Open: private grader, partner system test / signed review, formal proof
 •
 Generic synthesis complete; FPGA mapping/timing/PCB remain open
 •
-Video recording and member contribution sign-off are still pending
+Team video supplied; signed-out playback/content review and member sign-off are pending
 Design PDF 8 pages; Verification PDF 5 pages
 Timer software-polls; it does not vector the CPU
 Digital PWM only; no analog output claim
