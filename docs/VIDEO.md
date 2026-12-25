@@ -1,6 +1,6 @@
 # Eight-minute demonstration script
 
-**Status: script prepared; no recording or playback URL is present.** This is a proposed walkthrough, not proof that any named member implemented a particular block. Muhammad Zuhaib, Farooq Ahmed and Abdul Wasia must confirm the speaker order, personal reflections and contributions before recording.
+**Status: Team-provided URL received; signed-out playback and technical-content review pending.** [YouTube project demonstration](https://youtu.be/VkzEDX9iVrg). The supplied URL does not verify access, duration, the video's contents, or any named member's contribution. The storyboard below remains a proposed walkthrough; team members must confirm speaker order, personal reflections and contributions independently.
 
 ## Central thread
 
@@ -64,4 +64,7 @@ The saved source, signal names and screenshot provenance are listed in `docs/ass
 - [ ] Use a real terminal, browser and GTKWave window. Do not replace hardware behavior with the dashboard's simplified teaching model.
 - [ ] Keep the final recording between seven and nine minutes. Check signal names, units, zoom, legibility, narration and every quoted count against the report/VCD.
 - [ ] Record and review actual audio and video; obtain team approval; upload with appropriate access; test playback from a separate session.
-- [ ] Only after playback succeeds, add the real recording URL and date. Until then, the status remains **not recorded**.
+- [ ] Verify playback from a signed-out/separate session and review the video's technical claims against source-linked evidence; record the review date and findings only after completing those checks.
+
+**Supplied video URL:** [https://youtu.be/VkzEDX9iVrg](https://youtu.be/VkzEDX9iVrg).
+**Signed-out playback:** pending. **Technical-content review:** pending. **Recording date and team approval:** not confirmed.

@@ -1,8 +1,8 @@
 {
-  "checked_utc": "2026-12-10T05:27:38.498874+00:00",
+  "checked_utc": "2026-12-25T14:15:26.366967+00:00",
   "waveform_views": 26,
   "waveform_pngs": 52,
-  "browser_pngs": 16,
+  "browser_pngs": 18,
   "schematic_crops": 5,
   "waveforms": [
     {
@@ -606,6 +606,22 @@
       "status": "PASS"
     },
     {
+      "file": "dashboard/screenshots/live-execution-edge.png",
+      "pixels": [
+        1600,
+        1100
+      ],
+      "status": "PASS"
+    },
+    {
+      "file": "dashboard/screenshots/live-waveforms.png",
+      "pixels": [
+        1585,
+        2706
+      ],
+      "status": "PASS"
+    },
+    {
       "file": "dashboard/screenshots/processor-add.png",
       "pixels": [
         1600,
@@ -625,7 +641,7 @@
       "file": "dashboard/screenshots/memory-io-desktop-full.png",
       "pixels": [
         1585,
-        1682
+        2959
       ],
       "status": "PASS"
     },
@@ -641,7 +657,7 @@
       "file": "dashboard/screenshots/pwm-timer-uart-desktop-full.png",
       "pixels": [
         1585,
-        1679
+        1721
       ],
       "status": "PASS"
     },
@@ -665,7 +681,7 @@
       "file": "dashboard/screenshots/verification-synthesis-desktop-full.png",
       "pixels": [
         1585,
-        1121
+        1164
       ],
       "status": "PASS"
     },
@@ -673,7 +689,7 @@
       "file": "dashboard/screenshots/analysis-results-desktop.png",
       "pixels": [
         1585,
-        6856
+        6879
       ],
       "status": "PASS"
     },
@@ -681,7 +697,7 @@
       "file": "dashboard/screenshots/analysis-results-mobile.png",
       "pixels": [
         390,
-        7984
+        8028
       ],
       "status": "PASS"
     },
@@ -697,7 +713,7 @@
       "file": "dashboard/screenshots/pwm-timer-uart-mobile-full.png",
       "pixels": [
         390,
-        2435
+        2614
       ],
       "status": "PASS"
     },
@@ -713,7 +729,7 @@
       "file": "dashboard/screenshots/processor-mobile-full.png",
       "pixels": [
         390,
-        3032
+        3592
       ],
       "status": "PASS"
     }

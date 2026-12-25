@@ -13,7 +13,7 @@ const profile=await mkdtemp(path.join(work,'profile-'));
 const externalURL=process.argv[3],keepServer=process.env.TRYSYNC_KEEP_SERVER==='1';
 const server=externalURL?null:spawn('python',['dashboard/server.py','--port',process.env.TRYSYNC_PORT||'0','--no-browser'],{cwd:root,detached:keepServer,stdio:['ignore','pipe',keepServer?'ignore':'pipe']});
 const serverDone=server&&!keepServer?once(server,'exit'):null;let browser,sock,browserDone,success=false;const pending=new Map();let seq=0;
-const errors=[],failedRequests=[],responses=[],checks=[];
+const errors=[],failedRequests=[],responses=[],checks=[],liveRequestIds=new Set();
 const timer=setTimeout(()=>{browser?.kill();server?.kill();},240000);
 try{
  let message='';if(server)for await(const chunk of server.stdout){message+=chunk;if(message.includes('http://127.0.0.1:'))break;}
@@ -27,7 +27,8 @@ try{
  else if(m.method==='Runtime.exceptionThrown')errors.push(m.params.exceptionDetails);
  else if(m.method==='Runtime.consoleAPICalled'&&m.params.type==='error')errors.push(m.params);
  else if(m.method==='Log.entryAdded'&&m.params.entry.level==='error')errors.push(m.params.entry);
- else if(m.method==='Network.loadingFailed')failedRequests.push(m.params);
+ else if(m.method==='Network.requestWillBeSent'&&new URL(m.params.request.url).pathname==='/api/live')liveRequestIds.add(m.params.requestId);
+ else if(m.method==='Network.loadingFailed'&&!(liveRequestIds.has(m.params.requestId)&&m.params.canceled&&m.params.errorText==='net::ERR_ABORTED'))failedRequests.push(m.params);
  else if(m.method==='Network.responseReceived'){const r=m.params.response;responses.push({url:r.url,status:r.status,type:m.params.type});if(r.status>=400)failedRequests.push({url:r.url,status:r.status});}};
  const call=(method,params={})=>new Promise((ok,fail)=>{const id=++seq;pending.set(id,[ok,fail]);sock.send(JSON.stringify({id,method,params}));});
  async function evaluate(expression){const r=await call('Runtime.evaluate',{expression,awaitPromise:true,returnByValue:true});assert.ok(!r.exceptionDetails,JSON.stringify(r.exceptionDetails));return r.result.value;}
@@ -45,12 +46,33 @@ try{
  }
  await call('Page.enable');await call('Runtime.enable');await call('Log.enable');await call('Network.enable');await call('Emulation.setDeviceMetricsOverride',{width:1600,height:1100,deviceScaleFactor:1,mobile:false});await open(base);await wait('window.dashboardReady===true');
  const health=await evaluate(`fetch('/api/health').then(r=>r.json())`);assert.equal(health.service,'TrySync dashboard');
+ assert.deepEqual(await evaluate(`(()=>{const href='https://youtu.be/VkzEDX9iVrg',section=document.querySelector('[aria-label="Official project demonstration"]');return {nav:[...document.querySelectorAll('nav a')].some(a=>a.href===href),section:!!section&&[...section.querySelectorAll('a')].some(a=>a.href===href)&&/playback.*pending/i.test(section.textContent)}})()`),{nav:true,section:true});
  assert.equal(await evaluate(`getComputedStyle(document.body).backgroundColor`),'rgb(11, 23, 33)');
  await capture('processor-overview-desktop',1600,await evaluate('dashboardState'));
  await evaluate(`document.getElementById('step').click()`);assert.equal(await evaluate('dashboardState.index'),1);
  await evaluate(`document.getElementById('clock').value=8;document.getElementById('clock').dispatchEvent(new Event('input'))`);
  assert.deepEqual(await evaluate(`[dashboardState.edge.ir,dashboardState.edge.registers[3],document.getElementById('a').textContent,document.getElementById('b').textContent,document.getElementById('alu').textContent,[...document.querySelectorAll('.flags b')].map(e=>e.textContent).join('')]`),['4650',8,'05','03','08','0000']);
  await capture('add-writeback-datapath',1600,await evaluate('dashboardState'));
+ await evaluate(`document.getElementById('live-pace').value='fast';document.getElementById('live-start').click()`);
+ await wait(`window.dashboardLiveEvents?.some(e=>e.type==='cycle'&&e.retire&&e.register_change==='R1: 00->05')`);
+ assert.equal(await evaluate('dashboardState.mode'),'fresh RTL run');
+ await capture('live-execution-edge',1600,await evaluate('dashboardState'));
+ await wait(`document.getElementById('live-status').textContent.includes('RTL halted successfully')`);
+ await wait(`!document.getElementById('live-waveform-card').hidden&&document.querySelector('#live-waveform-chart svg .wave-bit')`);
+ assert.deepEqual(await evaluate('[dashboardState.retired,dashboardState.edge.state_after,dashboardState.edge.registers[3]]'),[4,'HALTED',8]);
+ const liveWave=await evaluate(`Promise.all(['/build/dashboard-live/ldi_add.vcd','/build/dashboard-live/ldi_add.gtkw'].map(url=>fetch(url))).then(async([vcd,layout])=>({vcdStatus:vcd.status,layoutStatus:layout.status,vcd:await vcd.text(),layout:await layout.text()})).then(x=>({vcdStatus:x.vcdStatus,layoutStatus:x.layoutStatus,hasHeader:x.vcd.includes('$scope module tb_dashboard_live'),hasPC:x.vcd.includes('cpu_pc'),layoutHasClock:x.layout.includes('tb_dashboard_live.clk'),layoutHasIR:x.layout.includes('tb_dashboard_live.cpu_ir')}))`);
+ assert.deepEqual(liveWave,{vcdStatus:200,layoutStatus:200,hasHeader:true,hasPC:true,layoutHasClock:true,layoutHasIR:true});
+ assert.deepEqual(await evaluate('dashboardWaveform'),{program:'ldi_add',vcd:'/build/dashboard-live/ldi_add.vcd',layout:'/build/dashboard-live/ldi_add.gtkw'});
+ const plottedWave=await evaluate(`fetch('/api/waveform?program=ldi_add').then(r=>r.json()).then(j=>({program:j.program,signals:j.signals.map(s=>s.label),duration:j.duration_ns}))`);
+ assert.deepEqual(plottedWave,{program:'ldi_add',signals:['Clock','Reset_n','PC','Instruction','CPU state','Retire','RF write enable','RF destination','RF write data','Flags','LEDs','ALU operand A','ALU operand B','ALU result'],duration:146});
+ const plottedRows=await evaluate(`(()=>({labels:[...document.querySelectorAll('#live-waveform-chart .wave-signal-label')].map(e=>e.textContent),bitTraces:document.querySelectorAll('#live-waveform-chart .wave-bit').length,busTraces:document.querySelectorAll('#live-waveform-chart .wave-bus').length}))()`);
+ assert.deepEqual(plottedRows.labels,plottedWave.signals);assert.equal(plottedRows.bitTraces,4);assert.ok(plottedRows.busTraces>=10);
+ await capture('live-waveforms',1600,{program:'ldi_add',source:'fresh Icarus VCD',signalCount:plottedWave.signals.length,duration_ns:plottedWave.duration},true);
+ checks.push('Selected fresh RTL run plots actual VCD transitions in the dashboard and provides its VCD/layout files');
+ const liveLdi=await evaluate(`dashboardLiveEvents.filter(e=>e.type==='cycle').map(e=>Object.fromEntries(['cycle','ns','pc','next_pc','ir','state','state_after','retire','registers','flags','memory','output','leds','a','b','alu','wb_sel'].map(k=>[k,e[k]])))`);
+ const recordedLdi=await evaluate(`fetch('assets/replay.json').then(r=>r.json()).then(j=>j.clocks.ldi_add.cycles.map(e=>Object.fromEntries(['cycle','ns','pc','next_pc','ir','state','state_after','retire','registers','flags','memory','output','leds','a','b','alu','wb_sel'].map(k=>[k,e[k]]))))`);
+ assert.deepEqual(liveLdi,recordedLdi,'Fresh RTL stream must match the verified edge ledger');
+ checks.push('Fresh selected-program Icarus run streams real clock edges, register writeback and HALT to the live UI');
  await evaluate(`document.getElementById('reset').click()`);assert.equal(await evaluate('dashboardState.index'),0);
  await evaluate(`document.querySelector('nav a[href="guide.html"]').click()`);await wait(`location.pathname.endsWith('/dashboard/guide.html')&&document.querySelector('h1').textContent.trim()==='Dashboard guide'`);
  assert.deepEqual(await evaluate(`(()=>({title:document.title,hasStartCommand:document.body.innerText.includes('python run_dashboard.py'),hasBackLink:[...document.querySelectorAll('a')].some(a=>a.textContent.includes('Back to the engineering dashboard')),overflow:document.documentElement.scrollWidth>document.documentElement.clientWidth}))()`),{title:'Dashboard guide | TrySync DSD-8',hasStartCommand:true,hasBackLink:true,overflow:false});
@@ -60,13 +82,27 @@ try{
  await capture('processor-add',1600,await evaluate('dashboardState'));
  await evaluate(`document.getElementById('program').value='walkthrough';document.getElementById('program').dispatchEvent(new Event('change'));document.getElementById('finish').click()`);
  assert.deepEqual(await evaluate('[dashboardState.memory[42],dashboardState.edge.leds,dashboardState.retired]'),[5,'05',14]);
+ await evaluate(`document.getElementById('live-pace').value='fast';document.getElementById('live-start').click()`);
+ await wait(`document.getElementById('live-status').textContent.includes('RTL halted successfully')`);
+ await wait(`[...document.querySelectorAll('#live-waveform-chart .wave-signal-label')].some(e=>e.textContent==='RAM write enable')`);
+ assert.equal(await evaluate('dashboardWaveform.program'),'walkthrough');
  await capture('memory-io',1600,await evaluate('dashboardState'));
  await capture('memory-io-desktop-full',1600,await evaluate('dashboardState'),true);
  await evaluate(`document.getElementById('program').value='compare_loop';document.getElementById('program').dispatchEvent(new Event('change'));document.getElementById('finish').click()`);
  assert.deepEqual(await evaluate(`[dashboardState.edge.registers[1],dashboardState.edge.registers[2],dashboardState.retired,[...document.querySelectorAll('.flags b')].map(e=>e.textContent).join('')]`),[0,3,16,'1010']);
+ await evaluate(`document.getElementById('live-pace').value='fast';document.getElementById('live-start').click()`);
+ await wait(`document.getElementById('live-status').textContent.includes('RTL halted successfully')`);
+ await wait(`[...document.querySelectorAll('#live-waveform-chart .wave-signal-label')].some(e=>e.textContent==='ALU operand A')`);
+ assert.equal(await evaluate('dashboardWaveform.program'),'compare_loop');
  checks.push('Next clock, slider, reset, LDI retirement, ADD operands/result/writeback, CMP flags/branch, RAM and I/O final states');
  await evaluate(`document.getElementById('program').value='interrupt_smoke';document.getElementById('program').dispatchEvent(new Event('change'));document.getElementById('finish').click()`);
  assert.deepEqual(await evaluate('[dashboardState.edge.leds,dashboardState.retired,dashboardState.memory.slice(240,251)]'),['A5',75,[16,0,6,0,1,24,0,9,0,2,3]]);
+ await evaluate(`document.getElementById('live-pace').value='fast';document.getElementById('live-start').click()`);
+ await wait(`document.getElementById('live-status').textContent.includes('RTL halted successfully')`);
+ await wait(`[...document.querySelectorAll('#live-waveform-chart .wave-signal-label')].some(e=>e.textContent==='PWM A_H/A_L B_H/B_L')`);
+ assert.deepEqual(await evaluate(`(()=>({mode:dashboardState.mode,retired:dashboardState.retired,halt:dashboardState.edge.state_after,leds:dashboardState.edge.leds,livePwm:dashboardLiveEvents.some(e=>e.type==='cycle'&&parseInt(e.pwm,16)!==0),pwmWrites:dashboardLiveEvents.some(e=>e.type==='cycle'&&e.output.startsWith('OUT 6'))}))()`),{mode:'fresh RTL run',retired:75,halt:'HALTED',leds:'A5',livePwm:true,pwmWrites:true});
+ assert.equal(await evaluate('dashboardWaveform.program'),'interrupt_smoke');
+ checks.push('Fresh integrated RTL run plots its CPU/I/O/PWM VCD signals in the dashboard');
  await evaluate(`document.getElementById('tab-peripherals').click()`);
  assert.deepEqual(await evaluate(`(()=>{const image=document.querySelector('#peripherals .wave-preview img'),button=document.getElementById('open-gtkwave'),cards=document.querySelector('#peripherals .cards'),pwm=cards.firstElementChild;return [image.complete&&image.naturalWidth>0,button.textContent.includes('GTKWave'),getComputedStyle(document.querySelector('#peripherals .wave-figure')).display,getComputedStyle(cards).gridTemplateColumns.split(' ').length,getComputedStyle(pwm).gridColumnEnd]})()`),[true,true,'grid',2,'-1']);
  await capture('peripherals',1600,{mode:'actual RTL PWM/UART/timer evidence',gtkWaveLaunchButton:'Run PWM bench + open GTKWave'});
@@ -104,7 +140,7 @@ try{
  await open(base+'web/index.html');await wait(`typeof cpu!=='undefined'&&document.getElementById('reg-grid').children.length===8`);
  const old=await evaluate(`(()=>{loadDemo('multiply');while(!cpu.halted&&cpu.cycles<1000)cpu.stepInstruction();return [cpu.regs[3],cpu.leds,cpu.retired]})()`);assert.deepEqual(old,[91,91,51]);
  assert.deepEqual(errors,[],'Browser console/runtime errors');assert.deepEqual(failedRequests,[],'Failed network requests');
- const sourceFiles=['run_dashboard.py','dashboard/server.py','dashboard/index.html','dashboard/analysis.html','dashboard/guide.html','dashboard/static/app.js','dashboard/static/dashboard.css','dashboard/static/teaching.js','dashboard/static/favicon.svg','dashboard/assets/replay.json','dashboard/tests/browser.mjs','scripts/build_visual_evidence.py','docs/evidence/visual-evidence.json','docs/assets/results/pwm-duty-sweep.svg','docs/assets/results/integrated-pwm-periods.svg','docs/assets/results/yosys-generic-resources.svg','docs/assets/results/processor-performance.svg','docs/assets/fsm/moore-mealy.svg','docs/assets/fsm/cpu-controller.svg','docs/assets/fsm/uart-rx.svg','docs/assets/fsm/uart-tx.svg','docs/assets/fsm/pwm-phase.svg','docs/assets/fsm/pwm-deadtime.svg','docs/assets/fsm/event-timers.svg','docs/assets/fsm/slow-echo.svg','docs/assets/screenshots/manifest.json','docs/assets/screenshots/pwm-detail.png','docs/assets/screenshots/uart-detail.png','docs/assets/screenshots/timer-detail.png','docs/assets/schematics/dsd8_cpu.svg'];const textExtensions=new Set(['.css','.html','.js','.json','.mjs','.py','.svg']);const sources={};for(const f of sourceFiles){const raw=await readFile(path.join(root,f));const bytes=textExtensions.has(path.extname(f).toLowerCase())?Buffer.from(raw.toString('utf8').replace(/\r\n/g,'\n')):raw;sources[f]=createHash('sha256').update(bytes).digest('hex');}
+ const sourceFiles=['run_dashboard.py','dashboard/server.py','dashboard/index.html','dashboard/analysis.html','dashboard/guide.html','dashboard/README.md','dashboard/static/app.js','dashboard/static/dashboard.css','dashboard/static/teaching.js','dashboard/static/favicon.svg','dashboard/assets/replay.json','dashboard/tests/browser.mjs','dashboard/tests/test_server.py','tb/dashboard_live.v','scripts/run_live_dashboard.py','scripts/build_visual_evidence.py','docs/evidence/visual-evidence.json','docs/assets/results/pwm-duty-sweep.svg','docs/assets/results/integrated-pwm-periods.svg','docs/assets/results/yosys-generic-resources.svg','docs/assets/results/processor-performance.svg','docs/assets/fsm/moore-mealy.svg','docs/assets/fsm/cpu-controller.svg','docs/assets/fsm/uart-rx.svg','docs/assets/fsm/uart-tx.svg','docs/assets/fsm/pwm-phase.svg','docs/assets/fsm/pwm-deadtime.svg','docs/assets/fsm/event-timers.svg','docs/assets/fsm/slow-echo.svg','docs/assets/screenshots/manifest.json','docs/assets/screenshots/pwm-detail.png','docs/assets/screenshots/uart-detail.png','docs/assets/screenshots/timer-detail.png','docs/assets/schematics/dsd8_cpu.svg'];const textExtensions=new Set(['.css','.html','.js','.json','.mjs','.py','.svg','.v','.md']);const sources={};for(const f of sourceFiles){const raw=await readFile(path.join(root,f));const bytes=textExtensions.has(path.extname(f).toLowerCase())?Buffer.from(raw.toString('utf8').replace(/\r\n/g,'\n')):raw;sources[f]=createHash('sha256').update(bytes).digest('hex');}
  await writeFile(path.join(out,'manifest.json'),JSON.stringify({captured_utc:new Date().toISOString(),revision:execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim(),base_url:base,note:'Actual HTTP browser captures; working-tree sources identified by hashes. Recorded RTL replay is distinct from the checked legacy software teaching model. Full-page screenshots include offscreen browser content without redrawing.',sources,screenshots:rows,checks:[...checks,'desktop/mobile navigation and decoded images','actual live Icarus API: 62 PASS','mobile no horizontal overflow and functional controls','legacy multiply: R3=LED=5B, 51 retired','zero console/runtime errors','zero failed network requests'],console_errors:errors,failed_requests:failedRequests,network_responses:responses},null,2)+'\n');
  console.log('PASS: real dashboard startup, interactions, fresh browser captures, live 62-case RTL command, mobile layout and legacy entrypoint.');
  success=true;if(keepServer&&server)console.log('Server retained for visual review:',base);

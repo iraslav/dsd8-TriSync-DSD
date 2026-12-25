@@ -10,29 +10,29 @@ Complete project tree except Git internals, caches and bundled third-party tool 
 | --- | ---: |
 | `.asm` | 51 |
 | `.css` | 4 |
-| `.gtkw` | 118 |
+| `.gtkw` | 122 |
 | `.hex` | 93 |
-| `.html` | 13 |
-| `.json` | 69 |
+| `.html` | 14 |
+| `.json` | 70 |
 | `.json.gz` | 7 |
-| `.log` | 168 |
+| `.log` | 169 |
 | `.log.gz` | 7 |
-| `.md` | 68 |
+| `.md` | 69 |
 | `.mjs` | 4 |
 | `.pdf` | 5 |
-| `.png` | 175 |
+| `.png` | 183 |
 | `.pptx` | 4 |
 | `.ps1` | 1 |
-| `.py` | 537 |
+| `.py` | 539 |
 | `.sh` | 2 |
-| `.svg` | 98 |
+| `.svg` | 110 |
 | `.tcl` | 32 |
 | `.trace` | 253 |
 | `.tsv` | 1 |
 | `.txt` | 67 |
-| `.v` | 267 |
+| `.v` | 268 |
 | `.v.gz` | 7 |
-| `.vcd` | 151 |
+| `.vcd` | 155 |
 | `.vcd.gz` | 81 |
 | `.ys` | 15 |
 | `.zip` | 4 |
@@ -100,13 +100,21 @@ Use `evidence/spec/` for current standard-I/O/echo timing, `evidence/synthesis/`
 | `build/conformance/T38/T38.dut.trace` | 16252 | local or newly generated |
 | `build/conformance/T39/T39.dut.trace` | 714 | local or newly generated |
 | `build/conformance/T40/T40.dut.trace` | 170 | local or newly generated |
-| `build/documentation-browser/engineering-1440.png` | 117241 | local or newly generated |
+| `build/dashboard-live/compare_loop.gtkw` | 1314 | local or newly generated |
+| `build/dashboard-live/compare_loop.vcd` | 31426 | local or newly generated |
+| `build/dashboard-live/interrupt_smoke.gtkw` | 1614 | local or newly generated |
+| `build/dashboard-live/interrupt_smoke.vcd` | 119471 | local or newly generated |
+| `build/dashboard-live/ldi_add.gtkw` | 1314 | local or newly generated |
+| `build/dashboard-live/ldi_add.vcd` | 17784 | local or newly generated |
+| `build/dashboard-live/walkthrough.gtkw` | 1314 | local or newly generated |
+| `build/dashboard-live/walkthrough.vcd` | 29887 | local or newly generated |
+| `build/documentation-browser/engineering-1440.png` | 120036 | local or newly generated |
 | `build/documentation-browser/engineering-390.png` | 40187 | local or newly generated |
-| `build/documentation-browser/results.json` | 837 | local or newly generated |
-| `build/documentation-browser/review-1440.png` | 96554 | local or newly generated |
-| `build/documentation-browser/review-390.png` | 43539 | local or newly generated |
-| `build/documentation-browser/waveforms-1440.png` | 176105 | local or newly generated |
-| `build/documentation-browser/waveforms-390.png` | 55362 | local or newly generated |
+| `build/documentation-browser/results.json` | 1211 | local or newly generated |
+| `build/documentation-browser/review-1440.png` | 97171 | local or newly generated |
+| `build/documentation-browser/review-390.png` | 43569 | local or newly generated |
+| `build/documentation-browser/waveforms-1440.png` | 176033 | local or newly generated |
+| `build/documentation-browser/waveforms-390.png` | 55188 | local or newly generated |
 | `build/documentation-viewer/add.gtkw` | 440 | local or newly generated |
 | `build/documentation-viewer/add.tcl` | 40 | local or newly generated |
 | `build/documentation-viewer/add.vcd` | 15307 | local or newly generated |
@@ -185,13 +193,13 @@ Use `evidence/spec/` for current standard-I/O/echo timing, `evidence/synthesis/`
 | `build/documentation-viewer/unit-ram.gtkw` | 188 | local or newly generated |
 | `build/documentation-viewer/unit-ram.tcl` | 41 | local or newly generated |
 | `build/documentation-viewer/unit-ram.vcd` | 59196 | local or newly generated |
-| `build/engineering-preview/contact-1.png` | 587828 | local or newly generated |
-| `build/engineering-preview/contact-2.png` | 619994 | local or newly generated |
-| `build/engineering-preview/contact-3.png` | 669109 | local or newly generated |
-| `build/engineering-preview/contact-4.png` | 176325 | local or newly generated |
-| `build/engineering-preview/page-01.png` | 77671 | local or newly generated |
+| `build/engineering-preview/contact-1.png` | 592815 | local or newly generated |
+| `build/engineering-preview/contact-2.png` | 650043 | local or newly generated |
+| `build/engineering-preview/contact-3.png` | 694444 | local or newly generated |
+| `build/engineering-preview/contact-4.png` | 177604 | local or newly generated |
+| `build/engineering-preview/page-01.png` | 77569 | local or newly generated |
 | `build/engineering-preview/page-02.png` | 84560 | local or newly generated |
-| `build/engineering-preview/page-03.png` | 84728 | local or newly generated |
+| `build/engineering-preview/page-03.png` | 91763 | local or newly generated |
 | `build/engineering-preview/page-04.png` | 63404 | local or newly generated |
 | `build/engineering-preview/page-05.png` | 91544 | local or newly generated |
 | `build/engineering-preview/page-06.png` | 116696 | local or newly generated |
@@ -205,30 +213,34 @@ Use `evidence/spec/` for current standard-I/O/echo timing, `evidence/synthesis/`
 | `build/engineering-preview/page-14.png` | 115440 | local or newly generated |
 | `build/engineering-preview/page-15.png` | 113703 | local or newly generated |
 | `build/engineering-preview/page-16.png` | 111821 | local or newly generated |
-| `build/engineering-preview/page-17.png` | 111602 | local or newly generated |
+| `build/engineering-preview/page-17.png` | 142070 | local or newly generated |
 | `build/engineering-preview/page-18.png` | 122692 | local or newly generated |
 | `build/engineering-preview/page-19.png` | 114284 | local or newly generated |
 | `build/engineering-preview/page-20.png` | 42283 | local or newly generated |
 | `build/engineering-preview/page-21.png` | 131459 | local or newly generated |
 | `build/engineering-preview/page-22.png` | 116368 | local or newly generated |
-| `build/engineering-preview/page-23.png` | 100247 | local or newly generated |
+| `build/engineering-preview/page-23.png` | 128962 | local or newly generated |
 | `build/engineering-preview/page-24.png` | 116418 | local or newly generated |
 | `build/engineering-preview/page-25.png` | 108164 | local or newly generated |
 | `build/engineering-preview/page-26.png` | 95005 | local or newly generated |
 | `build/engineering-preview/page-27.png` | 92749 | local or newly generated |
 | `build/engineering-preview/page-28.png` | 154440 | local or newly generated |
-| `build/engineering-preview/page-29.png` | 140623 | local or newly generated |
+| `build/engineering-preview/page-29.png` | 144988 | local or newly generated |
 | `build/engineering-preview/page-30.png` | 110243 | local or newly generated |
 | `build/engineering-preview/page-31.png` | 133755 | local or newly generated |
 | `build/engineering-preview/page-32.png` | 156698 | local or newly generated |
-| `build/engineering-preview/page-33.png` | 87768 | local or newly generated |
+| `build/engineering-preview/page-33.png` | 119132 | local or newly generated |
 | `build/engineering-preview/page-34.png` | 102888 | local or newly generated |
-| `build/engineering-preview/page-35.png` | 88232 | local or newly generated |
-| `build/engineering-preview/page-36.png` | 94598 | local or newly generated |
+| `build/engineering-preview/page-35.png` | 96041 | local or newly generated |
+| `build/engineering-preview/page-36.png` | 102457 | local or newly generated |
 | `build/engineering-preview/page-37.png` | 94984 | local or newly generated |
 | `build/engineering-preview/page-38.png` | 85170 | local or newly generated |
 | `build/engineering-preview/page-39.png` | 72277 | local or newly generated |
-| `build/engineering-preview/page-40.png` | 79077 | local or newly generated |
+| `build/engineering-preview/page-40.png` | 79775 | local or newly generated |
+| `build/engineering-preview/page-41.png` | 78988 | local or newly generated |
+| `build/engineering-preview/page-42.png` | 85152 | local or newly generated |
+| `build/engineering-preview/page-43.png` | 72268 | local or newly generated |
+| `build/engineering-preview/page-44.png` | 79031 | local or newly generated |
 | `build/final-dashboard-server-error.log` | 0 | local or newly generated |
 | `build/final-dashboard-server.log` | 42 | local or newly generated |
 | `build/final-gate/dsd8_cpu.v` | 486545 | local or newly generated |
@@ -427,14 +439,14 @@ Use `evidence/spec/` for current standard-I/O/echo timing, `evidence/synthesis/`
 | `build/spec/C39.vcd` | 108333 | local or newly generated |
 | `build/spec/C40.vcd` | 212418 | local or newly generated |
 | `build/spec-ci/C24.vcd.gz` | 8192 | local or newly generated |
-| `build/spec-ci/C25.vcd.gz` | 7962 | local or newly generated |
-| `build/spec-ci/C29.vcd.gz` | 26528 | local or newly generated |
-| `build/spec-ci/C34.vcd.gz` | 136950 | local or newly generated |
-| `build/spec-ci/C35.vcd.gz` | 5384 | local or newly generated |
-| `build/spec-ci/C36.vcd.gz` | 8136 | local or newly generated |
-| `build/spec-ci/C37.vcd.gz` | 7957 | local or newly generated |
-| `build/spec-ci/C39.vcd.gz` | 14535 | local or newly generated |
-| `build/spec-ci/C40.vcd.gz` | 17166 | local or newly generated |
+| `build/spec-ci/C25.vcd.gz` | 7961 | local or newly generated |
+| `build/spec-ci/C29.vcd.gz` | 26527 | local or newly generated |
+| `build/spec-ci/C34.vcd.gz` | 136948 | local or newly generated |
+| `build/spec-ci/C35.vcd.gz` | 5382 | local or newly generated |
+| `build/spec-ci/C36.vcd.gz` | 8135 | local or newly generated |
+| `build/spec-ci/C37.vcd.gz` | 7956 | local or newly generated |
+| `build/spec-ci/C39.vcd.gz` | 14533 | local or newly generated |
+| `build/spec-ci/C40.vcd.gz` | 17165 | local or newly generated |
 | `build/spec-ci/CONFORMANCE_REPORT.md` | 5131 | local or newly generated |
 | `build/spec-ci/contracts.zip` | 115234 | local or newly generated |
 | `build/spec-ci/results.json` | 21659 | local or newly generated |
@@ -533,6 +545,7 @@ Use `evidence/spec/` for current standard-I/O/echo timing, `evidence/synthesis/`
 | `build/unit/tb_alu_random.log` | 1116 | local or newly generated |
 | `build/unit/tb_control_unit.log` | 102 | local or newly generated |
 | `build/unit/tb_cpu_handshake.log` | 83 | local or newly generated |
+| `build/unit/tb_dashboard_live.log` | 112 | local or newly generated |
 | `build/unit/tb_data_memory.log` | 99 | local or newly generated |
 | `build/unit/tb_dsd8_interrupt_top.log` | 108 | local or newly generated |
 | `build/unit/tb_dsd8_top.log` | 137 | local or newly generated |
@@ -565,9 +578,9 @@ Use `evidence/spec/` for current standard-I/O/echo timing, `evidence/synthesis/`
 | `build/viewer/timers.tcl` | 40 | local or newly generated |
 | `build/viewer/transfer.gtkw` | 438 | local or newly generated |
 | `build/viewer/transfer.tcl` | 41 | local or newly generated |
-| `build/visual-review/dashboard-1.png` | 515351 | local or newly generated |
-| `build/visual-review/dashboard-2.png` | 557851 | local or newly generated |
-| `build/visual-review/dashboard-3.png` | 90971 | local or newly generated |
+| `build/visual-review/dashboard-1.png` | 547583 | local or newly generated |
+| `build/visual-review/dashboard-2.png` | 665494 | local or newly generated |
+| `build/visual-review/dashboard-3.png` | 258943 | local or newly generated |
 | `build/visual-review/waveforms-1.png` | 392692 | local or newly generated |
 | `build/visual-review/waveforms-2.png` | 338694 | local or newly generated |
 | `build/visual-review/waveforms-3.png` | 260751 | local or newly generated |
@@ -1331,38 +1344,43 @@ Use `evidence/spec/` for current standard-I/O/echo timing, `evidence/synthesis/`
 | [CONTRIBUTING.md](../CONTRIBUTING.md) | 1388 | tracked |
 | `conversation_log.md` | 87732 | local or newly generated |
 | [dashboard/__init__.py](../dashboard/__init__.py) | 82 | tracked |
+| [dashboard/analysis.html](../dashboard/analysis.html) | 15985 | tracked |
 | [dashboard/assets/replay.json](../dashboard/assets/replay.json) | 336399 | tracked |
 | [dashboard/build_data.py](../dashboard/build_data.py) | 1130 | tracked |
-| [dashboard/guide.html](../dashboard/guide.html) | 3165 | tracked |
-| [dashboard/index.html](../dashboard/index.html) | 9870 | tracked |
-| [dashboard/README.md](../dashboard/README.md) | 8064 | tracked |
-| [dashboard/screenshots/add-writeback-datapath.png](../dashboard/screenshots/add-writeback-datapath.png) | 112701 | tracked |
-| [dashboard/screenshots/manifest.json](../dashboard/screenshots/manifest.json) | 38126 | tracked |
-| [dashboard/screenshots/memory-io-desktop-full.png](../dashboard/screenshots/memory-io-desktop-full.png) | 177275 | tracked |
-| [dashboard/screenshots/memory-io.png](../dashboard/screenshots/memory-io.png) | 120966 | tracked |
-| [dashboard/screenshots/mobile-peripherals.png](../dashboard/screenshots/mobile-peripherals.png) | 42397 | tracked |
-| [dashboard/screenshots/mobile.png](../dashboard/screenshots/mobile.png) | 35369 | tracked |
-| [dashboard/screenshots/peripherals.png](../dashboard/screenshots/peripherals.png) | 124822 | tracked |
-| [dashboard/screenshots/processor-add.png](../dashboard/screenshots/processor-add.png) | 109921 | tracked |
-| [dashboard/screenshots/processor-mobile-full.png](../dashboard/screenshots/processor-mobile-full.png) | 122478 | tracked |
-| [dashboard/screenshots/processor-overview-desktop.png](../dashboard/screenshots/processor-overview-desktop.png) | 100498 | tracked |
-| [dashboard/screenshots/pwm-timer-uart-desktop-full.png](../dashboard/screenshots/pwm-timer-uart-desktop-full.png) | 197219 | tracked |
-| [dashboard/screenshots/pwm-timer-uart-mobile-full.png](../dashboard/screenshots/pwm-timer-uart-mobile-full.png) | 140787 | tracked |
-| [dashboard/screenshots/uart-timer-evidence.png](../dashboard/screenshots/uart-timer-evidence.png) | 160761 | tracked |
-| [dashboard/screenshots/verification-synthesis-desktop-full.png](../dashboard/screenshots/verification-synthesis-desktop-full.png) | 168135 | tracked |
-| [dashboard/screenshots/verification-synthesis.png](../dashboard/screenshots/verification-synthesis.png) | 169072 | tracked |
-| [dashboard/server.py](../dashboard/server.py) | 5576 | tracked |
-| [dashboard/static/dashboard.css](../dashboard/static/dashboard.css) | 8198 | tracked |
+| [dashboard/guide.html](../dashboard/guide.html) | 3534 | tracked |
+| [dashboard/index.html](../dashboard/index.html) | 11868 | tracked |
+| [dashboard/README.md](../dashboard/README.md) | 9861 | tracked |
+| [dashboard/screenshots/add-writeback-datapath.png](../dashboard/screenshots/add-writeback-datapath.png) | 122297 | tracked |
+| [dashboard/screenshots/analysis-results-desktop.png](../dashboard/screenshots/analysis-results-desktop.png) | 605800 | tracked |
+| [dashboard/screenshots/analysis-results-mobile.png](../dashboard/screenshots/analysis-results-mobile.png) | 428364 | tracked |
+| [dashboard/screenshots/live-execution-edge.png](../dashboard/screenshots/live-execution-edge.png) | 119988 | tracked |
+| [dashboard/screenshots/live-waveforms.png](../dashboard/screenshots/live-waveforms.png) | 253501 | tracked |
+| [dashboard/screenshots/manifest.json](../dashboard/screenshots/manifest.json) | 53491 | tracked |
+| [dashboard/screenshots/memory-io-desktop-full.png](../dashboard/screenshots/memory-io-desktop-full.png) | 324617 | tracked |
+| [dashboard/screenshots/memory-io.png](../dashboard/screenshots/memory-io.png) | 121503 | tracked |
+| [dashboard/screenshots/mobile-peripherals.png](../dashboard/screenshots/mobile-peripherals.png) | 43673 | tracked |
+| [dashboard/screenshots/mobile.png](../dashboard/screenshots/mobile.png) | 39653 | tracked |
+| [dashboard/screenshots/peripherals.png](../dashboard/screenshots/peripherals.png) | 121496 | tracked |
+| [dashboard/screenshots/processor-add.png](../dashboard/screenshots/processor-add.png) | 119896 | tracked |
+| [dashboard/screenshots/processor-mobile-full.png](../dashboard/screenshots/processor-mobile-full.png) | 148291 | tracked |
+| [dashboard/screenshots/processor-overview-desktop.png](../dashboard/screenshots/processor-overview-desktop.png) | 116972 | tracked |
+| [dashboard/screenshots/pwm-timer-uart-desktop-full.png](../dashboard/screenshots/pwm-timer-uart-desktop-full.png) | 211339 | tracked |
+| [dashboard/screenshots/pwm-timer-uart-mobile-full.png](../dashboard/screenshots/pwm-timer-uart-mobile-full.png) | 156142 | tracked |
+| [dashboard/screenshots/uart-timer-evidence.png](../dashboard/screenshots/uart-timer-evidence.png) | 160054 | tracked |
+| [dashboard/screenshots/verification-synthesis-desktop-full.png](../dashboard/screenshots/verification-synthesis-desktop-full.png) | 180173 | tracked |
+| [dashboard/screenshots/verification-synthesis.png](../dashboard/screenshots/verification-synthesis.png) | 177352 | tracked |
+| [dashboard/server.py](../dashboard/server.py) | 13096 | tracked |
+| [dashboard/static/dashboard.css](../dashboard/static/dashboard.css) | 11497 | tracked |
 | [dashboard/static/favicon.svg](../dashboard/static/favicon.svg) | 366 | tracked |
-| [dashboard/tests/browser.mjs](../dashboard/tests/browser.mjs) | 15291 | tracked |
-| [dashboard/tests/test_server.py](../dashboard/tests/test_server.py) | 6411 | tracked |
+| [dashboard/tests/browser.mjs](../dashboard/tests/browser.mjs) | 24621 | tracked |
+| [dashboard/tests/test_server.py](../dashboard/tests/test_server.py) | 10820 | tracked |
 | [DELIVERABLES_SUMMARY.md](../DELIVERABLES_SUMMARY.md) | 4367 | tracked |
-| [doc/ASSESSMENT_EVIDENCE_PLAN.md](../doc/ASSESSMENT_EVIDENCE_PLAN.md) | 9639 | tracked |
+| [doc/ASSESSMENT_EVIDENCE_PLAN.md](../doc/ASSESSMENT_EVIDENCE_PLAN.md) | 9775 | tracked |
 | [doc/BUG_LOG.md](../doc/BUG_LOG.md) | 3857 | tracked |
 | [doc/bug_log_template.md](../doc/bug_log_template.md) | 768 | tracked |
 | [doc/DESIGN_REPORT.md](../doc/DESIGN_REPORT.md) | 18411 | tracked |
 | [doc/design_report_template.md](../doc/design_report_template.md) | 1765 | tracked |
-| [doc/ENGINEERING_REPORT.md](../doc/ENGINEERING_REPORT.md) | 92259 | tracked |
+| [doc/ENGINEERING_REPORT.md](../doc/ENGINEERING_REPORT.md) | 95384 | tracked |
 | [doc/ENGINEERING_REPORT_DRAFT_32_CHAPTERS.md](../doc/ENGINEERING_REPORT_DRAFT_32_CHAPTERS.md) | 77067 | tracked |
 | [doc/interrupt_addon.md](../doc/interrupt_addon.md) | 9104 | tracked |
 | [doc/VERIFICATION_REPORT.md](../doc/VERIFICATION_REPORT.md) | 13247 | tracked |
@@ -1401,12 +1419,24 @@ Use `evidence/spec/` for current standard-I/O/echo timing, `evidence/synthesis/`
 | [docs/assets/engineering/uart-gtkw.png](../docs/assets/engineering/uart-gtkw.png) | 30018 | tracked |
 | [docs/assets/engineering/uart-map.svg](../docs/assets/engineering/uart-map.svg) | 1597 | tracked |
 | [docs/assets/engineering/uart.svg](../docs/assets/engineering/uart.svg) | 71204 | tracked |
-| [docs/assets/engineering.css](../docs/assets/engineering.css) | 4600 | tracked |
+| [docs/assets/engineering.css](../docs/assets/engineering.css) | 4806 | tracked |
+| [docs/assets/fsm/cpu-controller.svg](../docs/assets/fsm/cpu-controller.svg) | 3307 | tracked |
+| [docs/assets/fsm/event-timers.svg](../docs/assets/fsm/event-timers.svg) | 2727 | tracked |
+| [docs/assets/fsm/moore-mealy.svg](../docs/assets/fsm/moore-mealy.svg) | 2892 | tracked |
+| [docs/assets/fsm/pwm-deadtime.svg](../docs/assets/fsm/pwm-deadtime.svg) | 2841 | tracked |
+| [docs/assets/fsm/pwm-phase.svg](../docs/assets/fsm/pwm-phase.svg) | 2694 | tracked |
+| [docs/assets/fsm/slow-echo.svg](../docs/assets/fsm/slow-echo.svg) | 2824 | tracked |
+| [docs/assets/fsm/uart-rx.svg](../docs/assets/fsm/uart-rx.svg) | 3148 | tracked |
+| [docs/assets/fsm/uart-tx.svg](../docs/assets/fsm/uart-tx.svg) | 2792 | tracked |
 | [docs/assets/fsm.svg](../docs/assets/fsm.svg) | 1878 | tracked |
 | [docs/assets/peripherals.svg](../docs/assets/peripherals.svg) | 2296 | tracked |
 | [docs/assets/physical.svg](../docs/assets/physical.svg) | 985 | tracked |
-| [docs/assets/presentation/TriSync_DSD8_Final_Viva.pptx](../docs/assets/presentation/TriSync_DSD8_Final_Viva.pptx) | 417202 | tracked |
+| [docs/assets/presentation/TriSync_DSD8_Final_Viva.pptx](../docs/assets/presentation/TriSync_DSD8_Final_Viva.pptx) | 417474 | tracked |
 | [docs/assets/report.css](../docs/assets/report.css) | 5632 | tracked |
+| [docs/assets/results/integrated-pwm-periods.svg](../docs/assets/results/integrated-pwm-periods.svg) | 3844 | tracked |
+| [docs/assets/results/processor-performance.svg](../docs/assets/results/processor-performance.svg) | 3395 | tracked |
+| [docs/assets/results/pwm-duty-sweep.svg](../docs/assets/results/pwm-duty-sweep.svg) | 3525 | tracked |
+| [docs/assets/results/yosys-generic-resources.svg](../docs/assets/results/yosys-generic-resources.svg) | 5552 | tracked |
 | [docs/assets/schematics/alu.svg](../docs/assets/schematics/alu.svg) | 96889 | tracked |
 | [docs/assets/schematics/dsd8_cpu.svg](../docs/assets/schematics/dsd8_cpu.svg) | 157615 | tracked |
 | [docs/assets/schematics/dsd8_interrupt_top.svg](../docs/assets/schematics/dsd8_interrupt_top.svg) | 79561 | tracked |
@@ -1580,9 +1610,9 @@ Use `evidence/spec/` for current standard-I/O/echo timing, `evidence/synthesis/`
 | [docs/cycles.html](../docs/cycles.html) | 66666 | tracked |
 | [docs/DEMONSTRATIONS.md](../docs/DEMONSTRATIONS.md) | 5309 | tracked |
 | [docs/DOCUMENTATION_BUILD.md](../docs/DOCUMENTATION_BUILD.md) | 5761 | tracked |
-| [docs/DOCUMENTATION_PLAN.md](../docs/DOCUMENTATION_PLAN.md) | 3753 | tracked |
-| [docs/DOCUMENTATION_UPDATE_SUMMARY.md](../docs/DOCUMENTATION_UPDATE_SUMMARY.md) | 7228 | tracked |
-| [docs/engineering.html](../docs/engineering.html) | 112808 | tracked |
+| [docs/DOCUMENTATION_PLAN.md](../docs/DOCUMENTATION_PLAN.md) | 3883 | tracked |
+| [docs/DOCUMENTATION_UPDATE_SUMMARY.md](../docs/DOCUMENTATION_UPDATE_SUMMARY.md) | 7268 | tracked |
+| [docs/engineering.html](../docs/engineering.html) | 117561 | tracked |
 | [docs/evidence/alu-coverage.txt](../docs/evidence/alu-coverage.txt) | 1043 | tracked |
 | [docs/evidence/baseline-traces.zip](../docs/evidence/baseline-traces.zip) | 13426 | tracked |
 | [docs/evidence/clock-cycles.md](../docs/evidence/clock-cycles.md) | 41214 | tracked |
@@ -1591,7 +1621,7 @@ Use `evidence/spec/` for current standard-I/O/echo timing, `evidence/synthesis/`
 | [docs/evidence/compare_loop.reference.trace](../docs/evidence/compare_loop.reference.trace) | 544 | tracked |
 | [docs/evidence/compare_loop.state.json](../docs/evidence/compare_loop.state.json) | 316 | tracked |
 | [docs/evidence/compare_loop.trace](../docs/evidence/compare_loop.trace) | 544 | tracked |
-| [docs/evidence/documentation/docs-assets-presentation-TriSync_DSD8_Final_Viva.md](../docs/evidence/documentation/docs-assets-presentation-TriSync_DSD8_Final_Viva.md) | 15489 | tracked |
+| [docs/evidence/documentation/docs-assets-presentation-TriSync_DSD8_Final_Viva.md](../docs/evidence/documentation/docs-assets-presentation-TriSync_DSD8_Final_Viva.md) | 15591 | tracked |
 | [docs/evidence/documentation/docs-reference-DSD-8_Processor_Interrupt_System.md](../docs/evidence/documentation/docs-reference-DSD-8_Processor_Interrupt_System.md) | 23052 | tracked |
 | [docs/evidence/documentation/docs-reference-DSD8_Architecture_and_Toolchain_Guide.md](../docs/evidence/documentation/docs-reference-DSD8_Architecture_and_Toolchain_Guide.md) | 47833 | tracked |
 | [docs/evidence/documentation/docs-reference-DSD8_PWM_Project_Presentation.md](../docs/evidence/documentation/docs-reference-DSD8_PWM_Project_Presentation.md) | 11578 | tracked |
@@ -1606,16 +1636,16 @@ Use `evidence/spec/` for current standard-I/O/echo timing, `evidence/synthesis/`
 | [docs/evidence/final-session/command-6.log](../docs/evidence/final-session/command-6.log) | 131 | tracked |
 | [docs/evidence/final-session/command-7.log](../docs/evidence/final-session/command-7.log) | 46 | tracked |
 | [docs/evidence/final-session/dashboard-live-regression.log](../docs/evidence/final-session/dashboard-live-regression.log) | 3405 | tracked |
-| [docs/evidence/final-session/final-review.json](../docs/evidence/final-session/final-review.json) | 10957 | tracked |
+| [docs/evidence/final-session/final-review.json](../docs/evidence/final-session/final-review.json) | 8944 | tracked |
 | [docs/evidence/final-session/gate-rerun.json](../docs/evidence/final-session/gate-rerun.json) | 9785 | tracked |
 | [docs/evidence/final-session/measurements.json](../docs/evidence/final-session/measurements.json) | 6781 | tracked |
-| [docs/evidence/final-session/report-figures.json](../docs/evidence/final-session/report-figures.json) | 13607 | tracked |
-| [docs/evidence/final-session/review-check-1.log](../docs/evidence/final-session/review-check-1.log) | 2373 | tracked |
+| [docs/evidence/final-session/report-figures.json](../docs/evidence/final-session/report-figures.json) | 14693 | tracked |
+| [docs/evidence/final-session/review-check-1.log](../docs/evidence/final-session/review-check-1.log) | 3537 | tracked |
 | [docs/evidence/final-session/review-check-2.log](../docs/evidence/final-session/review-check-2.log) | 842 | tracked |
-| [docs/evidence/final-session/review-check-3.log](../docs/evidence/final-session/review-check-3.log) | 349 | tracked |
+| [docs/evidence/final-session/review-check-3.log](../docs/evidence/final-session/review-check-3.log) | 448 | tracked |
 | [docs/evidence/final-session/review-check-4.log](../docs/evidence/final-session/review-check-4.log) | 116 | tracked |
-| [docs/evidence/final-session/review-check-5.log](../docs/evidence/final-session/review-check-5.log) | 125 | tracked |
-| [docs/evidence/final-session/review-check-6.log](../docs/evidence/final-session/review-check-6.log) | 971 | tracked |
+| [docs/evidence/final-session/review-check-5.log](../docs/evidence/final-session/review-check-5.log) | 146 | tracked |
+| [docs/evidence/final-session/review-check-6.log](../docs/evidence/final-session/review-check-6.log) | 2321 | tracked |
 | [docs/evidence/final-session/review-check-7.log](../docs/evidence/final-session/review-check-7.log) | 0 | tracked |
 | [docs/evidence/final-session/schematics/alu.json](../docs/evidence/final-session/schematics/alu.json) | 27837 | tracked |
 | [docs/evidence/final-session/schematics/alu.log](../docs/evidence/final-session/schematics/alu.log) | 10972 | tracked |
@@ -1642,7 +1672,7 @@ Use `evidence/spec/` for current standard-I/O/echo timing, `evidence/synthesis/`
 | [docs/evidence/final-session/schematics/uart.log](../docs/evidence/final-session/schematics/uart.log) | 19065 | tracked |
 | [docs/evidence/final-session/schematics/uart.ys](../docs/evidence/final-session/schematics/uart.ys) | 237 | tracked |
 | [docs/evidence/final-session/verification.json](../docs/evidence/final-session/verification.json) | 7796 | tracked |
-| [docs/evidence/final-session/visual-audit.json](../docs/evidence/final-session/visual-audit.json) | 20892 | tracked |
+| [docs/evidence/final-session/visual-audit.json](../docs/evidence/final-session/visual-audit.json) | 21507 | tracked |
 | [docs/evidence/final-session/waves/tb_alu.log](../docs/evidence/final-session/waves/tb_alu.log) | 208 | tracked |
 | [docs/evidence/final-session/waves/tb_alu.vcd.gz](../docs/evidence/final-session/waves/tb_alu.vcd.gz) | 1191 | tracked |
 | [docs/evidence/final-session/waves/tb_control_unit.log](../docs/evidence/final-session/waves/tb_control_unit.log) | 233 | tracked |
@@ -1717,7 +1747,7 @@ Use `evidence/spec/` for current standard-I/O/echo timing, `evidence/synthesis/`
 | [docs/evidence/spec/command-6.log](../docs/evidence/spec/command-6.log) | 923 | tracked |
 | [docs/evidence/spec/contracts.zip](../docs/evidence/spec/contracts.zip) | 115234 | tracked |
 | [docs/evidence/spec/current-transfer.svg](../docs/evidence/spec/current-transfer.svg) | 18105 | tracked |
-| [docs/evidence/spec/current.json](../docs/evidence/spec/current.json) | 77013 | tracked |
+| [docs/evidence/spec/current.json](../docs/evidence/spec/current.json) | 78195 | tracked |
 | [docs/evidence/spec/results.json](../docs/evidence/spec/results.json) | 21659 | tracked |
 | [docs/evidence/spec/standard-io.svg](../docs/evidence/spec/standard-io.svg) | 294504 | tracked |
 | [docs/evidence/spec/tb_dsd8_interrupt_top.log](../docs/evidence/spec/tb_dsd8_interrupt_top.log) | 245 | tracked |
@@ -1805,24 +1835,26 @@ Use `evidence/spec/` for current standard-I/O/echo timing, `evidence/synthesis/`
 | [docs/evidence/synthesis/uart.json.gz](../docs/evidence/synthesis/uart.json.gz) | 6953 | tracked |
 | [docs/evidence/synthesis/uart.log.gz](../docs/evidence/synthesis/uart.log.gz) | 5548 | tracked |
 | [docs/evidence/synthesis/uart.v.gz](../docs/evidence/synthesis/uart.v.gz) | 3147 | tracked |
+| [docs/evidence/visual-evidence.json](../docs/evidence/visual-evidence.json) | 14162 | tracked |
 | [docs/evidence/walkthrough.trace](../docs/evidence/walkthrough.trace) | 476 | tracked |
 | [docs/execution.html](../docs/execution.html) | 11656 | tracked |
-| [docs/FINAL_FIGURE_INVENTORY.md](../docs/FINAL_FIGURE_INVENTORY.md) | 12329 | tracked |
-| [docs/FINAL_HANDOFF.md](../docs/FINAL_HANDOFF.md) | 7926 | tracked |
+| [docs/FINAL_FIGURE_INVENTORY.md](../docs/FINAL_FIGURE_INVENTORY.md) | 13267 | tracked |
+| [docs/FINAL_HANDOFF.md](../docs/FINAL_HANDOFF.md) | 8860 | tracked |
 | [docs/FINAL_MASTER_AUDIT.md](../docs/FINAL_MASTER_AUDIT.md) | 3843 | tracked |
-| [docs/FINAL_PRESENTATION_NOTES.md](../docs/FINAL_PRESENTATION_NOTES.md) | 16987 | tracked |
+| [docs/FINAL_PRESENTATION_NOTES.md](../docs/FINAL_PRESENTATION_NOTES.md) | 17154 | tracked |
 | [docs/FINAL_PROJECT_AUDIT.md](../docs/FINAL_PROJECT_AUDIT.md) | 12928 | tracked |
-| [docs/FINAL_SPEC_COMPLIANCE_MATRIX.md](../docs/FINAL_SPEC_COMPLIANCE_MATRIX.md) | 25830 | tracked |
-| [docs/FINAL_SUBMISSION_CHECKLIST.md](../docs/FINAL_SUBMISSION_CHECKLIST.md) | 5485 | tracked |
-| [docs/FINAL_VISUAL_VERIFICATION.md](../docs/FINAL_VISUAL_VERIFICATION.md) | 10209 | tracked |
+| [docs/FINAL_SPEC_COMPLIANCE_MATRIX.md](../docs/FINAL_SPEC_COMPLIANCE_MATRIX.md) | 26229 | tracked |
+| [docs/FINAL_SUBMISSION_CHECKLIST.md](../docs/FINAL_SUBMISSION_CHECKLIST.md) | 5683 | tracked |
+| [docs/FINAL_VISUAL_VERIFICATION.md](../docs/FINAL_VISUAL_VERIFICATION.md) | 10541 | tracked |
 | [docs/GROUP_COMPARISON.md](../docs/GROUP_COMPARISON.md) | 6522 | tracked |
-| [docs/handoff.html](../docs/handoff.html) | 15397 | tracked |
-| [docs/IMPLEMENTATION_AUDIT.md](../docs/IMPLEMENTATION_AUDIT.md) | 15297 | tracked |
+| [docs/handoff.html](../docs/handoff.html) | 15641 | tracked |
+| [docs/IMPLEMENTATION_AUDIT.md](../docs/IMPLEMENTATION_AUDIT.md) | 15569 | tracked |
 | [docs/index.html](../docs/index.html) | 22588 | tracked |
+| [docs/JANUARY_01_FINAL_REVIEW.md](../docs/JANUARY_01_FINAL_REVIEW.md) | 10508 | tracked |
 | [docs/modules.html](../docs/modules.html) | 28543 | tracked |
 | [docs/PARTNER_REVIEW_PACKET.md](../docs/PARTNER_REVIEW_PACKET.md) | 2475 | tracked |
-| [docs/PROFESSOR_AUDIO_REQUIREMENTS.md](../docs/PROFESSOR_AUDIO_REQUIREMENTS.md) | 3516 | tracked |
-| [docs/PROFESSOR_FEEDBACK_COMPLIANCE.md](../docs/PROFESSOR_FEEDBACK_COMPLIANCE.md) | 4022 | tracked |
+| [docs/PROFESSOR_AUDIO_REQUIREMENTS.md](../docs/PROFESSOR_AUDIO_REQUIREMENTS.md) | 3579 | tracked |
+| [docs/PROFESSOR_FEEDBACK_COMPLIANCE.md](../docs/PROFESSOR_FEEDBACK_COMPLIANCE.md) | 6044 | tracked |
 | [docs/PUBLICATION.md](../docs/PUBLICATION.md) | 10097 | tracked |
 | [docs/PULL_REQUEST_BODY.md](../docs/PULL_REQUEST_BODY.md) | 4394 | tracked |
 | [docs/reference/DSD-8_Processor_Interrupt_System.pptx](../docs/reference/DSD-8_Processor_Interrupt_System.pptx) | 138635 | tracked |
@@ -1841,18 +1873,18 @@ Use `evidence/spec/` for current standard-I/O/echo timing, `evidence/synthesis/`
 | `docs/reference/spec_text.txt` | 59179 | local or newly generated |
 | [docs/reference/START_HERE_Interrupt_Addon.md](../docs/reference/START_HERE_Interrupt_Addon.md) | 11468 | tracked |
 | [docs/reference/Timer_Counter_Interrupt_Specification.md](../docs/reference/Timer_Counter_Interrupt_Specification.md) | 42081 | tracked |
-| [docs/reports/engineering-validation.json](../docs/reports/engineering-validation.json) | 10681 | tracked |
+| [docs/reports/engineering-validation.json](../docs/reports/engineering-validation.json) | 11161 | tracked |
 | [docs/reports/TrySync_Design_Report.pdf](../docs/reports/TrySync_Design_Report.pdf) | 283774 | tracked |
-| [docs/reports/TrySync_Engineering_Report.pdf](../docs/reports/TrySync_Engineering_Report.pdf) | 1871079 | tracked |
+| [docs/reports/TrySync_Engineering_Report.pdf](../docs/reports/TrySync_Engineering_Report.pdf) | 2321148 | tracked |
 | [docs/reports/TrySync_Verification_Report.pdf](../docs/reports/TrySync_Verification_Report.pdf) | 15595 | tracked |
 | [docs/reports/validation.json](../docs/reports/validation.json) | 2532 | tracked |
 | [docs/results.html](../docs/results.html) | 16686 | tracked |
-| [docs/review.html](../docs/review.html) | 6778 | tracked |
+| [docs/review.html](../docs/review.html) | 6909 | tracked |
 | [docs/STANDARD_IO.md](../docs/STANDARD_IO.md) | 5807 | tracked |
-| [docs/SYNTHESIS.md](../docs/SYNTHESIS.md) | 8985 | tracked |
+| [docs/SYNTHESIS.md](../docs/SYNTHESIS.md) | 9416 | tracked |
 | [docs/TEAM.md](../docs/TEAM.md) | 4446 | tracked |
 | [docs/TESTBENCH_STRATEGY.md](../docs/TESTBENCH_STRATEGY.md) | 3887 | tracked |
-| [docs/VIDEO.md](../docs/VIDEO.md) | 7761 | tracked |
+| [docs/VIDEO.md](../docs/VIDEO.md) | 8170 | tracked |
 | [docs/viva/ABDUL_WASIA.md](../docs/viva/ABDUL_WASIA.md) | 2453 | tracked |
 | [docs/viva/FAROOQ_AHMED.md](../docs/viva/FAROOQ_AHMED.md) | 2182 | tracked |
 | [docs/viva/MUHAMMAD_ZUHAIB.md](../docs/viva/MUHAMMAD_ZUHAIB.md) | 2216 | tracked |
@@ -1864,7 +1896,7 @@ Use `evidence/spec/` for current standard-I/O/echo timing, `evidence/synthesis/`
 | [dsd8sim.py](../dsd8sim.py) | 7712 | tracked |
 | [extract_pdfs.py](../extract_pdfs.py) | 1028 | tracked |
 | [final.md](../final.md) | 47765 | tracked |
-| [README.md](../README.md) | 21286 | tracked |
+| [README.md](../README.md) | 25848 | tracked |
 | [rtl/alu.v](../rtl/alu.v) | 3113 | tracked |
 | [rtl/control_unit.v](../rtl/control_unit.v) | 7425 | tracked |
 | [rtl/data_memory.v](../rtl/data_memory.v) | 988 | tracked |
@@ -1887,32 +1919,34 @@ Use `evidence/spec/` for current standard-I/O/echo timing, `evidence/synthesis/`
 | [scripts/build_academic_reports.py](../scripts/build_academic_reports.py) | 9065 | tracked |
 | [scripts/build_clock_evidence.py](../scripts/build_clock_evidence.py) | 12194 | tracked |
 | [scripts/build_documentation_assets.py](../scripts/build_documentation_assets.py) | 24056 | tracked |
-| [scripts/build_engineering_report.py](../scripts/build_engineering_report.py) | 20176 | tracked |
-| [scripts/build_evidence.py](../scripts/build_evidence.py) | 13647 | tracked |
+| [scripts/build_engineering_report.py](../scripts/build_engineering_report.py) | 23901 | tracked |
+| [scripts/build_evidence.py](../scripts/build_evidence.py) | 15137 | tracked |
 | [scripts/build_final_evidence.py](../scripts/build_final_evidence.py) | 11922 | tracked |
 | [scripts/build_schematic_details.py](../scripts/build_schematic_details.py) | 2115 | tracked |
 | [scripts/build_spec_evidence.py](../scripts/build_spec_evidence.py) | 7831 | tracked |
-| [scripts/build_viva_presentation.py](../scripts/build_viva_presentation.py) | 56550 | tracked |
+| [scripts/build_visual_evidence.py](../scripts/build_visual_evidence.py) | 26747 | tracked |
+| [scripts/build_viva_presentation.py](../scripts/build_viva_presentation.py) | 57015 | tracked |
 | [scripts/capture_gtkw.py](../scripts/capture_gtkw.py) | 2979 | tracked |
 | [scripts/check_browser.mjs](../scripts/check_browser.mjs) | 4621 | tracked |
-| [scripts/check_documentation_browser.mjs](../scripts/check_documentation_browser.mjs) | 4694 | tracked |
-| [scripts/compose_final_report.py](../scripts/compose_final_report.py) | 75554 | tracked |
+| [scripts/check_documentation_browser.mjs](../scripts/check_documentation_browser.mjs) | 5313 | tracked |
+| [scripts/compose_final_report.py](../scripts/compose_final_report.py) | 77497 | tracked |
 | [scripts/generate_conformance.py](../scripts/generate_conformance.py) | 9380 | tracked |
 | [scripts/install_hooks.sh](../scripts/install_hooks.sh) | 620 | tracked |
 | [scripts/lint.sh](../scripts/lint.sh) | 811 | tracked |
 | [scripts/module_notes.py](../scripts/module_notes.py) | 9508 | tracked |
 | [scripts/render_compliance.py](../scripts/render_compliance.py) | 5977 | tracked |
-| [scripts/render_report.py](../scripts/render_report.py) | 24527 | tracked |
+| [scripts/render_report.py](../scripts/render_report.py) | 24844 | tracked |
 | [scripts/render_yosys_dot.mjs](../scripts/render_yosys_dot.mjs) | 425 | tracked |
 | [scripts/replay_bugs.py](../scripts/replay_bugs.py) | 2535 | tracked |
 | [scripts/run_all.py](../scripts/run_all.py) | 8503 | tracked |
 | [scripts/run_conformance.py](../scripts/run_conformance.py) | 12116 | tracked |
+| [scripts/run_live_dashboard.py](../scripts/run_live_dashboard.py) | 8404 | tracked |
 | [scripts/run_partner.py](../scripts/run_partner.py) | 1889 | tracked |
 | [scripts/run_spec_contracts.py](../scripts/run_spec_contracts.py) | 13497 | tracked |
 | [scripts/run_synthesis.py](../scripts/run_synthesis.py) | 14550 | tracked |
 | [scripts/run_unit_tests.py](../scripts/run_unit_tests.py) | 4328 | tracked |
 | [scripts/run_wave.py](../scripts/run_wave.py) | 4142 | tracked |
-| [scripts/validate_documentation.py](../scripts/validate_documentation.py) | 12597 | tracked |
+| [scripts/validate_documentation.py](../scripts/validate_documentation.py) | 11604 | tracked |
 | [scripts/validate_final_review.py](../scripts/validate_final_review.py) | 4012 | tracked |
 | [scripts/validate_report.py](../scripts/validate_report.py) | 11289 | tracked |
 | [scripts/validate_spec.py](../scripts/validate_spec.py) | 3496 | tracked |
@@ -2304,6 +2338,7 @@ Use `evidence/spec/` for current standard-I/O/echo timing, `evidence/synthesis/`
 | `sim/waves/verified_dsd8_interrupt_top.vcd` | 24092 | local or newly generated |
 | `sim/waves/verified_interrupt_controller.gtkw` | 758 | local or newly generated |
 | `sim/waves/verified_interrupt_controller.vcd` | 10960 | local or newly generated |
+| [tb/dashboard_live.v](../tb/dashboard_live.v) | 7361 | tracked |
 | [tb/README.md](../tb/README.md) | 2485 | tracked |
 | [tb/rom_edges.hex](../tb/rom_edges.hex) | 20 | tracked |
 | [tb/tb_alu.v](../tb/tb_alu.v) | 3543 | tracked |

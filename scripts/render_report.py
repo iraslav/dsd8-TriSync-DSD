@@ -167,8 +167,11 @@ def handoff():
     for anchor,title,file,heading in [('delivery-matrix','Requirement closure','IMPLEMENTATION_AUDIT.md','## Delivery matrix'),
         ('bugs','What failed and how we know','BUG_HISTORY.md',''),('team','Confirmed contributions','TEAM.md',''),
         ('recording','7:30 screen-recording script','VIDEO.md','')]:
-        body+=f'<section id="{anchor}"><h2>{title}</h2><p><a href="{file}">Editable source and supporting notes</a></p>'+source_table(file,heading)+'</section>'
-    body+='<p class="note">Recording and member reflections await team sign-off. A public HAQ flags-register bench now has a <a href="evidence/partner-haq-flags.json">separately archived PASS</a>; reciprocal partner design review remains open. <a href="FINAL_PROJECT_AUDIT.md">Current complete delivery audit</a> · <a href="PUBLICATION.md">Instructor publication status</a>.</p>'
+        body+=f'<section id="{anchor}"><h2>{title}</h2><p><a href="{file}">Editable source and supporting notes</a></p>'
+        if anchor=='delivery-matrix':
+            body+='<p class="note">The linked audit matrix is a 1-Dec historical snapshot. The team supplied a <a href="https://youtu.be/VkzEDX9iVrg">video URL on 25-Dec</a>; signed-out playback and technical-content review remain pending.</p>'
+        body+=source_table(file,heading)+'</section>'
+    body+='<p class="note">Video playback/content review and member reflections await team sign-off. A public HAQ flags-register bench now has a <a href="evidence/partner-haq-flags.json">separately archived PASS</a>; reciprocal partner design review remains open. <a href="FINAL_PROJECT_AUDIT.md">Current complete delivery audit</a> · <a href="PUBLICATION.md">Instructor publication status</a>.</p>'
     return page('Defence & handoff','04 / Review packet','A checklist an examiner can inspect and the team can update after the simulation work.',body)
 
 

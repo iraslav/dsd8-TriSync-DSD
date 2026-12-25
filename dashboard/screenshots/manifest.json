@@ -1,22 +1,26 @@
 {
-  "captured_utc": "2026-12-10T05:21:42.854Z",
-  "revision": "ab0ce075e459916faea365f057b0acdcb942940d",
-  "base_url": "http://127.0.0.1:64369/",
+  "captured_utc": "2026-12-25T14:12:01.203Z",
+  "revision": "23a3553df2101a99bc1314cbe84973ff86aa2769",
+  "base_url": "http://127.0.0.1:63650/",
   "note": "Actual HTTP browser captures; working-tree sources identified by hashes. Recorded RTL replay is distinct from the checked legacy software teaching model. Full-page screenshots include offscreen browser content without redrawing.",
   "sources": {
     "run_dashboard.py": "8784f2aa4380654dabdccfc343732dbe149205d42909f9b290910b4fe0219669",
-    "dashboard/server.py": "11e0852b31ee1ddaef9e0d9f383e65bab2728801fb53f5655d3891b9b73047f8",
-    "dashboard/index.html": "a2701c7d4af1a41e6c8de77096a57f4ae515319d27f51ff76585201775281ac4",
-    "dashboard/analysis.html": "30f7cdeedfd17c4907544a48e08c15234e4ae5fb0ec0b6ee4c9d1a715e5eca61",
-    "dashboard/guide.html": "d63e546ad1eccf4d9962712a896f62c66a3464ead79689a447ec037cc83d10a0",
-    "dashboard/static/app.js": "25de08dee174d1b507dac8cde4f75b2f236e997299a06ca2a291b9a0eda1bc2f",
-    "dashboard/static/dashboard.css": "ef45eba25ec2670afa671f5e67c4b9d3fe4c49524a315317fcbc332dbde3f2fa",
+    "dashboard/server.py": "32353c43af920b56dea42109e5f8c1d97a62f2a46084df1610000eff7806a23a",
+    "dashboard/index.html": "22bf4dc36f20e42f736b09782ae3ec4212a4064f0e294e09e902d078102e2cb6",
+    "dashboard/analysis.html": "c31dab3a3fb0c94ebd37a6fd63e5e4c621b6d2d91400a9f670d5dd59158b02e7",
+    "dashboard/guide.html": "ce912986b092ae5c33b2ec8a6deecd4c5dcc1aa70e767e802920143498969713",
+    "dashboard/README.md": "43ab7800facd4a78a012b2889c5f4cf2d44558b334dee3b8eaf51bece2eaf652",
+    "dashboard/static/app.js": "04474f835fff3a0b16a26d6963a62d9dee86cd4ffc871a06973e0c1032521ab8",
+    "dashboard/static/dashboard.css": "d903f7158e62e9dab82ffbca7b9f72efc707db05f09cf69ed08cd3417cf804f1",
     "dashboard/static/teaching.js": "1e6370fbcdd34a4636e1683d301f06629f1747c687951caa95df49d8c4102e49",
     "dashboard/static/favicon.svg": "ab6a3980f7acf09e175d5edb9a10eb6f2c6e76462bde7c6ae3ffbe90b5013bed",
     "dashboard/assets/replay.json": "c0a786128c88ed5ecc6a19115470d66fe96ef157ae83e8f2aeb94a8a4aaf013e",
-    "dashboard/tests/browser.mjs": "1b8294fe37b481b38f5d3aeca03713f07e084f76e3318c814048ab0687460a60",
+    "dashboard/tests/browser.mjs": "d58afb42297471ec269891a58f212c2efce2cffd6951381e966dd30554f4fe3d",
+    "dashboard/tests/test_server.py": "d384f5f98a9284f4a093beaa613adbf4efcef7bda48d9ab9b91a7c1d26a199d8",
+    "tb/dashboard_live.v": "f784fb87363bf96c026b7e14462301a5bea36fbe2766e2c1e0b05bc648a8edab",
+    "scripts/run_live_dashboard.py": "cabe7033d65938b691f5777e34441974a31c9721d9fd51ab8ce64beb8a6182b1",
     "scripts/build_visual_evidence.py": "d8b80491b556483e3959223a63d679b271d6c40bdb479c899c27e53f5a560747",
-    "docs/evidence/visual-evidence.json": "8549864acf8766f1c16e1c345e4092cd8e931d5234b9557b006cb06698ea9fa4",
+    "docs/evidence/visual-evidence.json": "7b2160e329a931e411f642aa30748540103e4bcebf24dde46fc292f374b41d81",
     "docs/assets/results/pwm-duty-sweep.svg": "22bc3ac6c3cf1c786e718073d06471621215ea6b6800d7fb1ab2b7c508e98469",
     "docs/assets/results/integrated-pwm-periods.svg": "1740b0efa78e5cbf27426c1181cb49c59dace668dc9e2771ddaa379a8b80552e",
     "docs/assets/results/yosys-generic-resources.svg": "a986968f07cd8dd33b2c9fa36006ff225bc6e945e1e54bdb618957bb5276fcf0",
@@ -39,7 +43,7 @@
     {
       "file": "dashboard/screenshots/processor-overview-desktop.png",
       "title": "processor overview desktop",
-      "url": "http://127.0.0.1:64369/dashboard/",
+      "url": "http://127.0.0.1:63650/dashboard/",
       "width": 1600,
       "client_width": 1585,
       "full_page": false,
@@ -338,14 +342,15 @@
           0,
           0,
           0
-        ]
+        ],
+        "mode": "recorded RTL trace"
       },
-      "sha256": "efc31382a305250045a788524e42efb9c9a09370b0fa5beab911982f0f608740"
+      "sha256": "d5b47c5507ecd7c4a54a2cc8c46ee48a66a1b26b2d293e8d3ac090bc0773678c"
     },
     {
       "file": "dashboard/screenshots/add-writeback-datapath.png",
       "title": "add writeback datapath",
-      "url": "http://127.0.0.1:64369/dashboard/",
+      "url": "http://127.0.0.1:63650/dashboard/",
       "width": 1600,
       "client_width": 1585,
       "full_page": false,
@@ -644,14 +649,341 @@
           0,
           0,
           0
-        ]
+        ],
+        "mode": "recorded RTL trace"
       },
-      "sha256": "ae8bf1df49b6b82ee333f28c672ab5974e2fc43ea9f6ab9a8b404fc5eaf21bad"
+      "sha256": "c59d5a50c9c06d3521dadcff58d21016919f8e5f513235f5ef3532306260d8aa"
+    },
+    {
+      "file": "dashboard/screenshots/live-execution-edge.png",
+      "title": "live execution edge",
+      "url": "http://127.0.0.1:63650/dashboard/",
+      "width": 1600,
+      "client_width": 1585,
+      "full_page": false,
+      "observed": {
+        "program": "ldi_add",
+        "index": 7,
+        "edge": {
+          "type": "cycle",
+          "cycle": 8,
+          "ns": 105,
+          "pc": "002",
+          "next_pc": "002",
+          "ir": "4650",
+          "rom": "4650",
+          "asm": "ADD R3,R1,R2",
+          "state": "EXECUTE",
+          "state_after": "WRITEBACK",
+          "retire": 0,
+          "rf_we": 0,
+          "wb_sel": 0,
+          "a": "05",
+          "b": "03",
+          "alu": "08",
+          "register_change": "-",
+          "flags": "0000->0000",
+          "memory": "-",
+          "output": "-",
+          "leds": "00",
+          "registers": [
+            0,
+            5,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "pwm": "0",
+          "io_read": false,
+          "io_write": false,
+          "io_ready": false,
+          "io_port": "50"
+        },
+        "retired": 2,
+        "memory": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "mode": "fresh RTL run"
+      },
+      "sha256": "810cb52477a457ca48c5b600110360a9d18cf20c63ee1a38921af063c4a1592e"
+    },
+    {
+      "file": "dashboard/screenshots/live-waveforms.png",
+      "title": "live waveforms",
+      "url": "http://127.0.0.1:63650/dashboard/",
+      "width": 1600,
+      "client_width": 1585,
+      "full_page": true,
+      "observed": {
+        "program": "ldi_add",
+        "source": "fresh Icarus VCD",
+        "signalCount": 14,
+        "duration_ns": 146
+      },
+      "sha256": "57981aeb3336b4c00519aab784b77eb3416164f3707f1b4584d8e88071732ee8"
     },
     {
       "file": "dashboard/screenshots/processor-add.png",
       "title": "processor add",
-      "url": "http://127.0.0.1:64369/dashboard/",
+      "url": "http://127.0.0.1:63650/dashboard/",
       "width": 1600,
       "client_width": 1585,
       "full_page": false,
@@ -950,14 +1282,15 @@
           0,
           0,
           0
-        ]
+        ],
+        "mode": "recorded RTL trace"
       },
-      "sha256": "155374b107405e2f60e23a30d72122a536755f0149869d8c9fccf2cd9b65ebd3"
+      "sha256": "e392aecd495a9f7c9d4f8e9ef06457a717191bef77704c7cf4b830cbc0773f7a"
     },
     {
       "file": "dashboard/screenshots/memory-io.png",
       "title": "memory io",
-      "url": "http://127.0.0.1:64369/dashboard/",
+      "url": "http://127.0.0.1:63650/dashboard/",
       "width": 1600,
       "client_width": 1585,
       "full_page": false,
@@ -965,28 +1298,27 @@
         "program": "walkthrough",
         "index": 44,
         "edge": {
+          "type": "cycle",
           "cycle": 45,
           "ns": 475,
           "pc": "00F",
+          "next_pc": "00F",
           "ir": "F000",
           "rom": "F000",
-          "ir_before": "F000",
-          "ir_after": "F000",
           "asm": "HLT",
           "state": "WRITEBACK",
           "state_after": "HALTED",
+          "retire": 1,
+          "rf_we": 0,
+          "wb_sel": 0,
           "a": "2A",
           "b": "2A",
           "alu": "00",
-          "rf_we": 0,
-          "wb_sel": 0,
           "register_change": "-",
           "flags": "1010->1010",
           "memory": "-",
           "output": "-",
           "leds": "05",
-          "next_pc": "00F",
-          "retire": 1,
           "registers": [
             42,
             5,
@@ -996,7 +1328,12 @@
             5,
             5,
             0
-          ]
+          ],
+          "pwm": "0",
+          "io_read": false,
+          "io_write": false,
+          "io_ready": false,
+          "io_port": "00"
         },
         "retired": 14,
         "memory": [
@@ -1256,14 +1593,15 @@
           0,
           0,
           0
-        ]
+        ],
+        "mode": "fresh RTL run"
       },
-      "sha256": "b73908a353e91267895b74e9c647879bd4389c315430c1213dd8238468dd3d65"
+      "sha256": "a755d2c27fb36e225684ce19b76ad09bd878628dc270d4d7669a0acee7498ba4"
     },
     {
       "file": "dashboard/screenshots/memory-io-desktop-full.png",
       "title": "memory io desktop full",
-      "url": "http://127.0.0.1:64369/dashboard/",
+      "url": "http://127.0.0.1:63650/dashboard/",
       "width": 1600,
       "client_width": 1585,
       "full_page": true,
@@ -1271,28 +1609,27 @@
         "program": "walkthrough",
         "index": 44,
         "edge": {
+          "type": "cycle",
           "cycle": 45,
           "ns": 475,
           "pc": "00F",
+          "next_pc": "00F",
           "ir": "F000",
           "rom": "F000",
-          "ir_before": "F000",
-          "ir_after": "F000",
           "asm": "HLT",
           "state": "WRITEBACK",
           "state_after": "HALTED",
+          "retire": 1,
+          "rf_we": 0,
+          "wb_sel": 0,
           "a": "2A",
           "b": "2A",
           "alu": "00",
-          "rf_we": 0,
-          "wb_sel": 0,
           "register_change": "-",
           "flags": "1010->1010",
           "memory": "-",
           "output": "-",
           "leds": "05",
-          "next_pc": "00F",
-          "retire": 1,
           "registers": [
             42,
             5,
@@ -1302,7 +1639,12 @@
             5,
             5,
             0
-          ]
+          ],
+          "pwm": "0",
+          "io_read": false,
+          "io_write": false,
+          "io_ready": false,
+          "io_port": "00"
         },
         "retired": 14,
         "memory": [
@@ -1562,14 +1904,15 @@
           0,
           0,
           0
-        ]
+        ],
+        "mode": "fresh RTL run"
       },
-      "sha256": "30110f4eeb5cc900f0d371e687345ac69ff80731c3a96fc637d5edfcd1373c04"
+      "sha256": "400e024f82d8441e7329c57227d1b092cfc01338e2e1669eb84f22e3e7243f6c"
     },
     {
       "file": "dashboard/screenshots/peripherals.png",
       "title": "peripherals",
-      "url": "http://127.0.0.1:64369/dashboard/",
+      "url": "http://127.0.0.1:63650/dashboard/",
       "width": 1600,
       "client_width": 1585,
       "full_page": false,
@@ -1577,36 +1920,36 @@
         "mode": "actual RTL PWM/UART/timer evidence",
         "gtkWaveLaunchButton": "Run PWM bench + open GTKWave"
       },
-      "sha256": "3b7f35e245222c52116788bd5af0702324ad11e0b031692caf5e80eac75add23"
+      "sha256": "95c51db1769502ad65b3e00a7d5bfe22e8b130ef95fb7c06651f7f7d080e052e"
     },
     {
       "file": "dashboard/screenshots/pwm-timer-uart-desktop-full.png",
       "title": "pwm timer uart desktop full",
-      "url": "http://127.0.0.1:64369/dashboard/",
+      "url": "http://127.0.0.1:63650/dashboard/",
       "width": 1600,
       "client_width": 1585,
       "full_page": true,
       "observed": {
         "mode": "PWM duty sweep, complementary dead-time, UART echo and timer evidence"
       },
-      "sha256": "6c88037801c87efbb33b4d67f63a394c2acf2c14a1344678f28c898d047acb07"
+      "sha256": "300202966d22a84d18167684c2b690a10072b65626514df65d09c70d17a82991"
     },
     {
       "file": "dashboard/screenshots/uart-timer-evidence.png",
       "title": "uart timer evidence",
-      "url": "http://127.0.0.1:64369/dashboard/",
+      "url": "http://127.0.0.1:63650/dashboard/",
       "width": 1600,
       "client_width": 1600,
       "full_page": false,
       "observed": {
         "mode": "real UART echo and timer counting"
       },
-      "sha256": "2283506f0f30b2e9de872cd43c06e73a5cb0528d67a426c4351c9c0aa8dbed51"
+      "sha256": "1e857f7f02ce6a0c3405e6ae64861d539914989ee1a36bfee1f1f16b7deb2da3"
     },
     {
       "file": "dashboard/screenshots/verification-synthesis.png",
       "title": "verification synthesis",
-      "url": "http://127.0.0.1:64369/dashboard/",
+      "url": "http://127.0.0.1:63650/dashboard/",
       "width": 1600,
       "client_width": 1585,
       "full_page": false,
@@ -1614,12 +1957,12 @@
         "live_command": "python scripts/run_all.py",
         "verdict": "62 PASS, 0 FAIL, 0 BLOCKED"
       },
-      "sha256": "91f6bc4f73756baf661efc1ff5a24ec9f12a9a3c60f92fc5ad8266278618db3b"
+      "sha256": "012bf4b41352674bd29677716e66a764106e29ae5398748c0258f0b7979fb2f4"
     },
     {
       "file": "dashboard/screenshots/verification-synthesis-desktop-full.png",
       "title": "verification synthesis desktop full",
-      "url": "http://127.0.0.1:64369/dashboard/",
+      "url": "http://127.0.0.1:63650/dashboard/",
       "width": 1600,
       "client_width": 1585,
       "full_page": true,
@@ -1627,12 +1970,12 @@
         "live_command": "python scripts/run_all.py",
         "verdict": "62 PASS, 0 FAIL, 0 BLOCKED"
       },
-      "sha256": "49d4db2f03e58adbbe5239c926bc4984e02fbec4db7641a1dfa22ebbec4675a4"
+      "sha256": "34793ad5573d4581d6bee528a89a2316af34bc1967ddd0b4e2d8752a90134108"
     },
     {
       "file": "dashboard/screenshots/analysis-results-desktop.png",
       "title": "analysis results desktop",
-      "url": "http://127.0.0.1:64369/dashboard/analysis.html",
+      "url": "http://127.0.0.1:63650/dashboard/analysis.html",
       "width": 1600,
       "client_width": 1585,
       "full_page": true,
@@ -1641,12 +1984,12 @@
         "measurementGraphs": 4,
         "fsmAndSequentialDiagrams": 8
       },
-      "sha256": "c4b0f44668b0e834fc6ca6b65160b93fba867dcbfccfa796f2394bd054cadddf"
+      "sha256": "351f25cd4fc5ea27f15df3130ad1d30215d7a944987f1692c2cd3322f1afb44e"
     },
     {
       "file": "dashboard/screenshots/analysis-results-mobile.png",
       "title": "analysis results mobile",
-      "url": "http://127.0.0.1:64369/dashboard/analysis.html",
+      "url": "http://127.0.0.1:63650/dashboard/analysis.html",
       "width": 390,
       "client_width": 390,
       "full_page": true,
@@ -1656,12 +1999,12 @@
         "fsmAndSequentialDiagrams": 8,
         "noHorizontalOverflow": true
       },
-      "sha256": "50dba5cfa69619cc281374ad4fadf23d817869a5af534d0703e8d2d88cf8b3a7"
+      "sha256": "b0886b4b9881c9a6a49f7821d3d8a5e0483953074c559b65e538a80bfd19b18c"
     },
     {
       "file": "dashboard/screenshots/mobile-peripherals.png",
       "title": "mobile peripherals",
-      "url": "http://127.0.0.1:64369/dashboard/",
+      "url": "http://127.0.0.1:63650/dashboard/",
       "width": 390,
       "client_width": 390,
       "full_page": false,
@@ -1669,36 +2012,36 @@
         "mode": "actual PWM/UART/timer evidence",
         "gtkWaveLaunchButton": "Run PWM bench + open GTKWave"
       },
-      "sha256": "9e280389dc7016c4c625ade1a876a1dfe6c2d313546398372bda6f49300ec5ed"
+      "sha256": "6542fbe563445bb8478d431122769bf826542db1961b05176e2af696c893d39e"
     },
     {
       "file": "dashboard/screenshots/pwm-timer-uart-mobile-full.png",
       "title": "pwm timer uart mobile full",
-      "url": "http://127.0.0.1:64369/dashboard/",
+      "url": "http://127.0.0.1:63650/dashboard/",
       "width": 390,
       "client_width": 390,
       "full_page": true,
       "observed": {
         "mode": "readable stacked peripheral evidence"
       },
-      "sha256": "5d5631908090b327f35b9b8f5eec05cbc2123272f45afaeffda259250c5408c2"
+      "sha256": "ef04ebaba1da6f929e6ebca6d37b6056b5f31eaa03765b7ab5ad9101d5c4269c"
     },
     {
       "file": "dashboard/screenshots/mobile.png",
       "title": "mobile",
-      "url": "http://127.0.0.1:64369/dashboard/",
+      "url": "http://127.0.0.1:63650/dashboard/",
       "width": 390,
       "client_width": 390,
       "full_page": false,
       "observed": {
         "mode": "recorded RTL replay"
       },
-      "sha256": "121a4da5ffda39ae6c5de628b8a2377ca337dbc7986ab634696eb0b68dd51332"
+      "sha256": "2ea1a0cbd2fec087d6f92d9250b3bc5d5441e224c0999c396db10bd30b44831d"
     },
     {
       "file": "dashboard/screenshots/processor-mobile-full.png",
       "title": "processor mobile full",
-      "url": "http://127.0.0.1:64369/dashboard/",
+      "url": "http://127.0.0.1:63650/dashboard/",
       "width": 390,
       "client_width": 390,
       "full_page": true,
@@ -1997,13 +2340,17 @@
           0,
           0,
           0
-        ]
+        ],
+        "mode": "recorded RTL trace"
       },
-      "sha256": "cfca1bb9fc87c20190e63c2ecdd782144aaf8a834ce3686e1ae2e7d8b4ab7984"
+      "sha256": "5716a48308572f86a8b26e7f53d979d1a63dfd8948a8aba902c3b31f9328c376"
     }
   ],
   "checks": [
+    "Selected fresh RTL run plots actual VCD transitions in the dashboard and provides its VCD/layout files",
+    "Fresh selected-program Icarus run streams real clock edges, register writeback and HALT to the live UI",
     "Next clock, slider, reset, LDI retirement, ADD operands/result/writeback, CMP flags/branch, RAM and I/O final states",
+    "Fresh integrated RTL run plots its CPU/I/O/PWM VCD signals in the dashboard",
     "Actual browser GTKWave button reruns PWM simulation and opens GUI",
     "15-section dashboard guide loads all four measured graphs and eight RTL diagrams on desktop/mobile",
     "desktop/mobile navigation and decoded images",
@@ -2017,382 +2364,442 @@
   "failed_requests": [],
   "network_responses": [
     {
-      "url": "http://127.0.0.1:64369/dashboard/",
+      "url": "http://127.0.0.1:63650/dashboard/",
       "status": 200,
       "type": "Document"
     },
     {
-      "url": "http://127.0.0.1:64369/dashboard/static/dashboard.css",
+      "url": "http://127.0.0.1:63650/dashboard/static/dashboard.css",
       "status": 200,
       "type": "Stylesheet"
     },
     {
-      "url": "http://127.0.0.1:64369/docs/assets/engineering/system.svg",
+      "url": "http://127.0.0.1:63650/docs/assets/engineering/system.svg",
       "status": 200,
       "type": "Image"
     },
     {
-      "url": "http://127.0.0.1:64369/docs/assets/screenshots/pwm-detail.png",
+      "url": "http://127.0.0.1:63650/docs/assets/screenshots/pwm-detail.png",
       "status": 200,
       "type": "Image"
     },
     {
-      "url": "http://127.0.0.1:64369/docs/assets/screenshots/uart-detail.png",
+      "url": "http://127.0.0.1:63650/docs/assets/screenshots/uart-detail.png",
       "status": 200,
       "type": "Image"
     },
     {
-      "url": "http://127.0.0.1:64369/docs/assets/screenshots/timer-detail.png",
+      "url": "http://127.0.0.1:63650/docs/assets/screenshots/timer-detail.png",
       "status": 200,
       "type": "Image"
     },
     {
-      "url": "http://127.0.0.1:64369/docs/assets/schematics/dsd8_cpu.svg",
+      "url": "http://127.0.0.1:63650/docs/assets/schematics/dsd8_cpu.svg",
       "status": 200,
       "type": "Image"
     },
     {
-      "url": "http://127.0.0.1:64369/dashboard/static/app.js",
+      "url": "http://127.0.0.1:63650/dashboard/static/app.js",
       "status": 200,
       "type": "Script"
     },
     {
-      "url": "http://127.0.0.1:64369/dashboard/assets/replay.json",
+      "url": "http://127.0.0.1:63650/dashboard/assets/replay.json",
       "status": 200,
       "type": "Fetch"
     },
     {
-      "url": "http://127.0.0.1:64369/favicon.ico",
+      "url": "http://127.0.0.1:63650/favicon.ico",
       "status": 200,
       "type": "Other"
     },
     {
-      "url": "http://127.0.0.1:64369/api/health",
+      "url": "http://127.0.0.1:63650/api/health",
       "status": 200,
       "type": "Fetch"
     },
     {
-      "url": "http://127.0.0.1:64369/dashboard/guide.html",
+      "url": "http://127.0.0.1:63650/api/live?program=ldi_add&pace=fast",
+      "status": 200,
+      "type": "EventSource"
+    },
+    {
+      "url": "http://127.0.0.1:63650/api/waveform?program=ldi_add",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:63650/build/dashboard-live/ldi_add.vcd",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:63650/build/dashboard-live/ldi_add.gtkw",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:63650/api/waveform?program=ldi_add",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:63650/dashboard/assets/replay.json",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:63650/dashboard/guide.html",
       "status": 200,
       "type": "Document"
     },
     {
-      "url": "http://127.0.0.1:64369/dashboard/static/dashboard.css",
-      "status": 304,
+      "url": "http://127.0.0.1:63650/dashboard/static/dashboard.css",
+      "status": 200,
       "type": "Stylesheet"
     },
     {
-      "url": "http://127.0.0.1:64369/dashboard/",
+      "url": "http://127.0.0.1:63650/dashboard/",
       "status": 200,
       "type": "Document"
     },
     {
-      "url": "http://127.0.0.1:64369/dashboard/static/dashboard.css",
+      "url": "http://127.0.0.1:63650/dashboard/static/dashboard.css",
       "status": 200,
       "type": "Stylesheet"
     },
     {
-      "url": "http://127.0.0.1:64369/docs/assets/engineering/system.svg",
+      "url": "http://127.0.0.1:63650/docs/assets/engineering/system.svg",
       "status": 200,
       "type": "Image"
     },
     {
-      "url": "http://127.0.0.1:64369/docs/assets/screenshots/pwm-detail.png",
+      "url": "http://127.0.0.1:63650/docs/assets/screenshots/pwm-detail.png",
       "status": 200,
       "type": "Image"
     },
     {
-      "url": "http://127.0.0.1:64369/docs/assets/screenshots/uart-detail.png",
+      "url": "http://127.0.0.1:63650/docs/assets/screenshots/uart-detail.png",
       "status": 200,
       "type": "Image"
     },
     {
-      "url": "http://127.0.0.1:64369/docs/assets/screenshots/timer-detail.png",
+      "url": "http://127.0.0.1:63650/docs/assets/screenshots/timer-detail.png",
       "status": 200,
       "type": "Image"
     },
     {
-      "url": "http://127.0.0.1:64369/docs/assets/schematics/dsd8_cpu.svg",
+      "url": "http://127.0.0.1:63650/docs/assets/schematics/dsd8_cpu.svg",
       "status": 200,
       "type": "Image"
     },
     {
-      "url": "http://127.0.0.1:64369/dashboard/static/app.js",
+      "url": "http://127.0.0.1:63650/dashboard/static/app.js",
       "status": 200,
       "type": "Script"
     },
     {
-      "url": "http://127.0.0.1:64369/dashboard/assets/replay.json",
+      "url": "http://127.0.0.1:63650/dashboard/assets/replay.json",
       "status": 200,
       "type": "Fetch"
     },
     {
-      "url": "http://127.0.0.1:64369/api/open-gtkwave",
+      "url": "http://127.0.0.1:63650/api/live?program=walkthrough&pace=fast",
+      "status": 200,
+      "type": "EventSource"
+    },
+    {
+      "url": "http://127.0.0.1:63650/api/waveform?program=walkthrough",
       "status": 200,
       "type": "Fetch"
     },
     {
-      "url": "http://127.0.0.1:64369/api/run_tests",
+      "url": "http://127.0.0.1:63650/api/live?program=compare_loop&pace=fast",
+      "status": 200,
+      "type": "EventSource"
+    },
+    {
+      "url": "http://127.0.0.1:63650/api/waveform?program=compare_loop",
       "status": 200,
       "type": "Fetch"
     },
     {
-      "url": "http://127.0.0.1:64369/dashboard/analysis.html",
+      "url": "http://127.0.0.1:63650/api/live?program=interrupt_smoke&pace=fast",
+      "status": 200,
+      "type": "EventSource"
+    },
+    {
+      "url": "http://127.0.0.1:63650/api/waveform?program=interrupt_smoke",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:63650/api/open-gtkwave",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:63650/api/run_tests",
+      "status": 200,
+      "type": "Fetch"
+    },
+    {
+      "url": "http://127.0.0.1:63650/dashboard/analysis.html",
       "status": 200,
       "type": "Document"
     },
     {
-      "url": "http://127.0.0.1:64369/docs/assets/fsm/moore-mealy.svg",
+      "url": "http://127.0.0.1:63650/dashboard/static/dashboard.css",
       "status": 200,
-      "type": "Image"
-    },
-    {
-      "url": "http://127.0.0.1:64369/docs/assets/fsm/cpu-controller.svg",
-      "status": 200,
-      "type": "Image"
-    },
-    {
-      "url": "http://127.0.0.1:64369/dashboard/static/dashboard.css",
-      "status": 304,
       "type": "Stylesheet"
     },
     {
-      "url": "http://127.0.0.1:64369/docs/assets/fsm/uart-rx.svg",
+      "url": "http://127.0.0.1:63650/docs/assets/fsm/moore-mealy.svg",
       "status": 200,
       "type": "Image"
     },
     {
-      "url": "http://127.0.0.1:64369/docs/assets/fsm/pwm-deadtime.svg",
+      "url": "http://127.0.0.1:63650/docs/assets/fsm/cpu-controller.svg",
       "status": 200,
       "type": "Image"
     },
     {
-      "url": "http://127.0.0.1:64369/docs/assets/fsm/pwm-phase.svg",
+      "url": "http://127.0.0.1:63650/docs/assets/fsm/uart-rx.svg",
       "status": 200,
       "type": "Image"
     },
     {
-      "url": "http://127.0.0.1:64369/docs/assets/fsm/uart-tx.svg",
+      "url": "http://127.0.0.1:63650/docs/assets/fsm/uart-tx.svg",
       "status": 200,
       "type": "Image"
     },
     {
-      "url": "http://127.0.0.1:64369/docs/assets/fsm/event-timers.svg",
+      "url": "http://127.0.0.1:63650/docs/assets/fsm/pwm-deadtime.svg",
       "status": 200,
       "type": "Image"
     },
     {
-      "url": "http://127.0.0.1:64369/docs/assets/fsm/slow-echo.svg",
+      "url": "http://127.0.0.1:63650/docs/assets/fsm/event-timers.svg",
       "status": 200,
       "type": "Image"
     },
     {
-      "url": "http://127.0.0.1:64369/docs/assets/results/pwm-duty-sweep.svg",
+      "url": "http://127.0.0.1:63650/docs/assets/fsm/pwm-phase.svg",
       "status": 200,
       "type": "Image"
     },
     {
-      "url": "http://127.0.0.1:64369/docs/assets/results/integrated-pwm-periods.svg",
+      "url": "http://127.0.0.1:63650/docs/assets/fsm/slow-echo.svg",
       "status": 200,
       "type": "Image"
     },
     {
-      "url": "http://127.0.0.1:64369/docs/assets/results/yosys-generic-resources.svg",
+      "url": "http://127.0.0.1:63650/docs/assets/results/pwm-duty-sweep.svg",
       "status": 200,
       "type": "Image"
     },
     {
-      "url": "http://127.0.0.1:64369/docs/assets/results/processor-performance.svg",
+      "url": "http://127.0.0.1:63650/docs/assets/results/integrated-pwm-periods.svg",
       "status": 200,
       "type": "Image"
     },
     {
-      "url": "http://127.0.0.1:64369/dashboard/analysis.html",
+      "url": "http://127.0.0.1:63650/docs/assets/results/yosys-generic-resources.svg",
+      "status": 200,
+      "type": "Image"
+    },
+    {
+      "url": "http://127.0.0.1:63650/docs/assets/results/processor-performance.svg",
+      "status": 200,
+      "type": "Image"
+    },
+    {
+      "url": "http://127.0.0.1:63650/dashboard/analysis.html",
       "status": 200,
       "type": "Document"
     },
     {
-      "url": "http://127.0.0.1:64369/dashboard/static/dashboard.css",
+      "url": "http://127.0.0.1:63650/dashboard/static/dashboard.css",
       "status": 200,
       "type": "Stylesheet"
     },
     {
-      "url": "http://127.0.0.1:64369/docs/assets/fsm/moore-mealy.svg",
+      "url": "http://127.0.0.1:63650/docs/assets/fsm/moore-mealy.svg",
       "status": 200,
       "type": "Image"
     },
     {
-      "url": "http://127.0.0.1:64369/docs/assets/fsm/cpu-controller.svg",
+      "url": "http://127.0.0.1:63650/docs/assets/fsm/cpu-controller.svg",
       "status": 200,
       "type": "Image"
     },
     {
-      "url": "http://127.0.0.1:64369/docs/assets/fsm/uart-rx.svg",
+      "url": "http://127.0.0.1:63650/docs/assets/fsm/uart-rx.svg",
       "status": 200,
       "type": "Image"
     },
     {
-      "url": "http://127.0.0.1:64369/docs/assets/fsm/uart-tx.svg",
+      "url": "http://127.0.0.1:63650/docs/assets/fsm/uart-tx.svg",
       "status": 200,
       "type": "Image"
     },
     {
-      "url": "http://127.0.0.1:64369/docs/assets/fsm/pwm-phase.svg",
+      "url": "http://127.0.0.1:63650/docs/assets/fsm/pwm-phase.svg",
       "status": 200,
       "type": "Image"
     },
     {
-      "url": "http://127.0.0.1:64369/docs/assets/fsm/pwm-deadtime.svg",
+      "url": "http://127.0.0.1:63650/docs/assets/fsm/pwm-deadtime.svg",
       "status": 200,
       "type": "Image"
     },
     {
-      "url": "http://127.0.0.1:64369/docs/assets/fsm/event-timers.svg",
+      "url": "http://127.0.0.1:63650/docs/assets/fsm/event-timers.svg",
       "status": 200,
       "type": "Image"
     },
     {
-      "url": "http://127.0.0.1:64369/docs/assets/fsm/slow-echo.svg",
+      "url": "http://127.0.0.1:63650/docs/assets/fsm/slow-echo.svg",
       "status": 200,
       "type": "Image"
     },
     {
-      "url": "http://127.0.0.1:64369/docs/assets/results/pwm-duty-sweep.svg",
+      "url": "http://127.0.0.1:63650/docs/assets/results/pwm-duty-sweep.svg",
       "status": 200,
       "type": "Image"
     },
     {
-      "url": "http://127.0.0.1:64369/docs/assets/results/integrated-pwm-periods.svg",
+      "url": "http://127.0.0.1:63650/docs/assets/results/integrated-pwm-periods.svg",
       "status": 200,
       "type": "Image"
     },
     {
-      "url": "http://127.0.0.1:64369/docs/assets/results/yosys-generic-resources.svg",
+      "url": "http://127.0.0.1:63650/docs/assets/results/yosys-generic-resources.svg",
       "status": 200,
       "type": "Image"
     },
     {
-      "url": "http://127.0.0.1:64369/docs/assets/results/processor-performance.svg",
+      "url": "http://127.0.0.1:63650/docs/assets/results/processor-performance.svg",
       "status": 200,
       "type": "Image"
     },
     {
-      "url": "http://127.0.0.1:64369/dashboard/",
+      "url": "http://127.0.0.1:63650/dashboard/",
       "status": 200,
       "type": "Document"
     },
     {
-      "url": "http://127.0.0.1:64369/dashboard/static/dashboard.css",
+      "url": "http://127.0.0.1:63650/dashboard/static/dashboard.css",
       "status": 200,
       "type": "Stylesheet"
     },
     {
-      "url": "http://127.0.0.1:64369/docs/assets/engineering/system.svg",
+      "url": "http://127.0.0.1:63650/docs/assets/engineering/system.svg",
       "status": 200,
       "type": "Image"
     },
     {
-      "url": "http://127.0.0.1:64369/docs/assets/screenshots/pwm-detail.png",
+      "url": "http://127.0.0.1:63650/docs/assets/screenshots/pwm-detail.png",
       "status": 200,
       "type": "Image"
     },
     {
-      "url": "http://127.0.0.1:64369/docs/assets/screenshots/uart-detail.png",
+      "url": "http://127.0.0.1:63650/docs/assets/screenshots/uart-detail.png",
       "status": 200,
       "type": "Image"
     },
     {
-      "url": "http://127.0.0.1:64369/docs/assets/screenshots/timer-detail.png",
+      "url": "http://127.0.0.1:63650/docs/assets/screenshots/timer-detail.png",
       "status": 200,
       "type": "Image"
     },
     {
-      "url": "http://127.0.0.1:64369/docs/assets/schematics/dsd8_cpu.svg",
+      "url": "http://127.0.0.1:63650/docs/assets/schematics/dsd8_cpu.svg",
       "status": 200,
       "type": "Image"
     },
     {
-      "url": "http://127.0.0.1:64369/dashboard/static/app.js",
+      "url": "http://127.0.0.1:63650/dashboard/static/app.js",
       "status": 200,
       "type": "Script"
     },
     {
-      "url": "http://127.0.0.1:64369/dashboard/assets/replay.json",
+      "url": "http://127.0.0.1:63650/dashboard/assets/replay.json",
       "status": 200,
       "type": "Fetch"
     },
     {
-      "url": "http://127.0.0.1:64369/dashboard/guide.html",
+      "url": "http://127.0.0.1:63650/dashboard/guide.html",
       "status": 200,
       "type": "Document"
     },
     {
-      "url": "http://127.0.0.1:64369/dashboard/static/dashboard.css",
+      "url": "http://127.0.0.1:63650/dashboard/static/dashboard.css",
       "status": 200,
       "type": "Stylesheet"
     },
     {
-      "url": "http://127.0.0.1:64369/dashboard/",
+      "url": "http://127.0.0.1:63650/dashboard/",
       "status": 200,
       "type": "Document"
     },
     {
-      "url": "http://127.0.0.1:64369/dashboard/static/dashboard.css",
+      "url": "http://127.0.0.1:63650/dashboard/static/dashboard.css",
       "status": 200,
       "type": "Stylesheet"
     },
     {
-      "url": "http://127.0.0.1:64369/docs/assets/engineering/system.svg",
+      "url": "http://127.0.0.1:63650/docs/assets/engineering/system.svg",
       "status": 200,
       "type": "Image"
     },
     {
-      "url": "http://127.0.0.1:64369/docs/assets/screenshots/pwm-detail.png",
+      "url": "http://127.0.0.1:63650/docs/assets/screenshots/pwm-detail.png",
       "status": 200,
       "type": "Image"
     },
     {
-      "url": "http://127.0.0.1:64369/docs/assets/screenshots/uart-detail.png",
+      "url": "http://127.0.0.1:63650/docs/assets/screenshots/uart-detail.png",
       "status": 200,
       "type": "Image"
     },
     {
-      "url": "http://127.0.0.1:64369/docs/assets/screenshots/timer-detail.png",
+      "url": "http://127.0.0.1:63650/docs/assets/screenshots/timer-detail.png",
       "status": 200,
       "type": "Image"
     },
     {
-      "url": "http://127.0.0.1:64369/docs/assets/schematics/dsd8_cpu.svg",
+      "url": "http://127.0.0.1:63650/docs/assets/schematics/dsd8_cpu.svg",
       "status": 200,
       "type": "Image"
     },
     {
-      "url": "http://127.0.0.1:64369/dashboard/static/app.js",
+      "url": "http://127.0.0.1:63650/dashboard/static/app.js",
       "status": 200,
       "type": "Script"
     },
     {
-      "url": "http://127.0.0.1:64369/dashboard/assets/replay.json",
+      "url": "http://127.0.0.1:63650/dashboard/assets/replay.json",
       "status": 200,
       "type": "Fetch"
     },
     {
-      "url": "http://127.0.0.1:64369/web/index.html",
+      "url": "http://127.0.0.1:63650/web/index.html",
       "status": 200,
       "type": "Document"
     },
     {
-      "url": "http://127.0.0.1:64369/web/style.css",
+      "url": "http://127.0.0.1:63650/web/style.css",
       "status": 200,
       "type": "Stylesheet"
     },
     {
-      "url": "http://127.0.0.1:64369/web/app.js",
+      "url": "http://127.0.0.1:63650/web/app.js",
       "status": 200,
       "type": "Script"
     },
     {
-      "url": "http://127.0.0.1:64369/dashboard/static/teaching.js",
+      "url": "http://127.0.0.1:63650/dashboard/static/teaching.js",
       "status": 200,
       "type": "Script"
     }
