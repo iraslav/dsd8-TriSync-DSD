@@ -60,7 +60,7 @@ git diff --check
 
 - Student account: `Abdul-Wasia`; instructor repository: `iraslav/dsd8-TriSync-DSD`.
 - Review branch: `submission/january-01-final-review`; initial commit: `077e8abe7a168f780a3ba7aaa450cdbb1d5093d1`. Independent clean-clone checks passed before publication.
-- [PR #5](https://github.com/iraslav/dsd8-TriSync-DSD/pull/5) is open against `main`, head `43ed05393618be0329e98d0c110a32ef385fc2d3`; it is not merged. Both branch and PR Actions runs passed: [51799223422](https://github.com/iraslav/dsd8-TriSync-DSD/actions/runs/51799223422) and [latest 51799245515](https://github.com/iraslav/dsd8-TriSync-DSD/actions/runs/51799245515).
+- [PR #5](https://github.com/iraslav/dsd8-TriSync-DSD/pull/5) is open against `main` and is not merged. The branch-push and PR Actions runs passed for the reviewed implementation; the live [Checks tab](https://github.com/iraslav/dsd8-TriSync-DSD/pull/5/checks) is authoritative for the latest documentation-only follow-up commit.
 - No direct update to instructor `main` and no merge is authorized by this record.
 
 ## Human-dependent work still required

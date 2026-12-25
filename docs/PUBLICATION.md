@@ -2,7 +2,7 @@
 
 ## Latest review publication · 25 December 2026
 
-The final-review branch [`submission/january-01-final-review`](https://github.com/iraslav/dsd8-TriSync-DSD/tree/submission/january-01-final-review) is published at `43ed05393618be0329e98d0c110a32ef385fc2d3`. [PR #5](https://github.com/iraslav/dsd8-TriSync-DSD/pull/5) targets instructor `main`, is open and mergeable, and has **not** been merged. Both the branch-push run [51799223422](https://github.com/iraslav/dsd8-TriSync-DSD/actions/runs/51799223422) and PR run [51799245515](https://github.com/iraslav/dsd8-TriSync-DSD/actions/runs/51799245515) completed successfully. No merge is authorized here. The GitHub Pages API returns HTTP 404; an administrator must enable Pages separately if a public hosted site is required. The [January 1 review record](JANUARY_01_FINAL_REVIEW.md) documents full local and clean-checkout results and remaining human tasks.
+The final-review branch [`submission/january-01-final-review`](https://github.com/iraslav/dsd8-TriSync-DSD/tree/submission/january-01-final-review) is published. [PR #5](https://github.com/iraslav/dsd8-TriSync-DSD/pull/5) targets instructor `main`, is open and unmerged. Branch-push and PR Actions runs passed for the reviewed implementation; the live [Checks tab](https://github.com/iraslav/dsd8-TriSync-DSD/pull/5/checks) is authoritative for the latest documentation-only follow-up commit. No merge is authorized here. The GitHub Pages API returns HTTP 404; an administrator must enable Pages separately if a public hosted site is required. The [January 1 review record](JANUARY_01_FINAL_REVIEW.md) documents full local and clean-checkout results and remaining human tasks.
 
 ## Current verified baseline · 4 December 2026
 
