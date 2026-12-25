@@ -1636,7 +1636,7 @@ Use `evidence/spec/` for current standard-I/O/echo timing, `evidence/synthesis/`
 | [docs/evidence/final-session/command-6.log](../docs/evidence/final-session/command-6.log) | 131 | tracked |
 | [docs/evidence/final-session/command-7.log](../docs/evidence/final-session/command-7.log) | 46 | tracked |
 | [docs/evidence/final-session/dashboard-live-regression.log](../docs/evidence/final-session/dashboard-live-regression.log) | 3405 | tracked |
-| [docs/evidence/final-session/final-review.json](../docs/evidence/final-session/final-review.json) | 5912 | tracked |
+| [docs/evidence/final-session/final-review.json](../docs/evidence/final-session/final-review.json) | 5965 | tracked |
 | [docs/evidence/final-session/gate-rerun.json](../docs/evidence/final-session/gate-rerun.json) | 9785 | tracked |
 | [docs/evidence/final-session/measurements.json](../docs/evidence/final-session/measurements.json) | 6781 | tracked |
 | [docs/evidence/final-session/report-figures.json](../docs/evidence/final-session/report-figures.json) | 14693 | tracked |
@@ -1645,7 +1645,7 @@ Use `evidence/spec/` for current standard-I/O/echo timing, `evidence/synthesis/`
 | [docs/evidence/final-session/review-check-3.log](../docs/evidence/final-session/review-check-3.log) | 448 | tracked |
 | [docs/evidence/final-session/review-check-4.log](../docs/evidence/final-session/review-check-4.log) | 116 | tracked |
 | [docs/evidence/final-session/review-check-5.log](../docs/evidence/final-session/review-check-5.log) | 146 | tracked |
-| [docs/evidence/final-session/review-check-6.log](../docs/evidence/final-session/review-check-6.log) | 971 | tracked |
+| [docs/evidence/final-session/review-check-6.log](../docs/evidence/final-session/review-check-6.log) | 1197 | tracked |
 | [docs/evidence/final-session/review-check-7.log](../docs/evidence/final-session/review-check-7.log) | 0 | tracked |
 | [docs/evidence/final-session/schematics/alu.json](../docs/evidence/final-session/schematics/alu.json) | 27837 | tracked |
 | [docs/evidence/final-session/schematics/alu.log](../docs/evidence/final-session/schematics/alu.log) | 10972 | tracked |
@@ -1839,7 +1839,7 @@ Use `evidence/spec/` for current standard-I/O/echo timing, `evidence/synthesis/`
 | [docs/evidence/walkthrough.trace](../docs/evidence/walkthrough.trace) | 476 | tracked |
 | [docs/execution.html](../docs/execution.html) | 11656 | tracked |
 | [docs/FINAL_FIGURE_INVENTORY.md](../docs/FINAL_FIGURE_INVENTORY.md) | 13267 | tracked |
-| [docs/FINAL_HANDOFF.md](../docs/FINAL_HANDOFF.md) | 8860 | tracked |
+| [docs/FINAL_HANDOFF.md](../docs/FINAL_HANDOFF.md) | 9252 | tracked |
 | [docs/FINAL_MASTER_AUDIT.md](../docs/FINAL_MASTER_AUDIT.md) | 3843 | tracked |
 | [docs/FINAL_PRESENTATION_NOTES.md](../docs/FINAL_PRESENTATION_NOTES.md) | 17154 | tracked |
 | [docs/FINAL_PROJECT_AUDIT.md](../docs/FINAL_PROJECT_AUDIT.md) | 12928 | tracked |
@@ -1850,12 +1850,12 @@ Use `evidence/spec/` for current standard-I/O/echo timing, `evidence/synthesis/`
 | [docs/handoff.html](../docs/handoff.html) | 15641 | tracked |
 | [docs/IMPLEMENTATION_AUDIT.md](../docs/IMPLEMENTATION_AUDIT.md) | 15569 | tracked |
 | [docs/index.html](../docs/index.html) | 22588 | tracked |
-| [docs/JANUARY_01_FINAL_REVIEW.md](../docs/JANUARY_01_FINAL_REVIEW.md) | 10855 | tracked |
+| [docs/JANUARY_01_FINAL_REVIEW.md](../docs/JANUARY_01_FINAL_REVIEW.md) | 11136 | tracked |
 | [docs/modules.html](../docs/modules.html) | 28543 | tracked |
 | [docs/PARTNER_REVIEW_PACKET.md](../docs/PARTNER_REVIEW_PACKET.md) | 2475 | tracked |
 | [docs/PROFESSOR_AUDIO_REQUIREMENTS.md](../docs/PROFESSOR_AUDIO_REQUIREMENTS.md) | 3579 | tracked |
-| [docs/PROFESSOR_FEEDBACK_COMPLIANCE.md](../docs/PROFESSOR_FEEDBACK_COMPLIANCE.md) | 6044 | tracked |
-| [docs/PUBLICATION.md](../docs/PUBLICATION.md) | 10097 | tracked |
+| [docs/PROFESSOR_FEEDBACK_COMPLIANCE.md](../docs/PROFESSOR_FEEDBACK_COMPLIANCE.md) | 6441 | tracked |
+| [docs/PUBLICATION.md](../docs/PUBLICATION.md) | 11007 | tracked |
 | [docs/PULL_REQUEST_BODY.md](../docs/PULL_REQUEST_BODY.md) | 4394 | tracked |
 | [docs/reference/DSD-8_Processor_Interrupt_System.pptx](../docs/reference/DSD-8_Processor_Interrupt_System.pptx) | 138635 | tracked |
 | [docs/reference/DSD8_Architecture_and_Toolchain_Guide.pptx](../docs/reference/DSD8_Architecture_and_Toolchain_Guide.pptx) | 310515 | tracked |

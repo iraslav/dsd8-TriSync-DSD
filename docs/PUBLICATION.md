@@ -1,5 +1,9 @@
 # Instructor publication and safe synchronization · 2026-12-03
 
+## Latest review publication · 25 December 2026
+
+The final-review branch [`submission/january-01-final-review`](https://github.com/iraslav/dsd8-TriSync-DSD/tree/submission/january-01-final-review) is published at `43ed05393618be0329e98d0c110a32ef385fc2d3`. [PR #5](https://github.com/iraslav/dsd8-TriSync-DSD/pull/5) targets instructor `main`, is open and mergeable, and has **not** been merged. Both the branch-push run [51799223422](https://github.com/iraslav/dsd8-TriSync-DSD/actions/runs/51799223422) and PR run [51799245515](https://github.com/iraslav/dsd8-TriSync-DSD/actions/runs/51799245515) completed successfully. No merge is authorized here. The GitHub Pages API returns HTTP 404; an administrator must enable Pages separately if a public hosted site is required. The [January 1 review record](JANUARY_01_FINAL_REVIEW.md) documents full local and clean-checkout results and remaining human tasks.
+
 ## Current verified baseline · 4 December 2026
 
 [PR #2](https://github.com/iraslav/dsd8-TriSync-DSD/pull/2) and [PR #3](https://github.com/iraslav/dsd8-TriSync-DSD/pull/3) are merged. Instructor `main` was fetched at `1338f029` before the current compliance branch. The branch `fix/final-spec-compliance-2026-12-04` is pushed and [PR #4 — Complete original-spec I/O compliance and required DSD-8 reports](https://github.com/iraslav/dsd8-TriSync-DSD/pull/4) is **OPEN, mergeable, awaiting review**, targeting `main`. Engineering commit `f17de7a` and evidence/report commit `3d35db6` are attributed by GitHub to the authenticated `Abdul-Wasia` account using the user-confirmed noreply identity. The work is explicitly AI-assisted, not an inferred personal ownership statement.

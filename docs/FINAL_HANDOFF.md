@@ -6,6 +6,8 @@ The implementation and technical evidence are ready for review. This sheet recor
 
 **25-Dec video update:** the team supplied [the YouTube URL](https://youtu.be/VkzEDX9iVrg). Signed-out playback and technical-content review remain pending; do not treat the URL alone as verified video evidence.
 
+**25-Dec publication update:** the final-review branch is [published](https://github.com/iraslav/dsd8-TriSync-DSD/tree/submission/january-01-final-review) with [PR #5](https://github.com/iraslav/dsd8-TriSync-DSD/pull/5) open against `main`. Both GitHub Actions runs passed; no merge has occurred. See the [January review record](JANUARY_01_FINAL_REVIEW.md) for exact commit and run details.
+
 ## Individual contribution confirmation
 
 Complete the corresponding row and reflection in [TEAM.md](TEAM.md). A review, testing, integration or documentation contribution can be recorded with its actual evidence; do not infer ownership from a presentation assignment.
