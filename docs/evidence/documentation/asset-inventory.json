@@ -10642,8 +10642,8 @@
     },
     {
       "path": "docs/evidence/final-session/final-review.json",
-      "bytes": 5876,
-      "sha256": "006e901558a06d4034ed14dec3310099263c46a84b089bc927ec0d0514dec909",
+      "bytes": 5798,
+      "sha256": "e6299e37fbb5eea6d6d21ed8c2f829d1e4aa920fd56bedd3e5a47cdf0685e9e5",
       "publication": "tracked"
     },
     {
@@ -10667,7 +10667,7 @@
     {
       "path": "docs/evidence/final-session/review-check-1.log",
       "bytes": 3537,
-      "sha256": "e02995a546768abbceddef53bda070d2985407eed722ac50a86dede5b9a6f83e",
+      "sha256": "83b00b1f5d99fa208ffbb202e35d81bc5ee536fc0875226b66986caefb0be6bf",
       "publication": "tracked"
     },
     {
@@ -10696,8 +10696,8 @@
     },
     {
       "path": "docs/evidence/final-session/review-check-6.log",
-      "bytes": 1083,
-      "sha256": "94df0d67dd900e3336f25309818889cfd2e2517d6327676150d9bdf35e617cd3",
+      "bytes": 971,
+      "sha256": "85bc10d4a1c0055723037395cd554a784321bdf41a6f61bf7563c5ea74b63a9e",
       "publication": "tracked"
     },
     {
@@ -10859,7 +10859,7 @@
     {
       "path": "docs/evidence/final-session/visual-audit.json",
       "bytes": 21507,
-      "sha256": "d505f2a035461c9afeb56beed79013aaff3adecb9e37d24f87a7002373ef5dbc",
+      "sha256": "c3acb00c65f16137c0729e50f36c8c6a98170c1de1e9d2c9358179a57c4e6df2",
       "publication": "tracked"
     },
     {
@@ -12024,8 +12024,8 @@
     },
     {
       "path": "docs/JANUARY_01_FINAL_REVIEW.md",
-      "bytes": 11093,
-      "sha256": "08016a68c497b7f95ad7f0faefc9e59aabec18159e2528854400a43d32b5bab3",
+      "bytes": 11265,
+      "sha256": "0859565c59fd1013c556dd85302da95cf45484d0262c1c81a10a9c72453ac8d2",
       "publication": "tracked"
     },
     {

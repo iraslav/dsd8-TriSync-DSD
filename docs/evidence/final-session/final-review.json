@@ -1,6 +1,6 @@
 {
-  "checked_utc": "2026-12-25T14:28:39.058089+00:00",
-  "revision": "85ffed4af0ab435ef88387c11a8555bb555e1043",
+  "checked_utc": "2026-12-25T14:30:20.005316+00:00",
+  "revision": "c2001f87bf88153b1831cedb14ccca71247872ca",
   "checks": [
     {
       "command": [
@@ -15,7 +15,7 @@
       "returncode": 0,
       "status": "PASS",
       "log": "docs/evidence/final-session/review-check-1.log",
-      "sha256": "f4764f35536dd94a26a07277bbdb90b6c5dc970c737e81d93de113a2b50ca48f"
+      "sha256": "8746e25880f701949c389a6a1e1d5922822ff1ff2a34d2f45137ae83d39ec583"
     },
     {
       "command": [
@@ -67,7 +67,7 @@
       "returncode": 0,
       "status": "PASS",
       "log": "docs/evidence/final-session/review-check-6.log",
-      "sha256": "e53b173745cd1efebded19f90447218384af44dbebf93d43c22763dd53c7aacc"
+      "sha256": "34f2b0c24b1dfbd259715572e07136110e64bc6a0f220de821a92fbafb039880"
     },
     {
       "command": [
@@ -160,8 +160,6 @@
   "scope": "Local review only. Existing hardware/browser sessions are referenced with timestamps/hashes; this invocation freshly executes the seven checks listed above. No new Yosys synthesis run is claimed.",
   "modified_files": [
     " M docs/JANUARY_01_FINAL_REVIEW.md",
-    " M docs/PROFESSOR_FEEDBACK_COMPLIANCE.md",
-    " M docs/PUBLICATION.md",
     " M docs/evidence/final-session/final-review.json",
     " M docs/evidence/final-session/review-check-1.log",
     " M docs/evidence/final-session/review-check-6.log",
