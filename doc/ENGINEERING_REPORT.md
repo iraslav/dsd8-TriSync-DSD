@@ -164,22 +164,30 @@ Academic significance comes from reasoning about state, control, encoding, arith
 
 The baseline is a serialized multi-cycle Harvard CPU. Extensions use ordinary port transactions and do not change opcodes. Event handling is polling, not CPU interrupt entry. This report follows introduction/team/objectives/tools/requirements, baseline architecture/ISA/encoding, clock-level execution, modules, PWM/standard I/O, integration/tests/waves, synthesis/performance/bugs/results and limitations.
 
-The current deliverable is digital RTL and functional netlist evidence. Physical FPGA timing, pin constraints, board measurements and analog serial/PWM behavior are not supplied. Personal responsibility statements, private grading, signed-out video review and oral defence require actual human confirmation. Chapter 18 lists the remaining interface interpretations and future work.
+The current deliverable is digital RTL and functional netlist evidence. Physical FPGA timing, pin constraints, board measurements and analog serial/PWM behavior are not supplied. The group leader confirmed the individual contribution and learning summaries on 28 December 2026. Individual signatures, private grading, signed-out video review and oral defence require separate confirmation. Chapter 18 lists the remaining interface interpretations and future work.
 
 <!-- pagebreak -->
 
 ## 2. Team and Project Planning
 
-The named members are Muhammad Zuhaib, Farooq Ahmed and Abdul Wasia. Git author records and presentation speaking assignments do not prove sole design ownership. Starter comments naming Member A/B/C are role placeholders, not permission to assign students retroactively.
+The team members are Abdul Wasia (Group Leader), Farooq Ahmed and Muhammad Zuhaib, all of Sukkur IBA University. The baseline processor was provided by the instructor. The group leader confirmed the responsibilities and learning summaries below on 28 December 2026. Git history records change provenance and AI assistance without establishing exclusive authorship.
 
 **Table 2.1 — Recorded team roles and confirmation status.**
-| Member | Programme | Evidence and confirmation needed |
+| Member | Programme | Confirmed contribution |
 | --- | --- | --- |
-| Abdul Wasia | BE CSE — Group Leader | Named Git records exist; distinguish personal implementation, integration, review and AI assistance |
-| Farooq Ahmed | BE CSE — Member | Personal file/test/review scope and signed reflection: to be confirmed by team |
-| Muhammad Zuhaib | BE EE — Member | Personal file/test/review scope and signed reflection: to be confirmed by team |
+| Abdul Wasia | BE CSE — Group Leader | Project coordination, system integration, PWM implementation, verification, engineering documentation, dashboard development and GitHub publication. |
+| Farooq Ahmed | BE CSE — Member | PWM and timer analysis, complementary waveform verification, duty-cycle calculations and peripheral operation. |
+| Muhammad Zuhaib | BE EE — Member | Analysis of the instructor-provided processor architecture, instruction execution, datapath, ALU and control FSM. |
 
-The existing [team record](../docs/TEAM.md) supplies commit references and editable confirmation prompts. Copilot attribution is not a fourth student. OpenCode/AI-assisted implementation and documentation must be distinguished from an individual's unaided contribution and understanding.
+### Individual learning reflections
+
+**Abdul Wasia.** I learned how hardware integration, RTL verification and Yosys synthesis work together. I also developed an understanding of why accurate test accounting and reproducible evidence are essential in engineering.
+
+**Farooq Ahmed.** I learned how counters, comparators and dead-time logic generate complementary PWM signals and prevent output overlap in digital simulation.
+
+**Muhammad Zuhaib.** I learned how assembly instructions travel through the processor's fetch, execute and writeback stages, and how timing diagrams demonstrate correct hardware operation.
+
+The [team record](../docs/TEAM.md) provides role descriptions and supporting evidence. AI-assisted work is acknowledged. Individual signatures and oral-defence completion remain separate confirmation items.
 
 As shown in Figure 2.1, The points are actual delivered Git milestones; they do not reconstruct labour durations, member allocation or an original Gantt schedule.
 
@@ -195,7 +203,7 @@ As shown in Figure 2.1, The points are actual delivered Git milestones; they do 
 
 Decoder/ALU/RF/flags/PC/RAM tests precede core integration. Trace-verified CPU behavior precedes real ROM/bus tests. Peripheral unit contracts precede CPU programming/readback. Serial wires and full-system side effects precede documentation claims. Generic netlist execution follows synthesis, because structural success alone cannot establish correct ROM initialization.
 
-The specification's W11–W16 milestones are relative weeks; absolute planning dates and historical task durations are unrecorded. A genuine Gantt can be completed only from team records. This evidence-backed milestone view is the honest available substitute. Contribution signatures, personal learning accounts and final presentation allocation remain to be confirmed.
+The specification's W11–W16 milestones are relative weeks; absolute planning dates and historical task durations are unrecorded. A genuine Gantt can be completed only from team records. This evidence-backed milestone view is the honest available substitute. Individual signatures and final oral-defence completion remain to be confirmed.
 
 <!-- pagebreak -->
 
@@ -1275,7 +1283,7 @@ The core is serialized, with no hardware multiply/call/IRQ. Events are polled. U
 
 ### Human and assessment boundaries
 
-Student IDs, instructor/section/session and signed contributions/reflections are **to be confirmed by team**. Git identity does not prove personal implementation or hours. Private suite, reciprocal review approval, individual 10-minute defence and recorded video remain pending. The 7:30 storyboard is not a playable video. Missing professor audio/original LMS announcement cannot be transcribed or authenticated.
+The group leader confirmed contribution and learning summaries; separate individual signatures and student IDs/section/session still require confirmation. Git identity does not prove personal implementation or hours. Private suite, reciprocal review approval, individual 10-minute defence and recorded video remain pending. The 7:30 storyboard is not a playable video. Missing professor audio/original LMS announcement cannot be transcribed or authenticated.
 
 ### Future work
 
@@ -1363,7 +1371,7 @@ The waveform builder uses existing capture/simulator helpers and retains raw VCD
 | Item | Truthful current status |
 | --- | --- |
 | IDs/instructor/section | To be confirmed by team |
-| Personal ownership/reflection | Signed individual account pending |
+| Personal ownership/reflection | Group-leader-confirmed summaries; individual signatures pending |
 | Reciprocal review/private grade | No authenticated approval/result supplied |
 | Video/oral defence | Team-provided URL, title and 13:41 runtime recorded; signed-out playback and technical-content review pending; attendance unconfirmed |
 | Physical requirement/results | Missing later announcement/audio; no board evidence |
