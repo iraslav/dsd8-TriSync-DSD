@@ -1,5 +1,15 @@
 # Instructor publication and safe synchronization · 2026-12-03
 
+## Static public site preparation · 27 December 2026
+
+The current changes remain **local and uncommitted**. No push, merge, GitHub Pages setting/API change, workflow run or deployment was performed for this preparation.
+
+- `python scripts/build_public_site.py` generates the deployable static engineering site into `build/public-site/` from editable `site/` sources plus an explicit allowlist of report, dashboard, evidence, document, report and source assets. It creates `report.html`, copies the report’s assets with relative paths, and validates local links.
+- The generated site is base-path aware for `/dsd8-TriSync-DSD/` and `/`, uses no backend or external request before user interaction, and keeps the dashboard’s offline launch buttons separate from the static replay, explorer and PWM teaching models.
+- `node scripts/check_public_site.mjs` passes local Chrome checks at 390 and 1440 pixels for both base paths, including navigation, replay, explorer, PWM, video click-to-load, gallery decoding, report, anchors, overflow, console and network assertions. Screenshots and results are retained only in ignored build output (`build/public-site-review/`).
+- `.github/workflows/pages.yml` is a manual-dispatch plus guarded `main` push workflow. Its build and deploy jobs require `github.repository == 'Abdul-Wasia/dsd8-TriSync-DSD'`, and deployment additionally requires `refs/heads/main`; it uses `pages: write`, `id-token: write` and the `github-pages` environment to upload only `build/public-site`. It is deliberately fork-guarded: it will not deploy from the instructor repository, a pull request, or another branch. It has **not** been triggered.
+- If the team later wants live hosting, an authorized owner must select **Settings → Pages → Source: GitHub Actions** on the fork and manually dispatch the workflow (or push to fork `main`). Enabling Pages and publishing are separate human decisions; the earlier note that the Pages API returned HTTP 404 still means no live deployment currently exists.
+
 ## Latest review publication · 25 December 2026
 
 The final-review branch [`submission/january-01-final-review`](https://github.com/iraslav/dsd8-TriSync-DSD/tree/submission/january-01-final-review) is published. [PR #5](https://github.com/iraslav/dsd8-TriSync-DSD/pull/5) targets instructor `main`, is open and unmerged. Branch-push and PR Actions runs passed for the reviewed implementation; the live [Checks tab](https://github.com/iraslav/dsd8-TriSync-DSD/pull/5/checks) is authoritative for the latest documentation-only follow-up commit. No merge is authorized here. The GitHub Pages API returns HTTP 404; an administrator must enable Pages separately if a public hosted site is required. The [January 1 review record](JANUARY_01_FINAL_REVIEW.md) documents full local and clean-checkout results and remaining human tasks.

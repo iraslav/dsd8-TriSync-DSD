@@ -1,14 +1,14 @@
-# TrySync / TriSync — DSD-8 processor system
+# TriSync — DSD-8 processor system
 
 **Sukkur IBA University · Digital System Design**
 
-[Engineering website](docs/engineering.html) · [40-page final report](docs/reports/TrySync_Engineering_Report.pdf) · [Editable report](doc/ENGINEERING_REPORT.md) · [Dashboard guide](dashboard/README.md) · [Final visual verification](docs/FINAL_VISUAL_VERIFICATION.md) · [January 1 final-review record](docs/JANUARY_01_FINAL_REVIEW.md)
+[Engineering website](docs/engineering.html) · [Static public site](docs/PUBLICATION.md) · [40-page final report](docs/reports/TrySync_Engineering_Report.pdf) · [Editable report](doc/ENGINEERING_REPORT.md) · [Dashboard guide](dashboard/README.md) · [Final visual verification](docs/FINAL_VISUAL_VERIFICATION.md) · [January 1 final-review record](docs/JANUARY_01_FINAL_REVIEW.md)
 
 ## Project demonstration video
 
 [![Team-provided DSD-8 project demonstration on YouTube](https://img.youtube.com/vi/VkzEDX9iVrg/hqdefault.jpg)](https://youtu.be/VkzEDX9iVrg)
 
-[Watch the team-provided demonstration](https://youtu.be/VkzEDX9iVrg). It is intended as a walkthrough of the DSD-8 processor and peripheral/simulation work, complementing the report’s source-linked waveforms; the supplied video’s actual coverage and signed-out playback have not yet been reviewed.
+[Watch the team-provided demonstration](https://youtu.be/VkzEDX9iVrg). YouTube metadata (checked 27 December 2026) titles it **“From Code to Signal | 8-Bit CPU Design with Timer & PWM in Verilog | DSD-8 Final Project”**, by **Wasia Khan**, runtime **13:41**. It complements the report’s source-linked waveforms; signed-out playback and the technical claims still require review. See the [video record and pending checklist](docs/VIDEO.md).
 
 ## 1. Project introduction
 
@@ -29,13 +29,15 @@ These layers overlap; they are not 148 independent cases. The dashboard replays 
 
 ## 2. Team information
 
-| Member | Contribution record |
-| --- | --- |
-| Muhammad Zuhaib | Personal implementation, tests/reviews and reflection to be confirmed |
-| Farooq Ahmed | Personal implementation, tests/reviews and reflection to be confirmed |
-| Abdul Wasia | Named Git records exist; individual scope and AI assistance require confirmation |
+All members are enrolled at Sukkur IBA University, BE Digital System Design project.
 
-The [team record](docs/TEAM.md) separates recorded authorship, speaking order and actual ownership. IDs, instructor/section and signed individual statements need genuine team input.
+| Order | Member | Programme | Role | Contribution record |
+| ---: | --- | --- | --- | --- |
+| 1 | Abdul Wasia | BE CSE | Group Leader | Personal implementation, integration, tests/reviews and reflection to be confirmed |
+| 2 | Farooq Ahmed | BE CSE | Member | Personal implementation, tests/reviews and reflection to be confirmed |
+| 3 | Muhammad Zuhaib | BE EE | Member | Personal implementation, tests/reviews and reflection to be confirmed |
+
+The [team record](docs/TEAM.md) separates recorded authorship, speaking order and actual ownership. IDs, instructor/section and signed individual statements need genuine team input. Speaking order in the presentation is separate from module ownership.
 
 ## 3. System objectives
 
@@ -278,6 +280,16 @@ python scripts/verify_visual_evidence.py
 
 GTKWave is needed for the launch button and GUI captures; Node 22+ and Chrome/Edge are needed for browser tests. View actual waveforms with `python scripts/run_wave.py tb_dsd8_top --asm ldi_add` or `python scripts/run_wave.py tb_pwm_demo`; add `--no-view` for simulation alone. [Document environment/build/validators](docs/DOCUMENTATION_BUILD.md).
 
+### Static public site
+
+```powershell
+python scripts/build_public_site.py
+node scripts/check_public_site.mjs
+python -X utf8 -m http.server 8000 --directory build/public-site
+```
+
+The site is generated from the editable `site/` sources plus allowlisted report, dashboard, evidence and source assets into `build/public-site/`. It is base-path aware for `/dsd8-TriSync-DSD/` and `/`, and links the rewritten engineering report at `report.html`. The [fork-guarded Pages workflow](.github/workflows/pages.yml) builds only on `Abdul-Wasia/dsd8-TriSync-DSD` `main` or manual dispatch; it has not been run or deployed.
+
 ## 15. Reports and documentation
 
 | Review need | Artifact |
@@ -288,7 +300,7 @@ GTKWave is needed for the launch button and GUI captures; Node 22+ and Chrome/Ed
 | Professor feedback | [Requirement-by-requirement compliance and remaining limitations](docs/PROFESSOR_FEEDBACK_COMPLIANCE.md) |
 | Final live/visual verification | [Review results and reproduction](docs/FINAL_VISUAL_VERIFICATION.md) |
 | Original focused deliverables | [Design](doc/DESIGN_REPORT.md) / [8-page PDF](docs/reports/TrySync_Design_Report.pdf); [Verification](doc/VERIFICATION_REPORT.md) / [5-page PDF](docs/reports/TrySync_Verification_Report.pdf) |
-| Assessment and delivery | [Compliance matrix](docs/FINAL_SPEC_COMPLIANCE_MATRIX.md), [handoff](docs/FINAL_HANDOFF.md), [video status](docs/VIDEO.md) |
+| Assessment and delivery | [Compliance matrix](docs/FINAL_SPEC_COMPLIANCE_MATRIX.md), [handoff](docs/FINAL_HANDOFF.md), [video status](docs/VIDEO.md), [publication and static-site status](docs/PUBLICATION.md) |
 | Viva | [31-slide repository presentation](docs/assets/presentation/TriSync_DSD8_Final_Viva.pptx), [speaking notes](docs/FINAL_PRESENTATION_NOTES.md), [individual preparation](docs/viva/SYSTEM_ANSWERS.md) |
 | Presentation alignment | The matching PowerPoint for the separately supplied 34-slide speaking script was not found; slide-by-slide parity remains pending. |
 

@@ -1,14 +1,76 @@
 # Team record · editable, pending member confirmation
 
-**4-Dec update:** `f17de7a` records AI-assisted standard-I/O implementation and public-contract verification using the account-verified commit identity explicitly authorized by Abdul Wasia. This identifies publication provenance, not proof that a student personally authored or understood every generated change. All three members must still confirm their own work below. Separate [Muhammad](viva/MUHAMMAD_ZUHAIB.md), [Farooq](viva/FAROOQ_AHMED.md) and [Abdul](viva/ABDUL_WASIA.md) viva packets prepare the required10-minute no-notes defence; none claims attendance.
+**Sukkur IBA University · BE Digital System Design final project**
 
-Git authorship verifies a recorded change, not sole design ownership or hours. `Copilot` is an attribution on project commits, not a fourth student. The starter author is not a student team assignment. Do not turn the PDF’s Member A/B/C placeholders into names without a signed record.
+Confirmed team order (report, website, README and presentation):
 
-| Member | Verified repository evidence | Responsibilities / review / non-Git evidence (member to edit) | Sign-off date |
-|---|---|---|---|
-| Muhammad Zuhaib | No identifiable author entry in the inspected history | To confirm: file, bench, design/review decision and evidence | — |
-| Farooq Ahmed | No identifiable author entry in the inspected history | To confirm: file, bench, design/review decision and evidence | — |
-| Abdul Wasia | Named author `c14e089` (accounting), `073d18b` (PWM and deliverables; Copilot co-author), `49641cc` (faculty showcase) | Confirm personal implementation versus integration, testing and presentation work | — |
+1. Abdul Wasia — BE CSE — Group Leader
+2. Farooq Ahmed — BE CSE — Member
+3. Muhammad Zuhaib — BE EE — Member
+
+**4-Dec update:** `f17de7a` records AI-assisted standard-I/O implementation and public-contract verification using the account-verified commit identity explicitly authorized by Abdul Wasia. This identifies publication provenance, not proof that a student personally authored or understood every generated change. All three members must still confirm their own work below. Separate [Muhammad](viva/MUHAMMAD_ZUHAIB.md), [Farooq](viva/FAROOQ_AHMED.md) and [Abdul](viva/ABDUL_WASIA.md) viva packets prepare the required 10-minute no-notes defence; none claims attendance.
+
+Git authorship verifies a recorded change, not sole design ownership or hours. `Copilot` is an attribution on project commits, not a fourth student. The starter author is not a student team assignment. Do not turn the PDF's Member A/B/C placeholders into names without a signed record. Speaking order in the presentation is separate from module ownership.
+
+## Recorded contribution table
+
+| Order | Member | Programme | Verified repository evidence | Responsibilities / review / non-Git evidence (member to edit) | Sign-off date |
+|---:|---|---|---|---|---|
+| 1 | Abdul Wasia | BE CSE — Group Leader | Named author `c14e089` (accounting), `073d18b` (PWM and deliverables; Copilot co-author), `49641cc` (faculty showcase) | Confirm personal implementation versus integration, testing and presentation work | — |
+| 2 | Farooq Ahmed | BE CSE — Member | No identifiable author entry in the inspected history | To confirm: file, bench, design/review decision and evidence | — |
+| 3 | Muhammad Zuhaib | BE EE — Member | No identifiable author entry in the inspected history | To confirm: file, bench, design/review decision and evidence | — |
+
+## Individual contribution sections (verified evidence; unconfirmed items flagged)
+
+### Abdul Wasia — BE CSE, Group Leader
+
+**Verified repository evidence**
+- Named Git author on `c14e089` (2026-11-19, case accounting changed), `073d18b` (2026-12-01, PWM and deliverables; recorded as Copilot co-author), and `49641cc` (2026-12-01, faculty showcase). These establish change provenance, not sole authorship.
+- The `073d18b` change is associated with the PWM add-on and first faculty-facing web report; `49641cc` with faculty-facing documentation.
+
+**Not yet confirmed (awaiting member approval)**
+- Which parts of `c14e089`, `073d18b` and `49641cc` Abdul Wasia personally wrote versus integrated, reviewed or AI-assisted.
+- Personal implementation, testing, review and presentation responsibilities and their evidence links.
+
+### Farooq Ahmed — BE CSE, Member
+
+**Verified repository evidence**
+- No identifiable author entry in the inspected history for Farooq Ahmed.
+
+**Not yet confirmed (awaiting member approval)**
+- Any personally implemented, run or reviewed file, bench, test or design decision, with its stimulus, oracle and PASS evidence.
+- One technical uncertainty and how it would be investigated.
+
+### Muhammad Zuhaib — BE EE, Member
+
+**Verified repository evidence**
+- No identifiable author entry in the inspected history for Muhammad Zuhaib.
+
+**Not yet confirmed (awaiting member approval)**
+- Any personally implemented, run or reviewed file, bench, test or design decision, with its evidence.
+- One concrete edge, trace row or failure that changed his understanding, and what he would test next.
+
+## Individual learning sections (first-person reflections pending)
+
+These are prompts, not completed testimony. Each member should answer from their own experience and add a dated, evidence-linked first-person account.
+
+### Abdul Wasia — learning reflection (to confirm)
+- A challenge encountered during the CPU-to-PWM path.
+- One PWM timing or case-accounting trade-off explained in his own words, including how dead-time affects the programmed duty.
+- One remaining limitation or follow-up test.
+- Explicit identification of AI assistance where it applied.
+
+### Farooq Ahmed — learning reflection (to confirm)
+- One test or design decision he personally implemented, ran or reviewed.
+- One actual waveform or trace observation and one remaining technical uncertainty.
+- How the work prepares him as an engineer.
+
+### Muhammad Zuhaib — learning reflection (to confirm)
+- One instruction's PC/IR/operand/writeback/flags sequence explained using a specific captured edge or trace line.
+- What he initially expected, what the evidence showed, and what he would test next.
+- How the work prepares him as an engineer.
+
+Each account should cover: a challenge, a lesson, a contribution and why it mattered, a technical uncertainty, and next steps. Add a real evidence link and date; do not copy the prepared viva answers as personal experience.
 
 ## Dated milestones and scheduling
 
@@ -21,16 +83,6 @@ Git authorship verifies a recorded change, not sole design ownership or hours. `
 | 2026-12-01 | `073d18b`, `49641cc` | PWM and integration program; first faculty-facing web report |
 | 2026-12-01 | `6328113` and this evidence series | Accepted-read fix, new tests and measured report; automation work, not assigned to a student |
 
-The [Gantt](index.html#team) separates actual dated deliveries from the proposal. The specification gives **relative** W11–W16 deadlines, not absolute team planning dates. No milestone tags, attendance/time logs or earlier role sign-off were found. Proposed Dec 2–4: members confirm ownership and import a peer bench; Dec 5–8: record the demo, review evidence and decide whether a board is available. These are adjustable handoff windows, **not historical commitments**.
-
-## Personal learning and reflection prompts (answers pending)
-
-These are individual prompts, not completed testimony or assigned module ownership. Each student should answer from their own experience, name the exact file/revision/test they personally wrote, ran or reviewed, and distinguish unaided work from AI-assisted work.
-
-* **Muhammad Zuhaib — to confirm:** What part of the processor or its review did you personally work on? Which concrete edge, trace row or failure changed your understanding? What did you initially expect, what did the evidence show, and what would you test next?
-* **Farooq Ahmed — to confirm:** Which test or design decision did you personally implement, run or review? What stimulus and oracle did it use, and what could a PASS still miss? What technical uncertainty do you now recognize, and how would you investigate it?
-* **Abdul Wasia — to confirm:** Which parts of the recorded changes did you personally write, integrate or verify? Explain one trade-off in your own words, one point you learned from the CPU-to-PWM path, and one remaining limitation. Identify AI assistance explicitly where it applied.
-
-Each member should add a separate first-person account covering: a challenge, a lesson, a contribution and why it mattered, a technical uncertainty, and how the work prepares them as an engineer. Add a real evidence link and date; do not copy the prepared viva answers as personal experience. Presentation speaking order remains separate from module ownership.
+The [Gantt](index.html#team) separates actual dated deliveries from the proposal. The specification gives **relative** W11–W16 deadlines, not absolute team planning dates. No milestone tags, attendance/time logs or earlier role sign-off were found. These are adjustable handoff windows, **not historical commitments**.
 
 The [final handoff](FINAL_HANDOFF.md) provides a separate confirmation checklist for each named student and the proposed 7:30 recording allocation. All individual sign-offs remain pending.

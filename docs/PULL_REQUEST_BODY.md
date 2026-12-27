@@ -24,7 +24,7 @@ python scripts/validate_report.py
 python scripts/run_synthesis.py --check
 ```
 
-58 local unique PASS (18 benches + 40 repository traces), two duplicate sample pipelines reported separately, zero local failures/blocked, Icarus syntax PASS. The six original profiles and PWM sweep are remeasured. The external module result and supplementary teaching captures do not inflate the 58 count. CI also executes the pinned peer bench.
+62 local unique PASS (22 benches + 40 repository traces), two duplicate sample pipelines reported separately, zero local failures/blocked, Icarus syntax PASS. The six original profiles and PWM sweep are remeasured. (Historical 3-Dec ledger: 18 benches + 40 traces = 58 unique PASS.) The external module result and supplementary teaching captures do not inflate the current count. CI also executes the pinned peer bench.
 
 The regression, validator, clock-evidence check and pinned HAQ bench were rerun successfully on the reconciled submission tree. Synthesis offline validation recounts all four netlists, checks zero latches, and verifies the retained 40 trace comparisons plus five netlist benches. Original RTL, diagrams and presentation are retained. No executable tool distributions were added.
 

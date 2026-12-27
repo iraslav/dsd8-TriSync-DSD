@@ -306,7 +306,9 @@ def figures(capture=False):
             old=OUT/'manifest.json'
             if old.exists():
                 prev=json.loads(old.read_text()).get('waveforms',{}).get(key,{})
-                if prev.get('vcd_sha256')==record['vcd_sha256'] and prev.get('view')==spec and 'screenshot' in prev:
+                same_vcd=prev.get('vcd_sha256')==record['vcd_sha256']
+                same_figure=prev.get('svg_sha256')==record['svg_sha256'] and prev.get('view')==spec
+                if (same_vcd or same_figure) and 'screenshot' in prev:
                     record['screenshot']=prev['screenshot']
         records[key]=record
         print(('Captured GTKWave + rendered ' if capture else 'Rendered ')+key)

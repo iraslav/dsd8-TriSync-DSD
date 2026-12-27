@@ -4,11 +4,11 @@
 
 **TrySync DSD-8 · Sukkur IBA University, Pakistan · Digital System Design**
 
-**Muhammad Zuhaib · Farooq Ahmed · Abdul Wasia**
+**Abdul Wasia (Group Leader, BE CSE) · Farooq Ahmed (BE CSE) · Muhammad Zuhaib (BE EE)**
 
 ## Main finding
 
-The existing CPU, PWM, timers, test infrastructure and report already implement most of the written request. The current regression reproduces **18 benches + 40 local golden-trace comparisons = 58 unique PASS**, zero failures/blocked, and **two separately reported duplicate sample pipelines**. Icarus null-target syntax/elaboration passes. Fresh evidence generation reproduces the archived six performance profiles and five period-255 PWM duty cases.
+The existing CPU, PWM, timers, test infrastructure and report already implement most of the written request. The current regression reproduces **22 benches + 40 local golden-trace comparisons = 62 unique PASS**, zero failures/blocked, and **two separately reported duplicate sample pipelines**. (Historical 3-Dec ledger: 18 benches + 40 traces = 58 unique PASS.) Icarus null-target syntax/elaboration passes. Fresh evidence generation reproduces the archived six performance profiles and five period-255 PWM duty cases.
 
 The recording is missing and speech recognition is unavailable: [audio status and written requirements](PROFESSOR_AUDIO_REQUIREMENTS.md). Therefore **what the professor actually said in the audio is unknown**. The original e-learning announcement is also unavailable; the checklist below is the one supplied in the user's written request.
 

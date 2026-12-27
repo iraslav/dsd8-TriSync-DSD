@@ -8,7 +8,7 @@ Each slide contains editable PowerPoint speaker notes. The notes below give a pl
 
 **Simple explanation:** A small processor, shown through real simulation evidence.
 
-**Speaker notes:** Introduce the team: Muhammad Zuhaib, Farooq Ahmed and Abdul Wasia. Explain that this presentation follows real RTL behavior from instruction memory to the peripheral pins, and that all results are simulation results. The team supplied the linked video URL; signed-out playback and technical-content review remain pending.
+**Speaker notes:** Introduce the team: Abdul Wasia (Group Leader, BE CSE), Farooq Ahmed (BE CSE) and Muhammad Zuhaib (BE EE), all of Sukkur IBA University. Explain that this presentation follows real RTL behavior from instruction memory to the peripheral pins, and that all results are simulation results. The team supplied the linked video URL; signed-out playback and technical-content review remain pending.
 
 **Evidence:** `Team members named in README.md; video status in docs/VIDEO.md; measured evidence in docs/evidence/`
 

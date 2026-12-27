@@ -120,35 +120,35 @@
   },
   {
     "number": "8.4",
-    "title": "P255,D0,T0: zero active output",
+    "title": "P255, D0, T0: zero active output",
     "file": "docs/assets/screenshots/pwm-duty-0-detail.png",
     "source": "[tb/tb_pwm_duty_sweep.v](../tb/tb_pwm_duty_sweep.v) \u00b7 [actual VCD](../docs/evidence/final-session/waves/tb_pwm_duty_sweep.vcd.gz) \u00b7 [run/signals/hashes](../docs/assets/screenshots/manifest.json)",
     "kind": "wave"
   },
   {
     "number": "8.5",
-    "title": "P255,D64,T0: approximately 25 percent",
+    "title": "P255, D64, T0: approximately 25 percent",
     "file": "docs/assets/screenshots/pwm-duty-64-detail.png",
     "source": "[tb/tb_pwm_duty_sweep.v](../tb/tb_pwm_duty_sweep.v) \u00b7 [actual VCD](../docs/evidence/final-session/waves/tb_pwm_duty_sweep.vcd.gz) \u00b7 [run/signals/hashes](../docs/assets/screenshots/manifest.json)",
     "kind": "wave"
   },
   {
     "number": "8.6",
-    "title": "P255,D128,T0: approximately 50 percent",
+    "title": "P255, D128, T0: approximately 50 percent",
     "file": "docs/assets/screenshots/pwm-duty-128-detail.png",
     "source": "[tb/tb_pwm_duty_sweep.v](../tb/tb_pwm_duty_sweep.v) \u00b7 [actual VCD](../docs/evidence/final-session/waves/tb_pwm_duty_sweep.vcd.gz) \u00b7 [run/signals/hashes](../docs/assets/screenshots/manifest.json)",
     "kind": "wave"
   },
   {
     "number": "8.7",
-    "title": "P255,D191,T0: approximately 75 percent",
+    "title": "P255, D191, T0: approximately 75 percent",
     "file": "docs/assets/screenshots/pwm-duty-191-detail.png",
     "source": "[tb/tb_pwm_duty_sweep.v](../tb/tb_pwm_duty_sweep.v) \u00b7 [actual VCD](../docs/evidence/final-session/waves/tb_pwm_duty_sweep.vcd.gz) \u00b7 [run/signals/hashes](../docs/assets/screenshots/manifest.json)",
     "kind": "wave"
   },
   {
     "number": "8.8",
-    "title": "P255,D255,T0: full high-side request",
+    "title": "P255, D255, T0: full high-side request",
     "file": "docs/assets/screenshots/pwm-duty-255-detail.png",
     "source": "[tb/tb_pwm_duty_sweep.v](../tb/tb_pwm_duty_sweep.v) \u00b7 [actual VCD](../docs/evidence/final-session/waves/tb_pwm_duty_sweep.vcd.gz) \u00b7 [run/signals/hashes](../docs/assets/screenshots/manifest.json)",
     "kind": "wave"
