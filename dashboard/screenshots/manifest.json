@@ -3,6 +3,8 @@
   "revision": "23a3553df2101a99bc1314cbe84973ff86aa2769",
   "base_url": "http://127.0.0.1:63650/",
   "note": "Actual HTTP browser captures; working-tree sources identified by hashes. Recorded RTL replay is distinct from the checked legacy software teaching model. Full-page screenshots include offscreen browser content without redrawing.",
+  "source_archive": "docs/evidence/dashboard-2026-12-25-sources.zip",
+  "archived_sources": ["dashboard/index.html", "dashboard/analysis.html", "dashboard/tests/browser.mjs"],
   "sources": {
     "run_dashboard.py": "8784f2aa4380654dabdccfc343732dbe149205d42909f9b290910b4fe0219669",
     "dashboard/server.py": "32353c43af920b56dea42109e5f8c1d97a62f2a46084df1610000eff7806a23a",

@@ -2,6 +2,8 @@
 
 Source: `docs/assets/presentation/TriSync_DSD8_Final_Viva.pptx`
 
+Historical extraction of the superseded deck; use the current PowerPoint and `docs/FINAL_PRESENTATION_NOTES.md` for the updated team and video status.
+
 ## ppt/slides/slide1.xml
 DIGITAL SYSTEM DESIGN · FINAL VIVA
 TrySync

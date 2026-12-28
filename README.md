@@ -2,13 +2,13 @@
 
 **Sukkur IBA University · Digital System Design**
 
-[Engineering website](docs/engineering.html) · [Static public site](docs/PUBLICATION.md) · [40-page final report](docs/reports/TrySync_Engineering_Report.pdf) · [Editable report](doc/ENGINEERING_REPORT.md) · [Dashboard guide](dashboard/README.md) · [Final visual verification](docs/FINAL_VISUAL_VERIFICATION.md) · [January 1 final-review record](docs/JANUARY_01_FINAL_REVIEW.md)
+[Engineering website](docs/engineering.html) · [Live public site](https://abdul-wasia.github.io/dsd8-TriSync-DSD/) · [41-page final report](docs/reports/TrySync_Engineering_Report.pdf) · [Editable report](doc/ENGINEERING_REPORT.md) · [Dashboard guide](dashboard/README.md) · [Final visual verification](docs/FINAL_VISUAL_VERIFICATION.md) · [January 1 final-review record](docs/JANUARY_01_FINAL_REVIEW.md)
 
 ## Project demonstration video
 
 [![Team-provided DSD-8 project demonstration on YouTube](https://img.youtube.com/vi/VkzEDX9iVrg/hqdefault.jpg)](https://youtu.be/VkzEDX9iVrg)
 
-[Watch the team-provided demonstration](https://youtu.be/VkzEDX9iVrg). YouTube metadata (checked 27 December 2026) titles it **“From Code to Signal | 8-Bit CPU Design with Timer & PWM in Verilog | DSD-8 Final Project”**, by **Wasia Khan**, runtime **13:41**. It complements the report’s source-linked waveforms; signed-out playback and the technical claims still require review. See the [video record and pending checklist](docs/VIDEO.md).
+[Watch the team-provided demonstration](https://youtu.be/VkzEDX9iVrg). YouTube oEmbed identified the title **“From Code to Signal | 8-Bit CPU Design with Timer & PWM in Verilog | DSD-8 Final Project”** and author **Wasia Khan** on 27 December 2026. The supplied runtime is **13:41**. The group leader confirmed signed-out YouTube playback; independent technical-content review remains pending. See the [video record and submission checklist](docs/VIDEO.md).
 
 ## 1. Project introduction
 
@@ -294,7 +294,7 @@ The site is generated from the editable `site/` sources plus allowlisted report,
 
 | Review need | Artifact |
 | --- | --- |
-| Expanded final report | [40-page PDF](docs/reports/TrySync_Engineering_Report.pdf), [20-chapter editable source](doc/ENGINEERING_REPORT.md), [browser edition](docs/engineering.html) |
+| Expanded final report | [41-page PDF](docs/reports/TrySync_Engineering_Report.pdf), [20-chapter editable source](doc/ENGINEERING_REPORT.md), [browser edition](docs/engineering.html) |
 | PDF audit | [Page counts, bounds, source/PDF hashes and bookmarks](docs/reports/engineering-validation.json) |
 | Figure register | [37 sourced report figures](docs/FINAL_FIGURE_INVENTORY.md) |
 | Professor feedback | [Requirement-by-requirement compliance and remaining limitations](docs/PROFESSOR_FEEDBACK_COMPLIANCE.md) |
@@ -308,7 +308,7 @@ Repository map: `rtl/` hardware; `tb/` benches; `sim/` programs/images/traces; `
 
 ## 16. Limitations and conclusion
 
-The project provides bounded digital simulation, source-backed waveforms and generic netlist behavior. It has no evidenced physical FPGA/PCB test, pin constraints, vendor timing closure, power result or private-grader score. The team-provided demonstration URL still needs signed-out playback and technical-content review. C26 self-loop interpretation, RAM reset-interface wording and serial-shell expectations need instructor clarification.
+The project provides bounded digital simulation, source-backed waveforms and generic netlist behavior. It has no evidenced physical FPGA/PCB test, pin constraints, vendor timing closure, power result or private-grader score. The demonstration still needs independent technical-content review. C26 self-loop interpretation, RAM reset-interface wording and serial-shell expectations need instructor clarification.
 
 The CPU remains serialized; events are polled; UART RX has one unread-byte slot; PWM updates are non-atomic. Proposed FIFO, shadow registers, pipeline or CPU IRQ work is not implemented. Team sign-offs, IDs, video review and defence completion require genuine human input.
 

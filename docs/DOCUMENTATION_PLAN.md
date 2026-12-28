@@ -35,8 +35,8 @@ The initial working tree already contained changes to `CONFORMANCE_REPORT.md` an
 - `ASSET_INVENTORY.md` and machine-readable `evidence/documentation/asset-inventory.json`: complete usable artifact listing, including local/generated status.
 - `assets/engineering/`: source-derived explanatory diagrams, authentic VCD-derived SVG views and real GTKWave window captures with provenance manifest.
 - Root README: reviewer-oriented summary with fourteen required sections and numbered figures.
-- `../doc/ENGINEERING_REPORT.md`: comprehensive editable report with all 32 requested chapters; a separately rendered PDF verifies the 30–40 page target.
+- `../doc/ENGINEERING_REPORT.md`: current 20-chapter editable report, rendered as a 41-page PDF. The 32-chapter draft is historical.
 - `engineering.html`: offline browser edition of the complete report, navigable chapters, screenshots, reports and honest video status.
 - `TESTBENCH_STRATEGY.md`: test layers, oracles, scope, results and gaps.
 
-Human confirmation remains necessary for student IDs, instructor/section details, signed delegation/reflections, reciprocal review, signed-out playback and technical-content review of the supplied video URL, and actual oral-defence completion. Physical hardware results require actual board evidence.
+Human confirmation remains necessary for student IDs, instructor/section details, signed delegation/reflections, reciprocal review, independent technical-content review of the demonstration and actual oral-defence completion. The group leader confirmed signed-out YouTube playback. Physical results require actual board evidence.

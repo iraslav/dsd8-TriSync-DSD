@@ -18,7 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "build" / "public-site"
 SITE = ROOT / "site"
-SITE_EDITION = "27 December 2026"
+SITE_EDITION = "28 December 2026"
 VIDEO_URL = "https://youtu.be/VkzEDX9iVrg"
 
 
@@ -303,6 +303,7 @@ def write_site() -> None:
     replacements.update(
         {
             "EDITION": SITE_EDITION,
+            "REPORT_PAGES": load_json("docs/reports/engineering-validation.json")["pages"],
             "EVIDENCE_REVISION_SHORT": verification["revision"][:7],
             "REPLAY_REVISION_SHORT": replay["revision"][:7],
             "REPLAY_CAPTURED": replay["captured_utc"],

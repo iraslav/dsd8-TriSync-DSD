@@ -164,7 +164,7 @@ Academic significance comes from reasoning about state, control, encoding, arith
 
 The baseline is a serialized multi-cycle Harvard CPU. Extensions use ordinary port transactions and do not change opcodes. Event handling is polling, not CPU interrupt entry. This report follows introduction/team/objectives/tools/requirements, baseline architecture/ISA/encoding, clock-level execution, modules, PWM/standard I/O, integration/tests/waves, synthesis/performance/bugs/results and limitations.
 
-The current deliverable is digital RTL and functional netlist evidence. Physical FPGA timing, pin constraints, board measurements and analog serial/PWM behavior are not supplied. The group leader confirmed the individual contribution and learning summaries on 28 December 2026. Individual signatures, private grading, signed-out video review and oral defence require separate confirmation. Chapter 18 lists the remaining interface interpretations and future work.
+The current deliverable is digital RTL and functional netlist evidence. Physical FPGA timing, pin constraints, board measurements and analog serial/PWM behavior are not supplied. The group leader confirmed the individual contribution and learning summaries on 28 December 2026. Individual signatures, private grading, independent video content review and oral defence require separate confirmation. Chapter 18 lists the remaining interface interpretations and future work.
 
 <!-- pagebreak -->
 
@@ -209,7 +209,7 @@ The specification's W11–W16 milestones are relative weeks; absolute planning d
 
 ## 3. Tools and Development Platforms
 
-The actual local workflow uses Windows, VS Code, Python, Icarus, GTKWave, Git and Yosys. GitHub hosts the instructor repository and existing CI; this session makes no publication change. Exact versions and source hashes are retained with executed commands rather than inferred from an IDE screenshot.
+The local workflow uses Windows, VS Code, Python, Icarus, GTKWave, Git and Yosys. The team repository hosts GitHub Actions and the public site; the instructor review is separate. Recorded command logs and source hashes identify the verification environment.
 
 **Table 3.1 — Development tools and evidence limitations.**
 | Tool / status | Licensing and accessibility | Debugging / performance / learning trade-off |
@@ -1241,7 +1241,7 @@ python run_dashboard.py --no-browser --port 8080
 
 A meaningful viva follows source→HEX→PC/IR→decode→enable→edge→state/output. First show the minimal instruction, then loop/RAM/handshake, then PWM and serial. The dashboard is useful for reviewing real edges but does not replace independent test verdicts. The storyboard and presentation are preparation and do not replace an oral defence; no human signature or professor approval is generated.
 
-The team has supplied a [project demonstration video](https://youtu.be/VkzEDX9iVrg), *From Code to Signal | 8-Bit CPU Design with Timer & PWM in Verilog | DSD-8 Final Project* (title and author verified through YouTube oEmbed; supplied runtime 13:41 with timestamp markers at 02:00, 03:43, 04:17, 04:50, 06:20, 07:11, 08:10, 08:35, 09:41, 10:48, 11:26 and 12:07). It supplements this report and its source-linked simulation evidence; signed-out playback and technical-content review remain pending, so no video-specific result is claimed here.
+The team supplied a [project demonstration video](https://youtu.be/VkzEDX9iVrg), *From Code to Signal | 8-Bit CPU Design with Timer & PWM in Verilog | DSD-8 Final Project* (title and author verified through YouTube oEmbed; supplied runtime 13:41). The group leader confirmed signed-out YouTube playback. Independent technical-content review remains pending. The video supplements the source-linked simulation evidence.
 
 <!-- pagebreak -->
 
@@ -1283,7 +1283,7 @@ The core is serialized, with no hardware multiply/call/IRQ. Events are polled. U
 
 ### Human and assessment boundaries
 
-The group leader confirmed contribution and learning summaries; separate individual signatures and student IDs/section/session still require confirmation. Git identity does not prove personal implementation or hours. Private suite, reciprocal review approval, individual 10-minute defence and recorded video remain pending. The 7:30 storyboard is not a playable video. Missing professor audio/original LMS announcement cannot be transcribed or authenticated.
+The group leader confirmed contribution and learning summaries; separate individual signatures and student IDs/section/session still require confirmation. Git identity does not prove personal implementation or hours. Private grading, reciprocal review approval, the individual 10-minute defence and technical review of the uploaded video remain pending. The 7:30 storyboard is separate from the upload. The original professor audio and LMS announcement are unavailable.
 
 ### Future work
 
@@ -1373,7 +1373,7 @@ The waveform builder uses existing capture/simulator helpers and retains raw VCD
 | IDs/instructor/section | To be confirmed by team |
 | Personal ownership/reflection | Group-leader-confirmed summaries; individual signatures pending |
 | Reciprocal review/private grade | No authenticated approval/result supplied |
-| Video/oral defence | Team-provided URL, title and 13:41 runtime recorded; signed-out playback and technical-content review pending; attendance unconfirmed |
+| Video/oral defence | Group leader confirmed signed-out playback; independent content review and defence attendance pending |
 | Physical requirement/results | Missing later announcement/audio; no board evidence |
 
 Do not regenerate expected gold to repair a DUT failure. Do not sum overlapping executions into a coverage headline. No Git publication is part of this local build.

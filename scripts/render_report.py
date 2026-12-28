@@ -169,9 +169,9 @@ def handoff():
         ('recording','Demonstration video record and proposed script','VIDEO.md','')]:
         body+=f'<section id="{anchor}"><h2>{title}</h2><p><a href="{file}">Editable source and supporting notes</a></p>'
         if anchor=='delivery-matrix':
-            body+='<p class="note">The linked audit matrix is a 1-Dec historical snapshot. The supplied <a href="https://youtu.be/VkzEDX9iVrg">13:41 video</a> has public title/author metadata checked on 27-Dec; signed-out playback and technical-content review remain pending.</p>'
+            body+='<p class="note">The linked audit matrix is a 1-Dec historical snapshot. The group leader confirmed signed-out playback of the <a href="https://youtu.be/VkzEDX9iVrg">YouTube demonstration</a>; independent technical-content review remains pending.</p>'
         body+=source_table(file,heading)+'</section>'
-    body+='<p class="note">Video playback/content review and member reflections await team sign-off. A public HAQ flags-register bench now has a <a href="evidence/partner-haq-flags.json">separately archived PASS</a>; reciprocal partner design review remains open. <a href="FINAL_PROJECT_AUDIT.md">Current complete delivery audit</a> · <a href="PUBLICATION.md">Instructor publication status</a>.</p>'
+    body+='<p class="note">Video content review and individual signatures remain pending. A public HAQ flags-register bench has a <a href="evidence/partner-haq-flags.json">separately archived PASS</a>; reciprocal partner design review remains open. <a href="FINAL_PROJECT_AUDIT.md">Delivery audit</a> · <a href="PUBLICATION.md">Publication status</a>.</p>'
     return page('Defence & handoff','04 / Review packet','A checklist an examiner can inspect and the team can update after the simulation work.',body)
 
 
