@@ -33,7 +33,7 @@ The3-Dec quantities below are preserved historical checks, not the current test/
 ## Must be completed or confirmed by the team
 
 - [ ] Each student confirms their own responsibilities and signs a first-person contribution/reflection statement. Git history does not prove complete individual ownership.
-- [ ] Record and review the 5–10-minute demonstration video; add a real, tested viewing URL only after publication.
+- [ ] Verify the team-provided [demonstration video URL](https://youtu.be/VkzEDX9iVrg) from a signed-out session and review its technical content against source-linked evidence. The URL is supplied; playback and content review remain pending.
 - [ ] Conduct a reciprocal partner-team design review and answer findings in writing. The completed public HAQ module-bench run is not that review.
 - [ ] Confirm the instructor's private grading suite independently; the 40 local programs are not that suite.
 - [ ] Select a specific FPGA board/part, add pin and clock constraints, synthesize, check timing/resources and capture real board outputs if hardware validation is required.
@@ -43,7 +43,7 @@ The3-Dec quantities below are preserved historical checks, not the current test/
 - [x] Publish the full final engineering branch and open [instructor PR #2](https://github.com/iraslav/dsd8-TriSync-DSD/pull/2), preserving the four requested commits and instructor-main history; see [publication status](PUBLICATION.md).
 - [x] PR #2 and PR #3 merged into instructor `main`; compliance work starts from the merged source/evidence.
 
-The [final human handoff](FINAL_HANDOFF.md) provides a named checklist for each student and the recording-ready 7:30 demonstration plan. The website is committed and works offline; live Pages hosting remains separate.
+The [final human handoff](FINAL_HANDOFF.md) provides a named checklist for each student and the proposed 7:30 walkthrough. Its actual video duration/content and signed-out accessibility have not been reviewed. The website is committed and works offline; live Pages hosting remains separate.
 
 ## Reproduce the local checks
 

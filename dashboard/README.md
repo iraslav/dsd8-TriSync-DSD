@@ -13,7 +13,8 @@ pip or npm packages. Clone/download the project, open a terminal at its root and
 python dashboard/server.py
 ```
 
-Icarus Verilog (`iverilog`, `vvp`) is required for the live regression/PWM buttons.
+Icarus Verilog (`iverilog`, `vvp`) is required for fresh processor execution,
+live regression, and PWM simulation.
 GTKWave is additionally required for the waveform launch button. The runners
 recognize the existing Windows distribution under `tools/iverilog/app/` or PATH.
 Node **22+** is needed only for automated browser verification (native Chrome
@@ -33,6 +34,8 @@ Open the printed `http://127.0.0.1:8080/` address. The original `python run_dash
 | --- | --- |
 | `GET /` | Redirect to `/dashboard/` |
 | `GET /api/health` | JSON service, engine description and Git revision |
+| `GET /api/live?program=<id>&pace=<fast|normal|slow>` | Server-Sent Events from a freshly compiled and executed RTL program; each run also creates a program-specific VCD and GTKWave layout |
+| `GET /api/waveform?program=<id>` | Actual VCD signal transitions for the selected program, plotted in the dashboard |
 | `POST /api/run_tests` | Runs `python scripts/run_all.py`; actual stdout, stderr, exit code and success flag |
 | `GET /api/run_tests` | Compatibility form of the same regression endpoint |
 | `POST /api/open-gtkwave` | Runs `tb_pwm_demo`, verifies VCD/layout and opens GTKWave |
@@ -45,9 +48,10 @@ commands do not accept arbitrary paths or shell text.
 
 ## Engines and evidence
 
-- **Processor execution:** exact replay of fresh Icarus VCD clock edges, not JavaScript execution masquerading as RTL. Select program, next clock/retirement, final edge or slider. PC/IR, fields, operands, register/flag changes, RAM writes, accepted I/O and LED state come from the recorded edge ledger. For the main CPU-to-PWM thread, choose **CPU → PWM: integrated interrupt_smoke**, then switch to the peripheral view to compare that program with the actual standalone PWM capture.
+- **Live processor execution and waveforms:** choose one of the four supplied programs and press **Run selected RTL**. The server compiles `tb/dashboard_live.v` against the real RTL with Icarus, loads the selected checked-in image, streams each clock-edge sample to the browser, and records a fresh program-specific VCD. When the run halts, actual VCD transitions for the selected program are plotted directly in the dashboard; VCD and GTKWave-layout downloads are also provided. The PC/IR/FSM, register/flag state, RAM/I/O effects, LEDs and integrated PWM pins come from that RTL run, not the saved replay or JavaScript teaching model. Pause buffers incoming edges; resume catches up; step displays one buffered edge; stop cancels the local stream. Fast/normal/slow control presentation pacing, not the simulated design clock.
+- **Recorded processor trace:** remains available immediately as a reproducible snapshot with next-clock, retirement, end-of-trace, and slider controls. It is explicitly identified as recorded rather than a live run. For the main CPU-to-PWM thread, use live **CPU → PWM: integrated interrupt_smoke** and inspect the PWM output readout while it runs.
 - **PWM/UART/I/O:** actual GTKWave images, raw UART console, port contracts and VCD-derived measurements. No emulated wire is called a physical serial result.
-- **Open the real PWM waveform:** in the **PWM / UART / I/O** tab, click **Run PWM bench + open GTKWave**. The loopback server reruns `tb_pwm_demo` with Icarus, regenerates `sim/waves/tb_pwm_demo.vcd`, and launches the bundled GTKWave with the two-channel layout zoomed to the PWM switching window. The adjacent PNG is a genuine GTKWave capture from an RTL simulation; it is a preview, not a live browser-rendered trace.
+- **Open the dedicated PWM waveform in GTKWave:** in the **PWM / UART / I/O** tab, click **Run PWM bench + open GTKWave**. The loopback server reruns `tb_pwm_demo` with Icarus, regenerates `sim/waves/tb_pwm_demo.vcd`, and launches the bundled GTKWave with the two-channel layout zoomed to the PWM switching window. The selected processor program’s live waveform is instead plotted in the dashboard.
 - **Verification/synthesis:** actual command logs, 62 unique baseline / 40 overlapping public runs / seven generic targets / 46 fresh netlist executions; real Yosys signal-connected schematics.
 - **Run local RTL regression:** executes the fixed command `python scripts/run_all.py`, returns actual stdout/stderr/exit status. A failed fetch or timeout never produces PASS. Requests are serialized so simultaneous clicks cannot corrupt shared build outputs.
 - **Legacy JS teaching model:** `/web/index.html` remains available and loads its reorganized source from `dashboard/static/teaching.js`. Its simplified immediate-I/O model has no cycle-accurate UART/PWM or IO_WAIT and must not supply measured CPI. The standalone extended teaching model also remains at the root.
@@ -56,7 +60,9 @@ commands do not accept arbitrary paths or shell text.
 
 Latest peripheral captures: [desktop (1600px)](./screenshots/peripherals.png) and [mobile (390px)](./screenshots/mobile-peripherals.png).
 
-The final browser session captures **16 PNGs**, including the overview,
+The final browser session captures **18 PNGs**, including the overview and
+[a live Icarus edge during register writeback](screenshots/live-execution-edge.png),
+[the selected program’s actual VCD waveforms plotted in the dashboard](screenshots/live-waveforms.png),
 [ADD at its 115 ns writeback edge](screenshots/add-writeback-datapath.png),
 [full memory/I/O view](screenshots/memory-io-desktop-full.png),
 [full PWM/UART/timer view](screenshots/pwm-timer-uart-desktop-full.png),
@@ -68,7 +74,8 @@ the desktop scrollbar; viewport width and client width are recorded separately.
 | Path | Role |
 | --- | --- |
 | `server.py`, `__init__.py` | Loopback HTTP service and importable package |
-| `index.html`, `analysis.html`, `static/app.js`, `static/dashboard.css` | Primary replay UI and measured-results/FSM guide |
+| `index.html`, `analysis.html`, `static/app.js`, `static/dashboard.css` | Live execution/recorded replay UI and measured-results/FSM guide |
+| `../tb/dashboard_live.v`, `../scripts/run_live_dashboard.py` | Per-edge real RTL instrumentation and bounded live-run command |
 | `static/teaching.js` | Existing legacy teaching implementation, reorganized from web/app.js |
 | `assets/replay.json`, `build_data.py` | Fresh edge-ledger data and reproducible generator |
 | `screenshots/` | Genuine browser captures, URL/state/source-hash manifest |
@@ -97,9 +104,10 @@ node dashboard/tests/browser.mjs "C:\Program Files\Google\Chrome\Application\chr
 ```
 
 The test checks console/runtime errors and failed network requests, decodes all
-images, exercises clock/retirement/reset/slider/program controls, checks ADD
-operands and flags, the CMP branch result, RAM/LED/PWM readback, the actual live
-regression and GTKWave buttons, 15 evidence-guide sections, four charts, eight
+images, exercises clock/retirement/reset/slider/program and fresh RTL controls, checks ADD
+operands and flags, the CMP branch result, RAM/LED/PWM readback, a full new
+Icarus edge stream against its recorded ledger, the actual live regression and
+GTKWave buttons, 15 evidence-guide sections, four charts, eight
 diagrams, navigation and mobile controls. It opens a real
 GTKWave window; close that viewer after review if desired. Keep interactive
 desktop capture separate from other desktop activity.

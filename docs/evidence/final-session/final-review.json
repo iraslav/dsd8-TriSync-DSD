@@ -1,10 +1,10 @@
 {
-  "checked_utc": "2026-12-09T16:23:14.000940+00:00",
-  "revision": "405a50d1d399c6f6a0aef4d93a6eeca27955a593",
+  "checked_utc": "2026-12-25T14:30:20.005316+00:00",
+  "revision": "c2001f87bf88153b1831cedb14ccca71247872ca",
   "checks": [
     {
       "command": [
-        "E:\\University\\BE-CSE Vll\\DSD\\Project DSD\\build\\doc-venv\\Scripts\\python.exe",
+        "D:\\python\\python.exe",
         "-m",
         "unittest",
         "discover",
@@ -15,37 +15,37 @@
       "returncode": 0,
       "status": "PASS",
       "log": "docs/evidence/final-session/review-check-1.log",
-      "sha256": "b1962a5e25691f77a19a2f180ac7742ef3922d3d030332fe6e5e0d572a9aff9c"
+      "sha256": "8746e25880f701949c389a6a1e1d5922822ff1ff2a34d2f45137ae83d39ec583"
     },
     {
       "command": [
-        "E:\\University\\BE-CSE Vll\\DSD\\Project DSD\\build\\doc-venv\\Scripts\\python.exe",
+        "D:\\python\\python.exe",
         "scripts/validate_report.py"
       ],
       "returncode": 0,
       "status": "PASS",
       "log": "docs/evidence/final-session/review-check-2.log",
-      "sha256": "f538a0c8fef1bee8a58f6f2978a0c0775c3cabd7d32b594693ef8950536cad38"
+      "sha256": "7291443ecb0289b201809962836ea9683ce67ae0986cd8283963a0f1a1389068"
     },
     {
       "command": [
-        "E:\\University\\BE-CSE Vll\\DSD\\Project DSD\\build\\doc-venv\\Scripts\\python.exe",
+        "D:\\python\\python.exe",
         "scripts/validate_documentation.py"
       ],
       "returncode": 0,
       "status": "PASS",
       "log": "docs/evidence/final-session/review-check-3.log",
-      "sha256": "74c39695c5fc368cb2c00cfa0a0dd4a5265d2713843d0b80e7c6751b8a1d9ab7"
+      "sha256": "14f09259fb717914a121922ed85d5f42de2cf1f4670565d6acc18aa15afe3f88"
     },
     {
       "command": [
-        "E:\\University\\BE-CSE Vll\\DSD\\Project DSD\\build\\doc-venv\\Scripts\\python.exe",
+        "D:\\python\\python.exe",
         "scripts/verify_visual_evidence.py"
       ],
       "returncode": 0,
       "status": "PASS",
       "log": "docs/evidence/final-session/review-check-4.log",
-      "sha256": "26467f52ed3b41fdacdac6b0490fd565dc302b74d6d72e0c210640ca39b0a6c0"
+      "sha256": "ba4f3882fa066cf65bef95fd183225b52cddef36dd70381c0ae362c056ee621d"
     },
     {
       "command": [
@@ -56,7 +56,7 @@
       "returncode": 0,
       "status": "PASS",
       "log": "docs/evidence/final-session/review-check-5.log",
-      "sha256": "ecfb9df33386ac1eb3d7e5695f5503896a180ce43fa7c0fdfc823b0dd6231e0e"
+      "sha256": "d5d4a319d38af99a01db247fa3eabad972acabd2d34a9875d55a254f91ee75e6"
     },
     {
       "command": [
@@ -144,119 +144,26 @@
   },
   "browser_session": {
     "file": "dashboard/screenshots/manifest.json",
-    "sha256": "55ee4c495494984c8826dd15c9603d050aae03100213187adb1391988eccd4ad",
-    "captured_utc": "2026-12-09T16:11:47.041Z",
-    "url": "http://127.0.0.1:60702/",
-    "screenshots": 14,
+    "sha256": "4db7eba469e99118183a271f7f67173c5d43d7f35017fae1e83d08431ae661d2",
+    "captured_utc": "2026-12-25T14:12:01.203Z",
+    "url": "http://127.0.0.1:63650/",
+    "screenshots": 18,
     "console_errors": [],
     "failed_requests": []
   },
   "pdf": {
     "file": "docs/reports/TrySync_Engineering_Report.pdf",
-    "pages": 36,
-    "sha256": "041b5cfbac6a3843957a86da98b2c50047c8d4b7ff09307c297753b06621f600",
-    "figures": 33
+    "pages": 40,
+    "sha256": "775793d9f8413e21dbec9e09ba069c2cf9491231e0cdea8979176898ad4e0ddd",
+    "figures": 37
   },
   "scope": "Local review only. Existing hardware/browser sessions are referenced with timestamps/hashes; this invocation freshly executes the seven checks listed above. No new Yosys synthesis run is claimed.",
   "modified_files": [
-    "M  .gitattributes",
-    "M  .github/workflows/regression.yml",
-    "M  README.md",
-    "M  TESTING_REPORT.md",
-    "M  dashboard/README.md",
-    "M  dashboard/assets/replay.json",
-    "A  dashboard/guide.html",
-    "M  dashboard/index.html",
-    "A  dashboard/screenshots/add-writeback-datapath.png",
-    "M  dashboard/screenshots/manifest.json",
-    "A  dashboard/screenshots/memory-io-desktop-full.png",
-    "M  dashboard/screenshots/memory-io.png",
-    "M  dashboard/screenshots/mobile-peripherals.png",
-    "M  dashboard/screenshots/mobile.png",
-    "M  dashboard/screenshots/peripherals.png",
-    "M  dashboard/screenshots/processor-add.png",
-    "A  dashboard/screenshots/processor-mobile-full.png",
-    "A  dashboard/screenshots/processor-overview-desktop.png",
-    "A  dashboard/screenshots/pwm-timer-uart-desktop-full.png",
-    "A  dashboard/screenshots/pwm-timer-uart-mobile-full.png",
-    "A  dashboard/screenshots/uart-timer-evidence.png",
-    "A  dashboard/screenshots/verification-synthesis-desktop-full.png",
-    "M  dashboard/screenshots/verification-synthesis.png",
-    "M  dashboard/server.py",
-    "M  dashboard/static/dashboard.css",
-    "A  dashboard/static/favicon.svg",
-    "M  dashboard/tests/browser.mjs",
-    "M  dashboard/tests/test_server.py",
-    "A  doc/ENGINEERING_REPORT.md",
-    "M  docs/ASSET_INVENTORY.md",
-    "M  docs/BUG_HISTORY.md",
-    "M  docs/DOCUMENTATION_BUILD.md",
-    "A  docs/FINAL_FIGURE_INVENTORY.md",
-    "A  docs/FINAL_VISUAL_VERIFICATION.md",
-    "M  docs/assets/engineering.css",
-    "M  docs/assets/engineering/integration-log.svg",
-    "M  docs/assets/engineering/manifest.json",
-    "A  docs/assets/schematics/print/alu-detail.png",
-    "A  docs/assets/schematics/print/dsd8_cpu-detail.png",
-    "A  docs/assets/schematics/print/manifest.json",
-    "A  docs/assets/schematics/print/pwm_controller-detail.png",
-    "A  docs/assets/schematics/print/register_file-detail.png",
-    "A  docs/assets/schematics/print/uart-detail.png",
-    "M  docs/assets/screenshots/configure-detail.png",
-    "M  docs/assets/screenshots/configure-gtkw.png",
-    "M  docs/assets/screenshots/flags-detail.png",
-    "M  docs/assets/screenshots/flags-gtkw.png",
-    "M  docs/assets/screenshots/manifest.json",
-    "M  docs/assets/screenshots/unit-ram-detail.png",
-    "M  docs/assets/screenshots/unit-ram-gtkw.png",
-    "M  docs/engineering.html",
-    "M  docs/evidence/documentation/asset-inventory.json",
-    "AM docs/evidence/final-session/final-review.json",
-    "M  docs/evidence/final-session/gate-rerun.json",
-    "A  docs/evidence/final-session/report-figures.json",
-    "AM docs/evidence/final-session/review-check-1.log",
-    "AM docs/evidence/final-session/review-check-2.log",
-    "AM docs/evidence/final-session/review-check-3.log",
-    "A  docs/evidence/final-session/review-check-4.log",
-    "A  docs/evidence/final-session/review-check-5.log",
-    "AM docs/evidence/final-session/review-check-6.log",
-    "A  docs/evidence/final-session/review-check-7.log",
-    "M  docs/evidence/final-session/verification.json",
-    "AM docs/evidence/final-session/visual-audit.json",
-    "M  docs/evidence/final-session/waves/tb_alu.vcd.gz",
-    "M  docs/evidence/final-session/waves/tb_control_unit.vcd.gz",
-    "M  docs/evidence/final-session/waves/tb_cpu_handshake.vcd.gz",
-    "M  docs/evidence/final-session/waves/tb_data_memory.vcd.gz",
-    "M  docs/evidence/final-session/waves/tb_dsd8_interrupt_top.vcd.gz",
-    "M  docs/evidence/final-session/waves/tb_dsd8_top_T34.vcd.gz",
-    "M  docs/evidence/final-session/waves/tb_dsd8_top_bubblesort.vcd.gz",
-    "M  docs/evidence/final-session/waves/tb_dsd8_top_compare_loop.vcd.gz",
-    "M  docs/evidence/final-session/waves/tb_dsd8_top_ldi_add.vcd.gz",
-    "M  docs/evidence/final-session/waves/tb_dsd8_top_multiply.vcd.gz",
-    "M  docs/evidence/final-session/waves/tb_dsd8_top_popcount.vcd.gz",
-    "M  docs/evidence/final-session/waves/tb_dsd8_top_walkthrough.vcd.gz",
-    "M  docs/evidence/final-session/waves/tb_flags_reg.vcd.gz",
-    "M  docs/evidence/final-session/waves/tb_instr_decoder.vcd.gz",
-    "M  docs/evidence/final-session/waves/tb_instr_memory.vcd.gz",
-    "M  docs/evidence/final-session/waves/tb_interrupt_controller.vcd.gz",
-    "M  docs/evidence/final-session/waves/tb_io_bus.vcd.gz",
-    "M  docs/evidence/final-session/waves/tb_prog_counter.vcd.gz",
-    "M  docs/evidence/final-session/waves/tb_pwm_demo.vcd.gz",
-    "M  docs/evidence/final-session/waves/tb_pwm_duty_sweep.vcd.gz",
-    "M  docs/evidence/final-session/waves/tb_register_file.vcd.gz",
-    "M  docs/evidence/final-session/waves/tb_standard_io.vcd.gz",
-    "M  docs/evidence/final-session/waves/tb_uart_echo.vcd.gz",
-    "M  docs/reports/TrySync_Engineering_Report.pdf",
-    "M  docs/reports/engineering-validation.json",
-    "M  docs/review.html",
-    "M  scripts/build_documentation_assets.py",
-    "M  scripts/build_engineering_report.py",
-    "A  scripts/build_schematic_details.py",
-    "M  scripts/check_documentation_browser.mjs",
-    "M  scripts/compose_final_report.py",
-    "M  scripts/validate_documentation.py",
-    "A  scripts/validate_final_review.py",
-    "A  scripts/verify_visual_evidence.py"
+    " M docs/JANUARY_01_FINAL_REVIEW.md",
+    " M docs/evidence/final-session/final-review.json",
+    " M docs/evidence/final-session/review-check-1.log",
+    " M docs/evidence/final-session/review-check-6.log",
+    " M docs/evidence/final-session/visual-audit.json"
   ],
   "status": "PASS"
 }

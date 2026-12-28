@@ -103,7 +103,7 @@ The repository contains a **digital RTL design** and simulation collateral. Logi
 
 ## Demo video (5–10 minutes)
 
-0:00 project/team and problem; 0:45 requirement/ISA/memory; 1:30 block diagram; 2:30 assembly-to-HEX-to-datapath; 3:45 timer polling and PWM; 5:00 real waveforms; 6:15 test results/CPI/bugs; 7:30 lessons, limitations, future steps. Record your screen using OBS Studio or built-in recording; show actual terminal + GTKWave and describe the values. Paste final video URL into README and web report only once it exists.
+0:00 project/team and problem; 0:45 requirement/ISA/memory; 1:30 block diagram; 2:30 assembly-to-HEX-to-datapath; 3:45 timer polling and PWM; 5:00 real waveforms; 6:15 test results/CPI/bugs; 7:30 lessons, limitations, future steps. Record your screen using OBS Studio or built-in recording; show actual terminal + GTKWave and describe the values. The team has supplied a [video URL](https://youtu.be/VkzEDX9iVrg), now included in the README and web report; verify signed-out playback and technical content before treating it as a completed requirement.
 
 ## Suggested authoritative references (check against what you really used)
 

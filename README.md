@@ -2,7 +2,13 @@
 
 **Sukkur IBA University · Digital System Design**
 
-[Engineering website](docs/engineering.html) · [40-page final report](docs/reports/TrySync_Engineering_Report.pdf) · [Editable report](doc/ENGINEERING_REPORT.md) · [Dashboard guide](dashboard/README.md) · [Final visual verification](docs/FINAL_VISUAL_VERIFICATION.md)
+[Engineering website](docs/engineering.html) · [40-page final report](docs/reports/TrySync_Engineering_Report.pdf) · [Editable report](doc/ENGINEERING_REPORT.md) · [Dashboard guide](dashboard/README.md) · [Final visual verification](docs/FINAL_VISUAL_VERIFICATION.md) · [January 1 final-review record](docs/JANUARY_01_FINAL_REVIEW.md)
+
+## Project demonstration video
+
+[![Team-provided DSD-8 project demonstration on YouTube](https://img.youtube.com/vi/VkzEDX9iVrg/hqdefault.jpg)](https://youtu.be/VkzEDX9iVrg)
+
+[Watch the team-provided demonstration](https://youtu.be/VkzEDX9iVrg). It is intended as a walkthrough of the DSD-8 processor and peripheral/simulation work, complementing the report’s source-linked waveforms; the supplied video’s actual coverage and signed-out playback have not yet been reviewed.
 
 ## 1. Project introduction
 
@@ -290,8 +296,8 @@ Repository map: `rtl/` hardware; `tb/` benches; `sim/` programs/images/traces; `
 
 ## 16. Limitations and conclusion
 
-The project provides bounded digital simulation, source-backed waveforms and generic netlist behavior. It has no evidenced physical FPGA/PCB test, pin constraints, vendor timing closure, power result, private-grader score or completed recording. C26 self-loop interpretation, RAM reset-interface wording and serial-shell expectations need instructor clarification.
+The project provides bounded digital simulation, source-backed waveforms and generic netlist behavior. It has no evidenced physical FPGA/PCB test, pin constraints, vendor timing closure, power result or private-grader score. The team-provided demonstration URL still needs signed-out playback and technical-content review. C26 self-loop interpretation, RAM reset-interface wording and serial-shell expectations need instructor clarification.
 
-The CPU remains serialized; events are polled; UART RX has one unread-byte slot; PWM updates are non-atomic. Proposed FIFO, shadow registers, pipeline or CPU IRQ work is not implemented. Team sign-offs, IDs and defence/recording completion require genuine human input.
+The CPU remains serialized; events are polled; UART RX has one unread-byte slot; PWM updates are non-atomic. Proposed FIFO, shadow registers, pipeline or CPU IRQ work is not implemented. Team sign-offs, IDs, video review and defence completion require genuine human input.
 
 The engineering result is an inspectable chain from source/HEX to clock edge, state and output. Volatile-input, random-bin and synthesized-ROM failures demonstrate why that chain needs independent checks. All final review changes remain local; no push, merge or PR is part of this verification.

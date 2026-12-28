@@ -8,9 +8,9 @@ Each slide contains editable PowerPoint speaker notes. The notes below give a pl
 
 **Simple explanation:** A small processor, shown through real simulation evidence.
 
-**Speaker notes:** Introduce the team: Muhammad Zuhaib, Farooq Ahmed and Abdul Wasia. Explain that this presentation follows real RTL behavior from instruction memory to the peripheral pins, and that all results are simulation results.
+**Speaker notes:** Introduce the team: Muhammad Zuhaib, Farooq Ahmed and Abdul Wasia. Explain that this presentation follows real RTL behavior from instruction memory to the peripheral pins, and that all results are simulation results. The team supplied the linked video URL; signed-out playback and technical-content review remain pending.
 
-**Evidence:** `Team members named in README.md; measured evidence in docs/evidence/`
+**Evidence:** `Team members named in README.md; video status in docs/VIDEO.md; measured evidence in docs/evidence/`
 
 ## Slide 02 — What we will demonstrate
 
@@ -224,7 +224,7 @@ Each slide contains editable PowerPoint speaker notes. The notes below give a pl
 
 **Simple explanation:** We can defend the simulation evidence, not claim unperformed hardware work.
 
-**Speaker notes:** Seven generic Yosys targets and46netlist executions pass, including serialHi!. Formal report PDFs are8design/5verificationpages. Instructor PRs2and3merged before this work; the new compliance PR remains subject to actual review/merge status. Human ownership,reciprocal review,recording and10minuteindividual no-notes defence remain open. R12RAMreset,R21serialpininterpretation,T26self-loopescape and privategrading are explicitly qualified. No FPGA timing/board claim is made.
+**Speaker notes:** Seven generic Yosys targets and46netlist executions pass, including serialHi!. Formal report PDFs are8design/5verificationpages. Instructor PRs2and3merged before this work; the new compliance PR remains subject to actual review/merge status. Human ownership,reciprocal review,signed-out video playback/content review and10minuteindividual no-notes defence remain open. R12RAMreset,R21serialpininterpretation,T26self-loopescape and privategrading are explicitly qualified. No FPGA timing/board claim is made.
 
 **Evidence:** `docs/IMPLEMENTATION_AUDIT.md · docs/FINAL_SUBMISSION_CHECKLIST.md · docs/SYNTHESIS.md`
 

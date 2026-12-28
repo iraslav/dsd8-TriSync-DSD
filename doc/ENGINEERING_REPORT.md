@@ -1229,7 +1229,9 @@ python scripts/run_wave.py tb_dsd8_interrupt_top --no-view
 python run_dashboard.py --no-browser --port 8080
 ```
 
-A meaningful viva follows source→HEX→PC/IR→decode→enable→edge→state/output. First show the minimal instruction, then loop/RAM/handshake, then PWM andserial. The dashboard is useful for reviewing real edges but does not replace independent test verdicts. A storyboard/presentation is preparation, not a completed video or oraldefence. No human signature or professor approval is generated.
+A meaningful viva follows source→HEX→PC/IR→decode→enable→edge→state/output. First show the minimal instruction, then loop/RAM/handshake, then PWM andserial. The dashboard is useful for reviewing real edges but does not replace independent test verdicts. A storyboard/presentation is preparation, not a completed oraldefence. No human signature or professor approval is generated.
+
+The team has supplied a [project demonstration video](https://youtu.be/VkzEDX9iVrg). It supplements this report and its source-linked simulation evidence; signed-out playback and technical-content review remain pending, so no video-specific result is claimed here.
 
 <!-- pagebreak -->
 
@@ -1358,7 +1360,7 @@ The waveform builder uses existing capture/simulator helpers and retains raw VCD
 | IDs/instructor/section | To be confirmed by team |
 | Personal ownership/reflection | Signed individual account pending |
 | Reciprocal review/privategrade | No authenticated approval/result supplied |
-| Video/oraldefence | Preparation exists;recording/attendance unconfirmed |
+| Video/oraldefence | Team-provided URL received; signed-out playback and technical-content review pending; attendance unconfirmed |
 | Physical requirement/results | Missing later announcement/audio;no board evidence |
 
 Do not regenerate expected gold to repair a DUT failure. Do not sum overlapping executions into a coverage headline. No Git publication is part of this local build.

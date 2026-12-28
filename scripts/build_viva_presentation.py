@@ -359,8 +359,8 @@ SLIDES = [
     dict(section='Final viva · Digital System Design',
          title='TrySync DSD-8 Processor',
          simple='A small processor, shown through real simulation evidence.',
-         notes='Introduce the team: Muhammad Zuhaib, Farooq Ahmed and Abdul Wasia. Explain that this presentation follows real RTL behavior from instruction memory to the peripheral pins, and that all results are simulation results.',
-         source='Team members named in README.md; measured evidence in docs/evidence/'),
+         notes='Introduce the team: Muhammad Zuhaib, Farooq Ahmed and Abdul Wasia. Explain that this presentation follows real RTL behavior from instruction memory to the peripheral pins, and that all results are simulation results. The team supplied the linked video URL; signed-out playback and technical-content review remain pending.',
+         source='Team members named in README.md; video status in docs/VIDEO.md; measured evidence in docs/evidence/'),
     dict(section='01 · Roadmap', title='What we will demonstrate',
          bullets=['The specified CPU and its instruction path',
                    'Real LDI, ADD and compare/branch waveforms',
@@ -405,7 +405,7 @@ SLIDES = [
                    'Dec 1 — PWM, evidence audit and presentation preparation'],
          callouts=['Dates come from Git author dates',
                    'No original calendar schedule or time log was found',
-                   'Video recording and member sign-off remain pending'],
+                   'Supplied video link awaits access/content review; member sign-off pending'],
          simple='The timeline shows when work was committed, not how long it took.',
          notes='Explain that the Gantt-style timeline is a verified commit chronology. The course schedule uses relative W11–W16 milestones; without an original team plan, no date compliance or individual durations are claimed.',
          source='docs/TEAM.md · docs/index.html#team'),
@@ -617,12 +617,12 @@ SLIDES = [
          bullets=['Verified here: RTL simulation for included tests and measured examples',
                     'Open: private grader, partner system test / signed review, formal proof',
                     'Generic synthesis complete; FPGA mapping/timing/PCB remain open',
-                   'Video recording and member contribution sign-off are still pending'],
+                   'Team video supplied; signed-out playback/content review and member sign-off are pending'],
           callouts=['Design PDF 8 pages; Verification PDF 5 pages',
                    'Timer software-polls; it does not vector the CPU',
                    'Digital PWM only; no analog output claim'],
          simple='We can defend the simulation evidence, not claim unperformed hardware work.',
-           notes='Seven generic Yosys targets and46netlist executions pass, including serialHi!. Formal report PDFs are8design/5verificationpages. Instructor PRs2and3merged before this work; the new compliance PR remains subject to actual review/merge status. Human ownership,reciprocal review,recording and10minuteindividual no-notes defence remain open. R12RAMreset,R21serialpininterpretation,T26self-loopescape and privategrading are explicitly qualified. No FPGA timing/board claim is made.',
+           notes='Seven generic Yosys targets and46netlist executions pass, including serialHi!. Formal report PDFs are8design/5verificationpages. Instructor PRs2and3merged before this work; the new compliance PR remains subject to actual review/merge status. Human ownership,reciprocal review,signed-out video playback/content review and10minuteindividual no-notes defence remain open. R12RAMreset,R21serialpininterpretation,T26self-loopescape and privategrading are explicitly qualified. No FPGA timing/board claim is made.',
           source='docs/IMPLEMENTATION_AUDIT.md · docs/FINAL_SUBMISSION_CHECKLIST.md · docs/SYNTHESIS.md'),
     dict(section='Backup A · Trace', title='Walkthrough HEX at the important edges',
          kind='backup-table',
@@ -757,6 +757,10 @@ def draw_cover(slide):
     textbox(slide, 8.75, 3.8, 3.25, .4, 'R1 = 05 at commit', 17, WHITE)
     textbox(slide, 8.75, 4.45, 3.2, .35, 'REAL VCD · EXACT HEX · PASS LOG', 10, MUTED, True)
     textbox(slide, 8.75, 5.5, 3.1, .55, '28 main slides\n+ 3 backup slides', 15, WHITE, True)
+    demo = textbox(slide, .9, 6.65, 6.9, .35,
+                   'Team-provided demo: youtu.be/VkzEDX9iVrg (review pending)',
+                   11, TEAL, True)
+    demo.text_frame.paragraphs[0].runs[0].hyperlink.address = 'https://youtu.be/VkzEDX9iVrg'
 
 
 def render(slide, spec, number, raster):

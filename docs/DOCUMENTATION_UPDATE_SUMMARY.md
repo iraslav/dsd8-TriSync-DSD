@@ -60,7 +60,7 @@ These are documentation/evidence checks. The functional pass counts are attribut
 2. Signed personal task delegation, contribution scope and reflections for all three members, including AI-assisted versus individual work.
 3. Reciprocal partner findings/responses/approval and instructor/private-suite results.
 4. Instructor interpretation of RAM reset, serial shell and the taken-self-loop wording.
-5. Actual video recording/upload/viewing URL and individual oral-defence completion.
+5. Signed-out playback and technical-content review of the team-supplied video URL, plus individual oral-defence completion.
 6. Missing professor audio/original LMS announcement; physical-board requirements and results can only be recorded when actual evidence is supplied.
 
 No private grade, physical FPGA result, invented team allocation or playable video is claimed.

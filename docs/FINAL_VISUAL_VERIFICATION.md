@@ -4,6 +4,8 @@ Local review: **9 December 2026**, repository revision `405a50d` plus working-tr
 
 **10-Dec technical-closure addendum:** Fresh Windows Yosys 0.71 synthesis passed for seven targets with zero inferred latches; 40 netlist trace comparisons and six netlist benches passed. The report was rebuilt with an explicit course-baseline/project-extension boundary and remains 40 pages; the separate Design and Verification PDFs remain 8 and 5 pages. Dashboard/browser captures below retain their original 9-Dec provenance and are not claimed as new captures.
 
+**25-Dec video/dashboard addendum:** the team supplied [the YouTube URL](https://youtu.be/VkzEDX9iVrg); signed-out playback and technical-content review remain pending. The current dashboard links the video and labels that status. The 9-Dec media inventory below is a dated snapshot and does not contradict the later supplied URL.
+
 ## Dashboard and browser
 
 **Working: YES.** The requested `python dashboard/server.py` launcher was started;

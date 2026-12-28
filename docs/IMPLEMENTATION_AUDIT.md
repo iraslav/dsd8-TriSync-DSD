@@ -6,6 +6,8 @@
 
 **Generic synthesis follow-up:** [Yosys results](SYNTHESIS.md) now cover four tops, real netlists, resource counts, synthesized hierarchies and 45 netlist checks. A ROM initialization defect was found through actual synthesis and full-system netlist simulation and is corrected; original failure logs are retained.
 
+**2026-12-25 video follow-up:** the team supplied the [demonstration URL](https://youtu.be/VkzEDX9iVrg). Signed-out playback and technical-content review remain pending. The historical media inventory below reflects the original audit date, not the current supplied URL.
+
 **Finding:** the 8-bit core runs the repository’s 40 programs in order, but those programs do not establish complete conformance to the professor’s specification. The PWM and timer/event functions exist only in the extended system. Their strongest evidence is a CPU program that writes the registers, reads them back, drives both PWM pairs, polls a real timer flag, clears it and halts with LEDs = `A5`.
 
 ## Scope and starting point

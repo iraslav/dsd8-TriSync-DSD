@@ -30,11 +30,16 @@ try{
     await call('Emulation.setDeviceMetricsOverride',{width,height:width===390?844:1000,deviceScaleFactor:1,mobile:false});
     for(const name of['engineering','review']){
       await open(name);
-      const r=await evaluate(`(async()=>{for(const i of document.images)i.loading='eager';await Promise.all([...document.images].map(i=>i.decode()));const bad=[...document.querySelectorAll('a[href^="#"]')].filter(a=>!document.getElementById(decodeURIComponent(a.hash.slice(1))));return {viewport:document.documentElement.clientWidth,pageWidth:document.documentElement.scrollWidth,images:document.images.length,figures:document.querySelectorAll('figure').length,brokenAnchors:bad.length,heading:document.querySelector('h1').textContent}})()`);
+      const r=await evaluate(`(async()=>{for(const i of document.images)i.loading='eager';await Promise.all([...document.images].map(i=>i.decode()));const bad=[...document.querySelectorAll('a[href^="#"]')].filter(a=>!document.getElementById(decodeURIComponent(a.hash.slice(1))));const frame=document.querySelector('#video .video-frame'),iframe=document.querySelector('#video iframe');return {viewport:document.documentElement.clientWidth,pageWidth:document.documentElement.scrollWidth,images:document.images.length,figures:document.querySelectorAll('figure').length,brokenAnchors:bad.length,heading:document.querySelector('h1').textContent,videoSrc:iframe?.src,videoFallback:[...document.querySelectorAll('#video a')].some(a=>a.href==='https://youtu.be/VkzEDX9iVrg'),videoRatio:frame?frame.getBoundingClientRect().width/frame.getBoundingClientRect().height:null}})()`);
        if(r.pageWidth>r.viewport)console.log(await evaluate(`JSON.stringify([...document.querySelectorAll('main *')].filter(e=>e.getBoundingClientRect().right>document.documentElement.clientWidth+1).map(e=>({tag:e.tagName,cls:e.className,width:e.getBoundingClientRect().width,text:e.textContent.slice(0,70)})))`));
        assert.ok(r.pageWidth<=r.viewport,`${name} horizontal overflow at ${width}: ${JSON.stringify(r)}`);
       assert.equal(r.brokenAnchors,0);
-       if(name==='engineering'){assert.equal(r.images,33);assert.equal(r.figures,33);}
+       if(name==='engineering'){
+         assert.equal(r.images,37);assert.equal(r.figures,37);
+         assert.equal(r.videoSrc,'https://www.youtube-nocookie.com/embed/VkzEDX9iVrg');
+         assert.equal(r.videoFallback,true);
+         assert.ok(Math.abs(r.videoRatio-16/9)<.03,`Non-responsive video aspect ratio at ${width}px: ${r.videoRatio}`);
+       }
       results.push({name,width,...r});
       const{data}=await call('Page.captureScreenshot',{format:'png'});await writeFile(path.join(out,`${name}-${width}.png`),Buffer.from(data,'base64'));
       if(name==='engineering'){
@@ -45,7 +50,7 @@ try{
     }
   }
   await writeFile(path.join(out,'results.json'),JSON.stringify(results,null,2)+'\n');
-  console.log('PASS: engineering/review at 390px and 1440px, all images decoded, numbered figures, anchors and no horizontal page overflow.');
+  console.log('PASS: engineering/review at 390px and 1440px, video embed/fallback aspect ratio, all images decoded, figures, anchors and no horizontal overflow.');
 }finally{
   clearTimeout(watchdog);sock?.close();browser.kill();await done;
   await rm(profile,{recursive:true,force:true,maxRetries:5,retryDelay:200});
