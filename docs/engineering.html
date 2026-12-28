@@ -4,7 +4,7 @@
 <body><a class="skip" href="#main">Skip to report</a><header class="masthead"><a class="brand" href="engineering.html">TriSync <span>DSD-8</span></a><nav aria-label="Project"><a href="index.html">Project notebook</a><a href="review.html">Evidence summary</a><a href="modules.html">RTL atlas</a><a href="ASSET_INVENTORY.md">Assets</a><a href="../README.md">README</a></nav></header>
 <div class="layout"><aside><p class="eyebrow">Report contents</p><ol><li><a href="#final-engineering-project-report">Final engineering project report</a></li><li><a href="#report-contents">Report contents</a></li><li><a href="#1-introduction">1. Introduction</a></li><li><a href="#2-team-and-project-planning">2. Team and Project Planning</a></li><li><a href="#3-tools-and-development-platforms">3. Tools and Development Platforms</a></li><li><a href="#4-baseline-dsd-8-architecture">4. Baseline DSD-8 Architecture</a></li><li><a href="#5-instruction-set-architecture">5. Instruction Set Architecture</a></li><li><a href="#6-clock-level-instruction-execution">6. Clock-Level Instruction Execution</a></li><li><a href="#7-cpu-hardware-modules">7. CPU Hardware Modules</a></li><li><a href="#8-pwm-add-on-from-isa-instruction-to-two-timed-outputs">8. PWM Add-On: From ISA Instruction to Two Timed Outputs</a></li><li><a href="#9-standard-io-hardware">9. Standard I/O Hardware</a></li><li><a href="#10-development-process-and-gradual-integration">10. Development Process and Gradual Integration</a></li><li><a href="#11-testbench-design">11. Testbench Design</a></li><li><a href="#12-simulation-and-waveform-analysis">12. Simulation and Waveform Analysis</a></li><li><a href="#13-yosys-rtl-synthesis">13. Yosys RTL Synthesis</a></li><li><a href="#14-performance">14. Performance</a></li><li><a href="#15-bugs-and-resolutions">15. Bugs and Resolutions</a></li><li><a href="#16-final-demonstrations">16. Final Demonstrations</a></li><li><a href="#17-results-and-discussion">17. Results and Discussion</a></li><li><a href="#18-limitations-and-future-work">18. Limitations and Future Work</a></li><li><a href="#19-conclusion">19. Conclusion</a></li><li><a href="#20-references-and-appendices">20. References and Appendices</a></li></ol><a href="#video">Demonstration video</a><br><a href="#downloads">Downloads</a></aside>
 <main id="main"><section class="hero"><p class="eyebrow">Sukkur IBA University · Digital System Design</p><h1>A processor project you can inspect.</h1><p class="lead">Follow <code>sim/interrupt_smoke.asm</code> from PC 001 / E161 through bus acceptance at 75 ns and retirement at 85 ns, eleven PWM bytes read back in RAM, measured complementary outputs and concurrent timer polling. Every result links to recorded project evidence.</p><div class="actions"><a class="button" href="reports/TrySync_Engineering_Report.pdf">Download engineering report</a><a href="../doc/ENGINEERING_REPORT.md">Editable Markdown</a><a href="../dashboard/analysis.html">Measured graphs and FSM guide</a></div>
-<div class="metrics"><div><strong>62/62</strong>local baseline</div><div><strong>40/40</strong>public bounded runs</div><div><strong>7</strong>generic targets</div><div><strong>46</strong>netlist checks</div></div><p class="note">These layers overlap. The team-supplied video URL, title and author were checked through YouTube oEmbed; signed-out playback and technical-content review remain pending. No private score, physical FPGA result or completed defence is inferred. Documentation edition: 27 December 2026; 20 chapters / 40 actual PDF pages; full capture provenance is retained.</p></section>
+<div class="metrics"><div><strong>62/62</strong>local baseline</div><div><strong>40/40</strong>public bounded runs</div><div><strong>7</strong>generic targets</div><div><strong>46</strong>netlist checks</div></div><p class="note">These layers overlap. The team-supplied video URL, title and author were checked through YouTube oEmbed; signed-out playback and technical-content review remain pending. No private score, physical FPGA result or completed defence is inferred. Documentation edition: 27 December 2026; 20 chapters / 41 actual PDF pages; full capture provenance is retained.</p></section>
 <section class="reader"><h2>Choose a review path</h2><div class="cards"><div><h3>New to processors?</h3><p>Start with the overview and architecture, then inspect LDI and ADD in Chapter 6. A clock edge, an instruction retirement and an I/O acknowledgment are different events.</p><a href="#4-baseline-dsd-8-architecture">Read the overview</a></div><div><h3>Professor review</h3><p>Requirements, module behavior, gradual integration, bugs, test strategy and limitations are explicit. Contribution fields remain pending genuine team confirmation.</p><a href="#5-instruction-set-architecture">Inspect requirements</a></div><div><h3>Engineering review</h3><p>Accepted-data timing, random-bin integrity and the synthesized ROM defect explain the decisions behind the pass counts.</p><a href="#15-bugs-and-resolutions">Inspect bugs and fixes</a></div></div></section>
 <article aria-label="Comprehensive engineering report"><h1 id="trisync-dsd-8">TriSync DSD-8</h1>
 <h2 id="final-engineering-project-report">Final engineering project report</h2>
@@ -26,7 +26,7 @@
 </tr>
 <tr>
 <td>Authoritative repository</td>
-<td>iraslav/dsd8-TriSync-DSD; reviewed snapshot, 78a7e1f plus source-hashed working changes</td>
+<td>iraslav/dsd8-TriSync-DSD; reviewed snapshot, ce63a62 plus source-hashed working changes</td>
 </tr>
 <tr>
 <td>Scope</td>
@@ -87,92 +87,92 @@
 <tr>
 <td>3</td>
 <td>Tools and Development Platforms</td>
-<td style="text-align: right;">7</td>
+<td style="text-align: right;">8</td>
 </tr>
 <tr>
 <td>4</td>
 <td>Baseline DSD-8 Architecture</td>
-<td style="text-align: right;">8</td>
+<td style="text-align: right;">9</td>
 </tr>
 <tr>
 <td>5</td>
 <td>Instruction Set Architecture</td>
-<td style="text-align: right;">9</td>
+<td style="text-align: right;">10</td>
 </tr>
 <tr>
 <td>6</td>
 <td>Clock-Level Instruction Execution</td>
-<td style="text-align: right;">10</td>
+<td style="text-align: right;">11</td>
 </tr>
 <tr>
 <td>7</td>
 <td>CPU Hardware Modules</td>
-<td style="text-align: right;">13</td>
+<td style="text-align: right;">14</td>
 </tr>
 <tr>
 <td>8</td>
 <td>PWM Add-On: From ISA Instruction to Two Timed Outputs</td>
-<td style="text-align: right;">18</td>
+<td style="text-align: right;">19</td>
 </tr>
 <tr>
 <td>9</td>
 <td>Standard I/O Hardware</td>
-<td style="text-align: right;">24</td>
+<td style="text-align: right;">25</td>
 </tr>
 <tr>
 <td>10</td>
 <td>Development Process and Gradual Integration</td>
-<td style="text-align: right;">26</td>
+<td style="text-align: right;">27</td>
 </tr>
 <tr>
 <td>11</td>
 <td>Testbench Design</td>
-<td style="text-align: right;">27</td>
+<td style="text-align: right;">28</td>
 </tr>
 <tr>
 <td>12</td>
 <td>Simulation and Waveform Analysis</td>
-<td style="text-align: right;">28</td>
+<td style="text-align: right;">29</td>
 </tr>
 <tr>
 <td>13</td>
 <td>Yosys RTL Synthesis</td>
-<td style="text-align: right;">30</td>
+<td style="text-align: right;">31</td>
 </tr>
 <tr>
 <td>14</td>
 <td>Performance</td>
-<td style="text-align: right;">33</td>
+<td style="text-align: right;">34</td>
 </tr>
 <tr>
 <td>15</td>
 <td>Bugs and Resolutions</td>
-<td style="text-align: right;">34</td>
+<td style="text-align: right;">35</td>
 </tr>
 <tr>
 <td>16</td>
 <td>Final Demonstrations</td>
-<td style="text-align: right;">35</td>
+<td style="text-align: right;">36</td>
 </tr>
 <tr>
 <td>17</td>
 <td>Results and Discussion</td>
-<td style="text-align: right;">36</td>
+<td style="text-align: right;">37</td>
 </tr>
 <tr>
 <td>18</td>
 <td>Limitations and Future Work</td>
-<td style="text-align: right;">37</td>
+<td style="text-align: right;">38</td>
 </tr>
 <tr>
 <td>19</td>
 <td>Conclusion</td>
-<td style="text-align: right;">38</td>
+<td style="text-align: right;">39</td>
 </tr>
 <tr>
 <td>20</td>
 <td>References and Appendices</td>
-<td style="text-align: right;">39</td>
+<td style="text-align: right;">40</td>
 </tr>
 </tbody>
 </table>
@@ -203,182 +203,182 @@
 <tr>
 <td>4.1</td>
 <td>Complete system and wrapper boundaries</td>
-<td style="text-align: right;">8</td>
+<td style="text-align: right;">9</td>
 </tr>
 <tr>
 <td>6.1</td>
 <td>ADD instruction operand/result/writeback</td>
-<td style="text-align: right;">10</td>
+<td style="text-align: right;">11</td>
 </tr>
 <tr>
 <td>6.2</td>
 <td>CMP/BNE: taken, taken, fall-through</td>
-<td style="text-align: right;">11</td>
+<td style="text-align: right;">12</td>
 </tr>
 <tr>
 <td>6.3</td>
 <td>Pre-ack delayed I/O acceptance</td>
-<td style="text-align: right;">12</td>
+<td style="text-align: right;">13</td>
 </tr>
 <tr>
 <td>7.1</td>
 <td>Program counter hardware behavior</td>
-<td style="text-align: right;">13</td>
+<td style="text-align: right;">14</td>
 </tr>
 <tr>
 <td>7.2</td>
 <td>Instruction memory hardware behavior</td>
-<td style="text-align: right;">13</td>
+<td style="text-align: right;">14</td>
 </tr>
 <tr>
 <td>7.3</td>
 <td>Instruction decoder hardware behavior</td>
-<td style="text-align: right;">14</td>
+<td style="text-align: right;">15</td>
 </tr>
 <tr>
 <td>7.4</td>
 <td>Register file hardware behavior</td>
-<td style="text-align: right;">14</td>
+<td style="text-align: right;">15</td>
 </tr>
 <tr>
 <td>7.5</td>
 <td>Arithmetic logic unit hardware behavior</td>
-<td style="text-align: right;">15</td>
+<td style="text-align: right;">16</td>
 </tr>
 <tr>
 <td>7.6</td>
 <td>Flags register hardware behavior</td>
-<td style="text-align: right;">15</td>
+<td style="text-align: right;">16</td>
 </tr>
 <tr>
 <td>7.7</td>
 <td>Control unit hardware behavior</td>
-<td style="text-align: right;">16</td>
+<td style="text-align: right;">17</td>
 </tr>
 <tr>
 <td>7.8</td>
 <td>Data memory hardware behavior</td>
-<td style="text-align: right;">16</td>
+<td style="text-align: right;">17</td>
 </tr>
 <tr>
 <td>7.9</td>
 <td>CPU accepts volatile input exactly once</td>
-<td style="text-align: right;">17</td>
+<td style="text-align: right;">18</td>
 </tr>
 <tr>
 <td>8.1</td>
 <td>Conventional counter/comparator PWM model</td>
-<td style="text-align: right;">18</td>
+<td style="text-align: right;">19</td>
 </tr>
 <tr>
 <td>8.2</td>
 <td>CPU writes enables and reads PWM settings</td>
-<td style="text-align: right;">20</td>
+<td style="text-align: right;">21</td>
 </tr>
 <tr>
 <td>8.3</td>
 <td>Actual complementary dead-time</td>
-<td style="text-align: right;">21</td>
+<td style="text-align: right;">22</td>
 </tr>
 <tr>
 <td>8.4</td>
 <td>P255, D0, T0: zero active output</td>
-<td style="text-align: right;">22</td>
+<td style="text-align: right;">23</td>
 </tr>
 <tr>
 <td>8.5</td>
 <td>P255, D64, T0: approximately 25 percent</td>
-<td style="text-align: right;">22</td>
+<td style="text-align: right;">23</td>
 </tr>
 <tr>
 <td>8.6</td>
 <td>P255, D128, T0: approximately 50 percent</td>
-<td style="text-align: right;">22</td>
+<td style="text-align: right;">23</td>
 </tr>
 <tr>
 <td>8.7</td>
 <td>P255, D191, T0: approximately 75 percent</td>
-<td style="text-align: right;">23</td>
+<td style="text-align: right;">24</td>
 </tr>
 <tr>
 <td>8.8</td>
 <td>P255, D255, T0: full high-side request</td>
-<td style="text-align: right;">23</td>
+<td style="text-align: right;">24</td>
 </tr>
 <tr>
 <td>8.9</td>
 <td>Measured P255 duty sweep</td>
-<td style="text-align: right;">23</td>
+<td style="text-align: right;">24</td>
 </tr>
 <tr>
 <td>8.10</td>
 <td>Integrated A/B interval counts</td>
-<td style="text-align: right;">23</td>
+<td style="text-align: right;">24</td>
 </tr>
 <tr>
 <td>9.1</td>
 <td>Real RX-valid/read-clear/TX-busy sequence</td>
-<td style="text-align: right;">24</td>
+<td style="text-align: right;">25</td>
 </tr>
 <tr>
 <td>9.2</td>
 <td>Standard timer clear/enable/count/disable</td>
-<td style="text-align: right;">25</td>
+<td style="text-align: right;">26</td>
 </tr>
 <tr>
 <td>12.1</td>
 <td>Memory store/readback at the real top</td>
-<td style="text-align: right;">28</td>
+<td style="text-align: right;">29</td>
 </tr>
 <tr>
 <td>12.2</td>
 <td>Complete extended-system completion</td>
-<td style="text-align: right;">28</td>
+<td style="text-align: right;">29</td>
 </tr>
 <tr>
 <td>12.3</td>
 <td>Live browser view: recorded LDI/ADD execution</td>
-<td style="text-align: right;">29</td>
+<td style="text-align: right;">30</td>
 </tr>
 <tr>
 <td>12.4</td>
 <td>Live browser view: actual peripheral evidence</td>
-<td style="text-align: right;">29</td>
+<td style="text-align: right;">30</td>
 </tr>
 <tr>
 <td>13.1</td>
 <td>Yosys CPU: ALU instance and real ports</td>
-<td style="text-align: right;">30</td>
+<td style="text-align: right;">31</td>
 </tr>
 <tr>
 <td>13.2</td>
 <td>Yosys ALU: shared-arithmetic operator detail</td>
-<td style="text-align: right;">31</td>
+<td style="text-align: right;">32</td>
 </tr>
 <tr>
 <td>13.3</td>
 <td>Yosys RF: asynchronous memory-read port detail</td>
-<td style="text-align: right;">31</td>
+<td style="text-align: right;">32</td>
 </tr>
 <tr>
 <td>13.4</td>
 <td>Yosys PWM: channel-A instance detail</td>
-<td style="text-align: right;">32</td>
+<td style="text-align: right;">33</td>
 </tr>
 <tr>
 <td>13.5</td>
 <td>Yosys UART: TX-busy net detail</td>
-<td style="text-align: right;">32</td>
+<td style="text-align: right;">33</td>
 </tr>
 <tr>
 <td>14.1</td>
 <td>Multiply and popcount results</td>
-<td style="text-align: right;">33</td>
+<td style="text-align: right;">34</td>
 </tr>
 <tr>
 <td>14.2</td>
 <td>Yosys 0.71 resources</td>
-<td style="text-align: right;">33</td>
+<td style="text-align: right;">34</td>
 </tr>
 </tbody>
 </table>
@@ -405,112 +405,112 @@
 <tr>
 <td>3.1</td>
 <td>Development tools and evidence limitations</td>
-<td style="text-align: right;">7</td>
+<td style="text-align: right;">8</td>
 </tr>
 <tr>
 <td>4.1</td>
 <td>As-built processor and programmer model</td>
-<td style="text-align: right;">8</td>
+<td style="text-align: right;">9</td>
 </tr>
 <tr>
 <td>5.1</td>
 <td>Frozen instruction-set summary</td>
-<td style="text-align: right;">9</td>
+<td style="text-align: right;">10</td>
 </tr>
 <tr>
 <td>5.2</td>
 <td>Branch-condition encoding</td>
-<td style="text-align: right;">9</td>
+<td style="text-align: right;">10</td>
 </tr>
 <tr>
 <td>5.3</td>
 <td>Assembler source and emitted instruction words</td>
-<td style="text-align: right;">9</td>
+<td style="text-align: right;">10</td>
 </tr>
 <tr>
 <td>6.1</td>
 <td>Per-edge LDI and ADD execution</td>
-<td style="text-align: right;">10</td>
+<td style="text-align: right;">11</td>
 </tr>
 <tr>
 <td>6.2</td>
 <td>Per-edge compare and branch execution</td>
-<td style="text-align: right;">11</td>
+<td style="text-align: right;">12</td>
 </tr>
 <tr>
 <td>6.3</td>
 <td>Per-edge RAM and delayed-I/O execution</td>
-<td style="text-align: right;">12</td>
+<td style="text-align: right;">13</td>
 </tr>
 <tr>
 <td>8.1</td>
 <td>PWM register map and programmed values</td>
-<td style="text-align: right;">18</td>
+<td style="text-align: right;">19</td>
 </tr>
 <tr>
 <td>8.2</td>
 <td>CPU issue, acceptance and retirement edges</td>
-<td style="text-align: right;">19</td>
+<td style="text-align: right;">20</td>
 </tr>
 <tr>
 <td>8.3</td>
 <td>Integrated PWM output widths measured from the VCD</td>
-<td style="text-align: right;">19</td>
+<td style="text-align: right;">20</td>
 </tr>
 <tr>
 <td>8.4</td>
 <td>Period-255 duty sweep measurements</td>
-<td style="text-align: right;">22</td>
+<td style="text-align: right;">23</td>
 </tr>
 <tr>
 <td>9.1</td>
 <td>Standard and optional I/O port contracts</td>
-<td style="text-align: right;">25</td>
+<td style="text-align: right;">26</td>
 </tr>
 <tr>
 <td>10.1</td>
 <td>Progressive integration checkpoints</td>
-<td style="text-align: right;">26</td>
+<td style="text-align: right;">27</td>
 </tr>
 <tr>
 <td>11.1</td>
 <td>Verification oracles and scope</td>
-<td style="text-align: right;">27</td>
+<td style="text-align: right;">28</td>
 </tr>
 <tr>
 <td>14.1</td>
 <td>Measured processor execution performance</td>
-<td style="text-align: right;">33</td>
+<td style="text-align: right;">34</td>
 </tr>
 <tr>
 <td>14.2</td>
 <td>Generic synthesis resources, not FPGA utilization</td>
-<td style="text-align: right;">33</td>
+<td style="text-align: right;">34</td>
 </tr>
 <tr>
 <td>15.1</td>
 <td>Observed defects and verified corrections</td>
-<td style="text-align: right;">34</td>
+<td style="text-align: right;">35</td>
 </tr>
 <tr>
 <td>16.1</td>
 <td>Demonstration programs and measured results</td>
-<td style="text-align: right;">35</td>
+<td style="text-align: right;">36</td>
 </tr>
 <tr>
 <td>17.1</td>
 <td>Verification conclusions and evidence limits</td>
-<td style="text-align: right;">36</td>
+<td style="text-align: right;">37</td>
 </tr>
 <tr>
 <td>20.1</td>
 <td>Primary project and technical sources</td>
-<td style="text-align: right;">39</td>
+<td style="text-align: right;">40</td>
 </tr>
 <tr>
 <td>20.2</td>
 <td>Human confirmation and assessment status</td>
-<td style="text-align: right;">40</td>
+<td style="text-align: right;">41</td>
 </tr>
 </tbody>
 </table>
@@ -526,24 +526,28 @@
 <p>Academic significance comes from reasoning about state, control, encoding, arithmetic flags and verification oracles. Employer-facing value comes from diagnosable failures, source-backed claims and executable reproduction steps. Neither audience benefits from unsupported hardware statements or inflated test totals.</p>
 <h3 id="scope-and-reading-sequence">Scope and reading sequence</h3>
 <p>The baseline is a serialized multi-cycle Harvard CPU. Extensions use ordinary port transactions and do not change opcodes. Event handling is polling, not CPU interrupt entry. This report follows introduction/team/objectives/tools/requirements, baseline architecture/ISA/encoding, clock-level execution, modules, PWM/standard I/O, integration/tests/waves, synthesis/performance/bugs/results and limitations.</p>
-<p>The current deliverable is digital RTL and functional netlist evidence. Physical FPGA timing, pin constraints, board measurements and analog serial/PWM behavior are not supplied. Personal responsibility statements, private grading, signed-out video review and oral defence require actual human confirmation. Chapter 18 lists the remaining interface interpretations and future work.</p>
+<p>The current deliverable is digital RTL and functional netlist evidence. Physical FPGA timing, pin constraints, board measurements and analog serial/PWM behavior are not supplied. The group leader confirmed the individual contribution and learning summaries on 28 December 2026. Individual signatures, private grading, signed-out video review and oral defence require separate confirmation. Chapter 18 lists the remaining interface interpretations and future work.</p>
 <!-- pagebreak -->
 
 <h2 id="2-team-and-project-planning">2. Team and Project Planning</h2>
-<p>The named members are Muhammad Zuhaib, Farooq Ahmed and Abdul Wasia. Git author records and presentation speaking assignments do not prove sole design ownership. Starter comments naming Member A/B/C are role placeholders, not permission to assign students retroactively.</p>
+<p>The team members are Abdul Wasia (Group Leader), Farooq Ahmed and Muhammad Zuhaib, all of Sukkur IBA University. The baseline processor was provided by the instructor. The group leader confirmed the responsibilities and learning summaries below on 28 December 2026. Git history records change provenance and AI assistance without establishing exclusive authorship.</p>
 <p><strong>Table 2.1 — Recorded team roles and confirmation status.</strong>
-| Member | Programme | Evidence and confirmation needed |
+| Member | Programme | Confirmed contribution |
 | --- | --- | --- |
-| Abdul Wasia | BE CSE — Group Leader | Named Git records exist; distinguish personal implementation, integration, review and AI assistance |
-| Farooq Ahmed | BE CSE — Member | Personal file/test/review scope and signed reflection: to be confirmed by team |
-| Muhammad Zuhaib | BE EE — Member | Personal file/test/review scope and signed reflection: to be confirmed by team |</p>
-<p>The existing <a href="TEAM.md">team record</a> supplies commit references and editable confirmation prompts. Copilot attribution is not a fourth student. OpenCode/AI-assisted implementation and documentation must be distinguished from an individual's unaided contribution and understanding.</p>
+| Abdul Wasia | BE CSE — Group Leader | Project coordination, system integration, PWM implementation, verification, engineering documentation, dashboard development and GitHub publication. |
+| Farooq Ahmed | BE CSE — Member | PWM and timer analysis, complementary waveform verification, duty-cycle calculations and peripheral operation. |
+| Muhammad Zuhaib | BE EE — Member | Analysis of the instructor-provided processor architecture, instruction execution, datapath, ALU and control FSM. |</p>
+<h3 id="individual-learning-reflections">Individual learning reflections</h3>
+<p><strong>Abdul Wasia.</strong> I learned how hardware integration, RTL verification and Yosys synthesis work together. I also developed an understanding of why accurate test accounting and reproducible evidence are essential in engineering.</p>
+<p><strong>Farooq Ahmed.</strong> I learned how counters, comparators and dead-time logic generate complementary PWM signals and prevent output overlap in digital simulation.</p>
+<p><strong>Muhammad Zuhaib.</strong> I learned how assembly instructions travel through the processor's fetch, execute and writeback stages, and how timing diagrams demonstrate correct hardware operation.</p>
+<p>The <a href="TEAM.md">team record</a> provides role descriptions and supporting evidence. AI-assisted work is acknowledged. Individual signatures and oral-defence completion remain separate confirmation items.</p>
 <p>As shown in Figure 2.1, The points are actual delivered Git milestones; they do not reconstruct labour durations, member allocation or an original Gantt schedule.</p>
 <figure><img loading="lazy" alt="Recorded milestone timeline" src="assets/engineering/timeline.svg" /><figcaption><strong>Figure 2.1 — Recorded milestone timeline.</strong> The points are actual delivered Git milestones; they do not reconstruct labour durations, member allocation or an original Gantt schedule.</figcaption></figure>
 <p><strong>Source:</strong> <a href="assets/engineering/manifest.json">source-derived architecture and diagram provenance</a> · <a href="../rtl/dsd8_cpu.v">RTL</a>.</p>
 <h3 id="dependencies-and-integration-strategy">Dependencies and integration strategy</h3>
 <p>Decoder/ALU/RF/flags/PC/RAM tests precede core integration. Trace-verified CPU behavior precedes real ROM/bus tests. Peripheral unit contracts precede CPU programming/readback. Serial wires and full-system side effects precede documentation claims. Generic netlist execution follows synthesis, because structural success alone cannot establish correct ROM initialization.</p>
-<p>The specification's W11–W16 milestones are relative weeks; absolute planning dates and historical task durations are unrecorded. A genuine Gantt can be completed only from team records. This evidence-backed milestone view is the honest available substitute. Contribution signatures, personal learning accounts and final presentation allocation remain to be confirmed.</p>
+<p>The specification's W11–W16 milestones are relative weeks; absolute planning dates and historical task durations are unrecorded. A genuine Gantt can be completed only from team records. This evidence-backed milestone view is the honest available substitute. Individual signatures and final oral-defence completion remain to be confirmed.</p>
 <!-- pagebreak -->
 
 <h2 id="3-tools-and-development-platforms">3. Tools and Development Platforms</h2>
@@ -1212,7 +1216,7 @@ python run_dashboard.py --no-browser --port 8080
 <p>The original baseline top has no serial pins. A separate serial shell proves actual RX/TX without changing frozen pins; it is not an assertion that serial and optional PWM are combined in one board wrapper. The RAM reset extension versus omitted PDF reset pin, and the taken-self-loop escape wording, require instructor clarification. Public C26 execution does not close every interpretation.</p>
 <p>The core is serialized, with no hardware multiply/call/IRQ. Events are polled. UART receives one unread byte; PWM register writes are live and non-atomic. Software should configure disabled channels. No asynchronous shutdown or safety interlock is claimed.</p>
 <h3 id="human-and-assessment-boundaries">Human and assessment boundaries</h3>
-<p>Student IDs, instructor/section/session and signed contributions/reflections are <strong>to be confirmed by team</strong>. Git identity does not prove personal implementation or hours. Private suite, reciprocal review approval, individual 10-minute defence and recorded video remain pending. The 7:30 storyboard is not a playable video. Missing professor audio/original LMS announcement cannot be transcribed or authenticated.</p>
+<p>The group leader confirmed contribution and learning summaries; separate individual signatures and student IDs/section/session still require confirmation. Git identity does not prove personal implementation or hours. Private suite, reciprocal review approval, individual 10-minute defence and recorded video remain pending. The 7:30 storyboard is not a playable video. Missing professor audio/original LMS announcement cannot be transcribed or authenticated.</p>
 <h3 id="future-work">Future work</h3>
 <p>Candidate improvements are atomic/shadow PWM commit, UART FIFO, software optimization and verified synchronous-memory inference. Pipeline or CPU interrupt entry would require approval and new architectural verification. A future board effort needs a specific device/clock/pins/constraints, actual implementation reports and bench measurements. None is counted as implemented.</p>
 <p>This local session does not commit, push, merge, open PRs or change instructor remote history. The workspace is left for review with an exact Git status record.</p>
@@ -1275,7 +1279,7 @@ python scripts/build_engineering_report.py
 | Item | Truthful current status |
 | --- | --- |
 | IDs/instructor/section | To be confirmed by team |
-| Personal ownership/reflection | Signed individual account pending |
+| Personal ownership/reflection | Group-leader-confirmed summaries; individual signatures pending |
 | Reciprocal review/private grade | No authenticated approval/result supplied |
 | Video/oral defence | Team-provided URL, title and 13:41 runtime recorded; signed-out playback and technical-content review pending; attendance unconfirmed |
 | Physical requirement/results | Missing later announcement/audio; no board evidence |</p>

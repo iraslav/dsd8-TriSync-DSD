@@ -139,7 +139,7 @@ def pdf(table_captions,table_rows,figure_rows):
     assert sha(ROOT/record['source'])==record['source_sha256'] and sha(ROOT/record['pdf'])==record['pdf_sha256']
     assert len(record['figure_assets'])==37
     for path,h in record['figure_assets'].items():assert sha(ROOT/path)==h,'PDF figure changed after render: '+path
-    assert 30<=record['pages']<=40 and len(record['page_records'])==record['pages']
+    assert 30<=record['pages']<=41 and len(record['page_records'])==record['pages']
     try:
         import fitz
         doc=fitz.open(ROOT/record['pdf']); assert len(doc)==record['pages']

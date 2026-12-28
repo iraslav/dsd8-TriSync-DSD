@@ -2,8 +2,8 @@
   "waveforms": {
     "ldi": {
       "source": "docs/evidence/spec/tb_dsd8_top_ldi_add.vcd.gz",
-      "archive_sha256": "5417fc9654f439e909e9aaf29b5825edc83dbcff9be78f8e7046c3db72c8bfdb",
-      "vcd_sha256": "0d7727a9031f38fcd70951aef5553a2a577e36ffd8c789b766ac97f280ba28eb",
+      "archive_sha256": "c72d154890f5ab219e1162fb0eb71f33aebaa7b14acf9401eacd8be4a0f5aa42",
+      "vcd_sha256": "a644cd1174b6ef95fa62adc3d6f48619c194c3038d15ee8b4dbba08a3349656f",
       "view": {
         "capture": "tb_dsd8_top",
         "title": "LDI R1,5: fetch, execute, commit",
@@ -55,8 +55,8 @@
     },
     "add": {
       "source": "docs/evidence/spec/tb_dsd8_top_ldi_add.vcd.gz",
-      "archive_sha256": "5417fc9654f439e909e9aaf29b5825edc83dbcff9be78f8e7046c3db72c8bfdb",
-      "vcd_sha256": "0d7727a9031f38fcd70951aef5553a2a577e36ffd8c789b766ac97f280ba28eb",
+      "archive_sha256": "c72d154890f5ab219e1162fb0eb71f33aebaa7b14acf9401eacd8be4a0f5aa42",
+      "vcd_sha256": "a644cd1174b6ef95fa62adc3d6f48619c194c3038d15ee8b4dbba08a3349656f",
       "view": {
         "capture": "tb_dsd8_top",
         "title": "ADD R3,R1,R2: 05 + 03 = 08",
@@ -112,8 +112,8 @@
     },
     "branch": {
       "source": "docs/evidence/spec/tb_dsd8_top_compare_loop.vcd.gz",
-      "archive_sha256": "ae41218113afb4c58210a83b0750c471254b801f92505b7ccca5779164c4031f",
-      "vcd_sha256": "4053ddaa623687cdc2aabb71032f6c884aeb7441043dc6158fcd6d74d43210f5",
+      "archive_sha256": "1f4b18095682a54f3c02eb36397f478b0c53f6bbd0ce50ecb70f6544917dd0a7",
+      "vcd_sha256": "dd1d69811dfc9bd1590d56df3c8fbf8e343a2556d9b23a6498ec6b94e68c0798",
       "view": {
         "capture": "tb_dsd8_top",
         "title": "CMP and BNE: final taken branch and loop exit",
@@ -167,8 +167,8 @@
     },
     "ram": {
       "source": "docs/evidence/spec/tb_dsd8_top_walkthrough.vcd.gz",
-      "archive_sha256": "503493166b5b711187f0f006edb47aee2f0f68a6c3bce8985e39d436b0ed1413",
-      "vcd_sha256": "3e29d51a5ffbc79da9a653fb0edbd72575c6b00a1d32f2a843ffaad79beea44d",
+      "archive_sha256": "44ca3b966288556c6b77b6caa378b7f6652835bee7275446585a75d1e91b1cd8",
+      "vcd_sha256": "840bd52d559028e68bce62345180bcc9b163652d1b0b16ee91dcf0b640d14592",
       "view": {
         "capture": "tb_dsd8_top",
         "title": "RAM store and load: address 2A, byte 05",
@@ -226,8 +226,8 @@
     },
     "handshake": {
       "source": "docs/evidence/spec/tb_dsd8_top_walkthrough.vcd.gz",
-      "archive_sha256": "503493166b5b711187f0f006edb47aee2f0f68a6c3bce8985e39d436b0ed1413",
-      "vcd_sha256": "3e29d51a5ffbc79da9a653fb0edbd72575c6b00a1d32f2a843ffaad79beea44d",
+      "archive_sha256": "44ca3b966288556c6b77b6caa378b7f6652835bee7275446585a75d1e91b1cd8",
+      "vcd_sha256": "840bd52d559028e68bce62345180bcc9b163652d1b0b16ee91dcf0b640d14592",
       "view": {
         "capture": "tb_dsd8_top",
         "title": "SLOW_ECHO: pre-ack waits, accepted input, later writeback",
@@ -287,8 +287,8 @@
     },
     "uart": {
       "source": "docs/evidence/spec/tb_uart_echo.vcd.gz",
-      "archive_sha256": "79cb99b8fa9a4374ed30b19341e92b2f180dd6c468985261a027fbaa5ad3ad6d",
-      "vcd_sha256": "d1dd9ba2d02e7665c6ece6588b0f2a25876fce2d55609e3ff8efd1b53b60bf6e",
+      "archive_sha256": "e9a574ac49f746080b1c9b8b0e7daeb4ddb4915cb134034a81c8c73173bde8db",
+      "vcd_sha256": "343371234e10911aa4503613a13ec7bbf00f2607bb2cc7369877c26613cc0c56",
       "view": {
         "capture": "tb_uart_echo",
         "title": "Serial H: RX valid, accepting read-to-clear, TX busy",
@@ -346,8 +346,8 @@
     },
     "timer": {
       "source": "docs/evidence/spec/tb_standard_io.vcd.gz",
-      "archive_sha256": "4dfc19c5c43062f69c09f2c91579013936419e31a5be763851e986408e83e319",
-      "vcd_sha256": "5f3c7527d602a1d71040e4587ef99c7582eaae2a80e0dcb3adc5ef8fdfb3e54d",
+      "archive_sha256": "1f1afc7cdd2c889f4035ab689d418933218d0550746935c7eb6dec570ac709ec",
+      "vcd_sha256": "8d37a03017364ae845220cdbbf026f7b162132d8ecc0b616452ab550cb4cdb8f",
       "view": {
         "capture": "tb_standard_io",
         "title": "Standard timer: clear+enable, count, then disable",
@@ -399,8 +399,8 @@
     },
     "pwm": {
       "source": "docs/evidence/spec/tb_pwm_demo.vcd.gz",
-      "archive_sha256": "b23456462b3822ae3f720d6ea734db779479ce47d7c03be6bd49a9aa31c05b54",
-      "vcd_sha256": "1a78c82e37c62658e02494baa52063ee0079e6c79442af26563460f91aa5f1dc",
+      "archive_sha256": "2e7d5f9fec700c98ce1bc894d655c39e3ad757e89b63b1d4841c5ad8a6355865",
+      "vcd_sha256": "af4d92afb14a0d2a95a3495a2a5a1793a82b1ca00a4a49d9a33e374f75e9351e",
       "view": {
         "capture": "tb_pwm_demo",
         "title": "Complementary PWM: independent channels and real dead-time",
@@ -479,7 +479,7 @@
     "rtl/pwm_controller.v": "c43619a9518fb0b3757fe556c5b39edd014ff81efb2e5e255bc970f208ff04fa",
     "doc/interrupt_addon.md": "6d25046e1d384f0addd8a89a3fe04512756ed857b1f8765f8ef88db111e06312",
     "docs/evidence/spec/tb_uart_echo.log": "2bd87a4735136e7d18c17ac336b98b15822a28fc845608e0eded8b35807bb840",
-    "docs/TEAM.md": "e321d0eb70354b94abd2a1d53e3a3b796194b7832a634d10a10980f6e87a31f5"
+    "docs/TEAM.md": "6837290e572ccc0f970e888262cef823745042425348920352813b3ff57d6c7b"
   },
   "generator": "scripts/build_documentation_assets.py"
 }

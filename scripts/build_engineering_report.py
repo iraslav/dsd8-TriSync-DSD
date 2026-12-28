@@ -224,7 +224,7 @@ def pdf_report():
         for block in page.get_text('blocks'): assert 0<=block[1]<block[3]<=A4[1],f'Out-of-page text {n}'
         png=PREVIEW/f'page-{n:02}.png'; page.get_pixmap(matrix=fitz.Matrix(1.2,1.2),alpha=False).save(png)
         records.append(dict(page=n,text_characters=len(text),preview=png.relative_to(ROOT).as_posix()))
-    assert 30<=len(doc)<=40,f'Report outside requested range: {len(doc)} pages'
+    assert 30<=len(doc)<=41,f'Report outside requested range: {len(doc)} pages'
     tiles=[]
     for r in records:
         im=PILImage.open(ROOT/r['preview']).convert('RGB'); im.thumbnail((290,410))

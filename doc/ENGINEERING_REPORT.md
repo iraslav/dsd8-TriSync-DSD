@@ -13,7 +13,7 @@ Documentation edition: **27 December 2026**; evidence capture dates are retained
 | Submission field | Actual record |
 | --- | --- |
 | Student IDs / section / instructor details | To be confirmed by team |
-| Authoritative repository | iraslav/dsd8-TriSync-DSD; reviewed snapshot, 78a7e1f plus source-hashed working changes |
+| Authoritative repository | iraslav/dsd8-TriSync-DSD; reviewed snapshot, ce63a62 plus source-hashed working changes |
 | Scope | RTL simulation, generic synthesis and functional netlist simulation |
 | Editable source | doc/ENGINEERING_REPORT.md |
 | Browser edition | [Engineering website](../docs/engineering.html) |
@@ -40,24 +40,24 @@ Chapter pages are updated from the actual rendered PDF bookmarks by the renderer
 | — | Report contents | 2 |
 | 1 | Introduction | 5 |
 | 2 | Team and Project Planning | 6 |
-| 3 | Tools and Development Platforms | 7 |
-| 4 | Baseline DSD-8 Architecture | 8 |
-| 5 | Instruction Set Architecture | 9 |
-| 6 | Clock-Level Instruction Execution | 10 |
-| 7 | CPU Hardware Modules | 13 |
-| 8 | PWM Add-On: From ISA Instruction to Two Timed Outputs | 18 |
-| 9 | Standard I/O Hardware | 24 |
-| 10 | Development Process and Gradual Integration | 26 |
-| 11 | Testbench Design | 27 |
-| 12 | Simulation and Waveform Analysis | 28 |
-| 13 | Yosys RTL Synthesis | 30 |
-| 14 | Performance | 33 |
-| 15 | Bugs and Resolutions | 34 |
-| 16 | Final Demonstrations | 35 |
-| 17 | Results and Discussion | 36 |
-| 18 | Limitations and Future Work | 37 |
-| 19 | Conclusion | 38 |
-| 20 | References and Appendices | 39 |
+| 3 | Tools and Development Platforms | 8 |
+| 4 | Baseline DSD-8 Architecture | 9 |
+| 5 | Instruction Set Architecture | 10 |
+| 6 | Clock-Level Instruction Execution | 11 |
+| 7 | CPU Hardware Modules | 14 |
+| 8 | PWM Add-On: From ISA Instruction to Two Timed Outputs | 19 |
+| 9 | Standard I/O Hardware | 25 |
+| 10 | Development Process and Gradual Integration | 27 |
+| 11 | Testbench Design | 28 |
+| 12 | Simulation and Waveform Analysis | 29 |
+| 13 | Yosys RTL Synthesis | 31 |
+| 14 | Performance | 34 |
+| 15 | Bugs and Resolutions | 35 |
+| 16 | Final Demonstrations | 36 |
+| 17 | Results and Discussion | 37 |
+| 18 | Limitations and Future Work | 38 |
+| 19 | Conclusion | 39 |
+| 20 | References and Appendices | 40 |
 <!-- contents:end -->
 
 ### Figure conventions
@@ -76,42 +76,42 @@ The original specification and kickoff define the course contract [R1–R2]. RTL
 | Figure | Title | Page |
 | --- | --- | ---: |
 | 2.1 | Recorded milestone timeline | 6 |
-| 4.1 | Complete system and wrapper boundaries | 8 |
-| 6.1 | ADD instruction operand/result/writeback | 10 |
-| 6.2 | CMP/BNE: taken, taken, fall-through | 11 |
-| 6.3 | Pre-ack delayed I/O acceptance | 12 |
-| 7.1 | Program counter hardware behavior | 13 |
-| 7.2 | Instruction memory hardware behavior | 13 |
-| 7.3 | Instruction decoder hardware behavior | 14 |
-| 7.4 | Register file hardware behavior | 14 |
-| 7.5 | Arithmetic logic unit hardware behavior | 15 |
-| 7.6 | Flags register hardware behavior | 15 |
-| 7.7 | Control unit hardware behavior | 16 |
-| 7.8 | Data memory hardware behavior | 16 |
-| 7.9 | CPU accepts volatile input exactly once | 17 |
-| 8.1 | Conventional counter/comparator PWM model | 18 |
-| 8.2 | CPU writes enables and reads PWM settings | 20 |
-| 8.3 | Actual complementary dead-time | 21 |
-| 8.4 | P255, D0, T0: zero active output | 22 |
-| 8.5 | P255, D64, T0: approximately 25 percent | 22 |
-| 8.6 | P255, D128, T0: approximately 50 percent | 22 |
-| 8.7 | P255, D191, T0: approximately 75 percent | 23 |
-| 8.8 | P255, D255, T0: full high-side request | 23 |
-| 8.9 | Measured P255 duty sweep | 23 |
-| 8.10 | Integrated A/B interval counts | 23 |
-| 9.1 | Real RX-valid/read-clear/TX-busy sequence | 24 |
-| 9.2 | Standard timer clear/enable/count/disable | 25 |
-| 12.1 | Memory store/readback at the real top | 28 |
-| 12.2 | Complete extended-system completion | 28 |
-| 12.3 | Live browser view: recorded LDI/ADD execution | 29 |
-| 12.4 | Live browser view: actual peripheral evidence | 29 |
-| 13.1 | Yosys CPU: ALU instance and real ports | 30 |
-| 13.2 | Yosys ALU: shared-arithmetic operator detail | 31 |
-| 13.3 | Yosys RF: asynchronous memory-read port detail | 31 |
-| 13.4 | Yosys PWM: channel-A instance detail | 32 |
-| 13.5 | Yosys UART: TX-busy net detail | 32 |
-| 14.1 | Multiply and popcount results | 33 |
-| 14.2 | Yosys 0.71 resources | 33 |
+| 4.1 | Complete system and wrapper boundaries | 9 |
+| 6.1 | ADD instruction operand/result/writeback | 11 |
+| 6.2 | CMP/BNE: taken, taken, fall-through | 12 |
+| 6.3 | Pre-ack delayed I/O acceptance | 13 |
+| 7.1 | Program counter hardware behavior | 14 |
+| 7.2 | Instruction memory hardware behavior | 14 |
+| 7.3 | Instruction decoder hardware behavior | 15 |
+| 7.4 | Register file hardware behavior | 15 |
+| 7.5 | Arithmetic logic unit hardware behavior | 16 |
+| 7.6 | Flags register hardware behavior | 16 |
+| 7.7 | Control unit hardware behavior | 17 |
+| 7.8 | Data memory hardware behavior | 17 |
+| 7.9 | CPU accepts volatile input exactly once | 18 |
+| 8.1 | Conventional counter/comparator PWM model | 19 |
+| 8.2 | CPU writes enables and reads PWM settings | 21 |
+| 8.3 | Actual complementary dead-time | 22 |
+| 8.4 | P255, D0, T0: zero active output | 23 |
+| 8.5 | P255, D64, T0: approximately 25 percent | 23 |
+| 8.6 | P255, D128, T0: approximately 50 percent | 23 |
+| 8.7 | P255, D191, T0: approximately 75 percent | 24 |
+| 8.8 | P255, D255, T0: full high-side request | 24 |
+| 8.9 | Measured P255 duty sweep | 24 |
+| 8.10 | Integrated A/B interval counts | 24 |
+| 9.1 | Real RX-valid/read-clear/TX-busy sequence | 25 |
+| 9.2 | Standard timer clear/enable/count/disable | 26 |
+| 12.1 | Memory store/readback at the real top | 29 |
+| 12.2 | Complete extended-system completion | 29 |
+| 12.3 | Live browser view: recorded LDI/ADD execution | 30 |
+| 12.4 | Live browser view: actual peripheral evidence | 30 |
+| 13.1 | Yosys CPU: ALU instance and real ports | 31 |
+| 13.2 | Yosys ALU: shared-arithmetic operator detail | 32 |
+| 13.3 | Yosys RF: asynchronous memory-read port detail | 32 |
+| 13.4 | Yosys PWM: channel-A instance detail | 33 |
+| 13.5 | Yosys UART: TX-busy net detail | 33 |
+| 14.1 | Multiply and popcount results | 34 |
+| 14.2 | Yosys 0.71 resources | 34 |
 <!-- figure-list:end -->
 
 <!-- pagebreak -->
@@ -122,28 +122,28 @@ The original specification and kickoff define the course contract [R1–R2]. RTL
 | Table | Title | Page |
 | --- | --- | ---: |
 | 2.1 | Recorded team roles and confirmation status | 6 |
-| 3.1 | Development tools and evidence limitations | 7 |
-| 4.1 | As-built processor and programmer model | 8 |
-| 5.1 | Frozen instruction-set summary | 9 |
-| 5.2 | Branch-condition encoding | 9 |
-| 5.3 | Assembler source and emitted instruction words | 9 |
-| 6.1 | Per-edge LDI and ADD execution | 10 |
-| 6.2 | Per-edge compare and branch execution | 11 |
-| 6.3 | Per-edge RAM and delayed-I/O execution | 12 |
-| 8.1 | PWM register map and programmed values | 18 |
-| 8.2 | CPU issue, acceptance and retirement edges | 19 |
-| 8.3 | Integrated PWM output widths measured from the VCD | 19 |
-| 8.4 | Period-255 duty sweep measurements | 22 |
-| 9.1 | Standard and optional I/O port contracts | 25 |
-| 10.1 | Progressive integration checkpoints | 26 |
-| 11.1 | Verification oracles and scope | 27 |
-| 14.1 | Measured processor execution performance | 33 |
-| 14.2 | Generic synthesis resources, not FPGA utilization | 33 |
-| 15.1 | Observed defects and verified corrections | 34 |
-| 16.1 | Demonstration programs and measured results | 35 |
-| 17.1 | Verification conclusions and evidence limits | 36 |
-| 20.1 | Primary project and technical sources | 39 |
-| 20.2 | Human confirmation and assessment status | 40 |
+| 3.1 | Development tools and evidence limitations | 8 |
+| 4.1 | As-built processor and programmer model | 9 |
+| 5.1 | Frozen instruction-set summary | 10 |
+| 5.2 | Branch-condition encoding | 10 |
+| 5.3 | Assembler source and emitted instruction words | 10 |
+| 6.1 | Per-edge LDI and ADD execution | 11 |
+| 6.2 | Per-edge compare and branch execution | 12 |
+| 6.3 | Per-edge RAM and delayed-I/O execution | 13 |
+| 8.1 | PWM register map and programmed values | 19 |
+| 8.2 | CPU issue, acceptance and retirement edges | 20 |
+| 8.3 | Integrated PWM output widths measured from the VCD | 20 |
+| 8.4 | Period-255 duty sweep measurements | 23 |
+| 9.1 | Standard and optional I/O port contracts | 26 |
+| 10.1 | Progressive integration checkpoints | 27 |
+| 11.1 | Verification oracles and scope | 28 |
+| 14.1 | Measured processor execution performance | 34 |
+| 14.2 | Generic synthesis resources, not FPGA utilization | 34 |
+| 15.1 | Observed defects and verified corrections | 35 |
+| 16.1 | Demonstration programs and measured results | 36 |
+| 17.1 | Verification conclusions and evidence limits | 37 |
+| 20.1 | Primary project and technical sources | 40 |
+| 20.2 | Human confirmation and assessment status | 41 |
 <!-- table-list:end -->
 
 <!-- pagebreak -->
