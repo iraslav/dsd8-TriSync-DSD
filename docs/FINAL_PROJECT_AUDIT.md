@@ -4,7 +4,7 @@
 
 **TrySync DSD-8 · Sukkur IBA University, Pakistan · Digital System Design**
 
-**Abdul Wasia (Group Leader, BE CSE) · Farooq Ahmed (BE CSE) · Muhammad Zuhaib (BE EE)**
+**Sukkur IBA University:** Abdul Wasia (Department of Computer Systems Engineering, Group Leader), Farooq Ahmed (Department of Computer Systems Engineering), and Muhammad Zuhaib (Department of Electrical Engineering).
 
 ## Main finding
 

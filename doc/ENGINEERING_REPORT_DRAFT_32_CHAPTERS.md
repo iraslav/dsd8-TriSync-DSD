@@ -15,7 +15,6 @@ Documentation edition: **9 December 2026**. Measurements refer to the retained c
 | Submission detail | Record |
 | --- | --- |
 | Project names | TrySync / TriSync, as used in repository and presentation |
-| Student IDs | **To be confirmed by team** |
 | Instructor, section and academic session | **To be confirmed by team** |
 | Implementation scope | Synthesizable Verilog RTL, simulation, generic synthesis and zero-delay netlist verification |
 | Main editable source | `doc/ENGINEERING_REPORT.md` |
@@ -855,7 +854,7 @@ The optional report dependencies and environment setup are in [DOCUMENTATION_BUI
 
 | Confirmation required | Current truthful placeholder |
 | --- | --- |
-| IDs, instructor, section/session | To be confirmed by team |
+| Instructor and section/session | To be confirmed by team |
 | Personal delegation and reflection | Each member must sign their actual account |
 | Reciprocal partner review | Findings/responses/approval pending |
 | Oral defence | Preparation available; attendance/completion unconfirmed |

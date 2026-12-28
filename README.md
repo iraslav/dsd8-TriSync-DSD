@@ -29,15 +29,15 @@ These layers overlap; they are not 148 independent cases. The dashboard replays 
 
 ## 2. Team information
 
-All members are enrolled at Sukkur IBA University, BE Digital System Design project.
+**Sukkur IBA University — Digital System Design**
 
-| Order | Member | Programme | Role | Contribution record |
-| ---: | --- | --- | --- | --- |
-| 1 | Abdul Wasia | BE CSE | Group Leader | Personal implementation, integration, tests/reviews and reflection to be confirmed |
-| 2 | Farooq Ahmed | BE CSE | Member | Personal implementation, tests/reviews and reflection to be confirmed |
-| 3 | Muhammad Zuhaib | BE EE | Member | Personal implementation, tests/reviews and reflection to be confirmed |
+| Order | Member | Department | Role |
+| ---: | --- | --- | --- |
+| 1 | Abdul Wasia | Department of Computer Systems Engineering | Group Leader |
+| 2 | Farooq Ahmed | Department of Computer Systems Engineering | Member |
+| 3 | Muhammad Zuhaib | Department of Electrical Engineering | Member |
 
-The [team record](docs/TEAM.md) separates recorded authorship, speaking order and actual ownership. IDs, instructor/section and signed individual statements need genuine team input. Speaking order in the presentation is separate from module ownership.
+The [team record](docs/TEAM.md) contains the group-leader-confirmed contributions and reflections. Individual signatures and speaking roles remain separate.
 
 ## 3. System objectives
 
@@ -302,14 +302,15 @@ The site is generated from the editable `site/` sources plus allowlisted report,
 | Original focused deliverables | [Design](doc/DESIGN_REPORT.md) / [8-page PDF](docs/reports/TrySync_Design_Report.pdf); [Verification](doc/VERIFICATION_REPORT.md) / [5-page PDF](docs/reports/TrySync_Verification_Report.pdf) |
 | Assessment and delivery | [Compliance matrix](docs/FINAL_SPEC_COMPLIANCE_MATRIX.md), [handoff](docs/FINAL_HANDOFF.md), [video status](docs/VIDEO.md), [publication and static-site status](docs/PUBLICATION.md) |
 | Viva | [31-slide repository presentation](docs/assets/presentation/TriSync_DSD8_Final_Viva.pptx), [speaking notes](docs/FINAL_PRESENTATION_NOTES.md), [individual preparation](docs/viva/SYSTEM_ANSWERS.md) |
+| Artix-7 bring-up | [Basys 3 implementation and JTAG guide](docs/ARTIX7_FPGA.md) — wrapper simulation passed; Vivado and board validation pending |
 | Presentation alignment | The matching PowerPoint for the separately supplied 34-slide speaking script was not found; slide-by-slide parity remains pending. |
 
 Repository map: `rtl/` hardware; `tb/` benches; `sim/` programs/images/traces; `tests/` public/partner cases; `dashboard/` local UI/service/tests/screenshots; `scripts/` reproducible tools; `doc/` editable reports; `docs/` offline site and evidence.
 
 ## 16. Limitations and conclusion
 
-The project provides bounded digital simulation, source-backed waveforms and generic netlist behavior. It has no evidenced physical FPGA/PCB test, pin constraints, vendor timing closure, power result or private-grader score. The demonstration still needs independent technical-content review. C26 self-loop interpretation, RAM reset-interface wording and serial-shell expectations need instructor clarification.
+The project provides bounded RTL simulation, source-backed waveforms and generic netlist evidence. The Basys 3 guide includes a candidate board pinout and 10 ns clock constraint; vendor timing, physical measurements, and private grading remain unverified. The demonstration still needs independent technical-content review. C26 self-loop interpretation, RAM reset-interface wording and serial-shell expectations need instructor clarification.
 
-The CPU remains serialized; events are polled; UART RX has one unread-byte slot; PWM updates are non-atomic. Proposed FIFO, shadow registers, pipeline or CPU IRQ work is not implemented. Team sign-offs, IDs, video review and defence completion require genuine human input.
+The CPU remains serialized; events are polled; UART RX has one unread-byte slot; PWM updates are non-atomic. Proposed FIFO, shadow registers, pipeline or CPU IRQ work is not implemented. Team signatures, video review and defence completion remain open.
 
 The engineering result is an inspectable chain from source/HEX to clock edge, state and output. Volatile-input, random-bin and synthesized-ROM failures demonstrate why that chain needs independent checks. All final review changes remain local; no push, merge or PR is part of this verification.

@@ -2,8 +2,8 @@
   "pdf": "docs/reports/TrySync_Engineering_Report.pdf",
   "pages": 41,
   "source": "doc/ENGINEERING_REPORT.md",
-  "source_sha256": "cc725583617def4e64c29baa39daf0270548c1c921ffd87da331dfe8f2fd0c46",
-  "pdf_sha256": "94fa5a21a9b81f9a56f090cf5f5aa87e49a9faac05ff90b3f425c215c0efa99b",
+  "source_sha256": "1010fef5c13eba655226a982e3fc9ee9b9341b1e238951e796b3e7eaf2964f81",
+  "pdf_sha256": "f195a6f0c0513172d1ace9e3a8fa67d480886f1ac9f431b5cefa5716f7146ce3",
   "figure_assets": {
     "docs/assets/engineering/timeline.svg": "70dbc31b22fc54b9d41d9eccc2ed2482612c88fe8d9e7062d1c91126ef18c910",
     "docs/assets/engineering/system.svg": "c57394ca46261b5ebfd7e2f66501ddf886bf79648abe0559b9341aa6a5f34799",
@@ -46,7 +46,7 @@
   "page_records": [
     {
       "page": 1,
-      "text_characters": 1655,
+      "text_characters": 1681,
       "preview": "build/engineering-preview/page-01.png"
     },
     {
@@ -66,12 +66,12 @@
     },
     {
       "page": 5,
-      "text_characters": 2467,
+      "text_characters": 2448,
       "preview": "build/engineering-preview/page-05.png"
     },
     {
       "page": 6,
-      "text_characters": 2230,
+      "text_characters": 2325,
       "preview": "build/engineering-preview/page-06.png"
     },
     {
@@ -231,7 +231,7 @@
     },
     {
       "page": 38,
-      "text_characters": 2394,
+      "text_characters": 2371,
       "preview": "build/engineering-preview/page-38.png"
     },
     {
@@ -246,7 +246,7 @@
     },
     {
       "page": 41,
-      "text_characters": 2105,
+      "text_characters": 2103,
       "preview": "build/engineering-preview/page-41.png"
     }
   ],

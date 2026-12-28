@@ -10,8 +10,10 @@
 <h2 id="final-engineering-project-report">Final engineering project report</h2>
 <p><strong>Sukkur IBA University, Pakistan</strong></p>
 <p><strong>Digital System Design</strong></p>
-<p>Abdul Wasia (Group Leader, BE CSE) · Farooq Ahmed (BE CSE) · Muhammad Zuhaib (BE EE)</p>
-<p>Documentation edition: <strong>27 December 2026</strong>; evidence capture dates are retained in the source records.</p>
+<p>Abdul Wasia — Department of Computer Systems Engineering — Group Leader</p>
+<p>Farooq Ahmed — Department of Computer Systems Engineering</p>
+<p>Muhammad Zuhaib — Department of Electrical Engineering</p>
+<p>Documentation edition: <strong>28 December 2026</strong>; evidence capture dates are retained in the source records.</p>
 <table>
 <thead>
 <tr>
@@ -21,12 +23,12 @@
 </thead>
 <tbody>
 <tr>
-<td>Student IDs / section / instructor details</td>
+<td>Section and instructor</td>
 <td>To be confirmed by team</td>
 </tr>
 <tr>
-<td>Authoritative repository</td>
-<td>iraslav/dsd8-TriSync-DSD; reviewed snapshot, ce63a62 plus source-hashed working changes</td>
+<td>Publication</td>
+<td><a href="https://github.com/Abdul-Wasia/dsd8-TriSync-DSD">Team repository</a>; <a href="https://github.com/iraslav/dsd8-TriSync-DSD/pull/5">instructor review</a> is separate</td>
 </tr>
 <tr>
 <td>Scope</td>
@@ -526,17 +528,38 @@
 <p>Academic significance comes from reasoning about state, control, encoding, arithmetic flags and verification oracles. Employer-facing value comes from diagnosable failures, source-backed claims and executable reproduction steps. Neither audience benefits from unsupported hardware statements or inflated test totals.</p>
 <h3 id="scope-and-reading-sequence">Scope and reading sequence</h3>
 <p>The baseline is a serialized multi-cycle Harvard CPU. Extensions use ordinary port transactions and do not change opcodes. Event handling is polling, not CPU interrupt entry. This report follows introduction/team/objectives/tools/requirements, baseline architecture/ISA/encoding, clock-level execution, modules, PWM/standard I/O, integration/tests/waves, synthesis/performance/bugs/results and limitations.</p>
-<p>The current deliverable is digital RTL and functional netlist evidence. Physical FPGA timing, pin constraints, board measurements and analog serial/PWM behavior are not supplied. The group leader confirmed the individual contribution and learning summaries on 28 December 2026. Individual signatures, private grading, independent video content review and oral defence require separate confirmation. Chapter 18 lists the remaining interface interpretations and future work.</p>
+<p>The deliverable includes digital RTL and functional netlist evidence. The <a href="ARTIX7_FPGA.md">Artix-7 guide</a> supplies a Basys 3 pinout and a simulated LED smoke test; Vivado timing and board validation remain pending. The group leader confirmed the contribution and learning summaries on 28 December 2026. Individual signatures, private grading, independent video content review and oral defence require separate confirmation. Chapter 18 lists remaining technical questions.</p>
 <!-- pagebreak -->
 
 <h2 id="2-team-and-project-planning">2. Team and Project Planning</h2>
 <p>The team members are Abdul Wasia (Group Leader), Farooq Ahmed and Muhammad Zuhaib, all of Sukkur IBA University. The baseline processor was provided by the instructor. The group leader confirmed the responsibilities and learning summaries below on 28 December 2026. Git history records change provenance and AI assistance without establishing exclusive authorship.</p>
-<p><strong>Table 2.1 — Recorded team roles and confirmation status.</strong>
-| Member | Programme | Confirmed contribution |
-| --- | --- | --- |
-| Abdul Wasia | BE CSE — Group Leader | Project coordination, system integration, PWM implementation, verification, engineering documentation, dashboard development and GitHub publication. |
-| Farooq Ahmed | BE CSE — Member | PWM and timer analysis, complementary waveform verification, duty-cycle calculations and peripheral operation. |
-| Muhammad Zuhaib | BE EE — Member | Analysis of the instructor-provided processor architecture, instruction execution, datapath, ALU and control FSM. |</p>
+<p><strong>Table 2.1 — Recorded team roles and confirmation status.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Department and role</th>
+<th>Confirmed contribution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Abdul Wasia</td>
+<td>Department of Computer Systems Engineering — Group Leader</td>
+<td>Project coordination, system integration, PWM implementation, verification, engineering documentation, dashboard development and GitHub publication.</td>
+</tr>
+<tr>
+<td>Farooq Ahmed</td>
+<td>Department of Computer Systems Engineering</td>
+<td>PWM and timer analysis, complementary waveform verification, duty-cycle calculations and peripheral operation.</td>
+</tr>
+<tr>
+<td>Muhammad Zuhaib</td>
+<td>Department of Electrical Engineering</td>
+<td>Analysis of the instructor-provided processor architecture, instruction execution, datapath, ALU and control FSM.</td>
+</tr>
+</tbody>
+</table>
 <h3 id="individual-learning-reflections">Individual learning reflections</h3>
 <p><strong>Abdul Wasia.</strong> I learned how hardware integration, RTL verification and Yosys synthesis work together. I also developed an understanding of why accurate test accounting and reproducible evidence are essential in engineering.</p>
 <p><strong>Farooq Ahmed.</strong> I learned how counters, comparators and dead-time logic generate complementary PWM signals and prevent output overlap in digital simulation.</p>
@@ -1216,7 +1239,7 @@ python run_dashboard.py --no-browser --port 8080
 <p>The original baseline top has no serial pins. A separate serial shell proves actual RX/TX without changing frozen pins; it is not an assertion that serial and optional PWM are combined in one board wrapper. The RAM reset extension versus omitted PDF reset pin, and the taken-self-loop escape wording, require instructor clarification. Public C26 execution does not close every interpretation.</p>
 <p>The core is serialized, with no hardware multiply/call/IRQ. Events are polled. UART receives one unread byte; PWM register writes are live and non-atomic. Software should configure disabled channels. No asynchronous shutdown or safety interlock is claimed.</p>
 <h3 id="human-and-assessment-boundaries">Human and assessment boundaries</h3>
-<p>The group leader confirmed contribution and learning summaries; separate individual signatures and student IDs/section/session still require confirmation. Git identity does not prove personal implementation or hours. Private grading, reciprocal review approval, the individual 10-minute defence and technical review of the uploaded video remain pending. The 7:30 storyboard is separate from the upload. The original professor audio and LMS announcement are unavailable.</p>
+<p>The group leader confirmed contribution and learning summaries; individual signatures and course section/session still require confirmation. Git identity does not prove personal implementation or hours. Private grading, reciprocal review, the individual 10-minute defence and technical review of the uploaded video remain pending. The 7:30 storyboard is separate from the upload. The original professor audio and LMS announcement are unavailable.</p>
 <h3 id="future-work">Future work</h3>
 <p>Candidate improvements are atomic/shadow PWM commit, UART FIFO, software optimization and verified synchronous-memory inference. Pipeline or CPU interrupt entry would require approval and new architectural verification. A future board effort needs a specific device/clock/pins/constraints, actual implementation reports and bench measurements. None is counted as implemented.</p>
 <p>This local session does not commit, push, merge, open PRs or change instructor remote history. The workspace is left for review with an exact Git status record.</p>
@@ -1278,11 +1301,11 @@ python scripts/build_engineering_report.py
 <p><strong>Table 20.2 — Human confirmation and assessment status.</strong>
 | Item | Truthful current status |
 | --- | --- |
-| IDs/instructor/section | To be confirmed by team |
+| Instructor and section | To be confirmed by team |
 | Personal ownership/reflection | Group-leader-confirmed summaries; individual signatures pending |
 | Reciprocal review/private grade | No authenticated approval/result supplied |
 | Video/oral defence | Group leader confirmed signed-out playback; independent content review and defence attendance pending |
-| Physical requirement/results | Missing later announcement/audio; no board evidence |</p>
+| Artix-7 | Basys 3 wrapper simulated; implementation and board validation pending |</p>
 <p>Do not regenerate expected gold to repair a DUT failure. Do not sum overlapping executions into a coverage headline. No Git publication is part of this local build.</p></article>
 <section id="video" class="status"><h2>Project demonstration video</h2><p class="eyebrow">YouTube · supplied runtime 13:41</p><div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/VkzEDX9iVrg" title="From Code to Signal | 8-Bit CPU Design with Timer &amp; PWM in Verilog | DSD-8 Final Project" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><p><strong>Verified metadata:</strong> <em>From Code to Signal | 8-Bit CPU Design with Timer &amp; PWM in Verilog | DSD-8 Final Project</em> — author Wasia Khan (YouTube oEmbed).</p><p><strong>Review status:</strong> The group leader confirmed signed-out YouTube playback. Independent technical-content review remains pending. No video-specific result is claimed here.</p><p class="note">Supplied timestamp markers; chapter titles were not provided.</p><ul class="video-times" aria-label="Supplied timestamp markers"><li>02:00</li><li>03:43</li><li>04:17</li><li>04:50</li><li>06:20</li><li>07:11</li><li>08:10</li><li>08:35</li><li>09:41</li><li>10:48</li><li>11:26</li><li>12:07</li></ul><p><a class="button" href="https://youtu.be/VkzEDX9iVrg">Open the demonstration on YouTube</a></p><p>Contribution sign-offs, reciprocal review and individual defence completion still require genuine human input.</p><a href="VIDEO.md">Video storyboard and status</a> · <a href="assets/presentation/TriSync_DSD8_Final_Viva.pptx">31-slide PowerPoint</a> · <a href="viva/SYSTEM_ANSWERS.md">Viva preparation</a></section>
 <section id="downloads"><h2>Reports and evidence downloads</h2><ul><li><a href="reports/TrySync_Engineering_Report.pdf">Comprehensive engineering PDF</a> / <a href="../doc/ENGINEERING_REPORT.md">Markdown source</a></li><li><a href="reports/TrySync_Design_Report.pdf">Original 8-page design PDF</a> / <a href="../doc/DESIGN_REPORT.md">source</a></li><li><a href="reports/TrySync_Verification_Report.pdf">Original 5-page verification PDF</a> / <a href="../doc/VERIFICATION_REPORT.md">source</a></li><li><a href="assets/engineering/manifest.json">Figure provenance and full screenshot paths</a></li><li><a href="evidence/spec/contracts.zip">Public expected/actual trace archive</a></li><li><a href="reports/engineering-validation.json">Rendered page count, bounds and hashes</a></li></ul></section>

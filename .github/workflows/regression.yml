@@ -16,6 +16,11 @@ jobs:
       - run: python scripts/run_all.py --lint-only
       - run: python scripts/run_conformance.py
       - run: python scripts/run_spec_contracts.py --ci
+      - name: Simulate Basys 3 smoke wrapper (no FPGA tools)
+        run: |
+          mkdir -p build/basys3
+          iverilog -g2012 -DSYNTHESIS -s tb_basys3_smoke -o build/basys3/smoke.vvp rtl/*.v fpga/basys3/*.v
+          vvp build/basys3/smoke.vvp
       - run: python scripts/run_partner.py tests/partner/haq_flags.v --top tb_flags_reg
       - run: python scripts/validate_report.py
       - run: python scripts/validate_documentation.py

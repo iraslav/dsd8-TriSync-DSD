@@ -2,13 +2,13 @@
   {
     "pdf": "docs/reports/TrySync_Design_Report.pdf",
     "editable_source": "doc/DESIGN_REPORT.md",
-    "source_sha256": "4d645b07847352274e13c5e2b9f6b9fb77ae11974eaf4a9f6e7563287322e1b2",
-    "pdf_sha256": "0b0def201c0fababca47993d6dfcd6ffbb7605bda5785cbd2253eebf263a3753",
+    "source_sha256": "8862ea644c1e09bea28a8d124d35efffca308a644a0db909cfa0094006327ceb",
+    "pdf_sha256": "4e5019e7997a33a2f90c3c27841173b769f094bd0f12ae6c36b839a145bb20ed",
     "pages": 8,
     "page_records": [
       {
         "page": 1,
-        "text_characters": 2469,
+        "text_characters": 2568,
         "preview": "build\\report-preview\\TrySync_Design_Report-1.png"
       },
       {
@@ -51,13 +51,13 @@
   {
     "pdf": "docs/reports/TrySync_Verification_Report.pdf",
     "editable_source": "doc/VERIFICATION_REPORT.md",
-    "source_sha256": "493737a51c55ed6b4f6332f7442f0b88584740a0b4f35248085ab0478bce48f1",
-    "pdf_sha256": "41f01369e5b57ea7b5a123a64d15db7825e405cf4245c75e757041d0fc70f09a",
+    "source_sha256": "1fd48cc401ed98c23e3e63ee1e034bfc1b4171c5c740f086c5a3336d1335e9f3",
+    "pdf_sha256": "43b4639e6588f260cc4d51780f9553a1343525dedf9bade2b1f5521821be9023",
     "pages": 5,
     "page_records": [
       {
         "page": 1,
-        "text_characters": 2665,
+        "text_characters": 2764,
         "preview": "build\\report-preview\\TrySync_Verification_Report-1.png"
       },
       {

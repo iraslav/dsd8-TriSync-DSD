@@ -8,7 +8,7 @@ Each slide contains editable PowerPoint speaker notes. The notes below give a pl
 
 **Simple explanation:** A small processor, shown through real simulation evidence.
 
-**Speaker notes:** Introduce Abdul Wasia (group leader, BE CSE), Farooq Ahmed (BE CSE) and Muhammad Zuhaib (BE EE), all of Sukkur IBA University. Explain that the results come from digital simulation. The group leader confirmed signed-out YouTube playback; independent technical-content review remains pending.
+**Speaker notes:** Introduce the Sukkur IBA University team in order: Abdul Wasia (Department of Computer Systems Engineering, Group Leader), Farooq Ahmed (Department of Computer Systems Engineering), and Muhammad Zuhaib (Department of Electrical Engineering). Explain that the results come from digital simulation. The group leader confirmed signed-out YouTube playback; independent technical-content review remains pending.
 
 **Evidence:** `Team members named in README.md; video status in docs/VIDEO.md; measured evidence in docs/evidence/`
 
@@ -224,7 +224,7 @@ Each slide contains editable PowerPoint speaker notes. The notes below give a pl
 
 **Simple explanation:** We can defend the simulation evidence, not claim unperformed hardware work.
 
-**Speaker notes:** Seven generic Yosys targets and 46 netlist executions passed, including serial Hi!. The engineering report is 41 pages; the design and verification PDFs are 8 and 5 pages. The group leader confirmed signed-out YouTube playback. Independent video content review, member signatures, reciprocal review and the individual ten-minute no-notes defence remain open. RAM reset, serial pins, self-loop escape and private grading remain qualified. Do not claim FPGA timing or board measurements.
+**Speaker notes:** Seven generic Yosys targets and 46 netlist executions passed, including serial Hi!. The engineering report is 41 pages; the design and verification PDFs are 8 and 5 pages. The optional Basys 3 LED wrapper passed RTL simulation. See docs/ARTIX7_FPGA.md for the Vivado and JTAG steps, which have not been run. The group leader confirmed signed-out YouTube playback. Independent video content review, member signatures, reciprocal review and the individual ten-minute no-notes defence remain open. RAM reset, serial pins, self-loop escape and private grading remain qualified.
 
 **Evidence:** `docs/IMPLEMENTATION_AUDIT.md · docs/FINAL_SUBMISSION_CHECKLIST.md · docs/SYNTHESIS.md`
 

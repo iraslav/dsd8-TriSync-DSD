@@ -97,6 +97,7 @@ def copy_allowlist() -> None:
     copy_file("DSD8-Processor-Project-Specification.pdf", "documents/DSD8-Processor-Project-Specification.pdf")
     copy_file("DSD-8 Processor Project Kickoff.pdf", "documents/DSD-8 Processor Project Kickoff.pdf")
     copy_matching("doc", "source/doc", ("*.md",))
+    copy_tree("fpga/basys3", "fpga/basys3")
 
     # Source code needed by public source links and local study.
     copy_matching("rtl", "source/rtl", ("*.v",))

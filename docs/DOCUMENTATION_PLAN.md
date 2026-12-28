@@ -39,4 +39,4 @@ The initial working tree already contained changes to `CONFORMANCE_REPORT.md` an
 - `engineering.html`: offline browser edition of the complete report, navigable chapters, screenshots, reports and honest video status.
 - `TESTBENCH_STRATEGY.md`: test layers, oracles, scope, results and gaps.
 
-Human confirmation remains necessary for student IDs, instructor/section details, signed delegation/reflections, reciprocal review, independent technical-content review of the demonstration and actual oral-defence completion. The group leader confirmed signed-out YouTube playback. Physical results require actual board evidence.
+Human confirmation remains necessary for instructor/section details, signed delegation/reflections, reciprocal review, independent technical-content review of the demonstration and actual oral-defence completion. The group leader confirmed signed-out YouTube playback. Physical results require actual board evidence.

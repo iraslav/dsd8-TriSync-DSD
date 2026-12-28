@@ -359,7 +359,7 @@ SLIDES = [
     dict(section='Final viva · Digital System Design',
          title='TriSync DSD-8 Processor',
          simple='A small processor, shown through real simulation evidence.',
-         notes='Introduce Abdul Wasia (group leader, BE CSE), Farooq Ahmed (BE CSE) and Muhammad Zuhaib (BE EE), all of Sukkur IBA University. Explain that the results come from digital simulation. The group leader confirmed signed-out YouTube playback; independent technical-content review remains pending.',
+         notes='Introduce the Sukkur IBA University team in order: Abdul Wasia (Department of Computer Systems Engineering, Group Leader), Farooq Ahmed (Department of Computer Systems Engineering), and Muhammad Zuhaib (Department of Electrical Engineering). Explain that the results come from digital simulation. The group leader confirmed signed-out YouTube playback; independent technical-content review remains pending.',
          source='Team members named in README.md; video status in docs/VIDEO.md; measured evidence in docs/evidence/'),
     dict(section='01 · Roadmap', title='What we will demonstrate',
          bullets=['The specified CPU and its instruction path',
@@ -621,7 +621,7 @@ SLIDES = [
                    'Timer software-polls; it does not vector the CPU',
                    'Digital PWM only; no analog output claim'],
          simple='We can defend the simulation evidence, not claim unperformed hardware work.',
-           notes='Seven generic Yosys targets and 46 netlist executions passed, including serial Hi!. The engineering report is 41 pages; the design and verification PDFs are 8 and 5 pages. The group leader confirmed signed-out YouTube playback. Independent video content review, member signatures, reciprocal review and the individual ten-minute no-notes defence remain open. RAM reset, serial pins, self-loop escape and private grading remain qualified. Do not claim FPGA timing or board measurements.',
+           notes='Seven generic Yosys targets and 46 netlist executions passed, including serial Hi!. The engineering report is 41 pages; the design and verification PDFs are 8 and 5 pages. The optional Basys 3 LED wrapper passed RTL simulation. See docs/ARTIX7_FPGA.md for the Vivado and JTAG steps, which have not been run. The group leader confirmed signed-out YouTube playback. Independent video content review, member signatures, reciprocal review and the individual ten-minute no-notes defence remain open. RAM reset, serial pins, self-loop escape and private grading remain qualified.',
           source='docs/IMPLEMENTATION_AUDIT.md · docs/FINAL_SUBMISSION_CHECKLIST.md · docs/SYNTHESIS.md'),
     dict(section='Backup A · Trace', title='Walkthrough HEX at the important edges',
          kind='backup-table',
@@ -743,9 +743,13 @@ def draw_cover(slide):
     textbox(slide, .9, 3.65, 6.7, .7,
             'RTL execution, dual PWM and reproducible verification',
             20, MUTED)
-    textbox(slide, .9, 5.15, 6.8, .6,
-            'Abdul Wasia  ·  Farooq Ahmed  ·  Muhammad Zuhaib',
-            16, WHITE, True)
+    textbox(slide, .9, 4.45, 7.15, .25, 'Sukkur IBA University', 14, TEAL, True)
+    for i, member in enumerate((
+        'Abdul Wasia — Department of Computer Systems Engineering — Group Leader',
+        'Farooq Ahmed — Department of Computer Systems Engineering',
+        'Muhammad Zuhaib — Department of Electrical Engineering',
+    )):
+        textbox(slide, .9, 4.9 + i*.39, 7.15, .35, member, 12, WHITE, True)
     textbox(slide, .9, 6.25, 6.9, .25,
             'Simulation evidence only · no FPGA board claim',
             11, GOLD, True)

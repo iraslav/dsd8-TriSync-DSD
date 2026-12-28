@@ -479,7 +479,7 @@
     "rtl/pwm_controller.v": "c43619a9518fb0b3757fe556c5b39edd014ff81efb2e5e255bc970f208ff04fa",
     "doc/interrupt_addon.md": "6d25046e1d384f0addd8a89a3fe04512756ed857b1f8765f8ef88db111e06312",
     "docs/evidence/spec/tb_uart_echo.log": "2bd87a4735136e7d18c17ac336b98b15822a28fc845608e0eded8b35807bb840",
-    "docs/TEAM.md": "6837290e572ccc0f970e888262cef823745042425348920352813b3ff57d6c7b"
+    "docs/TEAM.md": "84fb6f6e6f4f582ecf95f434f6b72ba687e7543332e7b502d4a712c92dccf517"
   },
   "generator": "scripts/build_documentation_assets.py"
 }

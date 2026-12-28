@@ -125,14 +125,18 @@ def compose():
 
 **Digital System Design**
 
-Abdul Wasia (Group Leader, BE CSE) · Farooq Ahmed (BE CSE) · Muhammad Zuhaib (BE EE)
+Abdul Wasia — Department of Computer Systems Engineering — Group Leader
 
-Documentation edition: **27 December 2026**; evidence capture dates are retained in the source records.
+Farooq Ahmed — Department of Computer Systems Engineering
+
+Muhammad Zuhaib — Department of Electrical Engineering
+
+Documentation edition: **28 December 2026**; evidence capture dates are retained in the source records.
 
 | Submission field | Actual record |
 | --- | --- |
-| Student IDs / section / instructor details | To be confirmed by team |
-| Authoritative repository | iraslav/dsd8-TriSync-DSD; reviewed snapshot, @@REVISION@@ plus source-hashed working changes |
+| Section and instructor | To be confirmed by team |
+| Publication | [Team repository](https://github.com/Abdul-Wasia/dsd8-TriSync-DSD); [instructor review](https://github.com/iraslav/dsd8-TriSync-DSD/pull/5) is separate |
 | Scope | RTL simulation, generic synthesis and functional netlist simulation |
 | Editable source | doc/ENGINEERING_REPORT.md |
 | Browser edition | [Engineering website](../docs/engineering.html) |
@@ -182,13 +186,13 @@ Academic significance comes from reasoning about state, control, encoding, arith
 
 The baseline is a serialized multi-cycle Harvard CPU. Extensions use ordinary port transactions and do not change opcodes. Event handling is polling, not CPU interrupt entry. This report follows introduction/team/objectives/tools/requirements, baseline architecture/ISA/encoding, clock-level execution, modules, PWM/standard I/O, integration/tests/waves, synthesis/performance/bugs/results and limitations.
 
-The current deliverable is digital RTL and functional netlist evidence. Physical FPGA timing, pin constraints, board measurements and analog serial/PWM behavior are not supplied. The group leader confirmed the individual contribution and learning summaries on 28 December 2026. Individual signatures, private grading, independent video content review and oral defence require separate confirmation. Chapter 18 lists the remaining interface interpretations and future work.''')
+The deliverable includes digital RTL and functional netlist evidence. The [Artix-7 guide](../docs/ARTIX7_FPGA.md) supplies a Basys 3 pinout and a simulated LED smoke test; Vivado timing and board validation remain pending. The group leader confirmed the contribution and learning summaries on 28 December 2026. Individual signatures, private grading, independent video content review and oral defence require separate confirmation. Chapter 18 lists remaining technical questions.''')
     chapter(2,'Team and Project Planning','''The team members are Abdul Wasia (Group Leader), Farooq Ahmed and Muhammad Zuhaib, all of Sukkur IBA University. The baseline processor was provided by the instructor. The group leader confirmed the responsibilities and learning summaries below on 28 December 2026. Git history records change provenance and AI assistance without establishing exclusive authorship.
 
-'''+table(['Member','Programme','Confirmed contribution'],[
-        ["Abdul Wasia","BE CSE — Group Leader","Project coordination, system integration, PWM implementation, verification, engineering documentation, dashboard development and GitHub publication."],
-        ["Farooq Ahmed","BE CSE — Member","PWM and timer analysis, complementary waveform verification, duty-cycle calculations and peripheral operation."],
-        ["Muhammad Zuhaib","BE EE — Member","Analysis of the instructor-provided processor architecture, instruction execution, datapath, ALU and control FSM."]
+'''+table(['Member','Department and role','Confirmed contribution'],[
+        ["Abdul Wasia","Department of Computer Systems Engineering — Group Leader","Project coordination, system integration, PWM implementation, verification, engineering documentation, dashboard development and GitHub publication."],
+        ["Farooq Ahmed","Department of Computer Systems Engineering","PWM and timer analysis, complementary waveform verification, duty-cycle calculations and peripheral operation."],
+        ["Muhammad Zuhaib","Department of Electrical Engineering","Analysis of the instructor-provided processor architecture, instruction execution, datapath, ALU and control FSM."]
     ])+'''
 
 ### Individual learning reflections
@@ -522,7 +526,7 @@ The core is serialized, with no hardware multiply/call/IRQ. Events are polled. U
 
 ### Human and assessment boundaries
 
-The group leader confirmed contribution and learning summaries; separate individual signatures and student IDs/section/session still require confirmation. Git identity does not prove personal implementation or hours. Private grading, reciprocal review approval, the individual 10-minute defence and technical review of the uploaded video remain pending. The 7:30 storyboard is separate from the upload. The original professor audio and LMS announcement are unavailable.
+The group leader confirmed contribution and learning summaries; individual signatures and course section/session still require confirmation. Git identity does not prove personal implementation or hours. Private grading, reciprocal review, the individual 10-minute defence and technical review of the uploaded video remain pending. The 7:30 storyboard is separate from the upload. The original professor audio and LMS announcement are unavailable.
 
 ### Future work
 
@@ -580,7 +584,7 @@ The waveform builder uses existing capture/simulator helpers and retains raw VCD
 
 ### Appendix C — Human confirmation fields
 
-'''+table(['Item','Truthful current status'],[['IDs/instructor/section','To be confirmed by team'],['Personal ownership/reflection','Group-leader-confirmed summaries; individual signatures pending'],['Reciprocal review/private grade','No authenticated approval/result supplied'],['Video/oral defence','Group leader confirmed signed-out playback; independent content review and defence attendance pending'],['Physical requirement/results','Missing later announcement/audio; no board evidence']])+'''
+'''+table(['Item','Truthful current status'],[['Instructor and section','To be confirmed by team'],['Personal ownership/reflection','Group-leader-confirmed summaries; individual signatures pending'],['Reciprocal review/private grade','No authenticated approval/result supplied'],['Video/oral defence','Group leader confirmed signed-out playback; independent content review and defence attendance pending'],['Artix-7','Basys 3 wrapper simulated; implementation and board validation pending']])+'''
 
 Do not regenerate expected gold to repair a DUT failure. Do not sum overlapping executions into a coverage headline. No Git publication is part of this local build.''')
     # Improve prose typography without touching code, addresses or actual source excerpts.

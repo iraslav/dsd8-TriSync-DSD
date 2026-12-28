@@ -56,7 +56,7 @@ These are documentation/evidence checks. The functional pass counts are attribut
 
 ## Still requires genuine human input
 
-1. Member IDs, course section/session and instructor details.
+1. Course section/session and instructor details.
 2. Signed personal task delegation, contribution scope and reflections for all three members, including AI-assisted versus individual work.
 3. Reciprocal partner findings/responses/approval and instructor/private-suite results.
 4. Instructor interpretation of RAM reset, serial shell and the taken-self-loop wording.

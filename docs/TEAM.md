@@ -1,12 +1,12 @@
 # Team record · confirmed roles and learning reflections
 
-**Sukkur IBA University · BE Digital System Design final project**
+**Sukkur IBA University · Digital System Design final project**
 
 Confirmed team order (report, website, README and presentation):
 
-1. Abdul Wasia — BE CSE — Group Leader
-2. Farooq Ahmed — BE CSE — Member
-3. Muhammad Zuhaib — BE EE — Member
+1. Abdul Wasia — Department of Computer Systems Engineering — Group Leader
+2. Farooq Ahmed — Department of Computer Systems Engineering
+3. Muhammad Zuhaib — Department of Electrical Engineering
 
 **4-Dec update:** `f17de7a` records AI-assisted standard-I/O implementation and public-contract verification using the account-verified commit identity explicitly authorized by Abdul Wasia. This identifies publication provenance, not proof that a student personally authored or understood every generated change. The group leader confirmed the roles and reflection summaries below on 28 December 2026; individual signatures remain unrecorded. Separate [Muhammad](viva/MUHAMMAD_ZUHAIB.md), [Farooq](viva/FAROOQ_AHMED.md) and [Abdul](viva/ABDUL_WASIA.md) viva packets prepare the required 10-minute no-notes defence; none claims attendance.
 
@@ -16,7 +16,7 @@ Git authorship verifies a recorded change, not sole design ownership or hours. `
 
 The group leader, Abdul Wasia, confirmed the following team responsibilities and reflection summaries on 28 December 2026. The instructor-provided baseline architecture is credited to the instructor. These summaries acknowledge AI-assisted project work and do not assert exclusive authorship, individual signatures, or completed oral defences.
 
-### Abdul Wasia — BE CSE — Group Leader
+### Abdul Wasia — Department of Computer Systems Engineering — Group Leader
 
 **Contribution:** Project coordination, system integration, PWM implementation, verification, engineering documentation, dashboard development and GitHub publication.
 
@@ -24,7 +24,7 @@ The group leader, Abdul Wasia, confirmed the following team responsibilities and
 
 **Evidence:** Named author `c14e089` (case accounting), `073d18b` (PWM and deliverables; Copilot co-author), `49641cc` (faculty showcase). See the [verification report](../TESTING_REPORT.md).
 
-### Farooq Ahmed — BE CSE — Member
+### Farooq Ahmed — Department of Computer Systems Engineering
 
 **Contribution:** PWM and timer analysis, complementary waveform verification, duty-cycle calculations and peripheral operation.
 
@@ -32,7 +32,7 @@ The group leader, Abdul Wasia, confirmed the following team responsibilities and
 
 **Evidence:** Project-level evidence: [PWM RTL](../rtl/pwm_controller.v), [CPU-to-PWM integration program](../sim/interrupt_smoke.asm) and engineering-report PWM measurements. No identifiable individual Git author entry in the inspected history.
 
-### Muhammad Zuhaib — BE EE — Member
+### Muhammad Zuhaib — Department of Electrical Engineering
 
 **Contribution:** Analysis of the instructor-provided processor architecture, instruction execution, datapath, ALU and control FSM.
 
