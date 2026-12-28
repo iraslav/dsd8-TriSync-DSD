@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TriSync DSD-8 · 8-bit Processor Engineering Portfolio</title>
+  <meta name="description" content="TriSync DSD-8: a multi-cycle 8-bit Harvard processor with event timers, two-channel PWM, and real UART, documented with recorded RTL replay, synthesis evidence, and an interactive engineering report.">
+  <meta name="theme-color" content="#07131e">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<script id="replay-data" type="application/json">%%REPLAY_JSON%%</script>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="TriSync DSD-8 home">
+      <span class="brand-mark" aria-hidden="true">8</span>
+      <span>TriSync <small>DSD-8 · engineering portfolio</small></span>
+    </a>
+    <button class="btn small-btn menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-toggle>Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Page sections">
+      <a href="#overview">00 Overview</a>
+      <a href="#architecture">01 Architecture</a>
+      <a href="#replay">02 Replay</a>
+      <a href="#explorer">03 Explorer</a>
+      <a href="#pwm-lab">04 PWM lab</a>
+      <a href="#peripherals">05 Peripherals</a>
+      <a href="#gallery">06 Gallery</a>
+      <a href="#verification">07 Verify</a>
+      <a href="#synthesis">08 Yosys</a>
+      <a href="#video">09 Video</a>
+      <a href="#documents">10 Docs</a>
+      <a href="#team">11 Team</a>
+      <div class="mobile-actions">
+        <a class="btn primary small-btn" href="report.html">Engineering report</a>
+        <a class="btn small-btn" href="documents/README.md">README</a>
+      </div>
+    </nav>
+    <div class="header-actions">
+      <a class="btn small-btn" href="documents/README.md">README</a>
+      <a class="btn primary small-btn" href="report.html">Engineering report</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">Digital Systems Design · Final Project · %%EDITION%% edition</div>
+          <h1>An 8-bit processor<br>that <span>shows its work.</span></h1>
+          <p class="lead">TriSync DSD-8 is a compact multi-cycle Harvard processor with event timers, a two-channel dead-time PWM generator, and a real UART. This portfolio opens the RTL evidence: step recorded clock edges, inspect decoded instructions, sweep the PWM model, and follow every claim back to an artifact.</p>
+          <div class="hero-actions">
+            <a class="btn primary" href="#replay">Open recorded replay</a>
+            <a class="btn" href="report.html">Read the %%REPORT_PAGES%%-page report</a>
+            <a class="btn ghost" href="#pwm-lab">Try the PWM lab</a>
+          </div>
+          <div class="hero-meta">
+            <span><strong>Evidence revision</strong> <code>%%EVIDENCE_REVISION_SHORT%%</code></span>
+            <span><strong>Retained session</strong> %%VERIFY_CAPTURED_DATE%%</span>
+            <span><strong>Review status</strong> independent technical review pending</span>
+          </div>
+        </div>
+        <div class="hero-board" aria-label="DSD-8 functional board overview">
+          <div class="board-top"><span>DSD-8 system view</span><span class="board-dots"><i></i><i></i><i></i></span></div>
+          <div class="board-canvas">
+            <div class="board-chip wide"><b>Core</b>program counter → instruction ROM → decoder → control FSM<br>register file · ALU · flags · 256-byte data memory</div>
+            <div class="board-chip"><b>Timers</b>polled event controller<br>compare · W1C · IRQ status</div>
+            <div class="board-chip"><b>Outputs</b>PWM0 / PWM1 + dead time<br>UART TX/RX · LEDs</div>
+            <div class="board-chip"><b>Bus</b>address decode<br>ready / WAIT</div>
+            <div class="board-chip"><b>Discipline</b>RTL → testbench → trace<br>→ report → artifact</div>
+          </div>
+          <div class="board-pins" aria-hidden="true"><span>clk</span><span>rst_n</span><span>irq</span><span>halted</span><span>pwm0</span><span>pwm1</span><span>tx</span><span>rx</span><span>led[7:0]</span></div>
+        </div>
+      </div>
+      <div class="stat-strip" aria-label="Key project counts">
+        <div class="stat"><b>62</b><span>unique baseline checks</span></div>
+        <div class="stat"><b>22</b><span>unit / integration checks</span></div>
+        <div class="stat"><b>40</b><span>public-bounded traces</span></div>
+        <div class="stat"><b>%%GATE_COUNT%%</b><span>post-synthesis gate runs</span></div>
+        <div class="stat"><b>7</b><span>Yosys target tops</span></div>
+        <div class="stat"><b>26</b><span>GTKWave views / 52 PNGs</span></div>
+      </div>
+    </div>
+  </div>
+
+  <section id="overview" aria-labelledby="overview-title">
+    <div class="wrap">
+      <div class="section-head"><span class="section-num">00</span><div><div class="section-kicker">Overview</div><h2 id="overview-title">Small enough to explain. Deep enough to verify.</h2><p>The project starts from a clear architectural contract and extends it without hiding the seam: a multi-cycle CPU core, a polled timer/interrupt controller, two PWM channels with a dead-time interlock, and a wrapped 8N1 UART.</p></div></div>
+      <div class="grid-3">
+        <article class="card"><div class="eyebrow">Core</div><h3>A three-phase machine</h3><p>Each instruction moves through <code>FETCH → EXECUTE → WRITEBACK</code>. The 16-bit instruction word carries opcode, register selects, immediate or port fields. The baseline retires ordinary instructions in three active clock edges.</p></article>
+        <article class="card"><div class="eyebrow">Peripherals</div><h3>Deterministic, polled, observable</h3><p>Event timers expose count, compare, enable and write-1-to-clear status. PWM uses a shared phase model per channel with a sequential dead-time interlock. UART is clocked, not a file-backed shortcut.</p></article>
+        <article class="card"><div class="eyebrow">Evidence</div><h3>Claims travel with artifacts</h3><p>The retained session packages 62 unique baseline checks, 40 bounded public traces, 46 post-synthesis gate executions, 26 polished GTKWave views, and 18 browser captures. The report links directly to those records.</p></article>
+      </div>
+      <div class="callout" style="margin-top:1rem"><strong>Evidence boundary.</strong> Replay, verification tables, synthesis counts, and gallery images on this site come from retained repository evidence captured %%VERIFY_CAPTURED%% at revision <code>%%VERIFY_REVISION_SHORT%%</code>. The surrounding presentation is a curated public edition dated %%EDITION%%; it does not rerun hardware, and independent review is still pending.</div>
+    </div>
+  </section>
+
+  <section id="architecture" aria-labelledby="architecture-title">
+    <div class="wrap">
+      <div class="section-head"><span class="section-num">01</span><div><div class="section-kicker">Architecture</div><h2 id="architecture-title">One core, one bus, three extension homes.</h2><p>Harvard separation keeps program memory and data memory distinct. A shared peripheral bus exposes timer, PWM, UART and display ports through <code>IN</code>/<code>OUT</code>, with a <code>ready</code> handshake for slow devices.</p></div></div>
+      <div class="arch-layers">
+        <article class="arch-layer"><h3>CPU core</h3><ul><li>Program counter and instruction memory</li><li>Instruction decoder and control FSM</li><li>Eight 8-bit registers, <code>R0</code>–<code>R7</code></li><li>ALU with carry, zero, negative, overflow flags</li><li>256-byte data memory</li></ul></article>
+        <article class="arch-layer"><h3>Peripheral space</h3><ul><li>Event timers with compare and W1C status</li><li>Two PWM channels with dead-time interlock</li><li>UART transmitter and receiver</li><li>LED output register and display registers</li><li>Interrupt pending logic at the wrapper boundary</li></ul></article>
+        <article class="arch-layer"><h3>Timing and handshake</h3><ul><li>10 ns clock period in retained simulation</li><li>Baseline instructions retire in three active edges</li><li>Slow <code>IN</code> waits until <code>ready</code> is asserted</li><li>UART is polled; no preemptive context switch</li><li>No pipeline, cache, or timing claim</li></ul></article>
+      </div>
+      <div class="card" style="margin-top:1rem">
+        <h3>Instruction groups</h3>
+        <div class="isa-strip" aria-label="Instruction groups">
+          <span class="cat">move</span><span>NOP</span><span>LDI</span><span>LD</span><span>ST</span>
+          <span class="cat">ALU</span><span>ADD</span><span>SUB</span><span>AND</span><span>OR</span><span>XOR</span><span>NOT</span>
+          <span class="cat">flow</span><span>CMP</span><span>JMP</span><span>BEQ</span><span>BNE</span>
+          <span class="cat">I/O</span><span>IN</span><span>OUT</span><span>HLT</span>
+        </div>
+        <p class="small" style="margin:0.65rem 0 0">The opcode occupies bits <code>[15:12]</code>; operands use <code>rd</code>/<code>cond</code> at <code>[11:9]</code>, <code>rs1</code> at <code>[8:6]</code>, <code>rs2</code> at <code>[5:3]</code>, and an 8-bit immediate or port field at <code>[7:0]</code> as appropriate. See the <a href="documents/README.md">README</a> and <a href="report.html#5-instruction-set-architecture">report chapter 5</a> for the full encoding.</p>
+      </div>
+      <div class="memory-map" aria-label="Memory-mapped I/O summary">
+        <div><b>0x00–0xFF</b>Data memory · 256 bytes</div>
+        <div><b>0x40–0x5F</b>Timer / interrupt registers</div>
+        <div><b>0x60–0x6F</b>PWM configuration and duty</div>
+        <div><b>0x70–0x7F</b>UART data, status, control</div>
+        <div><b>0x80–0x8F</b>LED and display outputs</div>
+        <div><b>0x58</b>Delayed-read handshake witness</div>
+        <div><b>0xF0–0xFA</b>Interrupt smoke RAM result bytes</div>
+        <div><b>0x0200</b>Instruction ROM · 512 × 16-bit</div>
+      </div>
+      <div class="schematic-strip">
+        <figure><img loading="lazy" decoding="async" src="assets/schematics/dsd8_cpu.svg" alt="Yosys generic netlist hierarchy for dsd8_cpu"><figcaption>Actual Yosys generic netlist for <code>dsd8_cpu</code> — 5,713 cells, 2,169 flip-flop bits, zero inferred latches.</figcaption></figure>
+        <figure><img loading="lazy" decoding="async" src="assets/schematics/pwm_controller.svg" alt="Yosys generic netlist hierarchy for pwm_controller"><figcaption><code>pwm_controller</code> — shared register interface and two independent PWM channels.</figcaption></figure>
+      </div>
+      <details class="more"><summary>Open more Yosys schematic crops (dark background)</summary><div class="more-body"><div class="schematic-gallery">%%SCHEMATIC_GALLERY%%</div></div></details>
+    </div>
+  </section>
+
+  <section id="replay" aria-labelledby="replay-title">
+    <div class="wrap">
+      <div class="section-head"><span class="section-num">02</span><div><div class="section-kicker">Recorded RTL simulation</div><h2 id="replay-title">Recorded RTL Simulation — Interactive Replay</h2><p>Every value below is read from a retained clock-edge capture of the RTL. Pick one of four programs, scrub the edge timeline, jump to an instruction retirement, and watch the datapath state change. No server and no live RTL execution is involved.</p></div></div>
+      <div class="replay-shell">
+        <div class="replay-head">
+          <div class="program-tabs" role="tablist" aria-label="Recorded program" id="replay-tabs"></div>
+          <div class="pill-row"><span class="pill" id="replay-meta">loading…</span></div>
+        </div>
+        <div class="replay-grid">
+          <div class="replay-main">
+            <div class="replay-controls" role="group" aria-label="Replay transport">
+              <button class="btn small-btn" type="button" data-replay="first" title="First edge">|‹ First</button>
+              <button class="btn small-btn" type="button" data-replay="prev">‹ Previous edge</button>
+              <button class="btn primary small-btn" type="button" data-replay="next">Next edge ›</button>
+              <button class="btn small-btn" type="button" data-replay="retire" title="Next instruction retirement">Next retirement ››</button>
+              <button class="btn small-btn" type="button" data-replay="last">End ›|</button>
+            </div>
+            <div class="range-line">
+              <label class="small" for="replay-range">Edge</label>
+              <input id="replay-range" type="range" min="0" max="0" value="0" step="1" aria-label="Select recorded clock edge">
+              <output id="replay-range-out" for="replay-range">edge 0 / 0</output>
+            </div>
+            <div class="state-grid" id="replay-state" aria-live="polite"></div>
+            <svg class="wave-svg" id="replay-wave" viewBox="0 0 900 330" role="img" aria-label="Digital waveform around the selected clock edge"></svg>
+            <div class="wave-legend"><span><i style="background:#67e8f9"></i>clk</span><span><i style="background:#2dd4bf"></i>retire</span><span><i style="background:#fbbf24"></i>fetch</span><span><i style="background:#a78bfa"></i>execute</span><span><i style="background:#fb7185"></i>writeback</span><span>mono labels are hex values</span></div>
+            <p class="replay-note" id="replay-note">Loading recorded cycle data…</p>
+          </div>
+          <aside class="replay-side" aria-label="Replay details">
+            <div class="side-title">Registers · R0–R7</div>
+            <div class="reg-grid" id="replay-regs"></div>
+            <div class="side-title">Flags · C Z N V</div>
+            <div class="bit-flag" id="replay-flags"></div>
+            <div class="side-title">Data memory writes</div>
+            <div class="mem-list" id="replay-mem"></div>
+            <div class="side-title">Selected edge events</div>
+            <div class="event-line" id="replay-events"></div>
+            <div class="side-title">Instruction trace · click to jump</div>
+            <div class="cycle-list" id="replay-cycles"></div>
+            <div class="side-title">Source</div>
+            <p class="small" style="margin:0"><a id="replay-asm-link" href="source/sim/ldi_add.asm">assembly</a> · <a id="replay-hex-link" href="source/sim/ldi_add.hex">hex image</a> · <a id="replay-json-link" href="data/replay.json">replay.json</a></p>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="explorer" aria-labelledby="explorer-title">
+    <div class="wrap">
+      <div class="section-head"><span class="section-num">03</span><div><div class="section-kicker">Assembly explorer</div><h2 id="explorer-title">Read the program the core actually executes.</h2><p>Choose a recorded program to see its source alongside the assembled 16-bit image. The opcode tokens are decoded visually; comments stay muted and labels are highlighted so the control flow is easy to scan.</p></div></div>
+      <div class="explorer-grid">
+        <div class="card"><h3>Recorded programs</h3><div class="prog-list" id="explorer-list" role="group" aria-label="Program list"></div><p class="small" style="margin:0.8rem 0 0">Images shown are the 512-word ROM initialisation from the retained replay capture. Source files are copied unchanged from <code>sim/</code>.</p></div>
+        <div class="card">
+          <div class="explorer-meta" id="explorer-meta"></div>
+          <h3 id="explorer-title-small" style="font-family:var(--mono);font-size:1rem">walkthrough.asm</h3>
+          <pre class="asm-box" id="explorer-asm" aria-live="polite"></pre>
+          <div class="small" style="margin:0.6rem 0 0.25rem">Assembled 512 × 16-bit word image</div>
+          <div class="hex-box" id="explorer-hex"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pwm-lab" aria-labelledby="pwm-title">
+    <div class="wrap">
+      <div class="section-head"><span class="section-num">04</span><div><div class="section-kicker">PWM lab</div><h2 id="pwm-title">Interactive mathematical/RTL-inspired model</h2><p>This is a model, not a waveform viewer. It reproduces the steady-state timing of the PWM channel for normal settings where <code>0 &lt; duty &lt; period</code>. Compare it with the measured RTL below — and respect the boundary warnings.</p></div></div>
+      <div class="pwm-shell">
+        <div class="card pwm-controls">
+          <div class="control"><label for="pwm-period">Period <code>P</code> <output id="pwm-period-out">255</output></label><input id="pwm-period" type="range" min="1" max="255" step="1" value="255"></div>
+          <div class="control"><label for="pwm-duty">Duty <code>D</code> <output id="pwm-duty-out">128</output></label><input id="pwm-duty" type="range" min="0" max="255" step="1" value="128"></div>
+          <div class="control"><label for="pwm-dead">Dead time <code>T</code> <output id="pwm-dead-out">2</output></label><input id="pwm-dead" type="range" min="0" max="64" step="1" value="2"></div>
+          <div class="preset-row" role="group" aria-label="PWM presets">
+            <button class="btn small-btn" type="button" data-pwm-preset="255,0,0">D=0</button>
+            <button class="btn small-btn" type="button" data-pwm-preset="255,64,0">25%</button>
+            <button class="btn small-btn" type="button" data-pwm-preset="255,128,0">50%</button>
+            <button class="btn small-btn" type="button" data-pwm-preset="255,191,0">75%</button>
+            <button class="btn small-btn" type="button" data-pwm-preset="255,255,0">D=P</button>
+            <button class="btn small-btn" type="button" data-pwm-preset="12,5,2">unit B</button>
+            <button class="btn small-btn" type="button" data-pwm-preset="24,9,2">integrated B</button>
+            <button class="btn small-btn" type="button" data-pwm-preset="16,6,1">integrated A</button>
+          </div>
+          <div class="pwm-readouts" aria-live="polite">
+            <div class="readout high"><span>High</span><strong id="pwm-high">—</strong></div>
+            <div class="readout low"><span>Low</span><strong id="pwm-low">—</strong></div>
+            <div class="readout off"><span>Both off</span><strong id="pwm-off">—</strong></div>
+            <div class="readout"><span>Duty fraction</span><strong id="pwm-fraction">—</strong></div>
+          </div>
+          <div class="formula" aria-label="Steady-state formulas">
+            <b>normal:</b> 0 &lt; D &lt; P and T &lt; min(D, P−D) → high = D−T, low = P−D−T, both-off = 2T
+          </div>
+          <div class="pwm-status" id="pwm-status" aria-live="polite"></div>
+          <p class="small" style="margin:0.5rem 0 0">The model treats phase as a <code>P</code>-state counter and applies the channel's pending → blank → active dead-time sequence. It does not predict the irregular boundary periods observed in the small-period probe, so boundary settings are reported as undefined instead of guessed.</p>
+        </div>
+        <div>
+          <div class="pwm-plot-card">
+            <svg id="pwm-plot" viewBox="0 0 940 300" role="img" aria-label="Two PWM output waveforms with dead time and both-off region"></svg>
+          </div>
+          <div class="grid-2" style="margin-top:0.8rem">
+            <figure class="shot-card"><img loading="lazy" decoding="async" src="assets/results/integrated-pwm-periods.svg" alt="Integrated CPU-driven PWM period measurements"><figcaption><span class="shot-tag">Measured RTL waveform</span><strong>Integrated CPU-driven PWM periods</strong><span class="small">P16/D6/T1 and P24/D9/T2 — high/low/both-off match the steady formula.</span></figcaption></figure>
+            <figure class="shot-card"><img loading="lazy" decoding="async" src="assets/engineering/pwm.svg" alt="Standalone PWM waveform with period duty and dead time"><figcaption><span class="shot-tag">Measured RTL waveform</span><strong>Standalone PWM demo</strong><span class="small">Unit A/B captures show dead time when <code>T</code> exceeds zero.</span></figcaption></figure>
+          </div>
+        </div>
+      </div>
+      <div class="card pwm-measured">
+        <h3>Observed RTL sweep · <code>P=255, T=0</code></h3>
+        <p class="small">From <a href="evidence/final-session/measurements.json">final-session measurements</a>. Unlike the model above, these rows are recorded hardware-description simulation measurements.</p>
+        <div class="table-wrap"><table><thead><tr><th class="num">Duty D</th><th class="num">High edges</th><th class="num">Low edges</th><th class="num">Both-off edges</th><th class="num">Duty fraction</th></tr></thead><tbody>%%SWEEP_ROWS%%</tbody></table></div>
+        <div class="table-wrap" style="margin-top:0.8rem"><table><thead><tr><th>Observation</th><th>Value</th><th>Where</th></tr></thead><tbody>
+          <tr><td>Unit demo A</td><td><code>P8 D3 T0 → 3/5/0</code></td><td><code>docs/evidence/final-session/measurements.json</code></td></tr>
+          <tr><td>Unit demo B</td><td><code>P12 D5 T2 → 3/5/4</code></td><td><code>docs/evidence/final-session/measurements.json</code></td></tr>
+          <tr><td>Integrated A</td><td><code>P16 D6 T1 → 5/9/2</code></td><td><code>docs/evidence/final-session/measurements.json</code></td></tr>
+          <tr><td>Integrated B</td><td><code>P24 D9 T2 → 7/13/4</code></td><td><code>docs/evidence/final-session/measurements.json</code></td></tr>
+        </tbody></table></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="peripherals" aria-labelledby="peripherals-title">
+    <div class="wrap">
+      <div class="section-head"><span class="section-num">05</span><div><div class="section-kicker">Peripherals and integration</div><h2 id="peripherals-title">The CPU is not the whole system.</h2><p>The integration story is intentionally modest and concrete: a polled event-timer/interrupt controller, two PWM channels with dead time, and a serial UART. Each has a standalone testbench, and the integrated captures show them sharing the bus without changing the CPU contract.</p></div></div>
+      <div class="grid-3">
+        <article class="card"><div class="eyebrow">Event timers</div><h3>Count, compare, acknowledge</h3><p>A timer counts enabled edges, compares against a programmable value and raises a pending status bit. Software clears pending bits by writing 1 to the status register (W1C). The interrupt controller aggregates pending events; the CPU currently polls them rather than taking a hardware interrupt vector.</p><div class="pill-row" style="margin-top:0.7rem"><span class="pill">polled</span><span class="pill">W1C status</span><span class="pill">28 timer edges</span></div></article>
+        <article class="card"><div class="eyebrow">PWM</div><h3>Two channels, one interlock</h3><p>Each channel compares phase against period and duty. When dead time is enabled, a pending transition blanks both outputs before the active phase begins. The integrated run measures <code>17</code> instruction retirements while <code>36</code> timer-enabled edges and <code>52</code> active edges pass, with no PWM configuration writes during the observed window.</p><div class="pill-row" style="margin-top:0.7rem"><span class="pill">P up to 255</span><span class="pill">dead-time interlock</span><span class="pill">measured periods</span></div></article>
+        <article class="card"><div class="eyebrow">UART</div><h3>Serial that really shifts</h3><p>A polled 8N1 transmitter and receiver run from the system clock. The echo test sends three bytes and reads them back; the terminal line recorded in <code>replay.uart_log</code> is <code>UART terminal: Hi!</code> with TX frames <code>0x48 0x69 0x21</code>. This is a testbench log excerpt, not a live console in this browser.</p><div class="pill-row" style="margin-top:0.7rem"><span class="pill">RX / TX</span><span class="pill">polled status</span><span class="pill">Hi!</span></div></article>
+      </div>
+      <div class="grid-2" style="margin-top:1rem">
+        <div class="card">
+          <h3>Handshake and slow I/O</h3>
+          <p><code>IN</code> from the delayed address <code>0x58</code> holds execution in EXECUTE until <code>ready</code> returns. In the recorded <code>walkthrough</code>, that stall is visible as extra cycles and resolved to values <code>0x00</code> then <code>0x11</code> over two passes. The same program finishes with LED register <code>0xA5</code>.</p>
+          <div class="table-wrap" style="margin-top:0.7rem"><table><thead><tr><th>Concurrent integration window</th><th class="num">Count</th></tr></thead><tbody><tr><td>Active clock edges</td><td class="num">52</td></tr><tr><td>Timer-enabled edges</td><td class="num">36</td></tr><tr><td>Instruction retirements</td><td class="num">17</td></tr><tr><td>PWM configuration writes</td><td class="num">0</td></tr></tbody></table></div>
+        </div>
+        <figure class="shot-card">
+          <img loading="lazy" decoding="async" src="assets/screenshots/handshake-detail.png" alt="GTKWave capture of delayed IN handshake and ready wait">
+          <figcaption><span class="shot-tag">Recorded RTL waveform</span><strong>Delayed IN: EXECUTE waits for <code>ready</code></strong><span class="small">Full portrait in <a href="assets/screenshots/handshake-gtkw.png">handshake-gtkw.png</a>.</span></figcaption>
+        </figure>
+      </div>
+      <div class="callout" style="margin-top:1rem">The interrupt controller is described as <strong>polled</strong> throughout because the delivered CPU does not take a preemptive interrupt. The wrapper exposes interrupt status for observability, and the <code>interrupt_smoke</code> program checks timer status and result bytes through ordinary loads and stores.</div>
+    </div>
+  </section>
+
+  <section id="gallery" aria-labelledby="gallery-title">
+    <div class="wrap">
+      <div class="section-head"><span class="section-num">06</span><div><div class="section-kicker">Visual evidence</div><h2 id="gallery-title">Waveforms, state machines, and synthesis structure.</h2><p>Twenty-six selected GTKWave views are paired here with their VCD-derived SVG and full PNG. FSM diagrams are explanatory drawings rather than simulation captures; the schematic crops are actual Yosys generic-netlist output.</p></div></div>
+      <h3>Recorded RTL simulation captures · 26 views</h3>
+      <div class="gallery-grid">%%GTKWAVE_GALLERY%%</div>
+
+      <details class="more" open style="margin-top:1.2rem"><summary>Finite-state machine diagrams · 8 explanatory drawings</summary><div class="more-body"><div class="fsm-grid">%%FSM_GALLERY%%</div></div></details>
+
+      <details class="more" style="margin-top:0.8rem"><summary>More Yosys structural schematics</summary><div class="more-body"><div class="schematic-gallery">%%SCHEMATIC_GALLERY%%</div></div></details>
+
+      <div class="grid-2" style="margin-top:1rem">
+        <figure class="shot-card"><img loading="lazy" decoding="async" src="assets/engineering/pwm-model.svg" alt="PWM explanatory model diagram"><figcaption><span class="shot-tag">Explanatory diagram</span><strong>PWM phase and dead-time model</strong><span class="small">Model diagram, not a simulation capture. Compare with the measured waveform above.</span></figcaption></figure>
+        <figure class="shot-card"><img loading="lazy" decoding="async" src="assets/engineering/io-map.svg" alt="DSD-8 I/O address map diagram"><figcaption><span class="shot-tag">Explanatory diagram</span><strong>Memory-mapped I/O overview</strong><span class="small">Address map accompanying the report and dashboard.</span></figcaption></figure>
+      </div>
+      <p class="small" style="margin-top:0.9rem">The report also embeds browser captures of the local dashboard. They were taken with the dashboard running on localhost during the retained audit and are <strong>not</strong> claims that this static public page has the same interactive backend. Browser PNGs are available under <code>assets/browser/</code> (see the <a href="assets/browser/manifest.json">capture manifest</a>), alongside <a href="documents/BUG_HISTORY.md">documents/BUG_HISTORY.md</a> and <a href="documents/FINAL_VISUAL_VERIFICATION.md">documents/FINAL_VISUAL_VERIFICATION.md</a>.</p>
+    </div>
+  </section>
+
+  <section id="verification" aria-labelledby="verification-title">
+    <div class="wrap">
+      <div class="section-head"><span class="section-num">07</span><div><div class="section-kicker">Verification</div><h2 id="verification-title">Coverage you can count — and reproduce.</h2><p>The retained verification set is a mix of unique baseline conformance checks, unit and integration benches, public-bounded traces, and post-synthesis gate runs. Counts below are read from <code>verification.json</code>; the command table records the seven validation commands and their outcomes.</p></div></div>
+      <div class="verify-cards">
+        <div class="verify-card"><b>62</b><span>unique baseline checks</span></div>
+        <div class="verify-card"><b>22</b><span>unit / integration checks</span></div>
+        <div class="verify-card"><b>40</b><span>public bounded traces</span></div>
+        <div class="verify-card"><b>7</b><span>Yosys target tops</span></div>
+        <div class="verify-card"><b>%%GATE_COUNT%%</b><span>post-synthesis gate runs</span></div>
+      </div>
+      <div class="callout" style="margin-bottom:1rem">The retained evidence also records <strong>40</strong> baseline traces, <strong>2</strong> duplicate pipeline traces, and <strong>2</strong> duplicate pipelines. “Post-synthesis recorded” means each of the 46 gate executions is retained; <code>run_synthesis.py --check</code> validates retained netlists rather than rebuilding every trace on every run.</div>
+      <div class="grid-2">
+        <div>
+          <h3 style="font-size:1rem">Retained validation commands</h3>
+          <div class="table-wrap"><table><thead><tr><th>Command</th><th>Result</th><th>Evidence</th></tr></thead><tbody>%%COMMAND_ROWS%%</tbody></table></div>
+          <p class="small" style="margin-top:0.6rem">All seven commands returned code 0 on %%VERIFY_CAPTURED_DATE%% at revision <code>%%VERIFY_REVISION_SHORT%%</code>. Logs are copied from the retainable evidence tree without modification.</p>
+        </div>
+        <div>
+          <h3 style="font-size:1rem">Program-level performance · recorded</h3>
+          <div class="table-wrap"><table><thead><tr><th>Program</th><th class="num">Retired</th><th class="num">Exec edges</th><th class="num">Stalls</th><th class="num">CPI</th><th class="num">LEDs</th></tr></thead><tbody>%%PERF_ROWS%%</tbody></table></div>
+          <p class="small" style="margin-top:0.6rem">CPI is execution edges divided by retired instructions; <code>walkthrough</code> includes three stalled edges waiting for the delayed <code>IN</code>. These are measurements from retained RTL simulation, not a benchmark claim against other processors.</p>
+        </div>
+      </div>
+      <div class="grid-3" style="margin-top:1rem">
+        <div class="card"><h3>Conformance</h3><p class="small">The public-bounded suite exercises the documented contract without claiming exhaustive verification of all state. See <a href="documents/CONFORMANCE_REPORT.md">CONFORMANCE_REPORT.md</a> and <a href="documents/TESTBENCH_STRATEGY.md">TESTBENCH_STRATEGY.md</a>.</p></div>
+        <div class="card"><h3>Gate level</h3><p class="small">Forty-six recorded gate executions accompany seven synthesis tops. See the synthesis evidence directory and <a href="documents/SYNTHESIS.md">SYNTHESIS.md</a>.</p></div>
+        <div class="card"><h3>Limits</h3><p class="small">No formal proof, no timing closure, no FPGA board test, and no preemptive interrupt claim is made here. See <a href="documents/FINAL_VISUAL_VERIFICATION.md">FINAL_VISUAL_VERIFICATION.md</a> for the visual audit boundary.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="synthesis" aria-labelledby="synthesis-title">
+    <div class="wrap">
+      <div class="section-head"><span class="section-num">08</span><div><div class="section-kicker">Yosys synthesis</div><h2 id="synthesis-title">Generic cells, zero inferred latches, no timing fantasy.</h2><p>The synthesis pass is a structural sanity check: Yosys elaborates each target, runs the generic synthesis flow, checks the result and writes statistics. No ABC optimisation, technology mapping, or timing analysis is claimed.</p></div></div>
+      <div class="grid-2">
+        <div>
+          <div class="table-wrap"><table><thead><tr><th>Target top</th><th class="num">Total cells</th><th class="num">FF bits</th><th class="num">Latches</th></tr></thead><tbody>%%SYNTH_ROWS%%</tbody></table></div>
+          <p class="small" style="margin-top:0.6rem">Source: <a href="evidence/synthesis/summary.json">evidence/synthesis/summary.json</a>. Logs, statistics, generic netlists and gate traces are retained under <code>evidence/synthesis/</code> (for example <a href="evidence/synthesis/dsd8_cpu-stat.json">dsd8_cpu-stat.json</a> and <a href="evidence/synthesis/dsd8_cpu.log.gz">dsd8_cpu.log.gz</a>).</p>
+        </div>
+        <div class="card">
+          <div class="pill-row"><span class="pill">Yosys generic flow</span><span class="pill">7 top targets</span><span class="pill">%%GATE_COUNT%% gate runs</span><span class="pill">no ABC</span></div>
+          <h3 style="margin-top:0.9rem">Tool and flow</h3>
+          <p class="small" style="overflow-wrap:anywhere"><strong>Tool:</strong> <code>%%SYNTH_TOOL%%</code></p>
+          <p class="small" style="overflow-wrap:anywhere"><strong>Flow:</strong> <code>%%SYNTH_FLOW%%</code></p>
+          <div class="callout warn" style="margin-top:0.9rem"><strong>Interpretation.</strong> Cell and flip-flop counts describe generic Yosys cells after <code>synth -noabc</code>. They are not LUT counts, maximum frequency, area, or power, and cannot be compared directly with an FPGA implementation.</div>
+        </div>
+      </div>
+      <figure class="shot-card" style="margin-top:1rem"><img loading="lazy" decoding="async" src="assets/results/yosys-generic-resources.svg" alt="Yosys generic resource chart across seven targets"><figcaption><span class="shot-tag">Explanatory chart</span><strong>Generic cell and flip-flop counts across seven targets</strong><span class="small">Derived from the retained Yosys summary; view the actual generic schematic in the architecture section.</span></figcaption></figure>
+    </div>
+  </section>
+
+  <section id="video" aria-labelledby="video-title">
+    <div class="wrap">
+      <div class="section-head"><span class="section-num">09</span><div><div class="section-kicker">Project demonstration</div><h2 id="video-title">From code to signal, in 13 minutes 41 seconds.</h2><p>The demonstration video is embedded with a privacy-respecting click-to-load facade: no YouTube request is made until you press play. The video is hosted on YouTube; this site remains a static portfolio and does not claim an independently verified technical review of the recording.</p></div></div>
+      <div class="video-shell">
+        <div class="video-frame" id="video-frame">
+          <button class="video-facade" type="button" id="video-load" data-embed="https://www.youtube-nocookie.com/embed/VkzEDX9iVrg?autoplay=1&amp;rel=0" aria-label="Load and play From Code to Signal on YouTube">
+            <span class="play" aria-hidden="true">▶</span>
+            <span>Recorded project walkthrough · runtime 13:41</span>
+            <b>From Code to Signal | 8-Bit CPU Design with Timer &amp; PWM in Verilog | DSD-8 Final Project</b>
+          </button>
+          <noscript><iframe title="DSD-8 final project video" src="https://www.youtube-nocookie.com/embed/VkzEDX9iVrg" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></noscript>
+        </div>
+        <div class="card">
+          <h3>Video metadata</h3>
+          <p class="small" style="margin-bottom:0.6rem"><strong>Title:</strong> From Code to Signal | 8-Bit CPU Design with Timer &amp; PWM in Verilog | DSD-8 Final Project<br><strong>Author:</strong> Wasia Khan<br><strong>Runtime:</strong> 13:41<br><strong>URL:</strong> <a href="%%VIDEO_URL%%" rel="noopener">youtu.be/VkzEDX9iVrg</a></p>
+          <div class="section-kicker">Timestamp reference points</div>
+          <div class="video-times" aria-label="Video timestamp reference points">
+            <span>02:00</span><span>03:43</span><span>04:17</span><span>04:50</span><span>06:20</span><span>07:11</span><span>08:10</span><span>08:35</span><span>09:41</span><span>10:48</span><span>11:26</span><span>12:07</span>
+          </div>
+          <p class="small" style="margin-top:0.75rem">Timestamp reference points were supplied independently of the oEmbed metadata. Chapter titles are not inferred because they were not supplied; no invented labels are shown. See <a href="documents/VIDEO.md">VIDEO.md</a> for the verification status and pending items.</p>
+          <div class="callout" style="margin-top:0.8rem"><strong>Playback status.</strong> The group leader confirmed signed-out YouTube playback. YouTube oEmbed identified the title and author on 27 December 2026; 13:41 is the supplied runtime. Independent technical-content review remains pending. If the embed is unavailable, open the <a href="%%VIDEO_URL%%" rel="noopener">YouTube watch page</a>.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="documents" aria-labelledby="documents-title">
+    <div class="wrap">
+      <div class="section-head"><span class="section-num">10</span><div><div class="section-kicker">Documents and source</div><h2 id="documents-title">Read the long-form report. Check the files.</h2><p>The %%REPORT_PAGES%%-page engineering report is available as HTML and PDF; supporting audit, verification and viva documents are copied into this static edition. Source links point to the original RTL, testbench, simulation-image and tool files.</p></div></div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Start here</h3>
+          <div class="doc-list" style="margin-top:0.8rem">
+            <a class="doc-link" href="report.html"><b>Engineering report · HTML</b><span>%%REPORT_PAGES%% pages · 20 chapters · 37 figures</span></a>
+            <a class="doc-link" href="reports/TrySync_Engineering_Report.pdf"><b>Engineering report · PDF</b><span>TrySync_Engineering_Report.pdf</span></a>
+            <a class="doc-link" href="documents/README.md"><b>Repository README</b><span>architecture, ISA, tests and usage</span></a>
+            <a class="doc-link" href="documents/FINAL_VISUAL_VERIFICATION.md"><b>Visual verification</b><span>evidence audit and limits</span></a>
+            <a class="doc-link" href="documents/VIDEO.md"><b>Video record</b><span>metadata, timestamps, pending review</span></a>
+            <a class="doc-link" href="documents/PUBLICATION.md"><b>Publication notes</b><span>static site and deployment posture</span></a>
+          </div>
+        </div>
+        <div class="card">
+          <h3>More reports and evidence</h3>
+          <div class="doc-list" style="margin-top:0.8rem">
+            <a class="doc-link" href="reports/TrySync_Design_Report.pdf"><b>Design report PDF</b><span>supporting report</span></a>
+            <a class="doc-link" href="reports/TrySync_Verification_Report.pdf"><b>Verification report PDF</b><span>supporting report</span></a>
+            <a class="doc-link" href="documents/SYNTHESIS.md"><b>Synthesis notes</b><span>Yosys flow and limits</span></a>
+            <a class="doc-link" href="documents/ARTIX7_FPGA.md"><b>Artix-7 · Basys 3 guide</b><span>RTL smoke test, Vivado and USB-JTAG instructions; board validation pending</span></a>
+            <a class="doc-link" href="documents/CONFORMANCE_REPORT.md"><b>Conformance report</b><span>testbench coverage</span></a>
+            <a class="doc-link" href="documents/FINAL_SPEC_COMPLIANCE_MATRIX.md"><b>Spec compliance matrix</b><span>requirements traceability</span></a>
+            <a class="doc-link" href="documents/TEAM.md"><b>Team and contributions</b><span>roles and working record</span></a>
+          </div>
+        </div>
+      </div>
+      <div class="card" style="margin-top:1rem">
+        <h3>Evidence and original files</h3>
+        <div class="doc-list" style="margin-top:0.8rem">
+          <a class="doc-link" href="evidence/final-session/measurements.json"><b>Final-session measurements</b><span>JSON · performance and PWM</span></a>
+          <a class="doc-link" href="evidence/final-session/verification.json"><b>Final-session verification</b><span>JSON · counts and commands</span></a>
+          <a class="doc-link" href="evidence/synthesis/summary.json"><b>Synthesis summary</b><span>JSON · seven targets</span></a>
+          <a class="doc-link" href="data/replay.json"><b>Replay dataset</b><span>JSON · embedded on this page too</span></a>
+          <a class="doc-link" href="source/rtl/dsd8_cpu.v"><b>dsd8_cpu.v</b><span>RTL · top-level CPU</span></a>
+          <a class="doc-link" href="source/rtl/pwm_controller.v"><b>pwm_controller.v</b><span>RTL · two PWM channels</span></a>
+          <a class="doc-link" href="source/tb/tb_dsd8_top.v"><b>tb_dsd8_top.v</b><span>testbench · system</span></a>
+          <a class="doc-link" href="source/tools/dsd8asm.py"><b>dsd8asm.py</b><span>tool · assembler</span></a>
+          <a class="doc-link" href="source/tools/dsd8sim.py"><b>dsd8sim.py</b><span>tool · reference simulator</span></a>
+        </div>
+        <div class="source-links">
+          <a class="btn small-btn" href="documents/DSD8-Processor-Project-Specification.pdf">Original specification · PDF</a>
+          <a class="btn small-btn" href="documents/DSD-8%20Processor%20Project%20Kickoff.pdf">Project kickoff · PDF</a>
+          <a class="btn small-btn" href="documents/viva/SYSTEM_ANSWERS.md">Viva · system answers</a>
+          <a class="btn small-btn" href="documents/viva/ABDUL_WASIA.md">Viva · Abdul Wasia</a>
+          <a class="btn small-btn" href="documents/viva/FAROOQ_AHMED.md">Viva · Farooq Ahmed</a>
+          <a class="btn small-btn" href="documents/viva/MUHAMMAD_ZUHAIB.md">Viva · Muhammad Zuhaib</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="team" aria-labelledby="team-title">
+    <div class="wrap">
+      <div class="section-head"><span class="section-num">11</span><div><div class="section-kicker">Team and lessons</div><h2 id="team-title">Built as a team, defended file by file.</h2><p>The following responsibilities and learning summaries were confirmed by the group leader on 28 December 2026. The instructor supplied the baseline processor; team contributions include integration, add-on analysis and verification. Individual viva notes and supporting evidence are linked below.</p></div></div>
+      <div class="grid-3">
+        <article class="card team-card"><div class="eyebrow">Team member — Group Leader</div><b>Abdul Wasia</b><span class="small">Department of Computer Systems Engineering · Sukkur IBA University</span><p><strong>Contribution.</strong> Project coordination, system integration, PWM implementation, verification, engineering documentation, dashboard development and GitHub publication.</p><p><strong>Learning reflection.</strong> I learned how hardware integration, RTL verification and Yosys synthesis work together. I also developed an understanding of why accurate test accounting and reproducible evidence are essential in engineering.</p><p class="small">Individual viva notes: <a href="documents/viva/ABDUL_WASIA.md">ABDUL_WASIA.md</a>. Contribution details: <a href="documents/TEAM.md">TEAM.md</a>.</p></article>
+        <article class="card team-card"><div class="eyebrow">Team member</div><b>Farooq Ahmed</b><span class="small">Department of Computer Systems Engineering · Sukkur IBA University</span><p><strong>Contribution.</strong> PWM and timer analysis, complementary waveform verification, duty-cycle calculations and peripheral operation.</p><p><strong>Learning reflection.</strong> I learned how counters, comparators and dead-time logic generate complementary PWM signals and prevent output overlap in digital simulation.</p><p class="small">Individual viva notes: <a href="documents/viva/FAROOQ_AHMED.md">FAROOQ_AHMED.md</a>. Contribution details: <a href="documents/TEAM.md">TEAM.md</a>.</p></article>
+        <article class="card team-card"><div class="eyebrow">Team member</div><b>Muhammad Zuhaib</b><span class="small">Department of Electrical Engineering · Sukkur IBA University</span><p><strong>Contribution.</strong> Analysis of the instructor-provided processor architecture, instruction execution, datapath, ALU and control FSM.</p><p><strong>Learning reflection.</strong> I learned how assembly instructions travel through the processor's fetch, execute and writeback stages, and how timing diagrams demonstrate correct hardware operation.</p><p class="small">Individual viva notes: <a href="documents/viva/MUHAMMAD_ZUHAIB.md">MUHAMMAD_ZUHAIB.md</a>. Contribution details: <a href="documents/TEAM.md">TEAM.md</a>.</p></article>
+      </div>
+      <div class="grid-3" style="margin-top:1rem">
+        <article class="card"><div class="eyebrow">Lesson 01</div><h3>Make timing observable</h3><p>Carrying the clock edge, control state, register write and retirement flag through every capture made the CPU's three-phase behaviour debuggable without guessing from final memory.</p></article>
+        <article class="card"><div class="eyebrow">Lesson 02</div><h3>Keep models inside their range</h3><p>The PWM formula is clean for normal duty and dead-time ranges. Boundary probing exposed irregular small-period behaviour, so the lab now refuses to predict those settings instead of presenting a confident wrong answer.</p></article>
+        <article class="card"><div class="eyebrow">Lesson 03</div><h3>Let evidence set the wording</h3><p>Generic Yosys cells are not FPGA resources; a polled controller is not a preemptive interrupt; retained logs are not a live server. Tightening claims to match artifacts made the report shorter and stronger.</p></article>
+      </div>
+      <div class="callout" style="margin-top:1rem"><strong>Public-edition scope.</strong> This static portfolio is generated from an explicit file allowlist. The legacy teaching dashboard in <code>web/</code> and its <code>/api/run_tests</code> endpoint are not deployed here. The original local dashboard remains available in the repository for full live use.</div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <p><strong>TriSync DSD-8</strong> · Digital Systems Design final project · public static edition dated %%EDITION%%. Evidence retained %%VERIFY_CAPTURED_DATE%% at revision <code>%%VERIFY_REVISION_SHORT%%</code>; replay dataset revision <code>%%REPLAY_REVISION_SHORT%%</code>.</p>
+    <p><a href="#main">Back to top</a> · <a href="report.html">Engineering report</a> · <a href="documents/README.md">README</a> · <a href="documents/PUBLICATION.md">Publication notes</a></p>
+  </div>
+</footer>
+</body>
+</html>

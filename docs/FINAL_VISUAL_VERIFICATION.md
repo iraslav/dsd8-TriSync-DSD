@@ -1,10 +1,12 @@
 # Final live dashboard, screenshot and report verification
 
-Local review: **9 December 2026**, repository revision `405a50d` plus working-tree changes.
+Local review: **9 December 2026**, repository revision `405a50d` plus working-tree changes. Dated results below describe their original runs.
 
-**10-Dec technical-closure addendum:** Fresh Windows Yosys 0.71 synthesis passed for seven targets with zero inferred latches; 40 netlist trace comparisons and six netlist benches passed. The report was rebuilt with an explicit course-baseline/project-extension boundary and remains 40 pages; the separate Design and Verification PDFs remain 8 and 5 pages. Dashboard/browser captures below retain their original 9-Dec provenance and are not claimed as new captures.
+**Current edition:** The engineering report has **41 A4 pages**, **20 chapters**, **37 figures** and **23 captioned tables**. The README has **18 numbered figure captions**. The [team's public site](https://abdul-wasia.github.io/dsd8-TriSync-DSD/) is built with `scripts/build_public_site.py`. The dashboard has **18 retained browser PNGs**; the earlier 14-PNG figure describes the 9 December snapshot. [Capture-time dashboard sources](evidence/dashboard-2026-12-25-sources.zip) preserve the exact source hashes for the changed pages and browser test.
 
-**25-Dec video/dashboard addendum:** the team supplied [the YouTube URL](https://youtu.be/VkzEDX9iVrg); signed-out playback and technical-content review remain pending. The current dashboard links the video and labels that status. The 9-Dec media inventory below is a dated snapshot and does not contradict the later supplied URL.
+**10-Dec technical-closure addendum:** Windows Yosys 0.71 synthesis passed for seven targets with zero inferred latches; 40 netlist trace comparisons and six netlist benches passed. The report added an explicit course-baseline/project-extension boundary; the separate Design and Verification PDFs remain 8 and 5 pages.
+
+**Demonstration update:** the group leader confirmed signed-out playback of [the YouTube demonstration](https://youtu.be/VkzEDX9iVrg). Independent technical-content review remains pending.
 
 ## Dashboard and browser
 
@@ -14,10 +16,10 @@ fresh instances on OS-assigned loopback ports. The exact final tested URL,
 viewport, source hashes, observed states and all responses are retained in
 [the browser manifest](../dashboard/screenshots/manifest.json).
 
-**Final tested server retained for review:** **http://127.0.0.1:8765/dashboard/**
-(port **8765**). This is a fresh server started directly from `dashboard/server.py`
-by the browser harness with `--port 8765 --no-browser`. The earlier default-port
-process can show an older in-memory server version; use this verified URL.
+**9-December tested server (historical snapshot):** **http://127.0.0.1:8765/dashboard/**
+(port **8765**). That review used a fresh server started directly from `dashboard/server.py`
+by the browser harness with `--port 8765 --no-browser`. The server is not retained
+or required for the static public site; start a fresh server and use the URL it prints.
 
 Actual Chrome DevTools Protocol automation (Node 24, real installed Chrome)
 checks application behavior rather than treating HTTP 200 as sufficient:
@@ -41,8 +43,7 @@ checks application behavior rather than treating HTTP 200 as sufficient:
 | Set | Verified files | Actual origin |
 | --- | ---: | --- |
 | `docs/assets/screenshots/` | **52 PNGs** | 26 GTKWave windows and their documented crops |
-| `dashboard/screenshots/` | **14 PNGs** | Fresh real HTTP Chrome captures |
-| New dashboard filenames | **8** | Existing six captures also refreshed |
+| `dashboard/screenshots/` | **18 PNGs** | Current real HTTP Chrome manifest; 9-Dec snapshot had 14 |
 | Printable synthesis details | **5 PNGs** | Exact crops of retained Yosys SVG geometry |
 
 The claim of approximately 42 RTL screenshots was inaccurate: this gallery has
@@ -62,7 +63,7 @@ duty windows show transitions. Sources and commands are in the
 
 ## README and final report
 
-README now follows the requested **16-section order** and contains **14 numbered,
+README follows the requested **16-section order** and contains **18 numbered,
 titled, explained and sourced figures**, using repository-relative GitHub paths.
 ISA precedes HEX/clock-level waveforms. Dashboard replay, software teaching,
 generic synthesis and actual RTL measurement are explicitly distinguished.
@@ -71,7 +72,7 @@ The previous 39-page PDF existed, but its declared editable source was missing.
 The expanded final report is now restored as:
 
 - [Editable 20-chapter source](../doc/ENGINEERING_REPORT.md).
-- [Final engineering PDF](reports/TrySync_Engineering_Report.pdf): **40 actual A4 pages**.
+- [Final engineering PDF](reports/TrySync_Engineering_Report.pdf): **41 actual A4 pages in the current edition**.
 - [Browser edition](engineering.html), with **37 sourced figures**.
 - [Figure inventory](FINAL_FIGURE_INVENTORY.md).
 - [Page/source/PDF hash and bookmark record](reports/engineering-validation.json).
@@ -98,12 +99,14 @@ and limitations are included without invented measurements or ownership.
 | `python scripts/run_partner.py tests/partner/haq_flags.v --top tb_flags_reg` | **PASS**, five directed + 3,000 random cycles |
 | `python scripts/build_final_evidence.py --gate` | **PASS: 46 fresh mapped-netlist executions** |
 | `python scripts/build_final_evidence.py --waves` | **PASS: fresh simulations and 26 actual GTKWave view captures** |
-| `python -m unittest discover -s dashboard/tests -v` | **PASS: seven HTTP/failure/concurrency/launch checks** |
-| `node dashboard/tests/browser.mjs <Chrome path>` | **PASS**, real interactions/API/mobile/network/console checks, 14 PNGs |
-| `python scripts/verify_visual_evidence.py` | **PASS**, 52 waveform + 16 browser PNGs |
-| PDF build/render | **PASS: 40 pages**, every page rendered, bounded text, and converged contents/figure/table page references |
-| `build/doc-venv/Scripts/python scripts/validate_documentation.py` | **PASS**, README/site/source links, 20 chapters, 33 figures, 22 actual contents references, PDF bounds/captions |
-| `python scripts/validate_report.py` | **PASS**, historical and current evidence/site/Markdown checks |
+| `python -m unittest discover -s dashboard/tests -v` | **PASS: ten dashboard unit/failure/concurrency/launch checks** |
+| `node dashboard/tests/browser.mjs <Chrome path>` | **PASS**, real interactions/API/mobile/network/console checks, 18 PNGs |
+| `python scripts/verify_visual_evidence.py` | **PASS**, 52 waveform + 18 browser PNGs |
+| `python scripts/build_public_site.py` | **PASS**, 531 allowlisted files, 481 local links validated |
+| `node scripts/check_public_site.mjs <Chrome path>` | **PASS**, both base paths at 390/1440 px, 58 images, interactions and network/console checks |
+| PDF build/render | **PASS** on the historical edition; see the [render manifest](reports/engineering-validation.json) for the current page count and bounds |
+| `build/doc-venv/Scripts/python scripts/validate_documentation.py` | **PASS** on the historical edition; checked documentation links, source and waveform provenance, PDF references, captions and text bounds |
+| `python scripts/validate_report.py` | **PASS after canonical evidence refresh**, historical and current evidence/site/Markdown checks |
 | `node scripts/check_documentation_browser.mjs <Chrome path>` | **PASS**, engineering/review at 390/1440 px, all images/anchors and no page overflow |
 
 Raw regression records: [verification.json](evidence/final-session/verification.json),
@@ -130,6 +133,8 @@ python -m dashboard.build_data
 python -m unittest discover -s dashboard/tests -v
 node dashboard/tests/browser.mjs "C:\Program Files\Google\Chrome\Application\chrome.exe"
 python scripts/verify_visual_evidence.py
+python scripts/build_public_site.py
+node scripts/check_public_site.mjs "C:\Program Files\Google\Chrome\Application\chrome.exe"
 ```
 
 Document tools use an isolated optional environment:
@@ -160,12 +165,13 @@ that no new campaign had run described the 9-December review only.
 
 ## Scope and remaining human items
 
-No board timing/physical test, private grade, recorded video, signed team
+No board timing/physical test, private grade, verified video content, signed team
 contributions or completed oral defence is inferred. C26 and interface wording
-qualifications remain in the compliance record. The report update is published
-in commit `0387596`; the 10-December synthesis refresh remains local and
-uncommitted.
+qualifications remain in the compliance record. The 9–10 December notes above
+are historical; the 27 December report, static-site, video-metadata and
+documentation changes remain local and uncommitted. No push, merge, Pages
+deployment or workflow run is claimed.
 
 Existing local guide/layout edits were preserved and extended. CPU RTL,
 instructor remote history and golden traces were not changed by this synthesis
-refresh. No physical FPGA implementation or measurement is implied.
+or publication preparation. No physical FPGA implementation or measurement is implied.

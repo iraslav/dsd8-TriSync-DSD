@@ -33,17 +33,20 @@ The3-Dec quantities below are preserved historical checks, not the current test/
 ## Must be completed or confirmed by the team
 
 - [ ] Each student confirms their own responsibilities and signs a first-person contribution/reflection statement. Git history does not prove complete individual ownership.
-- [ ] Verify the team-provided [demonstration video URL](https://youtu.be/VkzEDX9iVrg) from a signed-out session and review its technical content against source-linked evidence. The URL is supplied; playback and content review remain pending.
+- [x] Signed-out playback of the [demonstration video](https://youtu.be/VkzEDX9iVrg) confirmed by the group leader.
+- [ ] Independently review the video's technical content against the linked evidence and obtain team approval. Confirm whether the 13:41 upload meets the instructor's time limit; if 5–10 minutes is required, submit a shorter cut or obtain approval.
 - [ ] Conduct a reciprocal partner-team design review and answer findings in writing. The completed public HAQ module-bench run is not that review.
 - [ ] Confirm the instructor's private grading suite independently; the 40 local programs are not that suite.
-- [ ] Select a specific FPGA board/part, add pin and clock constraints, synthesize, check timing/resources and capture real board outputs if hardware validation is required.
+- [x] Prepare the [Basys 3 Artix-7 implementation and JTAG guide](ARTIX7_FPGA.md); wrapper startup and restart passed simulation.
+- [ ] If hardware validation is required, run Vivado implementation, review timing and DRC, program the Basys 3 and capture the actual LED result.
 - [ ] Do not claim automatic CPU interrupt entry, physical FPGA/PCB or analog PWM measurements. UART/standardtimer/hexdisplay now have genuine digital RTL tests; original-top serial-pin interpretation remains qualified.
-- [ ] Publish the report through GitHub Pages and confirm the URL. The tested URL `https://abdul-wasia.github.io/dsd8-TriSync-DSD/` returned HTTP 404 on 2026-12-01; public hosting is not confirmed.
+- [x] Publish the report through [the team's GitHub Pages site](https://abdul-wasia.github.io/dsd8-TriSync-DSD/).
+- [ ] Confirm the section/session and instructor details, and complete each student's ten-minute no-notes defence.
 - [ ] Supply missing professor audio/e-learning announcement and authenticate additional requirements.
 - [x] Publish the full final engineering branch and open [instructor PR #2](https://github.com/iraslav/dsd8-TriSync-DSD/pull/2), preserving the four requested commits and instructor-main history; see [publication status](PUBLICATION.md).
 - [x] PR #2 and PR #3 merged into instructor `main`; compliance work starts from the merged source/evidence.
 
-The [final human handoff](FINAL_HANDOFF.md) provides a named checklist for each student and the proposed 7:30 walkthrough. Its actual video duration/content and signed-out accessibility have not been reviewed. The website is committed and works offline; live Pages hosting remains separate.
+The [final human handoff](FINAL_HANDOFF.md) provides a named checklist for each student and the proposed 7:30 walkthrough. The walkthrough is a script, separate from the uploaded demonstration.
 
 ## Reproduce the local checks
 

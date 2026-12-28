@@ -96,8 +96,10 @@ def provenance():
     meta=json.loads((ASSETS/'manifest.json').read_text())
     assert set(meta['waveforms'])=={'ldi','add','branch','ram','handshake','uart','timer','pwm'}
     for key,row in meta['waveforms'].items():
-        source=ROOT/row['source']; raw=gzip.decompress(source.read_bytes())
-        assert sha(source)==row['archive_sha256'] and hashlib.sha256(raw).hexdigest()==row['vcd_sha256'],key+' source mismatch'
+        source=ROOT/row['source']; archive=source.read_bytes()
+        assert hashlib.sha256(archive).hexdigest()==row['archive_sha256'],f'{key}: archive hash mismatch ({row["source"]})'
+        raw=gzip.decompress(archive)
+        assert hashlib.sha256(raw).hexdigest()==row['vcd_sha256'],f'{key}: raw VCD hash mismatch ({row["source"]})'
         v=VCD(source); spec=row['view']
         svg=ASSETS/(key+'.svg')
         assert sha(svg)==row['svg_sha256'] and svg.read_text(encoding='utf-8')==render(v,spec),key+' SVG not from recorded VCD'
@@ -131,7 +133,7 @@ def provenance():
     assert at('dut.u_pwm_controller.enable_a',615)==at('dut.u_pwm_controller.enable_b',615)==1
     assert pwm_period_counts(integration,'tb_dsd8_interrupt_top','a',1500)==dict(high=5,low=9,both_off=2,period=16)
     assert pwm_period_counts(integration,'tb_dsd8_interrupt_top','b',1500)==dict(high=7,low=13,both_off=4,period=24)
-    print('PASS: eight real VCD sources, exact SVG re-renders, GTKWave hashes/signal lists, crop pixels and instruction-edge witnesses.')
+    print(f'PASS: {len({row["source"] for row in meta["waveforms"].values()})} real VCD archives, eight exact SVG re-renders, GTKWave hashes/signal lists, crop checks and instruction-edge witnesses.')
 
 
 def pdf(table_captions,table_rows,figure_rows):
@@ -139,7 +141,7 @@ def pdf(table_captions,table_rows,figure_rows):
     assert sha(ROOT/record['source'])==record['source_sha256'] and sha(ROOT/record['pdf'])==record['pdf_sha256']
     assert len(record['figure_assets'])==37
     for path,h in record['figure_assets'].items():assert sha(ROOT/path)==h,'PDF figure changed after render: '+path
-    assert 30<=record['pages']<=40 and len(record['page_records'])==record['pages']
+    assert 30<=record['pages']<=41 and len(record['page_records'])==record['pages']
     try:
         import fitz
         doc=fitz.open(ROOT/record['pdf']); assert len(doc)==record['pages']

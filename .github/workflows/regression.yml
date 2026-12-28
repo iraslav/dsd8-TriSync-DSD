@@ -10,12 +10,17 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m pip install PyMuPDF==1.26.7
+      - run: python -m pip install PyMuPDF==1.26.7 Pillow==12.3.0
       - run: sudo apt-get update && sudo apt-get install -y iverilog
       - run: python scripts/run_all.py --unit-only
       - run: python scripts/run_all.py --lint-only
       - run: python scripts/run_conformance.py
       - run: python scripts/run_spec_contracts.py --ci
+      - name: Simulate Basys 3 smoke wrapper (no FPGA tools)
+        run: |
+          mkdir -p build/basys3
+          iverilog -g2012 -DSYNTHESIS -s tb_basys3_smoke -o build/basys3/smoke.vvp rtl/*.v fpga/basys3/*.v
+          vvp build/basys3/smoke.vvp
       - run: python scripts/run_partner.py tests/partner/haq_flags.v --top tb_flags_reg
       - run: python scripts/validate_report.py
       - run: python scripts/validate_documentation.py

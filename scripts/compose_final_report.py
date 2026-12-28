@@ -76,9 +76,13 @@ def caption_tables(text):
     TABLES.extend(records)
     return '\n'.join(output)
 def excerpt(file,start,end):
-    lines=(ROOT/file).read_text().splitlines()
-    return f'**Verilog source:** [{file}, lines {start}–{end}](../{file}#L{start}).\n\n```verilog\n'+'\n'.join(f'{i}: {lines[i-1]}'.rstrip() for i in range(start,end+1))+'\n```'
+    path=ROOT/file
+    lines=path.read_text(encoding='utf-8').splitlines()
+    kind='Assembly' if path.suffix.lower()=='.asm' else 'Verilog'
+    fence='asm' if path.suffix.lower()=='.asm' else 'verilog'
+    return f'**{kind} source:** [{file}, lines {start}–{end}](../{file}#L{start}).\n\n```{fence}\n'+'\n'.join(f'{i}: {lines[i-1]}'.rstrip() for i in range(start,end+1))+'\n```'
 def fig(ch,key,title,explanation,kind='wave'):
+    explanation=explanation[:1].upper()+explanation[1:]
     COUNTS[ch]=COUNTS.get(ch,0)+1;num=f'{ch}.{COUNTS[ch]}'
     if kind=='wave':
         path=f'docs/assets/screenshots/{key}-detail.png';row=WAVES['waveforms'][key];source=f'[{row["testbench"]}](../{row["testbench"]}) · [actual VCD](../{row["source"]}) · [run/signals/hashes](../docs/assets/screenshots/manifest.json)'
@@ -111,8 +115,9 @@ def module(title,file,start,end,description,bench,wave):
 
 def compose():
     global CLOCK,WAVES,SCHEM,VISUAL
-    CLOCK=json.loads((DATA/'clock-level.json').read_text());WAVES=json.loads((ROOT/'docs/assets/screenshots/manifest.json').read_text());SCHEM=json.loads((ROOT/'docs/assets/schematics/manifest.json').read_text());VISUAL=json.loads((ROOT/'docs/evidence/visual-evidence.json').read_text());M=json.loads((DATA/'measurements.json').read_text())
-    page('''# TrySync / TriSync DSD-8
+    read=lambda path:path.read_text(encoding='utf-8')
+    CLOCK=json.loads(read(DATA/'clock-level.json'));WAVES=json.loads(read(ROOT/'docs/assets/screenshots/manifest.json'));SCHEM=json.loads(read(ROOT/'docs/assets/schematics/manifest.json'));VISUAL=json.loads(read(ROOT/'docs/evidence/visual-evidence.json'));M=json.loads(read(DATA/'measurements.json'))
+    page('''# TriSync DSD-8
 
 ## Final engineering project report
 
@@ -120,14 +125,18 @@ def compose():
 
 **Digital System Design**
 
-Muhammad Zuhaib · Farooq Ahmed · Abdul Wasia
+Abdul Wasia — Department of Computer Systems Engineering — Group Leader
 
-Documentation and fresh local verification edition: **10 December 2026**.
+Farooq Ahmed — Department of Computer Systems Engineering
+
+Muhammad Zuhaib — Department of Electrical Engineering
+
+Documentation edition: **28 December 2026**; evidence capture dates are retained in the source records.
 
 | Submission field | Actual record |
 | --- | --- |
-| Student IDs / section / instructor details | To be confirmed by team |
-| Authoritative repository | iraslav/dsd8-TriSync-DSD; local main, e8270c1 plus source-hashed working changes |
+| Section and instructor | To be confirmed by team |
+| Publication | [Team repository](https://github.com/Abdul-Wasia/dsd8-TriSync-DSD); [instructor review](https://github.com/iraslav/dsd8-TriSync-DSD/pull/5) is separate |
 | Scope | RTL simulation, generic synthesis and functional netlist simulation |
 | Editable source | doc/ENGINEERING_REPORT.md |
 | Browser edition | [Engineering website](../docs/engineering.html) |
@@ -139,7 +148,7 @@ DSD-8 is an eight-bit Harvard processor with sixteen-bit instructions, a nine-bi
 
 The demonstration is set against a conventional counter/comparator PWM model and the actual RTL's registered dead-time interlock. Edge tables, raw VCD transitions, measured widths, a register map, and source excerpts make the path reproducible rather than illustrative.
 
-The project retains 62 unique baseline passes, 40 overlapping public bounded runs and 46 functional mapped-netlist executions. No physical FPGA, private grade, invented team ownership, completed video or defence is claimed. Those limits are part of the result, not omitted evidence.''')
+The project retains 62 unique baseline passes, 40 overlapping public bounded runs and 46 functional mapped-netlist executions. No physical FPGA, private grade, invented team ownership, verified video content or defence is claimed. Those limits are part of the result, not omitted evidence.''')
     page('''## Report contents
 
 Chapter pages are updated from the actual rendered PDF bookmarks by the renderer. The teaching order puts architecture and ISA before timing, modules and PWM.
@@ -177,13 +186,24 @@ Academic significance comes from reasoning about state, control, encoding, arith
 
 The baseline is a serialized multi-cycle Harvard CPU. Extensions use ordinary port transactions and do not change opcodes. Event handling is polling, not CPU interrupt entry. This report follows introduction/team/objectives/tools/requirements, baseline architecture/ISA/encoding, clock-level execution, modules, PWM/standard I/O, integration/tests/waves, synthesis/performance/bugs/results and limitations.
 
-The current deliverable is digital RTL and functional netlist evidence. Physical FPGA timing, pin constraints, board measurements and analog serial/PWM behavior are not supplied. Personal responsibility statements, private grading, video and oral defence require actual human confirmation. Chapter 18 lists the remaining interface interpretations and future work.''')
-    chapter(2,'Team and Project Planning','''The named members are Muhammad Zuhaib, Farooq Ahmed and Abdul Wasia. Git author records and presentation speaking assignments do not prove sole design ownership. Starter comments naming Member A/B/C are role placeholders, not permission to assign students retroactively.
+The deliverable includes digital RTL and functional netlist evidence. The [Artix-7 guide](../docs/ARTIX7_FPGA.md) supplies a Basys 3 pinout and a simulated LED smoke test; Vivado timing and board validation remain pending. The group leader confirmed the contribution and learning summaries on 28 December 2026. Individual signatures, private grading, independent video content review and oral defence require separate confirmation. Chapter 18 lists remaining technical questions.''')
+    chapter(2,'Team and Project Planning','''The team members are Abdul Wasia (Group Leader), Farooq Ahmed and Muhammad Zuhaib, all of Sukkur IBA University. The baseline processor was provided by the instructor. The group leader confirmed the responsibilities and learning summaries below on 28 December 2026. Git history records change provenance and AI assistance without establishing exclusive authorship.
 
-'''+table(['Member','Evidence and confirmation needed'],[
-        ['Muhammad Zuhaib','Personal file/test/review scope and signed reflection: to be confirmed by team'],['Farooq Ahmed','Personal file/test/review scope and signed reflection: to be confirmed by team'],['Abdul Wasia','Named Git records exist; distinguish individual work, integration, review and AI assistance']])+'''
+'''+table(['Member','Department and role','Confirmed contribution'],[
+        ["Abdul Wasia","Department of Computer Systems Engineering — Group Leader","Project coordination, system integration, PWM implementation, verification, engineering documentation, dashboard development and GitHub publication."],
+        ["Farooq Ahmed","Department of Computer Systems Engineering","PWM and timer analysis, complementary waveform verification, duty-cycle calculations and peripheral operation."],
+        ["Muhammad Zuhaib","Department of Electrical Engineering","Analysis of the instructor-provided processor architecture, instruction execution, datapath, ALU and control FSM."]
+    ])+'''
 
-The existing [team record](../docs/TEAM.md) supplies commit references and editable confirmation prompts. Copilot attribution is not a fourth student. OpenCode/AI-assisted implementation and documentation must be distinguished from an individual's unaided contribution and understanding.
+### Individual learning reflections
+
+**Abdul Wasia.** I learned how hardware integration, RTL verification and Yosys synthesis work together. I also developed an understanding of why accurate test accounting and reproducible evidence are essential in engineering.
+
+**Farooq Ahmed.** I learned how counters, comparators and dead-time logic generate complementary PWM signals and prevent output overlap in digital simulation.
+
+**Muhammad Zuhaib.** I learned how assembly instructions travel through the processor's fetch, execute and writeback stages, and how timing diagrams demonstrate correct hardware operation.
+
+The [team record](../docs/TEAM.md) provides role descriptions and supporting evidence. AI-assisted work is acknowledged. Individual signatures and oral-defence completion remain separate confirmation items.
 
 '''+fig(2,'docs/assets/engineering/timeline.svg','Recorded milestone timeline','the points are actual delivered Git milestones; they do not reconstruct labour durations, member allocation or an original Gantt schedule',kind='diagram')+'''
 
@@ -191,8 +211,8 @@ The existing [team record](../docs/TEAM.md) supplies commit references and edita
 
 Decoder/ALU/RF/flags/PC/RAM tests precede core integration. Trace-verified CPU behavior precedes real ROM/bus tests. Peripheral unit contracts precede CPU programming/readback. Serial wires and full-system side effects precede documentation claims. Generic netlist execution follows synthesis, because structural success alone cannot establish correct ROM initialization.
 
-The specification's W11–W16 milestones are relative weeks; absolute planning dates and historical task durations are unrecorded. A genuine Gantt can be completed only from team records. This evidence-backed milestone view is the honest available substitute. Contribution signatures, personal learning accounts and final presentation allocation remain to be confirmed.''')
-    chapter(3,'Tools and Development Platforms','''The actual local workflow uses Windows, VS Code, Python, Icarus, GTKWave, Git and Yosys. GitHub hosts the instructor repository and existing CI; this session makes no publication change. Exact versions and source hashes are retained with executed commands rather than inferred from an IDE screenshot.
+The specification's W11–W16 milestones are relative weeks; absolute planning dates and historical task durations are unrecorded. A genuine Gantt can be completed only from team records. This evidence-backed milestone view is the honest available substitute. Individual signatures and final oral-defence completion remain to be confirmed.''')
+    chapter(3,'Tools and Development Platforms','''The local workflow uses Windows, VS Code, Python, Icarus, GTKWave, Git and Yosys. The team repository hosts GitHub Actions and the public site; the instructor review is separate. Recorded command logs and source hashes identify the verification environment.
 
 '''+table(['Tool / status','Licensing and accessibility','Debugging / performance / learning trade-off'],[
         ['Icarus — used','Open-source GPL toolchain; lightweight local install','Event-driven simulation and VCD support; straightforward student benches; not the fastest large-design simulator'],['GTKWave — used','Open-source GPL viewer; local GUI','Hierarchical signals, hex buses and edge inspection; requires meaningful layouts/time windows'],['Yosys — used','Open-source ISC framework; optional YoWASP distribution','Inspectable synthesis passes/JSON/DOT; generic flow is not vendor timing or FPGA mapping'],['Python — used','PSF/open-source; standard library for runners/server','Readable automation, golden tools and evidence measurement; not a hardware execution engine'],['VS Code — environment','Code-OSS MIT; Microsoft distribution has separate product terms','Editing/integration aids; does not itself simulate RTL'],['Git / GitHub — used','Git GPLv2; GitHub hosted service terms','Versioned provenance and CI; Git authorship alone does not prove personal effort'],['OpenCode / AI — used','Harness/provider terms depend on installation','Assists implementation/documentation; outputs require source review and real tests'],['ModelSim / Questa — alternative','Commercial tool, educational editions depend on availability','Rich simulator/debug coverage; licensing/setup heavier; not used for these results'],['Verilator — alternative','Open source LGPL/Artistic options','Fast compiled simulation/style diagnostics; different timing/model workflow; no local Verilator pass claimed'],['EDA Playground — alternative','Hosted service; simulator availability/terms vary','Useful small shared examples; network/session dependence; no campaign here']])+'''
@@ -223,7 +243,7 @@ C and V are different: SUB/CMP carry denotes no unsigned borrow; signed less-tha
 
 ### Actual assembler example
 
-'''+table(['Address','Source from sim/ldi_add.asm','Actual word'],[[f'{i:03X}',s,h] for i,(s,h) in enumerate(zip(['LDI R1,5','LDI R2,3','ADD R3,R1,R2','HLT'],(ROOT/'sim/ldi_add.hex').read_text().split()[:4]))])+'''
+'''+table(['Address','Source from sim/ldi_add.asm','Actual word'],[[f'{i:03X}',s,h] for i,(s,h) in enumerate(zip(['LDI R1,5','LDI R2,3','ADD R3,R1,R2','HLT'],(ROOT/'sim/ldi_add.hex').read_text(encoding='utf-8').split()[:4]))])+'''
 
 `1205=(1<<12)|(1<<9)|05`; `4650=(4<<12)|(3<<9)|(1<<6)|(2<<3)`. The words are checked against the project assembler and fresh VCD fetch records, not typed into a decorative waveform. Assembly source/image links and the frozen reference tools are in Appendix B.''')
     chapter(6,'Clock-Level Instruction Execution','''### 6.1. LDI and ADD: from source to committed state
@@ -232,16 +252,16 @@ The exact program is `LDI R1,5; LDI R2,3; ADD R3,R1,R2; HLT`, encoded1205/1403/4
 
 '''+cycles('ldi_add')+'''
 
-Register state shown is after the edge; FSM is the state sampled before that edge. LDI R1 commits at55ns, R2 at85ns, ADD R3 at115ns, HLT at145ns. The nominal three-edge cost gives12clocks/4retirements=CPI3. Reset/drain edges are excluded.
+Register state shown is after the edge; FSM is the state sampled before that edge. LDI R1 commits at 55 ns, R2 at 85 ns, ADD R3 at 115 ns, HLT at 145 ns. The nominal three-edge cost gives 12 clocks / 4 retirements = CPI 3. Reset/drain edges are excluded.
 
 '''+fig(6,'add','ADD instruction operand/result/writeback','05 and03 reach the combinational ALU before the115ns edge; only the write-enable/retire edge makes08 architectural state') )
     page('''### 6.2. CMP, conditional branch and loop
 
-The loop loads R1=3,R2=0,R3=1. Each iteration increments R2, decrements R1, compares R1 with reset-zero R0, then executes BNE003. Its actual words at003–006 are4498,5258,B040,D203. CMP's ALU result changes ZNCV but never writes an RF destination. BNE uses Z from that committed comparison and preserves flags.
+The loop loads R1=3,R2=0,R3=1. Each iteration increments R2, decrements R1, compares R1 with reset-zero R0, then executes BNE003. Its actual words at 003–006 are 4498, 5258, B040, D203. CMP's ALU result changes ZNCV but never writes an RF destination. BNE uses Z from that committed comparison and preserves flags.
 
 '''+cycles('compare_loop',lambda r: r['pc'] in ['005','006'])+'''
 
-The three CMP/BNE pairs above include all their FETCH/EXECUTE/WRITEBACK edges. PC loads003 twice and advances007 after the final zero comparison. Final R1=00,R2=03 follows16retirements/48edges. Flags at compare writeback are forwarded into the retirement record before nonblocking storage updates settle.
+The three CMP/BNE pairs above include all their FETCH/EXECUTE/WRITEBACK edges. PC loads003 twice and advances007 after the final zero comparison. Final R1=00, R2=03 follows 16 retirements / 48 edges. Flags at compare writeback are forwarded into the retirement record before nonblocking storage updates settle.
 
 '''+fig(6,'branch','CMP/BNE: taken, taken, fall-through','the last two iterations expose the control dependency from comparison flags to pc_load and the final loop exit') )
     page('''### 6.3. RAM, I/O and SLOW_ECHO
@@ -250,7 +270,7 @@ Walkthrough ST uses word3800: address from R0=2A and data from rd=R4=05. The205n
 
 '''+cycles('walkthrough',lambda r:r['pc'] in ['005','006'] or (r['pc'] in ['00A','00B'] and r['state']!='FETCH'))+'''
 
-Requests are the actual io_rd/io_wr signals. IO_WAIT retains PC/IR and direction/port/data while ready is0. The accepting IN edge captures io_rdata into io_sample; RF writeback occurs later. A read-to-clear responder may change data immediately after acceptance, so live bus data is not valid writeback storage. Current walkthrough totals45edges/14retirements/3stalls, distinct from the historical47/5capture.
+Requests are the actual io_rd/io_wr signals. IO_WAIT retains PC/IR and direction/port/data while ready is0. The accepting IN edge captures io_rdata into io_sample; RF writeback occurs later. A read-to-clear responder may change data immediately after acceptance, so live bus data is not valid writeback storage. Current walkthrough totals 45 edges / 14 retirements / 3 stalls, distinct from the historical 47/5 capture.
 
 '''+fig(6,'handshake','Pre-ack delayed I/O acceptance','wait edges perform no architectural write, while the accepted byte is held for later writeback') )
     chapter(7,'CPU Hardware Modules',module('Program counter','prog_counter.v',19,26,'Inputs clk/rst_n,pc_en/pc_load and9-bit target drive the9-bit PC output. Synchronous reset clears PC; enable selects hold versus update, and load selects target versus increment. The unit waveform includes load/hold and1FFwrap','tb_prog_counter','pc')+module('Instruction memory','instr_memory.v',23,28,'Inputs clk compatibility and9-bit address produce a16-bit combinational ROM word. IMAGE initializes512words; there is no CPU write or runtime reset port. The sparse endpoint bench shows data changing without a clock edge','tb_instr_memory','rom'))
@@ -327,17 +347,19 @@ The phase counter wraps when it reaches period−1 (source lines142–145); the 
 
 The integrated capture has 52 edges / 17 retirements during timer servicing with no PWM writes. A/B retain 16/24-clock periods and 1/2-clock gaps. Live period reductions recover on `phase_count>=period−1`; duty writes affect the next sample. No shadow commit exists. Bench checks cover independent settings, readback, reset/disable, 65535 wrap, live changes and non-overlap.
 
-Non-overlap is a synchronous digital assertion, not an analog gate-driver guarantee. The design has no physical power stage, emergency shutdown characterization or pin measurement. The distinction matters when using PWM terminology associated with real inverters.''')
+Non-overlap is a synchronous digital assertion, not an analog gate-driver guarantee. The design has no physical power stage, emergency shutdown characterization or pin measurement. The distinction matters when using PWM terminology associated with real inverters.
+
+For wider engineering context, [R9]–[R11] are authoritative guides for enhanced PWM peripherals. They cover features such as shadowed or buffered updates, trip-zone or break protection, choppers and configurable dead-time generators. Those features are outside this teaching RTL and are not claimed here; these references are background only, not evidence that this implementation has them or meets analog switching margins.''')
     page('''### 8.2. Period255 duty sweep: zero, quarter and half
 
 The selected period is 255 counter clocks, not 256. The bench measures a full settled period per setting with zero dead-time; counter endpoints and actual output counts are checked from the VCD. Requested zero holds both outputs off in this design.
 
 '''+table(['Requested D','Measured high/low/off','High fraction'],[[c['duty'],f'{c["high"]}/{c["low"]}/{c["both_off"]}',f'{100*c["high"]/255:.3f}%'] for c in M['pwm_sweep']['cases']])+'''
 
-'''+fig(8,'pwm-duty-0','P255,D0,T0: zero active output','all 255 observed clocks are both-off, rather than low-side complementary switching')+fig(8,'pwm-duty-64','P255,D64,T0: approximately 25 percent','64 high clocks and 191 low clocks span one 255-clock period')+fig(8,'pwm-duty-128','P255,D128,T0: approximately 50 percent','128 high and 127 low clocks expose the odd-period quantization') )
+'''+fig(8,'pwm-duty-0','P255, D0, T0: zero active output','all 255 observed clocks are both-off, rather than low-side complementary switching')+fig(8,'pwm-duty-64','P255, D64, T0: approximately 25 percent','64 high clocks and 191 low clocks span one 255-clock period')+fig(8,'pwm-duty-128','P255, D128, T0: approximately 50 percent','128 high and 127 low clocks expose the odd-period quantization') )
     page('''### 8.3. Three-quarter and full duty; interpretation
 
-'''+fig(8,'pwm-duty-191','P255,D191,T0: approximately 75 percent','191 high and 64 low clocks give 74.902 percent, not an exact 75 percent fraction')+fig(8,'pwm-duty-255','P255,D255,T0: full high-side request','D≥P produces 255 high clocks and no low/blank clocks in the selected settled interval')+'''
+'''+fig(8,'pwm-duty-191','P255, D191, T0: approximately 75 percent','191 high and 64 low clocks give 74.902 percent, not an exact 75 percent fraction')+fig(8,'pwm-duty-255','P255, D255, T0: full high-side request','D≥P produces 255 high clocks and no low/blank clocks in the selected settled interval')+'''
 
 The five GUI screenshots show actual signals; the settled VCD measurements are 0, 25.098, 50.196, 74.902 and 100 percent. These T=0 fractions do not describe nonzero-dead-time operation; the separate P12/D5/T2 and integrated P16/D6/T1, P24/D9/T2 runs verify blanking. Simulation clocks do not establish FPGA frequency. Fresh values and source hashes are in [measurements.json](../docs/evidence/final-session/measurements.json); RTL and benches are unchanged.
 
@@ -401,7 +423,7 @@ The dashboard is a browser view of actual captured edges. Moving its slider does
 
 '''+fig(12,'processor-add','Live browser view: recorded LDI/ADD execution','the actual HTTP dashboard showsR1=05,R2=03,R3=08after the four-instruction replay and retains the original program/edge history',kind='dashboard')+fig(12,'peripherals','Live browser view: actual peripheral evidence','the actual dashboard displays measured PWM counts, independently decodedUARTconsole and real GTKWave captures',kind='dashboard')+'''
 
-Browser automation started the supported Python service on a loopback port, checked clock/retirement controls, RAM[2A] readback, eleven PWM configuration bytes, the live 62-case RTL button and legacy teaching route, captured the visible page, then shut server/browser down. URL, viewport, revision and dirty-source hashes are recorded. Mobile 390 px and desktop 1600 px checks reject page-width overflow.
+Ten dashboard unit tests and a browser automation run started the supported Python service on a loopback port, checked clock/retirement controls, RAM[2A] readback, eleven PWM configuration bytes, the live 62-case RTL button and legacy teaching route, and captured 18 retained browser views. The automation then shut down its server and browser. URL, viewport, revision and dirty-source hashes are recorded. Mobile 390 px and desktop 1600 px checks reject page-width overflow.
 
 Launch with `python run_dashboard.py --no-browser --port 8080`, then open the printed URL. The original no-argument command opens a browser. [Dashboard guide](../dashboard/README.md) explains source organization, limitations and capture reproduction.''')
     chapter(13,'Yosys RTL Synthesis','''Synthesis translates behavior into hardware structures; it is not a waveform screenshot or a decorative block diagram. The fresh procedure selects actual RTL, binds the optional complete-system ROM image, checks hierarchy, converts processes, optimizes, checks connectivity and emits JSON/DOT. Exact scripts/logs are retained.
@@ -414,7 +436,7 @@ write_json <target>.json
 show -format dot -prefix <target> -notitle dsd8_cpu
 ```
 
-The actual showDOT is rendered by Graphviz WebAssembly without invented edges. Fresh targets coverCPU,ALU,RF,PWMcontroller/channel,eventtimer,UARTandextendedsystem. These RTL-level process/optimization graphs are different from the retained seven-target `synth -noabc` mapped-cell campaign used for resource counts.
+The actual Yosys `show` DOT is rendered by Graphviz WebAssembly without invented edges. Retained source-verified targets cover CPU, ALU, RF, PWM controller/channel, event timer, UART and extended system. These RTL-level process/optimization graphs are different from the retained seven-target `synth -noabc` mapped-cell campaign used for resource counts.
 
 '''+fig(13,'dsd8_cpu','Actual Yosys CPU signal-connected schematic','module ports and buses are connected by actual netlist signals; the graph is not merely a containment tree',kind='schematic')+'''
 
@@ -446,7 +468,7 @@ This is functional zero-delay post-synthesis verification, not SDFtiming. The or
 
 Walkthrough satisfies 3×14+3=45; T34 satisfies 3×4+3=15. Ready-only programs observe CPI 3 because fetch, execute and writeback are serialized. Integer period quantizes PWM fractions, while nonzero dead-time reduces active width. Simulated nanoseconds do not establish FPGA frequency or Fmax.
 
-'''+table(['Generic target','Cells','FFbits','Latches'],[[name,v['counts']['total_cells'],v['counts']['flip_flop_bits'],v['counts']['latch_cells']] for name,v in json.loads((ROOT/'docs/evidence/synthesis/summary.json').read_text())['tops'].items()])+'''
+'''+table(['Generic target','Cells','FFbits','Latches'],[[name,v['counts']['total_cells'],v['counts']['flip_flop_bits'],v['counts']['latch_cells']] for name,v in json.loads((ROOT/'docs/evidence/synthesis/summary.json').read_text(encoding='utf-8'))['tops'].items()])+'''
 
 
 Seven targets have zero inferred latches. These generic `synth -noabc` counts are not LUT/BRAM utilization, routed timing or power. Extended counts increased 540 cells / 79 FF bits after standard-I/O completion; fixed-ROM image changes can alter optimized resources.
@@ -480,7 +502,9 @@ python scripts/run_wave.py tb_dsd8_interrupt_top --no-view
 python run_dashboard.py --no-browser --port 8080
 ```
 
-A meaningful viva follows source→HEX→PC/IR→decode→enable→edge→state/output. First show the minimal instruction, then loop/RAM/handshake, thenPWMandserial. The dashboard is useful for reviewing real edges but does not replace independent test verdicts. A storyboard/presentation is preparation, not a completed video or oraldefence. No human signature or professor approval is generated.''')
+A meaningful viva follows source→HEX→PC/IR→decode→enable→edge→state/output. First show the minimal instruction, then loop/RAM/handshake, then PWM and serial. The dashboard is useful for reviewing real edges but does not replace independent test verdicts. The storyboard and presentation are preparation and do not replace an oral defence; no human signature or professor approval is generated.
+
+The team supplied a [project demonstration video](https://youtu.be/VkzEDX9iVrg), *From Code to Signal | 8-Bit CPU Design with Timer & PWM in Verilog | DSD-8 Final Project* (title and author verified through YouTube oEmbed; supplied runtime 13:41). The group leader confirmed signed-out YouTube playback. Independent technical-content review remains pending. The video supplements the source-linked simulation evidence.''')
     chapter(17,'Results and Discussion','''The strongest result is a complementary closure argument rather than one aggregate score. Source inspection ties requirements to hardware, unit models isolate behavior, traces test every architectural completion, side-effect scoreboards inspect ports/RAM, serial decoding checks real wires, VCD recounts validate timing, and netlist execution catches synthesis divergence.
 
 '''+table(['Requirement/result class','Fresh or retained evidence','Conclusion'],[['Baseline ISA/storage/control','22 benches + 40 traces rerun','62 unique passes; frozen ISA and gold retained'],['Public contracts','40 bounded runs rerun with --ci','Pass within bounds; overlaps baseline'],['Accepted I/O/standard peripherals','Volatile bench, all ports/delays/glyphs, serial','Digital contracts verified for selected stimulus'],['PWM','Five fraction counts, dead-time, independence/readback','Programmed and actual width distinguished'],['Synthesis','7 retained generic counts checked; 8 fresh show graphs','No FPGA utilization claim'],['Post-synthesis','40 trace + 6 bench fresh mapped executions','46 functional passes; zero delay'],['Dashboard','Real HTTP/browser control/API and compatibility tests','Replay and teaching engines separated'],['Human/private/physical','Not available','No approval/grade/board claim']])+'''
@@ -502,14 +526,14 @@ The core is serialized, with no hardware multiply/call/IRQ. Events are polled. U
 
 ### Human and assessment boundaries
 
-Student IDs, instructor/section/session and signed contributions/reflections are **to be confirmed by team**. Git identity does not prove personal implementation or hours. Private suite, reciprocal review approval, individual 10-minute defence and recorded video remain pending. The 7:30 storyboard is not a playable video. Missing professor audio/original LMS announcement cannot be transcribed or authenticated.
+The group leader confirmed contribution and learning summaries; individual signatures and course section/session still require confirmation. Git identity does not prove personal implementation or hours. Private grading, reciprocal review, the individual 10-minute defence and technical review of the uploaded video remain pending. The 7:30 storyboard is separate from the upload. The original professor audio and LMS announcement are unavailable.
 
 ### Future work
 
 Candidate improvements are atomic/shadow PWM commit, UART FIFO, software optimization and verified synchronous-memory inference. Pipeline or CPU interrupt entry would require approval and new architectural verification. A future board effort needs a specific device/clock/pins/constraints, actual implementation reports and bench measurements. None is counted as implemented.
 
 This local session does not commit, push, merge, open PRs or change instructor remote history. The workspace is left for review with an exact Git status record.''')
-    chapter(19,'Conclusion','''TrySync/TriSync DSD-8 is a complete small-processor engineering exercise whose behavior can be followed from source instruction to committed state. The fixed architecture remains unchanged while timer/events, PWM and standard serial/I/O demonstrate useful hardware composition through ordinary port transactions.
+    chapter(19,'Conclusion','''TriSync DSD-8 is a complete small-processor engineering exercise whose behavior can be followed from source instruction to committed state. The fixed architecture remains unchanged while timer/events, PWM and standard serial/I/O demonstrate useful hardware composition through ordinary port transactions.
 
 The final teaching sequence begins with the programmer model and encoding before timing. Cycle-by-cycle tables show why LDI/ADD normally take three edges, why CMP affects flags without RF writes, how branch decisions use committed flags, how ST/LD route address/data, and why IN acceptance precedes writeback. Per-module code, reset/interface explanations and real waveforms connect the abstract architecture to Verilog.
 
@@ -522,7 +546,7 @@ The project's strongest lesson is that credible verification must challenge assu
 The dashboard and website provide clear entrypoints without confusing recorded RTL replay with software teaching or physical hardware. Source-hashed figures, run commands, PDF bounds checks and browser captures make the documentation reproducible. The remaining work requires genuine human assessment and confirmation, not more invented automation results.''')
     chapter(20,'References and Appendices','''### References
 
-'''+table(['ID','Primary source and purpose'],[['R1','[Original specification](../DSD8-Processor-Project-Specification.pdf), §§2–9 andAppendicesA–C: architecture/interfaces/verification/deliverables'],['R2','[Kickoff](../DSD-8%20Processor%20Project%20Kickoff.pdf): workflow,milestones,review/defence expectations'],['R3','[CPU RTL](../rtl/dsd8_cpu.v),[bench catalog](../tb/README.md),unchangedtools/dsd8asm.pyanddsd8sim.py'],['R4','[Fresh verification](../docs/evidence/final-session/verification.json),[clock ledger](../docs/evidence/final-session/clock-level.json),[measurements](../docs/evidence/final-session/measurements.json),[screenshot manifest](../docs/assets/screenshots/manifest.json)'],['R5','[Synthesis](../docs/SYNTHESIS.md),[generic manifest](../docs/evidence/synthesis/summary.json),[fresh gate run](../docs/evidence/final-session/gate-rerun.json),[actual schematic manifest](../docs/assets/schematics/manifest.json)'],['R6','[Team](../docs/TEAM.md),[bug history](../docs/BUG_HISTORY.md),[video](../docs/VIDEO.md),[viva prompts](../docs/viva/SYSTEM_ANSWERS.md),[professor feedback compliance](../docs/PROFESSOR_FEEDBACK_COMPLIANCE.md)'],['R7','[Dashboard](../dashboard/README.md),[browser capture manifest](../dashboard/screenshots/manifest.json),[31-slide viva presentation](../docs/assets/presentation/TriSync_DSD8_Final_Viva.pptx)'],['R8','Icarus:https://steveicarus.github.io/iverilog/;Yosys:https://yosys.readthedocs.io/;GTKWave:https://gtkwave.sourceforge.net/']])+'''
+'''+table(['ID','Primary source and purpose'],[        ['R1','[Original specification](../DSD8-Processor-Project-Specification.pdf), §§2–9 and Appendices A–C: architecture/interfaces/verification/deliverables'],['R2','[Kickoff](../DSD-8%20Processor%20Project%20Kickoff.pdf): workflow, milestones, review/defence expectations'],['R3','[CPU RTL](../rtl/dsd8_cpu.v), [bench catalog](../tb/README.md), unchanged tools `dsd8asm.py` and `dsd8sim.py`'],['R4','[Verification record](../docs/evidence/final-session/verification.json), [clock ledger](../docs/evidence/final-session/clock-level.json), [measurements](../docs/evidence/final-session/measurements.json), [screenshot manifest](../docs/assets/screenshots/manifest.json)'],['R5','[Synthesis](../docs/SYNTHESIS.md), [generic manifest](../docs/evidence/synthesis/summary.json), [gate rerun](../docs/evidence/final-session/gate-rerun.json), [schematic manifest](../docs/assets/schematics/manifest.json)'],['R6','[Team](../docs/TEAM.md), [bug history](../docs/BUG_HISTORY.md), [video](../docs/VIDEO.md), [viva prompts](../docs/viva/SYSTEM_ANSWERS.md), [professor feedback compliance](../docs/PROFESSOR_FEEDBACK_COMPLIANCE.md)'],['R7','[Dashboard](../dashboard/README.md), [browser capture manifest](../dashboard/screenshots/manifest.json), [31-slide viva presentation](../docs/assets/presentation/TriSync_DSD8_Final_Viva.pptx)'],['R8','[Icarus Verilog](https://steveicarus.github.io/iverilog/), [Yosys](https://yosys.readthedocs.io/), [GTKWave](https://gtkwave.sourceforge.net/)'],['R9','[Texas Instruments SPRU791F, TMS320x280x/2801x/2804x ePWM Reference Guide](https://www.ti.com/lit/ug/spru791f/spru791f.pdf) — enhanced-PWM context'],['R10','[Microchip DS70000323H, dsPIC33/PIC24 High-Speed PWM Family Reference Manual](https://ww1.microchip.com/downloads/en/DeviceDoc/70000323h.pdf) — high-speed PWM context'],['R11','[STMicroelectronics RM0008, STM32F10xxx Reference Manual](https://www.st.com/resource/en/reference_manual/rm0008-stm32f101xx-stm32f102xx-stm32f103xx-stm32f105xx-and-stm32f107xx-advanced-armbased-32bit-mcus-stmicroelectronics.pdf) — advanced-control timer context']])+'''
 
 ### Appendix A — Figure source register
 
@@ -560,7 +584,7 @@ The waveform builder uses existing capture/simulator helpers and retains raw VCD
 
 ### Appendix C — Human confirmation fields
 
-'''+table(['Item','Truthful current status'],[['IDs/instructor/section','To be confirmed by team'],['Personal ownership/reflection','Signed individual account pending'],['Reciprocal review/privategrade','No authenticated approval/result supplied'],['Video/oraldefence','Preparation exists;recording/attendance unconfirmed'],['Physical requirement/results','Missing later announcement/audio;no board evidence']])+'''
+'''+table(['Item','Truthful current status'],[['Instructor and section','To be confirmed by team'],['Personal ownership/reflection','Group-leader-confirmed summaries; individual signatures pending'],['Reciprocal review/private grade','No authenticated approval/result supplied'],['Video/oral defence','Group leader confirmed signed-out playback; independent content review and defence attendance pending'],['Artix-7','Basys 3 wrapper simulated; implementation and board validation pending']])+'''
 
 Do not regenerate expected gold to repair a DUT failure. Do not sum overlapping executions into a coverage headline. No Git publication is part of this local build.''')
     # Improve prose typography without touching code, addresses or actual source excerpts.
@@ -574,7 +598,6 @@ Do not regenerate expected gold to repair a DUT failure. Do not sum overlapping 
     text=text.replace('<!-- figure-list:start -->\n<!-- figure-list:end -->','<!-- figure-list:start -->\n'+figure_list+'\n<!-- figure-list:end -->')
     text=text.replace('<!-- table-list:start -->\n<!-- table-list:end -->','<!-- table-list:start -->\n'+table_list+'\n<!-- table-list:end -->')
     revision=subprocess.check_output(['git','rev-parse','--short','HEAD'],cwd=ROOT,text=True).strip()
-    text=text.replace('local main, e8270c1 plus source-hashed working changes',f'local main, {revision} plus source-hashed working changes')
     text=text.replace('Eight additional Yosys signal-connected schematic targets','Eight retained, source-verified Yosys signal-connected schematic targets')
     text=text.replace('8 fresh show graphs','8 retained source-verified show graphs')
     text=text.replace('Fresh targets coverCPU,ALU,RF,PWMcontroller/channel,eventtimer,UARTandextendedsystem.', 'Retained source-verified targets cover CPU, ALU, RF, PWM controller/channel, event timer, UART and extended system.')
@@ -584,21 +607,73 @@ Do not regenerate expected gold to repair a DUT failure. Do not sum overlapping 
     text=text.replace('New Yosys signal graphs','Retained source-verified Yosys signal graphs')
     text=text.replace('[current review presentation](../docs/assets/presentation/TriSync_DSD8_Engineering_Review.pptx)','[31-slide viva presentation](../docs/assets/presentation/TriSync_DSD8_Final_Viva.pptx)')
     text=text.replace('The new report, README, dashboard, website and current review presentation share the fresh session dataset.', 'The rebuilt report, README, dashboard and website use this verified session dataset. The repository presentation remains a 31-slide snapshot; the matching PowerPoint for the separate 34-slide speaking script was not found, so exact slide-by-slide parity is unverified. Team contribution/hours, physical hardware results, video and professor approval remain subject to authentic evidence.')
-    text=text.replace('captured the visible page, then shut server/browser down.', 'captured the visible page and closed the automated browser. The final review server remains running at the URL in the manifest.')
     # Readable typography in authored prose only; quoted code/HEX is preserved.
     terms={'word addresses000':'word addresses 000','addresses00':'addresses 00','carry1':'carry 1','words16bits':'words 16 bits','one of16values':'one of 16 values','encoded1205':'encoded 1205','PC000':'PC 000','selects1205':'selects 1205','opcode1,rd1,imm05':'opcode 1, rd 1, imm 05','operands05/03':'operands 05/03','result08':'result 08','ZNCV0000':'ZNCV 0000','at55ns':'at 55 ns','at85ns':'at 85 ns','at115ns':'at 115 ns','at145ns':'at 145 ns','at235ns':'at 235 ns','at205ns':'at 205 ns','before the115ns':'before the 115 ns','makes08':'makes 08','12clocks/4retirements=CPI3':'12 clocks / 4 retirements = CPI 3','R1=3,R2=0,R3=1':'R1=3, R2=0, R3=1','BNE003':'BNE 003','at003–006':'at 003–006','are4498,5258,B040,D203':'are 4498, 5258, B040, D203','loads003':'loads 003','advances007':'advances 007','follows16retirements/48edges':'follows 16 retirements / 48 edges','word3800':'word 3800','R0=2A':'R0=2A','The205ns':'The 205 ns','RAM2A':'RAM 2A','Word2A00':'Word 2A00','LD R5,[R0]':'LD R5,[R0]','commits05':'commits 05','OpcodeE':'Opcode E','is0':'is 0','45edges/14retirements/3stalls':'45 edges / 14 retirements / 3 stalls','historical47/5capture':'historical 47/5 capture','ZNCV0000':'ZNCV 0000','Period255':'Period 255','period255':'period 255','actualROM/CPU/I/O':'actual ROM/CPU/I/O','noSDF':'no SDF','SDFtiming':'SDF timing','RFgraph':'RF graph','the20-chaptereditable':'the 20-chapter editable'}
+    token_fixes={
+        'Actuallogs':'Actual logs','andvolatile':'and volatile','Boundedrandom':'Bounded random',
+        'currentwalkthrough':'current walkthrough','edgegatepass':'edge gate pass','Eightbytes':'Eight bytes',
+        'errorstate':'error state','globalblocking':'global blocking','nsinwalkthrough':'ns in walkthrough',
+        'nsinminimal':'ns in minimal','oraldefence':'oral defence','Ostallcycles':'O stall cycles',
+        'I/Ostallcycles':'I/O stall cycles','privategrade':'private grade','rawsegments':'raw segments',
+        'repeatedaddition':'repeated addition','reportseries':'report series','signedindex':'signed index',
+        'sixsetbits':'six set bits','stallcaptures':'stall captures','Threecountdowniterations':'Three countdown iterations',
+        'timerclear':'timer clear','unchangedtools':'unchanged tools','volatilebench':'volatile bench',
+        'andhalts':'and halts','andserial':'and serial','falsePASSand':'false PASS and','Synthesis$fopenunresolved':'Synthesis $fopen unresolved',
+        'Post-ackdelay/globalblocking':'Post-ack delay / global blocking','AcceptedA6':'Accepted A6',
+        'ActualRX48/69/21':'Actual RX 48/69/21','address2A':'address 2A','address40':'address 40',
+        'after300':'after 300','All10':'All 10','all16':'all 16','all65536':'all 65536','all8':'all 8',
+        'and03':'and 03','and1FF':'and 1FF','and4-bit':'and 4-bit','and40':'and 40','and9-bit':'and 9-bit',
+        'are16':'are 16','bit0':'bit 0','bit1':'bit 1','Chapter2':'Chapter 2','Chapter6':'Chapter 6',
+        'clears59':'clears 59','confirm62':'confirm 62','data05':'data 05','dir0':'dir 0','dir1':'dir 1',
+        'directed5':'directed 5','displaysA5':'displays A5','drivesLEDA5':'drives LEDA5','feed256':'feed 256',
+        'from46':'from 46','gives12':'gives 12','in225':'in 225','includes26':'includes 26',
+        'initializes512':'initializes 512','is45':'is 45','lines142–145':'lines 142–145',
+        'lines147–172':'lines 147–172','on40':'on 40','Only6718':'Only 6718','operand2':'operand 2',
+        'polls58':'polls 58','port40':'port 40','shown00HH':'shown 00HH','showsR1':'shows R1',
+        'States0':'States 0','states0':'states 0','sum12000':'sum 12000','suppliesA6':'supplies A6',
+        'totals45':'totals 45','versus115':'versus 115','with0–7':'with 0–7','writableR0':'writable R0',
+        'andAppendicesA–C':'and Appendices A–C','DecodedHi!':'Decoded Hi!','a16-bit':'a 16-bit',
+        'the9-bit':'the 9-bit','The16-bit':'The 16-bit','Two16-bit':'Two 16-bit','Two3-bit':'Two 3-bit',
+        'Post-ackdelay':'Post-ack delay','Port-localpre-ack':'Port-local pre-ack','allbins':'all bins',
+        'validhits':'valid hits','canagree':'can agree','entrypoints':'entry points','livebus':'live bus',
+        'CPUIN':'CPU IN','Xreject':'X reject',
+        'Address2A':'Address 2A','echo47-clock':'echo 47-clock',
+        '3RXreads/3TXframes':'3 RX reads / 3 TX frames',
+        'LEDA5':'LED A5','LED00':'LED 00','LED05':'LED 05','LED06':'LED 06','LED5B':'LED 5B',
+        'PC001':'PC 001','PC013':'PC 013',
+        '3×14+3=45':'3×14 + 3 = 45','3×4+3=15':'3×4 + 3 = 15',
+    }
+    protected=('GTKWave','YoWASP','PyMuPDF','WebAssembly','OpenCode','PowerPoint','ReportLab','ModelSim','GitHub','TrySync','TriSync','STMicroelectronics','STM32F10xxx','TMS320x280x/2801x/2804x','ePWM')
+    def typeset(segment):
+        saved=[]
+        def hide(match):
+            saved.append(match.group(0));return f'\ue000{len(saved)-1}\ue001'
+        segment=re.sub(r'<[^>]+>',hide,segment)
+        segment=re.sub(r'\]\([^)]*\)',hide,segment)
+        segment=re.sub(r'https?://[^\s)]+',hide,segment)
+        segment=re.sub(r'(?<![A-Za-z0-9_])(?=[0-9a-f]*[a-f])(?=[0-9a-f]*\d)[0-9a-f]{7,40}(?![A-Za-z0-9_])',hide,segment)
+        segment=re.sub(r'\b0x[0-9A-Fa-f]+\b',hide,segment)
+        segment=re.sub(r'\b(?:'+'|'.join(map(re.escape,protected))+r')\b',hide,segment)
+        for old,new in terms.items():segment=segment.replace(old,new)
+        for old,new in token_fixes.items():segment=segment.replace(old,new)
+        segment=re.sub(r'(?<=\d)(?=(?:bits?|clocks?|edges?|retirements?|stalls?|ns|bytes?|words?)\b)',' ',segment)
+        segment=re.sub(r'(?<=\d)(?=[a-z])',' ',segment)
+        segment=re.sub(r'(?<=\])(?=[A-Za-z])',' ',segment)
+        segment=re.sub(r'([A-Z]{2,})(?=[a-z]{2,})',r'\1 ',segment)
+        segment=re.sub(r'([a-z])([A-Z]{2,}\b)',r'\1 \2',segment)
+        segment=re.sub(r',(?=\S)',', ',segment)
+        segment=re.sub(r';(?=\S)','; ',segment)
+        segment=re.sub(r'(?<=[A-Za-z]):(?=\d)',': ',segment)
+        segment=re.sub(r'(?<=\w)\+(?=\w)',' + ',segment)
+        for idx,token in enumerate(saved):segment=segment.replace(f'\ue000{idx}\ue001',token)
+        return segment
     parts=text.split('```')
     for i in range(0,len(parts),2):
         prose=parts[i].split('`')
         for j in range(0,len(prose),2):
-            for old,new in terms.items():prose[j]=prose[j].replace(old,new)
-            prose[j]=re.sub(r'(?<=\d)(?=(?:bits?|clocks?|edges?|retirements?|stalls?|ns|bytes?|words?)\b)',' ',prose[j])
-            prose[j]=re.sub(r'(?<=\d)(?=[a-z])',' ',prose[j])
-            prose[j]=re.sub(r'(?<=\])(?=[A-Za-z])',' ',prose[j])
-            prose[j]=re.sub(r'([A-Z]{2,})(?=[a-z]{2,})',r'\1 ',prose[j])
-            prose[j]=re.sub(r'([a-z])([A-Z]{2,}\b)',r'\1 \2',prose[j])
+            prose[j]=typeset(prose[j])
         parts[i]='`'.join(prose)
-    text='```'.join(parts)
+    text='```'.join(parts).replace('@@REVISION@@',revision)
     write_text(ROOT/'doc/ENGINEERING_REPORT.md',text)
     inventory=['# Final engineering figure inventory','','Generated alongside the 20-chapter editable report. Every item is introduced and explained near its use.','','| Figure | Title | Asset | Source |','| --- | --- | --- | --- |']
     for f in FIGURES:inventory.append(f'| {f["number"]} | {f["title"]} | [{f["file"]}](../{f["file"]}) | {f["source"].replace("(../", "(../")} |')

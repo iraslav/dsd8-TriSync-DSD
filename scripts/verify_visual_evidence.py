@@ -10,6 +10,7 @@ import hashlib
 import json
 from pathlib import Path
 import re
+import zipfile
 from PIL import Image, ImageChops, ImageDraw
 
 from vcd import VCD
@@ -94,8 +95,17 @@ def waves():
 
 def browser():
     manifest = json.loads((ROOT/'dashboard/screenshots/manifest.json').read_text())
+    archived = set(manifest.get('archived_sources', []))
+    assert archived <= manifest['sources'].keys(), 'Unmanifested archived browser source'
+    if archived:
+        with zipfile.ZipFile(ROOT/manifest['source_archive']) as archive:
+            assert sorted(archive.namelist()) == sorted(archived), 'Browser source archive inventory mismatch'
+            for file in archived:
+                digest = hashlib.sha256(archive.read(file)).hexdigest()
+                assert digest == manifest['sources'][file], 'Archived browser source hash mismatch: '+file
     for file, h in manifest['sources'].items():
-        assert sha(ROOT/file) == h, 'Browser source changed after capture: '+file
+        if file not in archived:
+            assert sha(ROOT/file) == h, 'Browser source changed after capture: '+file
     assert manifest['console_errors'] == manifest['failed_requests'] == []
     seen=set(); items=[]; rows=[]
     for row in manifest['screenshots']:

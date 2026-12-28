@@ -1,6 +1,16 @@
-# Eight-minute demonstration script
+# Demonstration video record and proposed eight-minute script
 
-**Status: Team-provided URL received; signed-out playback and technical-content review pending.** [YouTube project demonstration](https://youtu.be/VkzEDX9iVrg). The supplied URL does not verify access, duration, the video's contents, or any named member's contribution. The storyboard below remains a proposed walkthrough; team members must confirm speaker order, personal reflections and contributions independently.
+**Status: The group leader confirmed signed-out YouTube playback. Independent technical-content review remains pending.** [YouTube project demonstration](https://youtu.be/VkzEDX9iVrg).
+
+## Public video metadata — checked 27 December 2026
+
+- **URL:** https://youtu.be/VkzEDX9iVrg
+- **Title:** “From Code to Signal | 8-Bit CPU Design with Timer & PWM in Verilog | DSD-8 Final Project”
+- **Author:** Wasia Khan
+- **Supplied runtime:** **13:41** (title and author were checked via oEmbed; runtime was supplied separately)
+- **Reference timestamps:** [02:00](https://youtu.be/VkzEDX9iVrg?t=120), [03:43](https://youtu.be/VkzEDX9iVrg?t=223), [04:17](https://youtu.be/VkzEDX9iVrg?t=257), [04:50](https://youtu.be/VkzEDX9iVrg?t=290), [06:20](https://youtu.be/VkzEDX9iVrg?t=380), [07:11](https://youtu.be/VkzEDX9iVrg?t=431), [08:10](https://youtu.be/VkzEDX9iVrg?t=490), [08:35](https://youtu.be/VkzEDX9iVrg?t=515), [09:41](https://youtu.be/VkzEDX9iVrg?t=581), [10:48](https://youtu.be/VkzEDX9iVrg?t=648), [11:26](https://youtu.be/VkzEDX9iVrg?t=686), [12:07](https://youtu.be/VkzEDX9iVrg?t=727)
+
+Chapter titles were not available in the public metadata, so the timestamps above are reference points only and are not labelled with invented chapter names. This metadata check does not establish playback access, the video's technical accuracy, spoken content, member contributions or approval. The supplied **13:41** video is distinct from the proposed short walkthrough below; the script is planning material, not a transcript or a claim about the uploaded video's coverage. Team members must confirm speaker order, personal reflections and contributions independently.
 
 ## Central thread
 
@@ -62,9 +72,10 @@ The saved source, signal names and screenshot provenance are listed in `docs/ass
 - [ ] Confirm speaker order, every individual's first-person reflection and the actual evidence each person personally owns or reviewed.
 - [ ] Run the preflight commands; verify that the source, HEX and current evidence refer to the same program and revision.
 - [ ] Use a real terminal, browser and GTKWave window. Do not replace hardware behavior with the dashboard's simplified teaching model.
-- [ ] Keep the final recording between seven and nine minutes. Check signal names, units, zoom, legibility, narration and every quoted count against the report/VCD.
-- [ ] Record and review actual audio and video; obtain team approval; upload with appropriate access; test playback from a separate session.
-- [ ] Verify playback from a signed-out/separate session and review the video's technical claims against source-linked evidence; record the review date and findings only after completing those checks.
+- [ ] If recording a replacement for this proposed short walkthrough, keep it between seven and nine minutes and check signal names, units, zoom, legibility, narration and every quoted count against the report/VCD. The currently supplied video is **13:41**; do not claim the script matches its contents without reviewing it.
+- [x] Confirm signed-out playback of the supplied YouTube video (reported by the group leader).
+- [ ] Review the uploaded video's technical claims against source-linked evidence; record findings and obtain team approval.
+- [ ] Confirm the applicable submission time limit. If the retained 5–10-minute requirement applies, submit a shorter cut or obtain instructor approval for the 13:41 upload.
 
-**Supplied video URL:** [https://youtu.be/VkzEDX9iVrg](https://youtu.be/VkzEDX9iVrg).
-**Signed-out playback:** pending. **Technical-content review:** pending. **Recording date and team approval:** not confirmed.
+**Supplied video URL:** [https://youtu.be/VkzEDX9iVrg](https://youtu.be/VkzEDX9iVrg) (title, author and runtime recorded above).
+**Signed-out playback:** confirmed by the group leader. **Technical-content review:** pending. **Recording date and team approval:** not confirmed.

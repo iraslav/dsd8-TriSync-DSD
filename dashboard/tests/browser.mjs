@@ -46,7 +46,7 @@ try{
  }
  await call('Page.enable');await call('Runtime.enable');await call('Log.enable');await call('Network.enable');await call('Emulation.setDeviceMetricsOverride',{width:1600,height:1100,deviceScaleFactor:1,mobile:false});await open(base);await wait('window.dashboardReady===true');
  const health=await evaluate(`fetch('/api/health').then(r=>r.json())`);assert.equal(health.service,'TrySync dashboard');
- assert.deepEqual(await evaluate(`(()=>{const href='https://youtu.be/VkzEDX9iVrg',section=document.querySelector('[aria-label="Official project demonstration"]');return {nav:[...document.querySelectorAll('nav a')].some(a=>a.href===href),section:!!section&&[...section.querySelectorAll('a')].some(a=>a.href===href)&&/playback.*pending/i.test(section.textContent)}})()`),{nav:true,section:true});
+ assert.deepEqual(await evaluate(`(()=>{const href='https://youtu.be/VkzEDX9iVrg',section=document.querySelector('[aria-label="Official project demonstration"]');return {nav:[...document.querySelectorAll('nav a')].some(a=>a.href===href),section:!!section&&[...section.querySelectorAll('a')].some(a=>a.href===href)&&/group leader confirmed signed-out YouTube playback/i.test(section.textContent)&&/technical-content review remains pending/i.test(section.textContent)}})()`),{nav:true,section:true});
  assert.equal(await evaluate(`getComputedStyle(document.body).backgroundColor`),'rgb(11, 23, 33)');
  await capture('processor-overview-desktop',1600,await evaluate('dashboardState'));
  await evaluate(`document.getElementById('step').click()`);assert.equal(await evaluate('dashboardState.index'),1);

@@ -1,14 +1,14 @@
-# TrySync / TriSync — DSD-8 processor system
+# TriSync — DSD-8 processor system
 
 **Sukkur IBA University · Digital System Design**
 
-[Engineering website](docs/engineering.html) · [40-page final report](docs/reports/TrySync_Engineering_Report.pdf) · [Editable report](doc/ENGINEERING_REPORT.md) · [Dashboard guide](dashboard/README.md) · [Final visual verification](docs/FINAL_VISUAL_VERIFICATION.md) · [January 1 final-review record](docs/JANUARY_01_FINAL_REVIEW.md)
+[Engineering website](docs/engineering.html) · [Live public site](https://abdul-wasia.github.io/dsd8-TriSync-DSD/) · [41-page final report](docs/reports/TrySync_Engineering_Report.pdf) · [Editable report](doc/ENGINEERING_REPORT.md) · [Dashboard guide](dashboard/README.md) · [Final visual verification](docs/FINAL_VISUAL_VERIFICATION.md) · [January 1 final-review record](docs/JANUARY_01_FINAL_REVIEW.md)
 
 ## Project demonstration video
 
 [![Team-provided DSD-8 project demonstration on YouTube](https://img.youtube.com/vi/VkzEDX9iVrg/hqdefault.jpg)](https://youtu.be/VkzEDX9iVrg)
 
-[Watch the team-provided demonstration](https://youtu.be/VkzEDX9iVrg). It is intended as a walkthrough of the DSD-8 processor and peripheral/simulation work, complementing the report’s source-linked waveforms; the supplied video’s actual coverage and signed-out playback have not yet been reviewed.
+[Watch the team-provided demonstration](https://youtu.be/VkzEDX9iVrg). YouTube oEmbed identified the title **“From Code to Signal | 8-Bit CPU Design with Timer & PWM in Verilog | DSD-8 Final Project”** and author **Wasia Khan** on 27 December 2026. The supplied runtime is **13:41**. The group leader confirmed signed-out YouTube playback; independent technical-content review remains pending. See the [video record and submission checklist](docs/VIDEO.md).
 
 ## 1. Project introduction
 
@@ -29,13 +29,15 @@ These layers overlap; they are not 148 independent cases. The dashboard replays 
 
 ## 2. Team information
 
-| Member | Contribution record |
-| --- | --- |
-| Muhammad Zuhaib | Personal implementation, tests/reviews and reflection to be confirmed |
-| Farooq Ahmed | Personal implementation, tests/reviews and reflection to be confirmed |
-| Abdul Wasia | Named Git records exist; individual scope and AI assistance require confirmation |
+**Sukkur IBA University — Digital System Design**
 
-The [team record](docs/TEAM.md) separates recorded authorship, speaking order and actual ownership. IDs, instructor/section and signed individual statements need genuine team input.
+| Order | Member | Department | Role |
+| ---: | --- | --- | --- |
+| 1 | Abdul Wasia | Department of Computer Systems Engineering | Group Leader |
+| 2 | Farooq Ahmed | Department of Computer Systems Engineering | Member |
+| 3 | Muhammad Zuhaib | Department of Electrical Engineering | Member |
+
+The [team record](docs/TEAM.md) contains the group-leader-confirmed contributions and reflections. Individual signatures and speaking roles remain separate.
 
 ## 3. System objectives
 
@@ -278,26 +280,37 @@ python scripts/verify_visual_evidence.py
 
 GTKWave is needed for the launch button and GUI captures; Node 22+ and Chrome/Edge are needed for browser tests. View actual waveforms with `python scripts/run_wave.py tb_dsd8_top --asm ldi_add` or `python scripts/run_wave.py tb_pwm_demo`; add `--no-view` for simulation alone. [Document environment/build/validators](docs/DOCUMENTATION_BUILD.md).
 
+### Static public site
+
+```powershell
+python scripts/build_public_site.py
+node scripts/check_public_site.mjs
+python -X utf8 -m http.server 8000 --directory build/public-site
+```
+
+The site is generated from the editable `site/` sources plus allowlisted report, dashboard, evidence and source assets into `build/public-site/`. It is base-path aware for `/dsd8-TriSync-DSD/` and `/`, and links the rewritten engineering report at `report.html`. The [fork-guarded Pages workflow](.github/workflows/pages.yml) builds only on `Abdul-Wasia/dsd8-TriSync-DSD` `main` or manual dispatch; it has not been run or deployed.
+
 ## 15. Reports and documentation
 
 | Review need | Artifact |
 | --- | --- |
-| Expanded final report | [40-page PDF](docs/reports/TrySync_Engineering_Report.pdf), [20-chapter editable source](doc/ENGINEERING_REPORT.md), [browser edition](docs/engineering.html) |
+| Expanded final report | [41-page PDF](docs/reports/TrySync_Engineering_Report.pdf), [20-chapter editable source](doc/ENGINEERING_REPORT.md), [browser edition](docs/engineering.html) |
 | PDF audit | [Page counts, bounds, source/PDF hashes and bookmarks](docs/reports/engineering-validation.json) |
 | Figure register | [37 sourced report figures](docs/FINAL_FIGURE_INVENTORY.md) |
 | Professor feedback | [Requirement-by-requirement compliance and remaining limitations](docs/PROFESSOR_FEEDBACK_COMPLIANCE.md) |
 | Final live/visual verification | [Review results and reproduction](docs/FINAL_VISUAL_VERIFICATION.md) |
 | Original focused deliverables | [Design](doc/DESIGN_REPORT.md) / [8-page PDF](docs/reports/TrySync_Design_Report.pdf); [Verification](doc/VERIFICATION_REPORT.md) / [5-page PDF](docs/reports/TrySync_Verification_Report.pdf) |
-| Assessment and delivery | [Compliance matrix](docs/FINAL_SPEC_COMPLIANCE_MATRIX.md), [handoff](docs/FINAL_HANDOFF.md), [video status](docs/VIDEO.md) |
+| Assessment and delivery | [Compliance matrix](docs/FINAL_SPEC_COMPLIANCE_MATRIX.md), [handoff](docs/FINAL_HANDOFF.md), [video status](docs/VIDEO.md), [publication and static-site status](docs/PUBLICATION.md) |
 | Viva | [31-slide repository presentation](docs/assets/presentation/TriSync_DSD8_Final_Viva.pptx), [speaking notes](docs/FINAL_PRESENTATION_NOTES.md), [individual preparation](docs/viva/SYSTEM_ANSWERS.md) |
+| Artix-7 bring-up | [Basys 3 implementation and JTAG guide](docs/ARTIX7_FPGA.md) — wrapper simulation passed; Vivado and board validation pending |
 | Presentation alignment | The matching PowerPoint for the separately supplied 34-slide speaking script was not found; slide-by-slide parity remains pending. |
 
 Repository map: `rtl/` hardware; `tb/` benches; `sim/` programs/images/traces; `tests/` public/partner cases; `dashboard/` local UI/service/tests/screenshots; `scripts/` reproducible tools; `doc/` editable reports; `docs/` offline site and evidence.
 
 ## 16. Limitations and conclusion
 
-The project provides bounded digital simulation, source-backed waveforms and generic netlist behavior. It has no evidenced physical FPGA/PCB test, pin constraints, vendor timing closure, power result or private-grader score. The team-provided demonstration URL still needs signed-out playback and technical-content review. C26 self-loop interpretation, RAM reset-interface wording and serial-shell expectations need instructor clarification.
+The project provides bounded RTL simulation, source-backed waveforms and generic netlist evidence. The Basys 3 guide includes a candidate board pinout and 10 ns clock constraint; vendor timing, physical measurements, and private grading remain unverified. The demonstration still needs independent technical-content review. C26 self-loop interpretation, RAM reset-interface wording and serial-shell expectations need instructor clarification.
 
-The CPU remains serialized; events are polled; UART RX has one unread-byte slot; PWM updates are non-atomic. Proposed FIFO, shadow registers, pipeline or CPU IRQ work is not implemented. Team sign-offs, IDs, video review and defence completion require genuine human input.
+The CPU remains serialized; events are polled; UART RX has one unread-byte slot; PWM updates are non-atomic. Proposed FIFO, shadow registers, pipeline or CPU IRQ work is not implemented. Team signatures, video review and defence completion remain open.
 
 The engineering result is an inspectable chain from source/HEX to clock edge, state and output. Volatile-input, random-bin and synthesized-ROM failures demonstrate why that chain needs independent checks. All final review changes remain local; no push, merge or PR is part of this verification.

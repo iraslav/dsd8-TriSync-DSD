@@ -357,9 +357,9 @@ def add_bars(slide, profiles):
 
 SLIDES = [
     dict(section='Final viva · Digital System Design',
-         title='TrySync DSD-8 Processor',
+         title='TriSync DSD-8 Processor',
          simple='A small processor, shown through real simulation evidence.',
-         notes='Introduce the team: Muhammad Zuhaib, Farooq Ahmed and Abdul Wasia. Explain that this presentation follows real RTL behavior from instruction memory to the peripheral pins, and that all results are simulation results. The team supplied the linked video URL; signed-out playback and technical-content review remain pending.',
+         notes='Introduce the Sukkur IBA University team in order: Abdul Wasia (Department of Computer Systems Engineering, Group Leader), Farooq Ahmed (Department of Computer Systems Engineering), and Muhammad Zuhaib (Department of Electrical Engineering). Explain that the results come from digital simulation. The group leader confirmed signed-out YouTube playback; independent technical-content review remains pending.',
          source='Team members named in README.md; video status in docs/VIDEO.md; measured evidence in docs/evidence/'),
     dict(section='01 · Roadmap', title='What we will demonstrate',
          bullets=['The specified CPU and its instruction path',
@@ -388,15 +388,14 @@ SLIDES = [
          simple='The core stays compatible with its fixed instruction and bus rules.',
          notes='Point out that the add-ons are optional at the system boundary. The baseline interface and instruction encoding remain unchanged; this is not a claim that every optional item in the professor’s specification is implemented.',
          source='DSD8-Processor-Project-Specification.pdf §§2–8'),
-    dict(section='04 · Team record', title='Responsibilities: confirm before assigning',
-         bullets=['Three group members are named in the repository',
-                   'Git history attributes selected commits to Abdul Wasia',
-                   'The inspected history does not identify assignments for Muhammad Zuhaib or Farooq Ahmed',
-                   'Git authorship is not proof of total design ownership'],
-         callouts=['Use the editable team record for member sign-off',
-                   'Do not turn proposed roles into historical claims'],
-         simple='We will only present responsibilities that each member confirms.',
-         notes='This slide is deliberately cautious. Ask all three members to confirm individual design, testing, review and presentation responsibilities before the viva. The repository currently has no signed personal contribution statements for two members.',
+    dict(section='04 · Team record', title='Group-leader-confirmed contributions',
+         bullets=['Abdul Wasia — coordination, integration, PWM, verification and publication',
+                   'Farooq Ahmed — PWM and timer analysis, waveforms and duty calculations',
+                   'Muhammad Zuhaib — baseline architecture, datapath, ALU and control FSM analysis'],
+         callouts=['Instructor credit: baseline CPU architecture',
+                   'Individual signatures remain pending'],
+         simple='These contribution summaries reflect group-leader confirmation.',
+         notes='Use the contribution and reflection summaries in docs/TEAM.md. Distinguish them from individual signatures and from exclusive authorship. Speaking order is separate from project ownership.',
          source='docs/TEAM.md · docs/index.html#team'),
     dict(section='05 · Milestones', title='Dated repository milestones, not invented durations',
          bullets=['Oct 20 — starter interfaces and public samples',
@@ -617,12 +616,12 @@ SLIDES = [
          bullets=['Verified here: RTL simulation for included tests and measured examples',
                     'Open: private grader, partner system test / signed review, formal proof',
                     'Generic synthesis complete; FPGA mapping/timing/PCB remain open',
-                   'Team video supplied; signed-out playback/content review and member sign-off are pending'],
-          callouts=['Design PDF 8 pages; Verification PDF 5 pages',
+                    'Signed-out YouTube playback confirmed by group leader; content review pending'],
+           callouts=['Engineering PDF: 41 pages',
                    'Timer software-polls; it does not vector the CPU',
                    'Digital PWM only; no analog output claim'],
          simple='We can defend the simulation evidence, not claim unperformed hardware work.',
-           notes='Seven generic Yosys targets and46netlist executions pass, including serialHi!. Formal report PDFs are8design/5verificationpages. Instructor PRs2and3merged before this work; the new compliance PR remains subject to actual review/merge status. Human ownership,reciprocal review,signed-out video playback/content review and10minuteindividual no-notes defence remain open. R12RAMreset,R21serialpininterpretation,T26self-loopescape and privategrading are explicitly qualified. No FPGA timing/board claim is made.',
+           notes='Seven generic Yosys targets and 46 netlist executions passed, including serial Hi!. The engineering report is 41 pages; the design and verification PDFs are 8 and 5 pages. The optional Basys 3 LED wrapper passed RTL simulation. See docs/ARTIX7_FPGA.md for the Vivado and JTAG steps, which have not been run. The group leader confirmed signed-out YouTube playback. Independent video content review, member signatures, reciprocal review and the individual ten-minute no-notes defence remain open. RAM reset, serial pins, self-loop escape and private grading remain qualified.',
           source='docs/IMPLEMENTATION_AUDIT.md · docs/FINAL_SUBMISSION_CHECKLIST.md · docs/SYNTHESIS.md'),
     dict(section='Backup A · Trace', title='Walkthrough HEX at the important edges',
          kind='backup-table',
@@ -740,13 +739,17 @@ def draw_cover(slide):
     card(slide, 0, 0, .18, 7.5, TEAL, TEAL, False)
     card(slide, 8.3, .8, 4.2, 5.8, PANEL)
     textbox(slide, .85, 1.0, 6.9, .35, 'DIGITAL SYSTEM DESIGN · FINAL VIVA', 13, TEAL, True)
-    textbox(slide, .85, 1.7, 7.2, 1.5, 'TrySync\nDSD-8 Processor', 34, WHITE, True)
+    textbox(slide, .85, 1.7, 7.2, 1.5, 'TriSync\nDSD-8 Processor', 34, WHITE, True)
     textbox(slide, .9, 3.65, 6.7, .7,
             'RTL execution, dual PWM and reproducible verification',
             20, MUTED)
-    textbox(slide, .9, 5.15, 6.8, .6,
-            'Muhammad Zuhaib  ·  Farooq Ahmed  ·  Abdul Wasia',
-            16, WHITE, True)
+    textbox(slide, .9, 4.45, 7.15, .25, 'Sukkur IBA University', 14, TEAL, True)
+    for i, member in enumerate((
+        'Abdul Wasia — Department of Computer Systems Engineering — Group Leader',
+        'Farooq Ahmed — Department of Computer Systems Engineering',
+        'Muhammad Zuhaib — Department of Electrical Engineering',
+    )):
+        textbox(slide, .9, 4.9 + i*.39, 7.15, .35, member, 12, WHITE, True)
     textbox(slide, .9, 6.25, 6.9, .25,
             'Simulation evidence only · no FPGA board claim',
             11, GOLD, True)

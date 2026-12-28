@@ -1,9 +1,9 @@
 {
   "pdf": "docs/reports/TrySync_Engineering_Report.pdf",
-  "pages": 40,
+  "pages": 41,
   "source": "doc/ENGINEERING_REPORT.md",
-  "source_sha256": "0cc8000404326d72479e63a8aaf2425145cb9a3d3b74437dbabe93c6101be368",
-  "pdf_sha256": "775793d9f8413e21dbec9e09ba069c2cf9491231e0cdea8979176898ad4e0ddd",
+  "source_sha256": "1010fef5c13eba655226a982e3fc9ee9b9341b1e238951e796b3e7eaf2964f81",
+  "pdf_sha256": "f195a6f0c0513172d1ace9e3a8fa67d480886f1ac9f431b5cefa5716f7146ce3",
   "figure_assets": {
     "docs/assets/engineering/timeline.svg": "70dbc31b22fc54b9d41d9eccc2ed2482612c88fe8d9e7062d1c91126ef18c910",
     "docs/assets/engineering/system.svg": "c57394ca46261b5ebfd7e2f66501ddf886bf79648abe0559b9341aa6a5f34799",
@@ -46,12 +46,12 @@
   "page_records": [
     {
       "page": 1,
-      "text_characters": 1592,
+      "text_characters": 1681,
       "preview": "build/engineering-preview/page-01.png"
     },
     {
       "page": 2,
-      "text_characters": 1726,
+      "text_characters": 1716,
       "preview": "build/engineering-preview/page-02.png"
     },
     {
@@ -61,188 +61,193 @@
     },
     {
       "page": 4,
-      "text_characters": 1162,
+      "text_characters": 1155,
       "preview": "build/engineering-preview/page-04.png"
     },
     {
       "page": 5,
-      "text_characters": 2368,
+      "text_characters": 2448,
       "preview": "build/engineering-preview/page-05.png"
     },
     {
       "page": 6,
-      "text_characters": 2195,
+      "text_characters": 2325,
       "preview": "build/engineering-preview/page-06.png"
     },
     {
       "page": 7,
-      "text_characters": 2722,
+      "text_characters": 750,
       "preview": "build/engineering-preview/page-07.png"
     },
     {
       "page": 8,
-      "text_characters": 2167,
+      "text_characters": 2664,
       "preview": "build/engineering-preview/page-08.png"
     },
     {
       "page": 9,
-      "text_characters": 1859,
+      "text_characters": 2165,
       "preview": "build/engineering-preview/page-09.png"
     },
     {
       "page": 10,
-      "text_characters": 1968,
+      "text_characters": 1858,
       "preview": "build/engineering-preview/page-10.png"
     },
     {
       "page": 11,
-      "text_characters": 2201,
+      "text_characters": 1961,
       "preview": "build/engineering-preview/page-11.png"
     },
     {
       "page": 12,
-      "text_characters": 2029,
+      "text_characters": 2192,
       "preview": "build/engineering-preview/page-12.png"
     },
     {
       "page": 13,
-      "text_characters": 1784,
+      "text_characters": 2022,
       "preview": "build/engineering-preview/page-13.png"
     },
     {
       "page": 14,
-      "text_characters": 1613,
+      "text_characters": 1783,
       "preview": "build/engineering-preview/page-14.png"
     },
     {
       "page": 15,
-      "text_characters": 1571,
+      "text_characters": 1604,
       "preview": "build/engineering-preview/page-15.png"
     },
     {
       "page": 16,
-      "text_characters": 1709,
+      "text_characters": 1563,
       "preview": "build/engineering-preview/page-16.png"
     },
     {
       "page": 17,
-      "text_characters": 2920,
+      "text_characters": 1701,
       "preview": "build/engineering-preview/page-17.png"
     },
     {
       "page": 18,
-      "text_characters": 2084,
+      "text_characters": 2920,
       "preview": "build/engineering-preview/page-18.png"
     },
     {
       "page": 19,
-      "text_characters": 2502,
+      "text_characters": 2077,
       "preview": "build/engineering-preview/page-19.png"
     },
     {
       "page": 20,
-      "text_characters": 284,
+      "text_characters": 2494,
       "preview": "build/engineering-preview/page-20.png"
     },
     {
       "page": 21,
-      "text_characters": 2562,
+      "text_characters": 274,
       "preview": "build/engineering-preview/page-21.png"
     },
     {
       "page": 22,
-      "text_characters": 1386,
+      "text_characters": 2980,
       "preview": "build/engineering-preview/page-22.png"
     },
     {
       "page": 23,
-      "text_characters": 1822,
+      "text_characters": 1382,
       "preview": "build/engineering-preview/page-23.png"
     },
     {
       "page": 24,
-      "text_characters": 2369,
+      "text_characters": 1816,
       "preview": "build/engineering-preview/page-24.png"
     },
     {
       "page": 25,
-      "text_characters": 2000,
+      "text_characters": 2359,
       "preview": "build/engineering-preview/page-25.png"
     },
     {
       "page": 26,
-      "text_characters": 2260,
+      "text_characters": 1998,
       "preview": "build/engineering-preview/page-26.png"
     },
     {
       "page": 27,
-      "text_characters": 2231,
+      "text_characters": 2266,
       "preview": "build/engineering-preview/page-27.png"
     },
     {
       "page": 28,
-      "text_characters": 1795,
+      "text_characters": 2249,
       "preview": "build/engineering-preview/page-28.png"
     },
     {
       "page": 29,
-      "text_characters": 1892,
+      "text_characters": 1807,
       "preview": "build/engineering-preview/page-29.png"
     },
     {
       "page": 30,
-      "text_characters": 1974,
+      "text_characters": 1887,
       "preview": "build/engineering-preview/page-30.png"
     },
     {
       "page": 31,
-      "text_characters": 1913,
+      "text_characters": 1970,
       "preview": "build/engineering-preview/page-31.png"
     },
     {
       "page": 32,
-      "text_characters": 2044,
+      "text_characters": 1903,
       "preview": "build/engineering-preview/page-32.png"
     },
     {
       "page": 33,
-      "text_characters": 2141,
+      "text_characters": 2036,
       "preview": "build/engineering-preview/page-33.png"
     },
     {
       "page": 34,
-      "text_characters": 2453,
+      "text_characters": 2141,
       "preview": "build/engineering-preview/page-34.png"
     },
     {
       "page": 35,
-      "text_characters": 2252,
+      "text_characters": 2470,
       "preview": "build/engineering-preview/page-35.png"
     },
     {
       "page": 36,
-      "text_characters": 2639,
+      "text_characters": 2468,
       "preview": "build/engineering-preview/page-36.png"
     },
     {
       "page": 37,
-      "text_characters": 2344,
+      "text_characters": 2629,
       "preview": "build/engineering-preview/page-37.png"
     },
     {
       "page": 38,
-      "text_characters": 2238,
+      "text_characters": 2371,
       "preview": "build/engineering-preview/page-38.png"
     },
     {
       "page": 39,
-      "text_characters": 1467,
+      "text_characters": 2221,
       "preview": "build/engineering-preview/page-39.png"
     },
     {
       "page": 40,
-      "text_characters": 2090,
+      "text_characters": 1667,
       "preview": "build/engineering-preview/page-40.png"
+    },
+    {
+      "page": 41,
+      "text_characters": 2103,
+      "preview": "build/engineering-preview/page-41.png"
     }
   ],
   "bookmarks": [
@@ -269,96 +274,96 @@
     [
       1,
       "3. Tools and Development Platforms",
-      7
-    ],
-    [
-      1,
-      "4. Baseline DSD-8 Architecture",
       8
     ],
     [
       1,
-      "5. Instruction Set Architecture",
+      "4. Baseline DSD-8 Architecture",
       9
     ],
     [
       1,
-      "6. Clock-Level Instruction Execution",
+      "5. Instruction Set Architecture",
       10
     ],
     [
       1,
+      "6. Clock-Level Instruction Execution",
+      11
+    ],
+    [
+      1,
       "7. CPU Hardware Modules",
-      13
+      14
     ],
     [
       1,
       "8. PWM Add-On: From ISA Instruction to Two Timed Outputs",
-      18
+      19
     ],
     [
       1,
       "9. Standard I/O Hardware",
-      24
+      25
     ],
     [
       1,
       "10. Development Process and Gradual Integration",
-      26
-    ],
-    [
-      1,
-      "11. Testbench Design",
       27
     ],
     [
       1,
-      "12. Simulation and Waveform Analysis",
+      "11. Testbench Design",
       28
     ],
     [
       1,
+      "12. Simulation and Waveform Analysis",
+      29
+    ],
+    [
+      1,
       "13. Yosys RTL Synthesis",
-      30
+      31
     ],
     [
       1,
       "14. Performance",
-      33
-    ],
-    [
-      1,
-      "15. Bugs and Resolutions",
       34
     ],
     [
       1,
-      "16. Final Demonstrations",
+      "15. Bugs and Resolutions",
       35
     ],
     [
       1,
-      "17. Results and Discussion",
+      "16. Final Demonstrations",
       36
     ],
     [
       1,
-      "18. Limitations and Future Work",
+      "17. Results and Discussion",
       37
     ],
     [
       1,
-      "19. Conclusion",
+      "18. Limitations and Future Work",
       38
     ],
     [
       1,
-      "20. References and Appendices",
+      "19. Conclusion",
       39
+    ],
+    [
+      1,
+      "20. References and Appendices",
+      40
     ]
   ],
   "checks": [
-    "30-40 pages",
+    "30-41 pages",
     "nonempty text",
     "no replacement glyph",
     "text within page bounds",

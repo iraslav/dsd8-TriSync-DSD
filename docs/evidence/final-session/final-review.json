@@ -1,10 +1,10 @@
 {
-  "checked_utc": "2026-12-25T14:30:20.005316+00:00",
-  "revision": "c2001f87bf88153b1831cedb14ccca71247872ca",
+  "checked_utc": "2026-12-27T17:35:56.665035+00:00",
+  "revision": "78a7e1f366909ad910b93077724bd762cbdf0a90",
   "checks": [
     {
       "command": [
-        "D:\\python\\python.exe",
+        "E:\\University\\BE-CSE Vll\\DSD\\Project DSD\\build\\doc-venv\\Scripts\\python.exe",
         "-m",
         "unittest",
         "discover",
@@ -15,31 +15,31 @@
       "returncode": 0,
       "status": "PASS",
       "log": "docs/evidence/final-session/review-check-1.log",
-      "sha256": "8746e25880f701949c389a6a1e1d5922822ff1ff2a34d2f45137ae83d39ec583"
+      "sha256": "2878bb9fe296b52e52b0ff358136e2445690af7b86181ff88dd2d030ae7b291a"
     },
     {
       "command": [
-        "D:\\python\\python.exe",
+        "E:\\University\\BE-CSE Vll\\DSD\\Project DSD\\build\\doc-venv\\Scripts\\python.exe",
         "scripts/validate_report.py"
       ],
       "returncode": 0,
       "status": "PASS",
       "log": "docs/evidence/final-session/review-check-2.log",
-      "sha256": "7291443ecb0289b201809962836ea9683ce67ae0986cd8283963a0f1a1389068"
+      "sha256": "34207e0f4d552e33692b8ea40c2a9f0c524bcd1298fae2976b6afd014d5671bf"
     },
     {
       "command": [
-        "D:\\python\\python.exe",
+        "E:\\University\\BE-CSE Vll\\DSD\\Project DSD\\build\\doc-venv\\Scripts\\python.exe",
         "scripts/validate_documentation.py"
       ],
       "returncode": 0,
       "status": "PASS",
       "log": "docs/evidence/final-session/review-check-3.log",
-      "sha256": "14f09259fb717914a121922ed85d5f42de2cf1f4670565d6acc18aa15afe3f88"
+      "sha256": "27004d95bd2bc2c69beaca21e54b6d014b1a05a3dbdc1c6654fa2ad3d4fe9f8d"
     },
     {
       "command": [
-        "D:\\python\\python.exe",
+        "E:\\University\\BE-CSE Vll\\DSD\\Project DSD\\build\\doc-venv\\Scripts\\python.exe",
         "scripts/verify_visual_evidence.py"
       ],
       "returncode": 0,
@@ -67,7 +67,7 @@
       "returncode": 0,
       "status": "PASS",
       "log": "docs/evidence/final-session/review-check-6.log",
-      "sha256": "34f2b0c24b1dfbd259715572e07136110e64bc6a0f220de821a92fbafb039880"
+      "sha256": "6c76a22ca9807ecafe7ab81d3972d810f2e62d6a12047092a8b5542cb8d2f32c"
     },
     {
       "command": [
@@ -154,16 +154,70 @@
   "pdf": {
     "file": "docs/reports/TrySync_Engineering_Report.pdf",
     "pages": 40,
-    "sha256": "775793d9f8413e21dbec9e09ba069c2cf9491231e0cdea8979176898ad4e0ddd",
+    "sha256": "3066f4ff067f6bb1f344b26872b60f6bf72c1166d03c2002ec019cda5f0ac5eb",
     "figures": 37
   },
   "scope": "Local review only. Existing hardware/browser sessions are referenced with timestamps/hashes; this invocation freshly executes the seven checks listed above. No new Yosys synthesis run is claimed.",
   "modified_files": [
-    " M docs/JANUARY_01_FINAL_REVIEW.md",
+    " M README.md",
+    " M doc/ENGINEERING_REPORT.md",
+    " M docs/CONFORMANCE_REPORT.md",
+    " M docs/FINAL_FIGURE_INVENTORY.md",
+    " M docs/FINAL_VISUAL_VERIFICATION.md",
+    " M docs/PUBLICATION.md",
+    " M docs/VIDEO.md",
+    " M docs/assets/engineering.css",
+    " M docs/assets/engineering/manifest.json",
+    " M docs/engineering.html",
     " M docs/evidence/final-session/final-review.json",
+    " M docs/evidence/final-session/report-figures.json",
     " M docs/evidence/final-session/review-check-1.log",
+    " M docs/evidence/final-session/review-check-2.log",
+    " M docs/evidence/final-session/review-check-3.log",
     " M docs/evidence/final-session/review-check-6.log",
-    " M docs/evidence/final-session/visual-audit.json"
+    " M docs/evidence/final-session/visual-audit.json",
+    " M docs/evidence/spec/C24.vcd.gz",
+    " M docs/evidence/spec/C25.vcd.gz",
+    " M docs/evidence/spec/C29.vcd.gz",
+    " M docs/evidence/spec/C34.vcd.gz",
+    " M docs/evidence/spec/C35.vcd.gz",
+    " M docs/evidence/spec/C36.vcd.gz",
+    " M docs/evidence/spec/C37.vcd.gz",
+    " M docs/evidence/spec/C39.vcd.gz",
+    " M docs/evidence/spec/C40.vcd.gz",
+    " M docs/evidence/spec/command-6.log",
+    " M docs/evidence/spec/contracts.zip",
+    " M docs/evidence/spec/current.json",
+    " M docs/evidence/spec/results.json",
+    " M docs/evidence/spec/tb_dsd8_interrupt_top.vcd.gz",
+    " M docs/evidence/spec/tb_dsd8_top_T34.vcd.gz",
+    " M docs/evidence/spec/tb_dsd8_top_bubblesort.vcd.gz",
+    " M docs/evidence/spec/tb_dsd8_top_compare_loop.vcd.gz",
+    " M docs/evidence/spec/tb_dsd8_top_ldi_add.vcd.gz",
+    " M docs/evidence/spec/tb_dsd8_top_multiply.vcd.gz",
+    " M docs/evidence/spec/tb_dsd8_top_popcount.vcd.gz",
+    " M docs/evidence/spec/tb_dsd8_top_walkthrough.vcd.gz",
+    " M docs/evidence/spec/tb_pwm_demo.vcd.gz",
+    " M docs/evidence/spec/tb_pwm_duty_sweep.vcd.gz",
+    " M docs/evidence/spec/tb_standard_io.vcd.gz",
+    " M docs/evidence/spec/tb_standard_optional.vcd.gz",
+    " M docs/evidence/spec/tb_uart.vcd.gz",
+    " M docs/evidence/spec/tb_uart_echo.vcd.gz",
+    " M docs/handoff.html",
+    " M docs/reports/TrySync_Engineering_Report.pdf",
+    " M docs/reports/engineering-validation.json",
+    " M docs/review.html",
+    " M scripts/build_documentation_assets.py",
+    " M scripts/build_engineering_report.py",
+    " M scripts/compose_final_report.py",
+    " M scripts/render_report.py",
+    "?? .github/workflows/pages.yml",
+    "?? scripts/build_public_site.py",
+    "?? scripts/check_public_site.mjs",
+    "?? site/favicon.svg",
+    "?? site/index.html",
+    "?? site/site.css",
+    "?? site/site.js"
   ],
   "status": "PASS"
 }

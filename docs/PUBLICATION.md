@@ -1,8 +1,23 @@
 # Instructor publication and safe synchronization · 2026-12-03
 
-## Latest review publication · 25 December 2026
+## Live public site · team repository
+
+The [public engineering site](https://abdul-wasia.github.io/dsd8-TriSync-DSD/) is hosted by `Abdul-Wasia/dsd8-TriSync-DSD`. The [team repository's Actions history](https://github.com/Abdul-Wasia/dsd8-TriSync-DSD/actions) reports the live build and regression status.
+
+- `python scripts/build_public_site.py` generates the deployable static engineering site into `build/public-site/` from editable `site/` sources plus an explicit allowlist of report, dashboard, evidence, document, report and source assets. It creates `report.html`, copies the report’s assets with relative paths, and validates local links.
+- The generated site is base-path aware for `/dsd8-TriSync-DSD/` and `/`, uses no backend or external request before user interaction, and keeps the dashboard’s offline launch buttons separate from the static replay, explorer and PWM teaching models.
+- `node scripts/check_public_site.mjs` passes local Chrome checks at 390 and 1440 pixels for both base paths, including navigation, replay, explorer, PWM, video click-to-load, gallery decoding, report, anchors, overflow, console and network assertions. Screenshots and results are retained only in ignored build output (`build/public-site-review/`).
+- `.github/workflows/pages.yml` publishes only `build/public-site` through the `github-pages` environment. The build is restricted to `Abdul-Wasia/dsd8-TriSync-DSD`, and deploys are restricted to that repository's `main` branch. This publication is independent of instructor PR #5.
+
+## Instructor review publication · 25 December 2026
 
 The final-review branch [`submission/january-01-final-review`](https://github.com/iraslav/dsd8-TriSync-DSD/tree/submission/january-01-final-review) is published. [PR #5](https://github.com/iraslav/dsd8-TriSync-DSD/pull/5) targets instructor `main`, is open and unmerged. Branch-push and PR Actions runs passed for the reviewed implementation; the live [Checks tab](https://github.com/iraslav/dsd8-TriSync-DSD/pull/5/checks) is authoritative for the latest documentation-only follow-up commit. No merge is authorized here. The GitHub Pages API returns HTTP 404; an administrator must enable Pages separately if a public hosted site is required. The [January 1 review record](JANUARY_01_FINAL_REVIEW.md) documents full local and clean-checkout results and remaining human tasks.
+
+### Read-only review of PR #5
+
+- Reviewed head `78a7e1f366909ad910b93077724bd762cbdf0a90` against instructor base `23a3553df2101a99bc1314cbe84973ff86aa2769`. GitHub reported **open, mergeable**, with passing [PR regression](https://github.com/iraslav/dsd8-TriSync-DSD/actions/runs/51800042239) and [branch regression](https://github.com/iraslav/dsd8-TriSync-DSD/actions/runs/51800036396) at that head. No review, comment, push, or merge was submitted to GitHub.
+- The diff adds live dashboard simulation, a viewer-only bench and evidence/docs. It does not change `rtl/`, `sim/` or `tools/`; no original processor or reference-model change was found there.
+- Follow-up for the live dashboard: [`live_execution` acquires the shared run lock before writing response headers](https://github.com/iraslav/dsd8-TriSync-DSD/blob/78a7e1f366909ad910b93077724bd762cbdf0a90/dashboard/server.py#L88-L107), outside the cleanup `try/finally`. If sending headers raises on a disconnect, the lock can remain held. Put header emission inside the protected scope and add a disconnect test in a separate authorized change. This is a code-review finding, not an observed test failure.
 
 ## Current verified baseline · 4 December 2026
 

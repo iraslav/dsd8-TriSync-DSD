@@ -4,11 +4,11 @@
 
 Each slide contains editable PowerPoint speaker notes. The notes below give a plain-English explanation, a narration prompt, and the evidence to cite. Confirm all member responsibilities before presenting them.
 
-## Slide 01 — TrySync DSD-8 Processor
+## Slide 01 — TriSync DSD-8 Processor
 
 **Simple explanation:** A small processor, shown through real simulation evidence.
 
-**Speaker notes:** Introduce the team: Muhammad Zuhaib, Farooq Ahmed and Abdul Wasia. Explain that this presentation follows real RTL behavior from instruction memory to the peripheral pins, and that all results are simulation results. The team supplied the linked video URL; signed-out playback and technical-content review remain pending.
+**Speaker notes:** Introduce the Sukkur IBA University team in order: Abdul Wasia (Department of Computer Systems Engineering, Group Leader), Farooq Ahmed (Department of Computer Systems Engineering), and Muhammad Zuhaib (Department of Electrical Engineering). Explain that the results come from digital simulation. The group leader confirmed signed-out YouTube playback; independent technical-content review remains pending.
 
 **Evidence:** `Team members named in README.md; video status in docs/VIDEO.md; measured evidence in docs/evidence/`
 
@@ -36,11 +36,11 @@ Each slide contains editable PowerPoint speaker notes. The notes below give a pl
 
 **Evidence:** `DSD8-Processor-Project-Specification.pdf §§2–8`
 
-## Slide 05 — Responsibilities: confirm before assigning
+## Slide 05 — Group-leader-confirmed contributions
 
-**Simple explanation:** We will only present responsibilities that each member confirms.
+**Simple explanation:** These contribution summaries reflect group-leader confirmation.
 
-**Speaker notes:** This slide is deliberately cautious. Ask all three members to confirm individual design, testing, review and presentation responsibilities before the viva. The repository currently has no signed personal contribution statements for two members.
+**Speaker notes:** Use the contribution and reflection summaries in docs/TEAM.md. Distinguish them from individual signatures and from exclusive authorship. Speaking order is separate from project ownership.
 
 **Evidence:** `docs/TEAM.md · docs/index.html#team`
 
@@ -224,7 +224,7 @@ Each slide contains editable PowerPoint speaker notes. The notes below give a pl
 
 **Simple explanation:** We can defend the simulation evidence, not claim unperformed hardware work.
 
-**Speaker notes:** Seven generic Yosys targets and46netlist executions pass, including serialHi!. Formal report PDFs are8design/5verificationpages. Instructor PRs2and3merged before this work; the new compliance PR remains subject to actual review/merge status. Human ownership,reciprocal review,signed-out video playback/content review and10minuteindividual no-notes defence remain open. R12RAMreset,R21serialpininterpretation,T26self-loopescape and privategrading are explicitly qualified. No FPGA timing/board claim is made.
+**Speaker notes:** Seven generic Yosys targets and 46 netlist executions passed, including serial Hi!. The engineering report is 41 pages; the design and verification PDFs are 8 and 5 pages. The optional Basys 3 LED wrapper passed RTL simulation. See docs/ARTIX7_FPGA.md for the Vivado and JTAG steps, which have not been run. The group leader confirmed signed-out YouTube playback. Independent video content review, member signatures, reciprocal review and the individual ten-minute no-notes defence remain open. RAM reset, serial pins, self-loop escape and private grading remain qualified.
 
 **Evidence:** `docs/IMPLEMENTATION_AUDIT.md · docs/FINAL_SUBMISSION_CHECKLIST.md · docs/SYNTHESIS.md`
 

@@ -1,6 +1,6 @@
 # Verification report · 2026-12-03
 
-**58 unique PASS, 0 FAIL, 0 BLOCKED; 2 additional pipeline PASS; RTL syntax PASS.** [Case-by-case HTML](docs/results.html) · [JSON](docs/evidence/results.json) · [actual console output](docs/evidence/regression.log) · [specification traceability](docs/IMPLEMENTATION_AUDIT.md). The pre-audit run had 54 unique cases; the latest additions include a real instruction ROM, baseline wrapper, direct CPU/volatile responder and a full-period PWM duty sweep.
+**62 unique PASS, 0 FAIL, 0 BLOCKED; 2 additional pipeline PASS; RTL syntax PASS.** [Case-by-case HTML](docs/results.html) · [JSON](docs/evidence/results.json) · [actual console output](docs/evidence/regression.log) · [specification traceability](docs/IMPLEMENTATION_AUDIT.md). The pre-audit run had 54 unique cases; the latest additions include a real instruction ROM, baseline wrapper, direct CPU/volatile responder and a full-period PWM duty sweep. (Historical 3-Dec ledger: 18 benches + 40 traces = 58 unique PASS; current baseline is 22 benches + 40 traces = 62 unique PASS.)
 
 ## Method and evidence
 

@@ -1,14 +1,44 @@
-# Team record · editable, pending member confirmation
+# Team record · confirmed roles and learning reflections
 
-**4-Dec update:** `f17de7a` records AI-assisted standard-I/O implementation and public-contract verification using the account-verified commit identity explicitly authorized by Abdul Wasia. This identifies publication provenance, not proof that a student personally authored or understood every generated change. All three members must still confirm their own work below. Separate [Muhammad](viva/MUHAMMAD_ZUHAIB.md), [Farooq](viva/FAROOQ_AHMED.md) and [Abdul](viva/ABDUL_WASIA.md) viva packets prepare the required10-minute no-notes defence; none claims attendance.
+**Sukkur IBA University · Digital System Design final project**
 
-Git authorship verifies a recorded change, not sole design ownership or hours. `Copilot` is an attribution on project commits, not a fourth student. The starter author is not a student team assignment. Do not turn the PDF’s Member A/B/C placeholders into names without a signed record.
+Confirmed team order (report, website, README and presentation):
 
-| Member | Verified repository evidence | Responsibilities / review / non-Git evidence (member to edit) | Sign-off date |
-|---|---|---|---|
-| Muhammad Zuhaib | No identifiable author entry in the inspected history | To confirm: file, bench, design/review decision and evidence | — |
-| Farooq Ahmed | No identifiable author entry in the inspected history | To confirm: file, bench, design/review decision and evidence | — |
-| Abdul Wasia | Named author `c14e089` (accounting), `073d18b` (PWM and deliverables; Copilot co-author), `49641cc` (faculty showcase) | Confirm personal implementation versus integration, testing and presentation work | — |
+1. Abdul Wasia — Department of Computer Systems Engineering — Group Leader
+2. Farooq Ahmed — Department of Computer Systems Engineering
+3. Muhammad Zuhaib — Department of Electrical Engineering
+
+**4-Dec update:** `f17de7a` records AI-assisted standard-I/O implementation and public-contract verification using the account-verified commit identity explicitly authorized by Abdul Wasia. This identifies publication provenance, not proof that a student personally authored or understood every generated change. The group leader confirmed the roles and reflection summaries below on 28 December 2026; individual signatures remain unrecorded. Separate [Muhammad](viva/MUHAMMAD_ZUHAIB.md), [Farooq](viva/FAROOQ_AHMED.md) and [Abdul](viva/ABDUL_WASIA.md) viva packets prepare the required 10-minute no-notes defence; none claims attendance.
+
+Git authorship verifies a recorded change, not sole design ownership or hours. `Copilot` is an attribution on project commits, not a fourth student. The starter author is not a student team assignment. Do not turn the PDF's Member A/B/C placeholders into names without a signed record. Speaking order in the presentation is separate from module ownership.
+
+## Confirmed individual contributions and learning reflections
+
+The group leader, Abdul Wasia, confirmed the following team responsibilities and reflection summaries on 28 December 2026. The instructor-provided baseline architecture is credited to the instructor. These summaries acknowledge AI-assisted project work and do not assert exclusive authorship, individual signatures, or completed oral defences.
+
+### Abdul Wasia — Department of Computer Systems Engineering — Group Leader
+
+**Contribution:** Project coordination, system integration, PWM implementation, verification, engineering documentation, dashboard development and GitHub publication.
+
+**Learning reflection:** I learned how hardware integration, RTL verification and Yosys synthesis work together. I also developed an understanding of why accurate test accounting and reproducible evidence are essential in engineering.
+
+**Evidence:** Named author `c14e089` (case accounting), `073d18b` (PWM and deliverables; Copilot co-author), `49641cc` (faculty showcase). See the [verification report](../TESTING_REPORT.md).
+
+### Farooq Ahmed — Department of Computer Systems Engineering
+
+**Contribution:** PWM and timer analysis, complementary waveform verification, duty-cycle calculations and peripheral operation.
+
+**Learning reflection:** I learned how counters, comparators and dead-time logic generate complementary PWM signals and prevent output overlap in digital simulation.
+
+**Evidence:** Project-level evidence: [PWM RTL](../rtl/pwm_controller.v), [CPU-to-PWM integration program](../sim/interrupt_smoke.asm) and engineering-report PWM measurements. No identifiable individual Git author entry in the inspected history.
+
+### Muhammad Zuhaib — Department of Electrical Engineering
+
+**Contribution:** Analysis of the instructor-provided processor architecture, instruction execution, datapath, ALU and control FSM.
+
+**Learning reflection:** I learned how assembly instructions travel through the processor's fetch, execute and writeback stages, and how timing diagrams demonstrate correct hardware operation.
+
+**Evidence:** Project-level evidence: the baseline and clock-level execution chapters of the [engineering report](../doc/ENGINEERING_REPORT.md). No identifiable individual Git author entry in the inspected history.
 
 ## Dated milestones and scheduling
 
@@ -21,16 +51,6 @@ Git authorship verifies a recorded change, not sole design ownership or hours. `
 | 2026-12-01 | `073d18b`, `49641cc` | PWM and integration program; first faculty-facing web report |
 | 2026-12-01 | `6328113` and this evidence series | Accepted-read fix, new tests and measured report; automation work, not assigned to a student |
 
-The [Gantt](index.html#team) separates actual dated deliveries from the proposal. The specification gives **relative** W11–W16 deadlines, not absolute team planning dates. No milestone tags, attendance/time logs or earlier role sign-off were found. Proposed Dec 2–4: members confirm ownership and import a peer bench; Dec 5–8: record the demo, review evidence and decide whether a board is available. These are adjustable handoff windows, **not historical commitments**.
+The [Gantt](index.html#team) separates actual dated deliveries from the proposal. The specification gives **relative** W11–W16 deadlines, not absolute team planning dates. No milestone tags, attendance/time logs or earlier role sign-off were found. These are adjustable handoff windows, **not historical commitments**.
 
-## Personal learning and reflection prompts (answers pending)
-
-These are individual prompts, not completed testimony or assigned module ownership. Each student should answer from their own experience, name the exact file/revision/test they personally wrote, ran or reviewed, and distinguish unaided work from AI-assisted work.
-
-* **Muhammad Zuhaib — to confirm:** What part of the processor or its review did you personally work on? Which concrete edge, trace row or failure changed your understanding? What did you initially expect, what did the evidence show, and what would you test next?
-* **Farooq Ahmed — to confirm:** Which test or design decision did you personally implement, run or review? What stimulus and oracle did it use, and what could a PASS still miss? What technical uncertainty do you now recognize, and how would you investigate it?
-* **Abdul Wasia — to confirm:** Which parts of the recorded changes did you personally write, integrate or verify? Explain one trade-off in your own words, one point you learned from the CPU-to-PWM path, and one remaining limitation. Identify AI assistance explicitly where it applied.
-
-Each member should add a separate first-person account covering: a challenge, a lesson, a contribution and why it mattered, a technical uncertainty, and how the work prepares them as an engineer. Add a real evidence link and date; do not copy the prepared viva answers as personal experience. Presentation speaking order remains separate from module ownership.
-
-The [final handoff](FINAL_HANDOFF.md) provides a separate confirmation checklist for each named student and the proposed 7:30 recording allocation. All individual sign-offs remain pending.
+The [final handoff](FINAL_HANDOFF.md) provides a separate confirmation checklist for each named student and the proposed 7:30 recording allocation. The group leader's confirmation is recorded above. Separate member signatures and oral defence remain pending.

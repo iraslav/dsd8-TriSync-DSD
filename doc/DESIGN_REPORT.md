@@ -2,7 +2,9 @@
 
 Sukkur IBA University · Digital System Design · 4 December 2026
 
-Muhammad Zuhaib · Farooq Ahmed · Abdul Wasia
+Abdul Wasia (Group Leader) and Farooq Ahmed · Department of Computer Systems Engineering
+
+Muhammad Zuhaib · Department of Electrical Engineering
 
 ## 1. Objectives, authority and frozen requirements
 
